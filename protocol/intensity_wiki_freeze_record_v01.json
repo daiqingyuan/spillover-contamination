@@ -1,0 +1,128 @@
+{
+ "record_id": "intensity_wiki_freeze_record_v01",
+ "created_utc": "2026-11-14T13:01:14.684700+00:00",
+ "design": {
+  "path": "protocol/intensity_wiki_design_v01.json",
+  "sha256": "254d0563b1e9162e20338e25b237d830b0d722f6c0705220bafd0399658f94df"
+ },
+ "input_builder": {
+  "path": "scripts/prepare_intensity_wiki_v01.py",
+  "sha256": "813439df0acb4b4df7b8ee19f1df2b62b56dc369aaa807b1f339b769e33f70ee"
+ },
+ "runner": {
+  "path": "scripts/run_intensity_wiki_v01.py",
+  "sha256": "d449c6588486ccfd90ede12dc0367bc686dd6b3d0e3fb914615245c96f0045d2"
+ },
+ "bundle_builder": {
+  "path": "scripts/build_intensity_wiki_colab_v01.py",
+  "sha256": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb"
+ },
+ "inputs": {
+  "path": "data/controlled/intensity_wiki_v01",
+  "manifest_sha256": "707925c8fed3ae5d889a90d6e2b095f90e66b837531aa377833c5f92f2047ffe",
+  "files": 432,
+  "master_seed": 1022794289,
+  "numpy": "2.2.6"
+ },
+ "base_files": {
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/smoke_real_exposure_cuda_v01.py": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536",
+  "scripts/build_tpami_main_wiki_colab_v01.py": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3"
+ },
+ "files": {
+  "scripts/test_prepare_intensity_wiki_v01.py": "062e37f8cb96de7ce2c6b518ef4c92d42ed70f7e8775887b19e95678c2a65c37",
+  "scripts/test_run_intensity_wiki_v01.py": "eec1c85d602a606407bfd57c70a9cf59291134d00e427d0e46b274c14e80aa54",
+  "scripts/test_build_intensity_wiki_colab_v01.py": "23de1df56688a4584cb3940c20fa4098ced42ecedbe3d5295585d4910cfb44c7",
+  "scripts/freeze_intensity_wiki_v01.py": "a995896f6eaeb4bf05882ef55f39088e7318d141fc1f1f77191e9871d0cca0d0",
+  "scripts/test_freeze_intensity_wiki_v01.py": "18dcefeb85926d53d1d4ed545ef0212a7558216d5f04622acc576b0d2216dc5f"
+ },
+ "base": {
+  "main_grid_design": {
+   "path": "protocol/tpami_main_wiki_design_v01.json",
+   "sha256": "4f67dcedf60680675afa2b1909012694bced8fc836929aecb256be3c4d33649f"
+  },
+  "main_grid_freeze_record": {
+   "path": "protocol/tpami_main_wiki_freeze_record_v01.json",
+   "sha256": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1"
+  },
+  "analysis_plan": {
+   "path": "protocol/tpami_analysis_plan_v01.json",
+   "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189"
+  },
+  "input_manifests": {
+   "block1": {
+    "path": "data/controlled/real_exposure_v01/manifest.json",
+    "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3",
+    "worlds": "world_01..world_08"
+   },
+   "batch2": {
+    "path": "data/controlled/wiki_batch2_v01/manifest.json",
+    "sha256": "88925498748c73b9e734ef04bd6dd836285fb2f8c17796af42312fa12d0c1ebd",
+    "worlds": "world_09..world_16"
+   }
+  },
+  "learning_rate_pilot_result": {
+   "path": "evidence/TPAMI_LR_PILOT_RESULT_v01b.json",
+   "sha256": "078fdb49af78b8af6bd0fd5dd2910b48b855a3b8f8cbf03343480338f9103ba8",
+   "note": "its rule states that the selected learning rates apply to the dose study"
+  },
+  "main_grid_results": {
+   "chronos2": {
+    "path": "evidence/tpami_main_wiki_v01/chronos2/RESULT.json",
+    "sha256": "1fe35065f2161ba6bfc684c7f58f835036efdae18ad9c29e308c356c9fb218f1"
+   },
+   "timesfm25": {
+    "path": "evidence/tpami_main_wiki_v01/timesfm25/RESULT.json",
+    "sha256": "6859e41160f1c2523c0576981d308e88ca7431f63a5bca3c3af4a3a3b3336a4c"
+   }
+  }
+ },
+ "learning_rates": {
+  "B": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "A1": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "A9": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "D": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "D1": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "LP": {
+   "chronos2": 1e-05,
+   "timesfm25": 1e-05
+  },
+  "LM": {
+   "chronos2": 1e-07,
+   "timesfm25": 1e-07
+  }
+ },
+ "state_at_freeze": {
+  "training_jobs": "none: no model was trained under any condition of the study other than the control trainings of the rehearsal on a learning-rate-pilot world",
+  "exports": "none",
+  "rehearsal": {
+   "data/controlled/intensity_wiki_rehearsal_v01/manifest.json": "4c1c321ee3eadc6bb2273c6f9db7cb668742e920620ea75a27c9360e148dde6f",
+   "dist/intensity_wiki_rehearsal_bundle_manifest_v01.json": "6c005badf78ff4187aa7358c6906280bab759940051986adb99515821324c6b5",
+   "evidence/intensity_wiki_v01/rehearsal/summary_v01.json": "1f280271266f27b468da6bac3ef08b7c90821c61c4052eaadc2f69daf135e912"
+  }
+ },
+ "second_record": "the session verifier and the analysis script are frozen with protocol/intensity_wiki_analysis_freeze_record_v01.json before any export of a training session is opened",
+ "note": "Frozen before any training job of the study. The input builder refuses a design other than DESIGN_SHA; the runner refuses real jobs unless the design equals DESIGN_SHA and the manifest of the inputs equals INPUTS_SHA, and checks every input file against that manifest."
+}

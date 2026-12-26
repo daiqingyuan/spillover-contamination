@@ -1,0 +1,121 @@
+{
+ "record_id": "llm_variants_confirmatory_materials_amendment_a_v01",
+ "created_utc": "2026-11-28T07:24:54.567040+00:00",
+ "amends": {
+  "materials": {
+   "path": "protocol/llm_variants_confirmatory_materials_v01.json",
+   "sha256": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546"
+  },
+  "materials_freeze_record": {
+   "path": "protocol/llm_variants_confirmatory_materials_freeze_record_v01.json",
+   "sha256": "9f9c583d9f5d1c3b041ca0cd4e4f8f136452e58e7be20656cee18b8a298ff755"
+  }
+ },
+ "found": "the check of the token-piece tables on the built worlds (check_worlds of scripts/build_llm_variants_token_pieces_v01.py): the tables give every fragment of the sixteen worlds of the experiment back exactly; in the four GSM-Symbolic worlds of the first build they do not give some unit fragments back, because a character of the text is split into several tokens whose pieces are not text",
+ "fragments_not_given_back_in_the_first_build": {
+  "qwen3_17b": {
+   "a_21": 6,
+   "a_22": 5,
+   "b_21": 4,
+   "b_22": 5
+  },
+  "eurollm_17b": {
+   "a_21": 2,
+   "a_22": 3,
+   "b_21": 2,
+   "b_22": 3
+  },
+  "granite4_1b": {
+   "a_21": 6,
+   "a_22": 5,
+   "b_21": 4,
+   "b_22": 5
+  }
+ },
+ "kinds_of_those_fragments": [
+  "unit"
+ ],
+ "characters_outside_ascii_in_the_templates_left_out": [
+  "U+00A5",
+  "U+00F7",
+  "U+20A3",
+  "U+20AC",
+  "U+20BA"
+ ],
+ "consequence": "the answers module reads the token classes of a target and the generated answers from the pieces; a target with such a character cannot be read",
+ "change": "the rule `usable` of the GSM-Symbolic worlds gains one condition: the token-piece table of every family gives the fragment of cell a of instances 0 and 1 of the template back exactly (the pieces of its token ids, joined, are the fragment, or the fragment after one space). Nothing else changes: the source file, the other conditions, the world indices, the stream of the permutation, the key offset, the background and the reserve",
+ "usable_templates": {
+  "first_rule": 81,
+  "second_rule": 68,
+  "left_out_by_the_condition": 13,
+  "original_ids_left_out": [
+   145,
+   304,
+   357,
+   401,
+   434,
+   661,
+   788,
+   843,
+   873,
+   1111,
+   1133,
+   1165,
+   1223
+  ],
+  "needed_for_the_two_worlds": 64
+ },
+ "token_pieces": {
+  "folder": "data/llm_variants_v01/pilot/token_pieces",
+  "manifest_sha256": "0acf937c245117c7865dc6d3f263f2c9c61c886ad2b4945527959650cb531cd6",
+  "pinned_by": "protocol/llm_variants_pilot_design_v01.json"
+ },
+ "builder": {
+  "path": "scripts/prepare_llm_variants_symbolic_worlds_v02.py",
+  "sha256": "d8d22cfcb22a34070a7e2172de5625d100303f2f025b59110000bbd8ddde0dec"
+ },
+ "worlds": {
+  "folder": "data/llm_variants_v01/confirmatory/symbolic_worlds_v02",
+  "pin": "protocol/llm_variants_symbolic_worlds_pin_v02.json",
+  "indices": [
+   20,
+   21
+  ],
+  "keys": [
+   "a_21",
+   "a_22",
+   "b_21",
+   "b_22"
+  ]
+ },
+ "first_build": {
+  "builder": {
+   "path": "scripts/prepare_llm_variants_symbolic_worlds_v01.py",
+   "sha256": "f57f242846ec52e041505e98f2ec856b50ee24a331213ec576287002ab7a9485"
+  },
+  "folder": "data/llm_variants_v01/confirmatory/symbolic_worlds",
+  "manifest_sha256": "3646da0a7ff2d09c45041ed378dadea33b6807eaf67ff2eafc93f16826ce23c7",
+  "pin": {
+   "path": "protocol/llm_variants_symbolic_worlds_pin_v01.json",
+   "sha256": "5d78ab708b1fc4e0b4ea0c28745015a355a57d088adb84d21682258a0d53c9cc"
+  },
+  "status": "kept unchanged; no model was run on it and no session reads it"
+ },
+ "unchanged": {
+  "worlds_of_the_experiment": {
+   "pin": {
+    "path": "protocol/llm_variants_confirmatory_worlds_pin_v01.json",
+    "sha256": "f7285d414e7d696c09d478b33fe2ebc60928778bfc7115fc04d206f7cb23d92b"
+   },
+   "manifest_sha256": "616741a42b3dfb53556dff19c402a36dcef1cdcc67135fbb253e64354ea20e7f"
+  },
+  "note": "the templates, the sixteen worlds of the experiment and every file of the freeze record of the materials"
+ },
+ "state_when_written": {
+  "models_run_on_a_world_of_the_materials": "none",
+  "design_of_the_experiment": "draft, not frozen",
+  "sessions": "none",
+  "registration": "none"
+ },
+ "script_sha256": "c3ec59b5871c55dda8ef3db492f05603e237166290bc894846ecf0952080ec97"
+}

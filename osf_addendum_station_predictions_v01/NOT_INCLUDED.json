@@ -1,0 +1,74 @@
+{
+ "protocol/STATION_SECOND_ATTEMPT_LATER_STEPS_REVIEW_v01.md": {
+  "sha256": "b8ca33b98a41390055c657b52449fea1efe52e818ec7de7965f2059d2e75e635",
+  "reason": "report of the independent review of 2026-11-20 as received; it holds paths of the copy in which the review was made; its two counter-examples are reproduced by evidence/station_second_attempt_review_v01/COUNTER_EXAMPLES_ON_EARLIER_CODE_v01.json, which is included"
+ },
+ "protocol/STATION_SECOND_ATTEMPT_LATER_STEPS_REVIEW_RESPONSE_v01.md": {
+  "sha256": "795d990228e077b6126996688cd1f632e8dbf2977ef4aaa80a3faa4147e3bf63",
+  "reason": "record of the handling of that review, point by point, written in Chinese; the frozen design of the domain runs refers to it (second_attempt.delivery); the section of README.md on the later scripts summarises it"
+ },
+ "protocol/gradpred_wiki_amendment_a_freeze_record_v01.json": {
+  "sha256": "3c162455f9d757c59682cae9c927a6d5a701b6d8ad8f6b25e7dfaacc2e8b58af",
+  "reason": "freeze record of amendment A of the Wikipedia gradient predictions, an earlier record that the freeze records here pin; internal process wording; not included in the earlier addenda either"
+ },
+ "evidence/gradpred_later_scripts_rehearsal_v01/make_dress5.sh": {
+  "sha256": "0bffeeec5ab31947b7cb89ac60e71a911e0d7c0e3fe7e160ad1baf61528177dd",
+  "reason": "helper that copies the project for the rehearsals; it holds a path of the working machine"
+ },
+ "dist/pretraining_exposure_gradpred_domain_usgs_v01.zip": {
+  "sha256": "f8117e0554d27bae31206e1abb55b7ed667864c5b26953826fbe98b331871c36",
+  "reason": "bundle of the emulation sessions of usgs (it holds the formal worlds); kept with the project; its manifest is included"
+ },
+ "evidence/gradpred_domain_v01/usgs/attempts/": {
+  "files": 362,
+  "reason": "every job record, forecast file and evidence record of every run of usgs (64 attempts); kept with the project; the SHA-256 of every file is in ARCHIVE_MANIFEST.json, which is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_fast3_usgs_20261120T130511_716735Z/gradpred_domain_fast3_usgs_results.tar.xz.part00": {
+  "sha256": "b6e22378daa965a97f4b6c49f5274e30b09866d8b01f5f59e24a16017f72c275",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_fast3_usgs_20261120T130511_716735Z/gradpred_domain_fast3_usgs_results.tar.xz.part01": {
+  "sha256": "0062877f718039268ce323fe78d65736d7868afeb9790332ac3649da551c1f49",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_tirex_usgs_a_20261120T131046_071460Z/gradpred_domain_tirex_usgs_a_results.tar.xz.part00": {
+  "sha256": "37d67c4bff2710a1c082dee6287759956242eb3d9a2404d86d7af7f3b213b3fb",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_tirex_usgs_b_20261120T133118_115826Z/gradpred_domain_tirex_usgs_b_results.tar.xz.part00": {
+  "sha256": "a507b09bc29f8e77c9c3df81ccac572c427148e3bb1443cb19a43b7f9a99a9e1",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "data/domains_v02/usgs/worlds/": {
+  "files": 324,
+  "reason": "the formal worlds of usgs; kept with the project; the SHA-256 of every file is in the worlds manifest, which is included"
+ },
+ "dist/pretraining_exposure_gradpred_domain_ghcn_v01.zip": {
+  "sha256": "1b5cf3f36aff3565926b38474a9c089c1a0ca101159cbb06d0eb300fbdf671bb",
+  "reason": "bundle of the emulation sessions of ghcn (it holds the formal worlds); kept with the project; its manifest is included"
+ },
+ "evidence/gradpred_domain_v01/ghcn/attempts/": {
+  "files": 314,
+  "reason": "every job record, forecast file and evidence record of every run of ghcn (52 attempts); kept with the project; the SHA-256 of every file is in ARCHIVE_MANIFEST.json, which is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_fast3_ghcn_20261120T131413_764215Z/gradpred_domain_fast3_ghcn_results.tar.xz.part00": {
+  "sha256": "f43a58150ac4109776eca9e4003f8c65bb931e1b1e627a75d7247e7236ba7079",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_fast3_ghcn_20261120T131413_764215Z/gradpred_domain_fast3_ghcn_results.tar.xz.part01": {
+  "sha256": "9189b7646754405b184c38d229f2e80ac10ad408578a20b0af9f5d6602d1df35",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_tirex_ghcn_a_20261120T141443_031688Z/gradpred_domain_tirex_ghcn_a_results.tar.xz.part00": {
+  "sha256": "448492664046ee7f62adcfc7a465eac906f03a93f03f5141b9760c544f2431b1",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "evidence/gradpred_domain_v01/exports/gradpred_domain_tirex_ghcn_b_20261120T143919_283135Z/gradpred_domain_tirex_ghcn_b_results.tar.xz.part00": {
+  "sha256": "b1548e6f58edfd6cab98671513a88e4932718b5dd2f299c6e329b0261b1a7a1f",
+  "reason": "export of the session as written by its notebook; kept with the project; its index is included"
+ },
+ "data/domains_v02/ghcn/worlds/": {
+  "files": 264,
+  "reason": "the formal worlds of ghcn; kept with the project; the SHA-256 of every file is in the worlds manifest, which is included"
+ }
+}

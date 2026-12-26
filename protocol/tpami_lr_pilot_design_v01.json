@@ -1,0 +1,143 @@
+{
+ "design_id": "tpami_lr_pilot_v01",
+ "status": "frozen_before_any_pilot_preparation_or_new_family_training",
+ "created_date_perth": "2026-11-07",
+ "purpose": "Engineering pilot for the TPAMI expansion on reserve-only Wikipedia worlds: (1) choose one learning rate per new model family by a rule fixed here, before any new-family training; (2) GPU check of the three new adapters (equivalence of the training path with the official forecast path, finite native loss, bitwise repeat on the same GPU); (3) reproduction check of one Block-1 Chronos-2 training; (4) descriptive comparison of the frozen TimesFM 2.5 forecast configuration with the configuration recommended in its README. No Block-1 or future evaluation unit is used as a pilot unit.",
+ "master_seed_string": "tpami_lr_pilot_v01|wikipedia_block1_reserve_pairs|four-families|2026-11-07",
+ "master_seed": 2441633178,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16), as in Block 1",
+ "numpy_version": "2.2.6",
+ "source_units": {
+  "rule": "Block-1 reserve pairs: the 512 passing pairs of data/real_exposure_v01/screening_log.json (first 512 with passed=true), permuted with default_rng(SeedSequence([2277197805, 2])); positions 256..511 are the reserve pairs, kept in that order (identical to scripts/prepare_real_exposure_v01.py)",
+  "cross_check": "the 512 reserve pages of the eight Block-1 world_metadata.json files must equal the pages of these 256 pairs",
+  "values": "cached raw responses only (no network); series as returned by acquire_real_exposure_v01.series",
+  "status_of_these_pages": "never evaluation units in Block 1 or in any planned TPAMI analysis; in Block 1 they supplied background fragments (2024 window) and probe-slot fillers (2026-05-01..16) only"
+ },
+ "pilot_split": {
+  "permutation": "rp = default_rng(SeedSequence([master_seed, 1])).permutation(256)",
+  "pseudo_evaluation_pairs": "reserve[rp[0:64]]",
+  "pseudo_reserve_pairs": "reserve[rp[64:128]]",
+  "unused_pairs": "reserve[rp[128:256]]"
+ },
+ "similarity": "Pearson correlation of log1p(views) between en and de pages over pre_context (128 days), as in Block 1",
+ "strata": "quartiles over the 64 pseudo-evaluation pairs, ascending similarity, ties broken by fetch order; 16 pairs per stratum",
+ "worlds": {
+  "count": 2,
+  "keys": [
+   "pilot_01",
+   "pilot_02"
+  ],
+  "rule": "within stratum s permute its 16 pairs with default_rng(SeedSequence([master_seed, 3, s])); world w (0, 1) gets positions 8w..8w+7",
+  "unit_layout": "unit 16*s + 2*k = en page, 16*s + 2*k + 1 = de page of the k-th pair of stratum s (as Block 1)",
+  "reserve_rule": "permute the 64 pseudo-reserve pairs with default_rng(SeedSequence([master_seed, 4])); world w gets pairs 32w..32w+31; reserve page for slot i = member (i % 2) of pair i // 2",
+  "training_seed": "int(SeedSequence([master_seed, 10, world]).generate_state(1)[0])",
+  "schedule_seed": "SeedSequence([master_seed, 11, world, round]); 3 rounds x 32 batches of 8 fragment ids"
+ },
+ "windows": "identical to protocol/real_exposure_design_v01.json windows",
+ "fragments": "identical layout to Block 1: 256 fragments of 144 days (128 context + 16 label): background (reserve page, train_background_reserve), early_history (unit, train_early_history_eval), internal_pre_context (unit, train_internal_pre_context_eval), probe_slot (exposed: unit's pre target; not exposed: reserve page, same dates)",
+ "policies": {
+  "C": "no unit exposed",
+  "Z": "per pair expose en if bit == 0 else de; bits = default_rng(SeedSequence([master_seed, 20, world])).integers(0, 2, 32)"
+ },
+ "families": {
+  "chronos2": {
+   "learning_rates": [
+    1e-06
+   ],
+   "path": "native Chronos-2 trainer, identical to Block 1 (scripts/controlled_training_cuda_runtime.py)",
+   "prediction": "Chronos2Pipeline.predict, native 0.5 quantile, cross_learning=False"
+  },
+  "timesfm25": {
+   "learning_rates": [
+    1e-06,
+    3e-06,
+    1e-05
+   ],
+   "path": "scripts/tpami_model_adapters_v01.py"
+  },
+  "moirai2": {
+   "learning_rates": [
+    1e-06,
+    3e-06,
+    1e-05
+   ],
+   "path": "scripts/tpami_model_adapters_v01.py"
+  },
+  "tirex": {
+   "learning_rates": [
+    1e-06,
+    3e-06,
+    1e-05
+   ],
+   "path": "scripts/tpami_model_adapters_v01.py"
+  }
+ },
+ "training": {
+  "steps": 96,
+  "batch_size": 8,
+  "rounds": 3,
+  "precision": "fp32",
+  "optimizer": "AdamW non-fused, foreach=False for adapters",
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "max_grad_norm": 1.0,
+  "schedule": "linear decay to 0 over 96 steps, no warm-up",
+  "fresh_model_per_training": true,
+  "same_schedule_for_all_policies_and_families_in_a_world": true,
+  "seed": "torch.manual_seed(training_seed) immediately before each training (Chronos-2: TrainingArguments seed and data_seed)",
+  "weights_saved": false
+ },
+ "evaluation": {
+  "models": "F (frozen base) per family and world, plus every trained model",
+  "periods": [
+   "pre",
+   "post_near",
+   "post_far"
+  ],
+  "units": 64,
+  "context": 128,
+  "horizon": 16,
+  "batch": 8,
+  "metric": "scaled MAE: unit MAE over 16 steps divided by the unit's lag-7 seasonal naive MAE on pre_context (as Block 1)"
+ },
+ "jobs": {
+  "per_world": "F x 4 families; chronos2 C and Z at 1e-6; each new family C and Z at each of 3 learning rates (20 trainings, 24 evaluations)",
+  "repeats": "world pilot_01, policy Z, learning rate 1e-6, once more for each of the 4 families; final state SHA-256 must equal the first run on the same GPU model",
+  "block1_reproduction": "Block-1 world_01 policy C retrained once with the Block-1 inputs and recipe; its three-period predictions compared with the Block-1 C predictions of world_01 (exact equality expected only on the same GPU model; the difference is reported either way)",
+  "timesfm_config_check": "F predictions of TimesFM 2.5 on the 64 pseudo-units x 3 periods of both worlds under the README configuration (normalize_inputs, use_continuous_quantile_head, force_flip_invariance, infer_is_positive, fix_quantile_crossing all True) versus the frozen configuration; descriptive only",
+  "workers": "one Colab worker runs every job in the frozen order on one bound A100 model (SXM4 40GB or 80GB); worlds are not split across sessions",
+  "order": [
+   "engineering gates",
+   "block1_reproduction (chronos2, Block-1 world_01, policy C)",
+   "F evaluations for 4 families x 2 worlds, with the TimesFM README-configuration predictions",
+   "pilot_01 trainings in family order chronos2, timesfm25, moirai2, tirex; within a family learning rates ascending; within a learning rate C then Z",
+   "pilot_02 trainings in the same order",
+   "repeats (pilot_01, Z, 1e-6) in family order"
+  ],
+  "failure_policy": "the first failed job stops the run; completed jobs are kept; no rerun, reseed or reorder inside the session"
+ },
+ "selection_rule": {
+  "statistic": "tau_rel(f, lr) = sum over both worlds and over units exposed under Z of [s_Z(pre) - s_C(pre)] divided by the sum over the same units of s_C(pre), where s is the scaled MAE of the median forecast",
+  "reference": "tau_ref = tau_rel(chronos2, 1e-6)",
+  "admissible": "every training of (f, lr) completed with finite losses and gradients, and mean over all 128 pseudo-units of s_C(pre) <= 1.10 x mean of s_F(pre) for the same family",
+  "choice": "if tau_ref < 0: among admissible lr with tau_rel(f, lr) < 0 choose the one minimising |ln(tau_rel(f, lr) / tau_ref)|, ties to the smaller lr; if no admissible lr has tau_rel < 0, choose the largest admissible lr and flag no_detectable_effect; if no lr is admissible, the family is flagged and not run in the main grid until a new design is frozen",
+  "inconclusive_reference": "if tau_ref >= 0, use 1e-6 for every family and flag the pilot as inconclusive",
+  "chronos2": "keeps 1e-6 (Block 1)",
+  "applies_to": "all domains of the main grid and the dose study; recorded in the main-grid frozen designs"
+ },
+ "analysis": "scripts/analyze_tpami_lr_pilot_v01.py runs once on the exported pilot results; descriptive only, no p-values",
+ "leak_checks": [
+  "no pilot unit is a Block-1 evaluation unit",
+  "no pilot fragment contains a 16-day window byte-identical to any pseudo-unit post_near or post_far target",
+  "under C no pseudo-unit pre target appears in training; under Z exactly the exposed units' pre targets appear, at offset 128 of their probe slots"
+ ],
+ "engineering_gates": {
+  "new_families": "scripts/tpami_model_adapters_v01.py selftest on cuda for timesfm25, moirai2 and tirex (synthetic series only): training-path median versus official median max relative difference <= 1e-5, finite native loss on every step, final state SHA-256 equal across two runs, and for TiRex bit-identical official forecasts with the released and the safe gate update",
+  "chronos2": "scripts/smoke_real_exposure_cuda_v01.py two-update gate exactly as in Block 1",
+  "failure_action": "stop before any pilot training; preserve evidence; no automatic change of batch size, dtype, device, package or model"
+ }
+}

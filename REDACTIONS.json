@@ -1,0 +1,2299 @@
+{
+ "note": "Files published with changed wording. The originals are not part of this release; those that a package registered on OSF holds become public with that registration. original_sha256 is the SHA-256 of the original, and pinned_by names the freeze records, registration records and OSF manifests that hold this value. The changes remove or reword internal process records, internal remarks and instructions to the person who runs a session; no rule, number, computation or conclusion is changed. The reason of each entry says what was changed.",
+ "files": [
+  {
+   "path": "evidence/tpami_domain_v01/G2_READING_v01.json",
+   "original_sha256": "df819101eb046e720ed2aafa5439ce866132761bba9c354257931fb65ab3a9b4",
+   "public_sha256": "61208b9ed4dc7605f802b141bfe3062e3dc352abc330c21c1b75dc7f17e766e0",
+   "pinned_by": [],
+   "reason": "internal process record",
+   "archive": "records.zip"
+  },
+  {
+   "path": "notebooks/01_colab_smoke.ipynb",
+   "original_sha256": "4aceef2229c8031d9c6b04f3773ab14a1010cbfc30c109d89aaeac9e5598ce3c",
+   "public_sha256": "568e3e2779de05b49270a0867995df24f94b1379e69b54886a88cc6ce9b5a9d7",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "notebooks/02_colab_controlled_startup.ipynb",
+   "original_sha256": "b06faf438b6b41f87dbcd4aeb0ad88e0c6e8f78f39de4cc0d3207bfb218a16e7",
+   "public_sha256": "3a59685fcfd2dce85115c86715603e090baee9b4d41433bbb1e623d355ed0234",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/03_colab_controlled_startup_v02.ipynb",
+   "original_sha256": "d6befad3242d0762eaf684e12e4d4a6651fd470184def051dd22a67fb5326488",
+   "public_sha256": "2114325a93d4f674634ef8f6fc516f6c8515f803f70cb89c8b205b9a90475606",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/04_colab_controlled_pilot_v01.ipynb",
+   "original_sha256": "93f45ec936994dcfc03f1537a57005d8a157f7ddff2a692032a9793ec0b8a41d",
+   "public_sha256": "9f0db2768fc57b6e0cbfac07dd897bb4d2f21f0e6dad549e0030951f04818304",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/05_colab_controlled_replication_v01.ipynb",
+   "original_sha256": "958cd118035f18649c7439442790682375217bbee982adc2ac0e9b569fd6b2c9",
+   "public_sha256": "e0629a47a76f6c7c042bff6e36e784ed3543f8582bda9a8e1c7aaabb5ad29ecf",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/06_colab_complement_policy_v01.ipynb",
+   "original_sha256": "e31dca09fdbab043eb7db692d0db993c629a3d338f27bf1d21f3f04edb8235f3",
+   "public_sha256": "81dc49a47d5a013fed8f19cd5b0b2d361e4b1edac831e9f84cb179a13577ea65",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/07_colab_confirmation_policy_v01.ipynb",
+   "original_sha256": "a97554931f46ce84203e4e3c75916bc6a63577cd261586d9549248c8971865e6",
+   "public_sha256": "53d960c08317d0fa4104d3f4d455cb1b8cebeaaae2e3d1fab83c9f84d01b9275",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "notebooks/07_colab_confirmation_policy_v02.ipynb",
+   "original_sha256": "bc3f540306b9830cf31e5ec6f2f89868e35979a0f0cea18ca7b2ed09f493ba0d",
+   "public_sha256": "d3e1e2657b0da9bbcdf660e64ceed42c520f9b53b00b65e4ac101bfabed601c7",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "notebooks/08_colab_spillover_stress_v01_part1.ipynb",
+   "original_sha256": "c5083b0bd36546adbb925a3d9ccbd9936ad5dc76eb8df6af825646d237238653",
+   "public_sha256": "236be2bd5b626f7bf4e0bee5c9053ca942475997a1750872b9a32a6c5a6d6651",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "notebooks/08_colab_spillover_stress_v01_part2.ipynb",
+   "original_sha256": "b7461fc338149272c5a889e499f8d0fec19a7e28e7a8e5763b591180025f25ce",
+   "public_sha256": "d9cd23178d79524073e57ce8aef10dd78822e990d0822787e2084f3d7ab8c1aa",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/08_colab_spillover_stress_v02_part1.ipynb",
+   "original_sha256": "b13af8a863cdca67a0a2ab8a9f88afeeac1fc2894051f3f917f0ee64cbaac488",
+   "public_sha256": "fd4474832952cbe35d54e5a2405e3fca15e73ebfddaf8f0a88cbc4b5b2a6a4ed",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "notebooks/08_colab_spillover_stress_v02_part2.ipynb",
+   "original_sha256": "d4e45b70c9c4772d541888e7bed519c12e3f01201f7076b95f41cd446d57db3f",
+   "public_sha256": "f8b009ba1db7c243fa725408fc1d1c83ea1688cf0ac4c32fbc39237e828aac8a",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "notebooks/09_colab_spillover_correction_v01_part1.ipynb",
+   "original_sha256": "bc2a50936d5d06ca54cfcd2ca3d40c9129ee1d03b74f328782046617fd68ed80",
+   "public_sha256": "bcaf5de0569e6355aa056e2b9f9d9db174410c0ce5bed6c250396ebc4a54c5da",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/09_colab_spillover_correction_v01_part2.ipynb",
+   "original_sha256": "d1373607e2bd56a696421917e4df69202205ea53d8cacf8d1fdaa78fde3a5d2e",
+   "public_sha256": "b240b98a75d70d1c479b692a2d528f72e0dc0fd8bf0b855ee258127ce6da58f4",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/100_colab_blind_families_pilot_v01.ipynb",
+   "original_sha256": "97a5b19e2d42877a08473db94cdbb538adefdae8a794f0178b1e08a156c8d480",
+   "public_sha256": "b0e8f591976f6a6871a69ed44137c530fa0bf4d4bf638379d0f94aa573665cbb",
+   "pinned_by": [
+    "osf_addendum_blind_families_v01/MANIFEST.json",
+    "protocol/blind_families_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/100_colab_blind_families_pilot_v02.ipynb",
+   "original_sha256": "7f7c7b609e6375c3caab6a846a4c5161c12ab6c9cdb831dc149d5451de22c3f7",
+   "public_sha256": "11011fccff9f201e1417583517b4defb0c902c823a08509d08850b4420e9112c",
+   "pinned_by": [
+    "osf_addendum_blind_families_v02/MANIFEST.json",
+    "protocol/blind_families_freeze_record_v02.json",
+    "protocol/blind_families_registration_record_v02.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/100_colab_intensity_wiki_timesfm25_int_rehearsal_v01.ipynb",
+   "original_sha256": "0b2ed4b0d3d210b8a4c16d863a78d7b2f3dafa09c7dc28cd3d5d577365c2ff30",
+   "public_sha256": "82b106cdd7ddb16348565d13e8528f50a9488b6209bba236bf0d671d17964b65",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/101_colab_blind_families_timemoe_usgs_a_v02.ipynb",
+   "original_sha256": "e67ffd3ef266c75a31bbf8184f0b892c67b7a444418b0740c251dc71f0f245db",
+   "public_sha256": "6b6a8557e2896a4567f506f3ac2d99ebcb51214c9e888683009a9244c7fdda6f",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/102_colab_blind_families_timemoe_usgs_b_v02.ipynb",
+   "original_sha256": "4b2f26b8dac0510af21ffb0f1c3c26762caa9ba96df8bff1cd410f5d3cab4d50",
+   "public_sha256": "42a1655e010771c1515ab746ae123ea343a27239e75c3dcbdf3cae0cff6081be",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/103_colab_blind_families_timer_usgs_a_v02.ipynb",
+   "original_sha256": "a90694f476a2a025c82641133ef6917f9ccf2bfde7edda1cdc90d9794e4a0e97",
+   "public_sha256": "bfe2da91d46e306ebb82210005d5e708592deaf207a33176e9290651ff2406d1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/104_colab_blind_families_timer_usgs_b_v02.ipynb",
+   "original_sha256": "0ee15f990c476aff98ad73bfe55c2133815b060899a411055cdcb736bb282e0d",
+   "public_sha256": "df3a2b5fbcb53f4041268f4e531b90503ab4383060ddf12d25bce8c1917473be",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/105_colab_blind_families_flowstate_usgs_a_v02.ipynb",
+   "original_sha256": "d0fb9e9c18891f2722b270e19642447f8bf02777cb0e13f55467c420c4f9fef1",
+   "public_sha256": "cab21411149d69b0e7bb8f4b811795ab7f1670e58b586b1ab6f3294051073f12",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/106_colab_blind_families_flowstate_usgs_b_v02.ipynb",
+   "original_sha256": "172611dda80ca6bf041c3e94cb862efd910eebbf556b6530c9ba83d8d7e50c5d",
+   "public_sha256": "ffd619bbd10ec664cc66612dfe0f91c37979953c76235278233fd7848716182b",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/107_colab_blind_families_t0gamma_usgs_a_v02.ipynb",
+   "original_sha256": "b5e670b9059da17ecf84214a63f26e546bb10aecd7f3cd2248aa56d91ff4c33a",
+   "public_sha256": "af8211213b67c34efdad7f16787bbe83988af4656a6636a3bd78c889d09700e9",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/108_colab_blind_families_t0gamma_usgs_b_v02.ipynb",
+   "original_sha256": "f93c188c1e1a062d05e9cfa3e8a8b30ff7e4898a8e87e8354ce23163d00e387a",
+   "public_sha256": "bc6224c6cbb4ad8994b5926f917f040b6abcf5b219899cd38dd61305cf7f9640",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/109_colab_blind_families_timemoe_ghcn_a_v02.ipynb",
+   "original_sha256": "a05120393c8aca8907435bdec24c3c748c8732af088845496426845bfae9fba3",
+   "public_sha256": "743ce1c25563adb854916138c5184464542b8990387fcb59445af33f96ea2507",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/10_colab_correction_a1_v01.ipynb",
+   "original_sha256": "73fee8b14ffa9dd612f5789d94b6edb5b8d596d178b738d929c54d0e4953131a",
+   "public_sha256": "ff1877fb4fde9b38329f991bb4859ab24da5c9ae376afb22074866cd121ab851",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/110_colab_blind_families_timemoe_ghcn_b_v02.ipynb",
+   "original_sha256": "9df0bc8d1d96d33a6b1f3abd14b34335dd884c04310b46a2ca4c6b9494967c88",
+   "public_sha256": "d3d7182f31389a5ced8bf9d5a3fe855e86b47faf1fb0f40c14e4e71597a2bd6a",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/110_colab_pretrain_scratch_rehearsal_v01.ipynb",
+   "original_sha256": "1db8a62b3c52abfb8ba895f91f0ddc72c04f0c8855381572e6b3b2635978afd5",
+   "public_sha256": "e7a9364686cf49d944f3c2e52bf6d0c251c3a62f23fb0c6b602db6cbccf7ecc1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/111_colab_blind_families_timer_ghcn_a_v02.ipynb",
+   "original_sha256": "98299acc77be1f7bc856b8cb1dd5122d6d7a5f8afb40bea466854ffa8cb74e60",
+   "public_sha256": "2f6d5d729d0f4bebfb31d7bc8d0062dec4ccd255d5f366eb15cfc7b08838a0a2",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/112_colab_blind_families_timer_ghcn_b_v02.ipynb",
+   "original_sha256": "797c541f6d511191e7b06627d040adb43e9408d5ba3608b54d892dee11f5b28d",
+   "public_sha256": "a7d73f827d81c863814d345c5a10b82e2d94c68fd5fd39cdabf13fd6111c7469",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/112_colab_pretrain_scratch_pilot_r10_v01.ipynb",
+   "original_sha256": "07ac1362c7024541afe246ca2da375f8f2ffc09c84b159555d02df5ad4b8b5d9",
+   "public_sha256": "b4ecb042b97953a4394deef2e6708ea0041e0dcd99dfb7736881f9d0f15472cb",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/113_colab_blind_families_flowstate_ghcn_a_v02.ipynb",
+   "original_sha256": "cdae47b17829eba0be00e1357485e17999853d8639ae2616509a45d38ccaac6f",
+   "public_sha256": "9ccd285e01df97831510ca862959c8987a530b1cb34ca6856ab27decc5c90ebc",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/113_colab_pretrain_scratch_pilot_r100_v01.ipynb",
+   "original_sha256": "62c1e764c9e92a1fe86d864744ba6870b76222309168642d2630b74d7f083df8",
+   "public_sha256": "d44156bace0e56e121a00cfdcd2d270b481c6545070dd1959725cf2f02f48551",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/114-116_colab_blind_families_combined_v02.ipynb",
+   "original_sha256": "74d43356c4236b379018f1e3ee519440c48fdbd458e9eb43f5903491b4fb4cc8",
+   "public_sha256": "6d6119bb52ef1876ccbb7be30d08ef6aa3bfc4a9b7e5d0d1b1f2f71607983eb6",
+   "pinned_by": [],
+   "reason": "the three notebooks inside are replaced by their public copies"
+  },
+  {
+   "path": "notebooks/114_colab_blind_families_flowstate_ghcn_b_v02.ipynb",
+   "original_sha256": "8cce95e1fc04979a113ac054e64bceb04f595f95ef3f981223cc92a61b054343",
+   "public_sha256": "4e1a88f1dea595ef74c93092bd31ce89a3da8b5476cd636a0a024e58178523b2",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/114_colab_pretrain_scratch_pilot_r1000_v01.ipynb",
+   "original_sha256": "adc5793c2b2d25c35df4911176cc5dc55c8ddd3ba6bee7da4296183c4045d63e",
+   "public_sha256": "1580dceb1f2d1b4169a298c9e5d6ef21522b4e62af3080f010bce73fc32228bf",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/115_colab_blind_families_t0gamma_ghcn_a_v02.ipynb",
+   "original_sha256": "f3fba21c9c917542cc1c571d1d8a7f3e418b9aee49a297762f3cb00397f20786",
+   "public_sha256": "f8334822e50139e258d5544e17a7494b46e5e6f805b531ed708b9defba8456f5",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/115_colab_pretrain_scratch_confirm_a_v01.ipynb",
+   "original_sha256": "a293aee680d423d269b44ae11df67cdea64230e8e7e627ff07b3c5f1b09eef98",
+   "public_sha256": "4b762f1cae192acdff067d8ce15f77dad9add21cd5ae9dd82459766d839f9b06",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/116_colab_blind_families_t0gamma_ghcn_b_v02.ipynb",
+   "original_sha256": "34ec408c7d5d33e80f37d49f946948304e90307eb328fd0c9f46755357e1aff0",
+   "public_sha256": "0b22f5b912df0dfdfce396e3ee6bb7e1b65c5a7ee9e5ebb8f956f75fb84bf858",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/116_colab_pretrain_scratch_confirm_b_v01.ipynb",
+   "original_sha256": "374b10a9d0ac3db884b986b9b506457d9982748fbf41af4a56c7d6f506697081",
+   "public_sha256": "fdaa1062dc8e68102e7a154cd5210aef4c1a84da82958da06d73668afaff5592",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/117_colab_pretrain_scratch_confirm_c_v01.ipynb",
+   "original_sha256": "feec78912b36b63a6a98cd2d3a41117f4e819029ef1539298f28856ee8d93354",
+   "public_sha256": "d5f2fb7c03a7e86bf72cca78f6287f9365141601936e23116be78c7a7a3741f5",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/118_colab_pretrain_scratch_rehearsal2_v01.ipynb",
+   "original_sha256": "9a594f32c85d94097f50fee0a0877a9c683e58e096d1fedc07e3b59a7d2db811",
+   "public_sha256": "106439f0d18acb9507f6a6c0dd465e0aa4878583e2d9b9f8f36cac9e93e02773",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/119_colab_pretrain_scratch_rehearsal3_v01.ipynb",
+   "original_sha256": "a78961eb6bb13c2dd943eac7df489bc6f39c158c56f5ea4982ffc1e5127353db",
+   "public_sha256": "6e4e9cc9bd7bfb1f279be1adc773ae31f8fcc6b2c7bd350c1762cd1954e4492c",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/11_colab_correction_a2_v01.ipynb",
+   "original_sha256": "21ba6dd6178897595ae5c88100b2ef0d142e9e60ab32559a01c4e619416afb54",
+   "public_sha256": "50049a303d38b61053fc07acc5962d4020a061d014bafb7d249be39d406362dc",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/120_colab_gradpred_intensity_chronos2_a_v01.ipynb",
+   "original_sha256": "03de8f8862f730754d6d9b559aed88ce768285139695348899a7de7949f0e83c",
+   "public_sha256": "d36858a3cc9b6166e82a9190b31fbb5881443473777613a304d2fc9cbe47fc94",
+   "pinned_by": [
+    "osf_addendum_gradpred_intensity_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/121_colab_gradpred_intensity_chronos2_b_v01.ipynb",
+   "original_sha256": "9189d560651c3161921706eb517e0f7de5ec7ee85896d558fb3493702e463605",
+   "public_sha256": "139b670ac05bee5fbdd6231c987cccc0ecc6a7fe572b3544ff7a03d7ef14fbb9",
+   "pinned_by": [
+    "osf_addendum_gradpred_intensity_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/122_colab_gradpred_intensity_timesfm25_a_v01.ipynb",
+   "original_sha256": "1a39fa1f428d98b786c7ca098ab5cc764119862218cf5fd1b05780c39c90e36b",
+   "public_sha256": "f795c568ee4b9f7311ca728e328207226aeb295fddc1d97a8ac27422d01f6bc1",
+   "pinned_by": [
+    "osf_addendum_gradpred_intensity_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/123_colab_gradpred_intensity_timesfm25_b_v01.ipynb",
+   "original_sha256": "8cfdfc6dc181608733fb7cc92a75d7db66d9fdcaa3574f570d321350348a0018",
+   "public_sha256": "9833379f33540e02b9bfd9f421d6048f3364c9e04794f60ccb2f821b414f08ba",
+   "pinned_by": [
+    "osf_addendum_gradpred_intensity_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/124_colab_llm_strength_qwen3_17b_emu_a_v01.ipynb",
+   "original_sha256": "3b824b45d5a6d2024ab7a807679491a06c3967eabfc5d3338a13ebd23c7f5d11",
+   "public_sha256": "204d5a9b4bd09806b87ea81c5468b9aa3bf104bfd8d80d74fe6f463237fd4390",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/125_colab_llm_strength_qwen3_17b_emu_b_r1_v01.ipynb",
+   "original_sha256": "a91cb1c5db69610d48d1b9d37511b2c3f3516bbfd5b4781ebb0593c50532f753",
+   "public_sha256": "01735cae385d878343f06b616ff72a37c14403604a381f90b55ac9f315fd0129",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/125_colab_llm_strength_qwen3_17b_emu_b_v01.ipynb",
+   "original_sha256": "6e1041518f62e9309a0aad8d440f3dd1445ec6d7681de6879920d78b6cb94252",
+   "public_sha256": "3dc34163e9d2dad2b48b57dd95be54b270f1c104437b58afc42ef08f724b5ca3",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/126_colab_llm_strength_eurollm_17b_emu_a_v01.ipynb",
+   "original_sha256": "d76e870d75e6744084d9da424b595ef4d5a9d60a2f4dd9359a11c0ef24b17cca",
+   "public_sha256": "b12dba8d6f0abf764ba2a5e4aebf775edc15a44fe99e0f10df163a187a0b358a",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/127_colab_llm_strength_eurollm_17b_emu_b_v01.ipynb",
+   "original_sha256": "be613ae318bbe817b503c330278d59112eb4763d78151bbbc400b204907bbfe2",
+   "public_sha256": "df7da9de3d39396b7b3dba1bd78315eed02e4e0d65bd332904998b0688b66f37",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/128_colab_llm_strength_granite4_1b_emu_a_v01.ipynb",
+   "original_sha256": "7d3770eb8dc187a9bda57b20ceb1d89e48da7ba8a84b44dff5e23b57a4c4e1ba",
+   "public_sha256": "cf462007b81745547c32a05682eb2c8b204223e7c0bd8059aa4c0bee1c8dbefe",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/129_colab_llm_strength_granite4_1b_emu_b_v01.ipynb",
+   "original_sha256": "bcd14cac71b804b93366c73e771d5e70c5b26601703b93ae5744a025eb99052e",
+   "public_sha256": "c0f891601420119092c9a6d8af9967bce990844906cf96ef55c3f3df924cb846",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/12_colab_correction_b_v01_worker1.ipynb",
+   "original_sha256": "16ce7fab668bcbc0aaf8315a40b353c3be94c999e7b53c78299807eb99a8d5fc",
+   "public_sha256": "d215b4a82bd6e4b431612621493ccbc2af06ff5a2d0385f94ea8630994788560",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/12_colab_correction_b_v01_worker2.ipynb",
+   "original_sha256": "6886127f8ac3306a703cfbbc5ec6274933325dcbf87d0512480455c390053a6f",
+   "public_sha256": "325dedea70d581ee53e8dfdca449d2a4af8a634ec3aba983830810231c9fcd9e",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/130_colab_llm_strength_qwen3_17b_train_a_v01.ipynb",
+   "original_sha256": "c2dc768b851c9d23eb39898fc325f5ac363029dbdffe2a2944b0c03932fddf92",
+   "public_sha256": "fbac7d2355a8580c1f198d942360ee863077b8947f66f9af90eb45ceaa20a955",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json",
+    "protocol/llm_strength_predictions_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/131_colab_llm_strength_qwen3_17b_train_b_v01.ipynb",
+   "original_sha256": "6b74df8d910e11634d75e12684510ae186a1810efe15293620d7267784cefbca",
+   "public_sha256": "b18c2b39f236ed0e3525f64b26b07fbd7a6a6069f3312411b372c886587931bd",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json",
+    "protocol/llm_strength_predictions_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/132_colab_llm_strength_eurollm_17b_train_a_v01.ipynb",
+   "original_sha256": "e07424975ca6442dcd67e089be39586c40ee814d78f062fba98ef47188a4e8db",
+   "public_sha256": "39a283931321f04e2c3c667782c1600a5af890cc186f1dc2ebc61bbd36e3fac6",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json",
+    "protocol/llm_strength_predictions_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/133_colab_llm_strength_eurollm_17b_train_b_v01.ipynb",
+   "original_sha256": "bd18409f3adcd218a9eded2c273f8a1c3e1560854de6a53cd2c4e857d795c237",
+   "public_sha256": "4793a03a3da9b06e8f52c19a3016787fa656dee8374455cedd6926751bfed3c7",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json",
+    "protocol/llm_strength_predictions_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/134_colab_llm_strength_granite4_1b_train_a_v01.ipynb",
+   "original_sha256": "81258183fda929946658cd7cc817440672efc9b0cb5ed88da03213aea75a9261",
+   "public_sha256": "1a164056489bd5fcf1272a9fb9863383ddc6e849ec673842c2999b292e56136d",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json",
+    "protocol/llm_strength_predictions_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/135_colab_llm_strength_granite4_1b_train_b_v01.ipynb",
+   "original_sha256": "002b67779a365921aac39c86d2711576afc845e1415c4feb94599278b0d5052d",
+   "public_sha256": "459479075546edb37c4e7252a543c664f52bc027d1f46c859b0fbb13f4e7fdbf",
+   "pinned_by": [
+    "osf_addendum_llm_strength_predictions_v01/MANIFEST.json",
+    "protocol/llm_strength_predictions_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/136_colab_persistence_wiki_chronos2_per_rehearsal_v01.ipynb",
+   "original_sha256": "36eae2760ce4b2365f0b2fc6150a77d417dd1df4c41359076779ea89f4945128",
+   "public_sha256": "9e59794a60bb1f38ee3b290e1ff512d40bac6a9c2d74b9f89c0d9904a6167a88",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/136_colab_persistence_wiki_chronos2_per_rehearsal_v02.ipynb",
+   "original_sha256": "e51b56b98e90fe71bd061b1a1d3ec5130c7a98c4fc7855a509bc873f2ff9ab33",
+   "public_sha256": "6132c9df16f2c44e5cf5228350e629217a7266dc906e59ae2be5503be7481069",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/136_colab_persistence_wiki_chronos2_per_rehearsal_v03.ipynb",
+   "original_sha256": "f76169208eca7b10a0a5faadf5e3ffb18e061edaee2f7902ddda95063863e416",
+   "public_sha256": "407b0d5232839462985b4e99e875315dae6a8923223918f0099804d948dd5b5e",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/137_colab_persistence_wiki_timesfm25_per_rehearsal_v01.ipynb",
+   "original_sha256": "5e17cf49a94309990b1b9645181013f750a755aa25f50e75e79d8d83d732cf55",
+   "public_sha256": "3eb5509b8c778959d675769baadea9bfa95eb886e7361cd5be64ef165ed8649a",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/137_colab_persistence_wiki_timesfm25_per_rehearsal_v02.ipynb",
+   "original_sha256": "f1f93206f0161309dedc81c6f8bd83b37e07d6ada822f482148aa083ed4b58c7",
+   "public_sha256": "b64bd261340f6e07cac3f4c8580c7ad7a3245a8a6d6e515189d495183c45efb6",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/137_colab_persistence_wiki_timesfm25_per_rehearsal_v03.ipynb",
+   "original_sha256": "73de4ad6bf8d929a8129634f93a710839aa3099b4cf6ce702f42a0018a7ddcc7",
+   "public_sha256": "d1a30d9fce282fe9b1aacca581bfc5eed00df580bc9b11727d259d0011826b08",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/138_colab_persistence_wiki_chronos2_per_a_v01.ipynb",
+   "original_sha256": "2158dc09bdbc5a30b6c919e5018f623b4779c339f2d786b9806660f33be9b568",
+   "public_sha256": "0f7285eb8a8cb0a11814e279da2072d897494c03b522c308d5f41ec601d36ce0",
+   "pinned_by": [
+    "osf_addendum_persistence_v01/MANIFEST.json",
+    "protocol/persistence_wiki_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/139_colab_persistence_wiki_chronos2_per_b_v01.ipynb",
+   "original_sha256": "49f1caf4bb8f1141f468c6d709c36fce0c9d7e92caf33aa7f1a2f9da8e3123a3",
+   "public_sha256": "ae3e41aa122871c045b0998aa6dc461ab2cd8cb4fe1b37760d217f4510efdd38",
+   "pinned_by": [
+    "osf_addendum_persistence_v01/MANIFEST.json",
+    "protocol/persistence_wiki_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/13_colab_real_exposure_v01_worker1.ipynb",
+   "original_sha256": "e3d9448ba326c1b1de54924fafb177aec17db14e2ec4368575171b5dae27bbda",
+   "public_sha256": "290c4c52b090f8630c014dd4100531c25b78b65ec141abff92f499066e2de1e3",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/13_colab_real_exposure_v01_worker2.ipynb",
+   "original_sha256": "861e12520dcd95bd3a16c78db0eb43c4c7248096810742bec254b7ee47632ac1",
+   "public_sha256": "f73075405ae01801a15745a6ceb6b95b18361fa7cdfa19cfbe74cff7504ba51c",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "notebooks/140_colab_persistence_wiki_timesfm25_per_a_v01.ipynb",
+   "original_sha256": "98962c789dea06892569f7fd0d20ad417077daed4ace6d2439d62b8ae32d2b1c",
+   "public_sha256": "3db2d4603e228b790b9969353b6dbe9116f66c212eb21fada091ea9c6e2a0a06",
+   "pinned_by": [
+    "osf_addendum_persistence_v01/MANIFEST.json",
+    "protocol/persistence_wiki_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/141_colab_gradpred_trainmode_chronos2_tm_a_v01.ipynb",
+   "original_sha256": "e8731a3750776268cbfea40badb90cf3d4c45c7afb002de879fad1fad3feb1f1",
+   "public_sha256": "30db546bdca386c4eb9d5745cc920d1f72538e68f4d856ce0640fd8463ad5ff2",
+   "pinned_by": [
+    "osf_addendum_gradpred_trainmode_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/142_colab_gradpred_trainmode_chronos2_tm_b_v01.ipynb",
+   "original_sha256": "6b2114b3503694b4cbc5e36229b9cad42cc9dd30ec8ce57b6ba13bc030f7f836",
+   "public_sha256": "ab81e48daf1563edd2f259d2bd70f317948f7298bb4c4e600de04850bbc4b084",
+   "pinned_by": [
+    "osf_addendum_gradpred_trainmode_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/143_colab_station_same_date_chronos2_usgs_sd_v01.ipynb",
+   "original_sha256": "af32a55d7c96b73140f44c2240acd1d261ce3539d93907aebffa6e69560fd8bc",
+   "public_sha256": "aa585b7b54d38d9eb7e7e65979057f2a08c909b18bd12d6a03146a3116d21017",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/144_colab_station_same_date_timesfm25_usgs_sd_v01.ipynb",
+   "original_sha256": "322f313f8c1dffb018453d0136dbfdb32650b01f019a00f572d5a59cfc48d307",
+   "public_sha256": "7b2b7c92f589a806c0b933c39b9cfe494db5d5d3b408cea984262b600eecde53",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/145_colab_station_same_date_moirai2_usgs_sd_v01.ipynb",
+   "original_sha256": "8c74c95a8f0cebfd5379d05a7efe39d1fe03013ba3741d141d2732bbfb9f8483",
+   "public_sha256": "4e557238b91ab5e90d02b6969741db8219a365e242218db86a7fb6ed440d0cbf",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/146_colab_station_same_date_tirex_usgs_sd_v01.ipynb",
+   "original_sha256": "28a0890ed1b4fae773406d5a52f455633286d9d08f49d1d61a63d03acc067cc1",
+   "public_sha256": "a695f2fa2a755b00eefb5e1bb41df5679fd72c9ec126ac4d3e6e22365eda6727",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/147_colab_station_same_date_chronos2_ghcn_sd_v01.ipynb",
+   "original_sha256": "7c4bf57405b7af81d32db6e74d0a100dc047ef08b81c5f7202eecfa06c445749",
+   "public_sha256": "4b3b0c4cdd89b3933cd9124642c1373104e3f20bcd776c5ab9ef970c4db420ee",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/148_colab_station_same_date_timesfm25_ghcn_sd_v01.ipynb",
+   "original_sha256": "78e77d673510b32f66d3d17d1a76bd892081412e70051da8e9415a50bfe085a7",
+   "public_sha256": "9f08fc59c2497b48f15bfc7c0546ac97498bc8c2865dc8ba31b3b7028b8b1506",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/149_colab_station_same_date_moirai2_ghcn_sd_v01.ipynb",
+   "original_sha256": "fdfd7f2d4458961889073141980a93566c9a2df4b0c54dc94bf16c7837d4d237",
+   "public_sha256": "6c753a600fec1cde021c2c9a61b5e977da0803339cbf3004847246075be0bfc9",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/14_colab_export_correction_b_results_v01.ipynb",
+   "original_sha256": "92154e459437a5b4686a0b35d51a50a10531d0428da6a83a3d42af1db409dae8",
+   "public_sha256": "dcfb9c8b432fde6be218f18b2f815271e6c3d250979eaac9c7f081df6b5270b2",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/150_colab_station_same_date_tirex_ghcn_sd_v01.ipynb",
+   "original_sha256": "9364795e33d128634757a345e5c27d1574678a38c5ebe39546f7bce3b029c152",
+   "public_sha256": "4ebcf31da05cb9c0b5679dc83ac4b1d59a0c4bd9d438c8aff76967f6df8775c6",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json",
+    "protocol/station_same_date_analysis_freeze_record_v01.json",
+    "protocol/station_same_date_registration_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/15_colab_export_real_exposure_results_v01.ipynb",
+   "original_sha256": "018ab138269e64c6f7e909939743aeb6570b94cbf60a208e5e9f6692dc090658",
+   "public_sha256": "1e5edb110195dc602f6306437a0d69b85a25c2c252345e0e914835ca718e83eb",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/16_colab_tpami_lr_pilot_v01.ipynb",
+   "original_sha256": "5708fb050b6cf60e78f4acf76fa3e9946c93416cfb5243bd20b58f6d1d593de9",
+   "public_sha256": "c05c048ed3ab7bdfd02322b35a58613e2e31a27066bd352f33d43e7308808c9b",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/17_colab_tpami_lr_pilot_v01a.ipynb",
+   "original_sha256": "2fe47efbdbf7a57ceb1e1e4ad9794e57a20820c6e114715ed2aed805661cb2c3",
+   "public_sha256": "1b69734935123f70d2f83a5618029927efc34480b17749801de7fc0e6d74f1c4",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/18_colab_tpami_lr_pilot_v01b.ipynb",
+   "original_sha256": "73bf10a5f665c67554e54408efc280907dde836b7d3da21a41588f5bb0c5076c",
+   "public_sha256": "689c2dd7df78268c72c266c862847e1baa3cec793e9de05783c57ddfc6331b80",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; internal remark"
+  },
+  {
+   "path": "notebooks/20_colab_tpami_main_wiki_chronos2_old_v01.ipynb",
+   "original_sha256": "418e996035571de86b06ceda78efd2d257b238d15673d41dcacb1a9bbef0d0a3",
+   "public_sha256": "2dad16648810982ec5f3f518aa7d827ad55ba513cd339dee4863991bcb32733c",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/21_colab_tpami_main_wiki_chronos2_new_v01.ipynb",
+   "original_sha256": "d8a87be91f90a655c1c19f6769e1881be327fbbeb533428bb4d07349f64ccd18",
+   "public_sha256": "af27ea6e3c61c88d2a3a448ea26379926cd5a9dadac3064aff13522cb9291d70",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/22_colab_tpami_main_wiki_timesfm25_old_v01.ipynb",
+   "original_sha256": "a4c85d1b21c08427d2de312128838e17bcf24d235f0002cf9db159ca8c8fc327",
+   "public_sha256": "227598d6fc494570a05de594b9bbbfd828575b4b666f59a04c93170fd7d26847",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/23_colab_tpami_main_wiki_timesfm25_new_v01.ipynb",
+   "original_sha256": "089ab2f5950e4c247f28569449d6307288e6e7282a1279a7a72ed169b4fabaff",
+   "public_sha256": "7a43b5214d8bee321298f4aa851d67ffc386b40d8319e8936dc279c3350133e4",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/24_colab_tpami_main_wiki_moirai2_old_v01.ipynb",
+   "original_sha256": "d8ced1162b9c5e5d19fb755a3f1d07a379ef4d2f0fb87ecb5f694eb916257c00",
+   "public_sha256": "56251e83ed872d5679e858ed74aee757b65bead30e8b4e8c1a7ef65b089c051e",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/25_colab_tpami_main_wiki_moirai2_new_v01.ipynb",
+   "original_sha256": "3d99e08d5b5439667afb7ef6a5d317f47273e766ef473a34c4dc2efa5550166b",
+   "public_sha256": "8dfd4b2239d52b25dd06933f9f8320c162b6ef9fcb1f6f563a34765140105872",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/26_colab_tpami_main_wiki_tirex_old_v01.ipynb",
+   "original_sha256": "89922ef3dbf9d8d0953da12251d52413bf109a872fe751d9e0651d793b348072",
+   "public_sha256": "47db925a47429dacd1b2d0afbb67a24bac90366254599eff2580a16b01082758",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/27_colab_tpami_main_wiki_tirex_new_v01.ipynb",
+   "original_sha256": "e70d7f93a4f192f860c64d4b52b46e453f1d721b800847372bab1b6b1f08d5fd",
+   "public_sha256": "82d068157c74d5618205e12db6ee57b7e87d04d457749b9ed83428171f883235",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/28_colab_gradpred_wiki_fast3_v01.ipynb",
+   "original_sha256": "e984f4d2eaf6424662670eebda96cfca9907d0d76367d876ebbd378fc76ea759",
+   "public_sha256": "b8df16042c4dd7ed6f4a08f22ad5406bb62140fefca34c7eb3ae29a732bf5d54",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/29_colab_gradpred_wiki_tirex_v01.ipynb",
+   "original_sha256": "37d25eabfb65a077217a6c125b90b77950081a876681c3c41b6751c1a69df743",
+   "public_sha256": "575d3a74360361a4c956722ada7abfa0bc51a1612b2cdc364c163cded41e2220",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/30_colab_gradpred_wiki_tirex_a1_v01a.ipynb",
+   "original_sha256": "9c111b78fab334ecfd04c8a411876163c3a0908d9eccda83fea94a76103b15cc",
+   "public_sha256": "bd82def0ce67fd348b4ddad179eb63e29371fadd8b1bc44dfb665c930973de8f",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/31_colab_gradpred_wiki_tirex_a2_v01a.ipynb",
+   "original_sha256": "930eee79f7c26d5faf3b1f3bd18dac69ae40af778402f5407763982dd06218f5",
+   "public_sha256": "3d200c3881cac55eaccab014955471c2892804467872a667994a5dc18f1f3487",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/32_colab_gradpred_domain_fast3_usgs_v01.ipynb",
+   "original_sha256": "2dd1ae25eda0b747d219205d5d63b9a4e12c8682b13955da9afb2b57457f3230",
+   "public_sha256": "830ce262f9dd82151c08b3de798f2cd2b5f49b312b573d45160cf6d6ba3383c6",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/33_colab_gradpred_domain_tirex_usgs_a_v01.ipynb",
+   "original_sha256": "b462e74f4ecc67ecd96c3d7b2a79a8003618c949ed7a4e689fb009e15a11ae59",
+   "public_sha256": "fe7844b7bb9c033c3fc9cbe6f075cbe32dc78d26704dc7a8f4859c8fe4a77b24",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/34_colab_gradpred_domain_tirex_usgs_b_v01.ipynb",
+   "original_sha256": "4b9c1c85eeebeb2431912d2539458f5c717e05be2d3e1340bed089ec3e08fa25",
+   "public_sha256": "4a86037dcee77f1c55817b6571f9744309fa101e196d6fbfef7ab00acc85e3d9",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/35_colab_gradpred_domain_fast3_ghcn_v01.ipynb",
+   "original_sha256": "3b17c0af05223f63cb2024007c7ac401d1b36b09d2357633ae9a84f8c0899523",
+   "public_sha256": "8aa0e543ece300af696aae64eef1c3af4069ea67ff893c3b9b5699bf9a9ca8f7",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/36_colab_gradpred_domain_tirex_ghcn_a_v01.ipynb",
+   "original_sha256": "17042399cb899164b843efbd4e4f1e9831c99f4d09941adf13c9a21b672431f9",
+   "public_sha256": "ad928e069d5d3619984832ddb072ed31abbf1638757c4a2209e25884ef770c08",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/37_colab_gradpred_domain_tirex_ghcn_b_v01.ipynb",
+   "original_sha256": "450ef7138133fc9508392ca2e780ef50f34df90936bd4da85ce6354bd248ca5e",
+   "public_sha256": "eda36364b2a54463e80176224ab533743c2584e0cc7bbfcf8f795ad61c7aebae",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/40_colab_tpami_domain_chronos2_usgs_a_v01.ipynb",
+   "original_sha256": "4d202643c1dd0835fd046e8b81acb95adf1eeef907ebbf75982ec0bfc565f689",
+   "public_sha256": "42426983375dd1d10e5de37ea3ec7b913f619d8b58b5a7ec0cdbe64c49e67618",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/41_colab_tpami_domain_chronos2_usgs_b_v01.ipynb",
+   "original_sha256": "8c772906626aefee8c56b00458fe4e09d36a3f7b4c86a516b6225e0dbef6037b",
+   "public_sha256": "42e7b304d0d1c447e3b36778627dff06ecff9fe899b3177ca7c294cc3b678b68",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/42_colab_tpami_domain_timesfm25_usgs_a_v01.ipynb",
+   "original_sha256": "5e68f89001398a1f7f7de1ade3e50ff7f77a7e16507a02988b9d4462119bbe9e",
+   "public_sha256": "48d40d8e9426ca4ca3b32d2e21c222cf78f1ad228a0836f9cdbe9b0d6cff5936",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/43_colab_tpami_domain_timesfm25_usgs_b_v01.ipynb",
+   "original_sha256": "94df16d10bed682240ccd5210da423a0f8c886d1c947da8976583e654c2eaf1b",
+   "public_sha256": "e3eba0617e7e650737c70627dc714594ccc6629bd9de1e56f2f3382bfb4fcb80",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/44_colab_tpami_domain_moirai2_usgs_a_v01.ipynb",
+   "original_sha256": "cee0e72147660dced7a64b2380bb502f184943a7e6e77a2895dc0c46cbda8930",
+   "public_sha256": "9e5d3edc12c6a0bf669bb080ec5bf557b73ab041081be6468cc65145321491b4",
+   "pinned_by": [
+    "protocol/blind_families_freeze_record_v01.json",
+    "protocol/blind_families_freeze_record_v02.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/45_colab_tpami_domain_moirai2_usgs_b_v01.ipynb",
+   "original_sha256": "3fa20ee7608fdaec4106378dbca227383576efae5dfb2b2f34c3633f74adf9da",
+   "public_sha256": "0e18fc5ab34a0f7793d8f61d0e3837d9b29d272b1857cae1a45c9926b9d9f677",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/46_colab_tpami_domain_tirex_usgs_a_v01.ipynb",
+   "original_sha256": "c2cd5805be543db468e267e714bd21cdd48122caffeac5bcb19be6e41cefe9bc",
+   "public_sha256": "ba8b144940f207d891914180fe15dffafc277bab014f52cdf6af5c149f98493f",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/47_colab_tpami_domain_tirex_usgs_b_v01.ipynb",
+   "original_sha256": "56b4962f5e051019ebe662b448a1321aff5ba657e4d36b8ec5ca6eb347bb8770",
+   "public_sha256": "1408416ed50bb39177b7892fa55c220c77bf38524024955528bd0d8a05822dda",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/48_colab_tpami_domain_chronos2_ghcn_a_v01.ipynb",
+   "original_sha256": "76aee224c70f09feb101c2d19736305c754be592ad225e822caea67c19d93595",
+   "public_sha256": "146bb561896ea53d1d8121bea00d700dda90e5af07f11bfa4059c00904df1cf1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/49_colab_tpami_domain_chronos2_ghcn_b_v01.ipynb",
+   "original_sha256": "99d18f67af15fcfdb09f8fc364da4c686dd8f581fd473afd50ee65c2c7f4c31f",
+   "public_sha256": "ae39edae0670d173c35e2518b40d5c212ae3fa00614b968bf64ef0996f9b9817",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/50_colab_tpami_domain_timesfm25_ghcn_a_v01.ipynb",
+   "original_sha256": "5694d7725dda8372f2b0586e8e5fbd6fdfc943799ba6005f524c3f7cad818dbf",
+   "public_sha256": "fed9a8426d4383e2dc51a205f88ecd8b159266ab9c3dc3765aadd34760b19464",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/51_colab_tpami_domain_timesfm25_ghcn_b_v01.ipynb",
+   "original_sha256": "78a126f5f1ee203bd6ca11e9b11950fdfccd2d702ef49662e94ea68836a44b2d",
+   "public_sha256": "164f89998184daa79627d7f4eacde2cd11542233f7c62337ba32aee5d3812b1e",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/52_colab_tpami_domain_moirai2_ghcn_a_v01.ipynb",
+   "original_sha256": "8d19e8613e088ef942c8701a97d6f0ad7d2403e8b99cd5004cb7275564fd8994",
+   "public_sha256": "e3655ccfd4011e7bb28160d05d5e1abb02c7f256637d603125cbf4aa4b3e014d",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/53_colab_tpami_domain_moirai2_ghcn_b_v01.ipynb",
+   "original_sha256": "472bee1f7744b151bae77f46a2d247a2aeb835d8e4e323a7e4c4a7228724f29d",
+   "public_sha256": "2fab4690a2fd8f2146c57b9b930efa8eb651480008e6b3dce734c73cfa3d80bd",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/54_colab_tpami_domain_tirex_ghcn_a_v01.ipynb",
+   "original_sha256": "c7e156580331863e25cb8f13d6e952b2e9408157b7d5aefaeb8bae9d30798440",
+   "public_sha256": "89a7d4a7aa520274e06955b883941184527c2ce9360cab47da4f045a9dad5b0c",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/55_colab_tpami_domain_tirex_ghcn_b_v01.ipynb",
+   "original_sha256": "83f8c93f2d0b2315394ea8c9a413c67441c1625979d33d2936df79443fee2484",
+   "public_sha256": "848c32334d639473ad862ffcdff108a51a33e2823591d9523364835bac847327",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/70_colab_llm_pilot_rehearsal_v01.ipynb",
+   "original_sha256": "08d3f58561ca95d7df7d5921a031b37b8139f52f206a07e1688b2784cdac40c2",
+   "public_sha256": "c2d1034c01b1792ad244e9d3723550716590e008f90a5460ccf91690a0853290",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/71_colab_llm_pilot_qwen3_17b_pilot_v01.ipynb",
+   "original_sha256": "cdb453a9514861383a79edb183c430576ea72459bc58747eb8e0a8fb23ed28fe",
+   "public_sha256": "a3d377126f523c1602175a6bf203ed0a84119a766552e762b3c5f1fb1f8ca610",
+   "pinned_by": [
+    "protocol/llm_module_strength_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/72_colab_llm_pilot_eurollm_17b_pilot_v01.ipynb",
+   "original_sha256": "eb2d04cfe8fbe038cfbce1ba3ee95b936830c187eda5d22ea2b1bb75e531f445",
+   "public_sha256": "12fd7442c71c039cee1858aa4a2c0c77b36e55488469b750dec20865e9fde5f6",
+   "pinned_by": [
+    "protocol/llm_module_strength_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/73_colab_llm_pilot_granite4_1b_pilot_v01.ipynb",
+   "original_sha256": "b3171bace5f974a615f3b1186a502a1f10321be47d418513085dfe1305e61bc7",
+   "public_sha256": "aee6a9228f6306c5ef00888cc198d634618e106a6afbcb43964a9b3544655aeb",
+   "pinned_by": [
+    "protocol/llm_module_strength_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/74_colab_llm_lr_extension_qwen3_17b_lrx_v01.ipynb",
+   "original_sha256": "632cb72f16709c5921e7ac603f1d6deb45c34caaf17ee49f34df00f10f176f09",
+   "public_sha256": "81b961b22e2a233e71923e8f90034374eaf31abc3cdbb69baa18d4954cc8269f",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/75_colab_llm_lr_extension_eurollm_17b_lrx_v01.ipynb",
+   "original_sha256": "7ee0e0606891b6d4e8016c8f85313941b8a2fab3dd51f7fe75a143f97f6b086a",
+   "public_sha256": "74851d5c82fa33e8ad75358ddcdb3100f0cdcee8356b41ba3f30bcede5784610",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/76_colab_llm_lr_extension_granite4_1b_lrx_v01.ipynb",
+   "original_sha256": "626d7802dde028e8ed3f8ce3175d8fc3c47153d696a7e9f69eaffa882a58d486",
+   "public_sha256": "e422a51da9a47c8e1f40c6c135eff2371b2da25c11dd2bb3c5527b1b7c0c6be8",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/77_colab_llm_emulation_rehearsal_v01.ipynb",
+   "original_sha256": "db28c4c240b701fe32c84efff2aa4f1e359395a402aa97b818f7ee093ac7934e",
+   "public_sha256": "08307d37f0db6e6e50753aa0f0e87b7616e5327d153c0ffe59bd38a62b8efa17",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/78_colab_llm_formal_qwen3_17b_emu_a_v01.ipynb",
+   "original_sha256": "e3857af22882331ce53904b8d3053ae3cc07a284c202c14b2e4385087afe1bd8",
+   "public_sha256": "6d6f4cba442a69ade921f019f9cc1c5fb295f133eb1465025c4e2ae909a2cc3e",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/79_colab_llm_formal_qwen3_17b_emu_b_v01.ipynb",
+   "original_sha256": "4c7cd543400219cfdaf6ba546c736f071b10cfeaa1e53ad5a84ae257ab805419",
+   "public_sha256": "6adedd4fca3251b127a5366054c6b03e17172b8365a4f0ba75a3dd005b684a1c",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/80_colab_llm_formal_eurollm_17b_emu_a_v01.ipynb",
+   "original_sha256": "8c62f18789b76e2d15a515736c6173976b22695db66f055ac71f92ccb606e929",
+   "public_sha256": "40a48cc0ff2ac9bfda4e2c5dbd24da4af5d48b3e10cb23d3daa70420830ad2fc",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/81_colab_llm_formal_eurollm_17b_emu_b_v01.ipynb",
+   "original_sha256": "0e052481294d25b25809bd3ffe6eb4e80ce96ab9c49de669cc2ff588f7f34a54",
+   "public_sha256": "b710b0d4c60e573793edc25fd59f3df4add8f071c26aad2395beefa61a9db0c0",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/82_colab_llm_formal_granite4_1b_emu_a_v01.ipynb",
+   "original_sha256": "a875939744bcf49769910c4a137ccd1b09f818dcaff031bfe5994432501c63c9",
+   "public_sha256": "76e7c67d67897ca2607d329a897fbafadb834a9afe821f6b99fb7ad369494d5a",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/83_colab_llm_formal_granite4_1b_emu_b_v01.ipynb",
+   "original_sha256": "b0f2b820d3da6469e99a6570a66b67363ad8c6a750156c738d7653f81a5ebbf6",
+   "public_sha256": "68665b6e57f24d7ea21818d1db2eb24a50264fc379d9a65bb0ac1b08a87c0766",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/84_colab_llm_formal_qwen3_17b_train_a_v01.ipynb",
+   "original_sha256": "3d9acb002c8bae79ce5828854b8e6d1ada9a9c331b81ed168cb7a3f260117bcf",
+   "public_sha256": "c300d159482cef217a98184aa9bfe4d21b2b8a321b7edc4876a7c37eb194cd7a",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/85_colab_llm_formal_qwen3_17b_train_b_v01.ipynb",
+   "original_sha256": "b0e34f467a524155487a71ac51ef7c7136390b5e9a4b3c9fda5815040be69303",
+   "public_sha256": "0fe794931195570c64c0053a6b866d024270661bc08445f4987da549382a6558",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/86_colab_llm_formal_eurollm_17b_train_a_v01.ipynb",
+   "original_sha256": "96a4c29098b8844c706c56e41187c3bcbc9df7efa6a75e2ca360092f19f982f1",
+   "public_sha256": "10ee440c38c452f1cdae01890f44c6f4cb12e6b9c2026ce57d83fb5300e5ad24",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/87_colab_llm_formal_eurollm_17b_train_b_v01.ipynb",
+   "original_sha256": "ba635831686deaf00eb47efa21f23b4007adab4f11281fa270696914b4346a81",
+   "public_sha256": "5539ac2c6932baf04afd84386d023a9a44dd70eded8689785f1a0c8b0323871b",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/88_colab_llm_formal_granite4_1b_train_a_v01.ipynb",
+   "original_sha256": "95a02feb425f0c838434099ab8488861fbcaf89a462244d716a0fba6bb5562dc",
+   "public_sha256": "07c2275c3a5eaa85f34e81aabe6ad9312a057c0225e68b9c78af3229538dc93c",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/89_colab_llm_formal_granite4_1b_train_b_v01.ipynb",
+   "original_sha256": "dc1abc059dff27b7d230c6feaea3a91167a0b62c890b9b09f27ac841bd3f04e2",
+   "public_sha256": "406f94e095d6242395ec0454821466bb63650ca9864b01fef521b5febc9b5dcd",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/90_colab_llm_formal_rehearsal_qwen3_17b_v01.ipynb",
+   "original_sha256": "4f173c63ba56b2dab04734c9984d8c1b6f792f8de994526531da80112941f560",
+   "public_sha256": "2a40ec4332b656415920ba8c82c082b98b06bfe8a45365a6d96bc35f02d46b27",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/91_colab_llm_formal_rehearsal_eurollm_17b_v01.ipynb",
+   "original_sha256": "92f561d32ccc30a11fc8240318e466a71c52deca5c3eb5e90b900d7707d01771",
+   "public_sha256": "4c413b558aba185cb005fa02b3badc62edb5e9761339825ad63188559c283208",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/92_colab_llm_formal_rehearsal_granite4_1b_v01.ipynb",
+   "original_sha256": "17104d8bb9b1b4be7feff1f6e962659bf533b1cc81ab7ed939f7448a7fb13b57",
+   "public_sha256": "43bfe8b624ccc3cd0f31a2b0de6110f6368f1b158b79baefbb932cf7d8428b9a",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/93_colab_intensity_wiki_chronos2_int_a_v01.ipynb",
+   "original_sha256": "9410ec3bb74760468cb3cb59c75dfbb60e770e87f75eaf5ffb797b9376e8876b",
+   "public_sha256": "ceeece0dfb83aa97b8255982f3d2aafd1871b9993f7588351eab10fd353f79db",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/94_colab_intensity_wiki_chronos2_int_b_v01.ipynb",
+   "original_sha256": "573793d1ad4883ae533226ab2044edf0387d01ac2e3ced67cee9c186d2f680fc",
+   "public_sha256": "5b4f07ca9b1e9c62b0963b4d7c7031d3fd41bb20bda29fad372779b103d7f0f4",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/95_colab_intensity_wiki_chronos2_int_c_v01.ipynb",
+   "original_sha256": "f16d8c9f6a66f217c0b3da206f37f00a7e97175472241eb3d40fb7da7c427d5d",
+   "public_sha256": "dc83b316db4961bcb4481a7c20b2792924b5d63d8e25857ff36f38d023f5b45d",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/96_colab_intensity_wiki_chronos2_int_d_v01.ipynb",
+   "original_sha256": "7f71f5a8129e4d986039b159bf6f3f82ec7fbf9b151911544860d1f63adab169",
+   "public_sha256": "c542810eb659b5008d2b5dc2e2cf4633c21fd4f003197a919065c85a2864fcd1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/97_colab_intensity_wiki_timesfm25_int_a_v01.ipynb",
+   "original_sha256": "fa035b905e0d16277263409ae42a36fcdbde693799e44769fe9224e6aa31baa1",
+   "public_sha256": "b5fc36fb88b3a5dbaf5380c390f60a0b97af8b8122925a361d4e7b47c8697325",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/98_colab_intensity_wiki_timesfm25_int_b_v01.ipynb",
+   "original_sha256": "67e65ea1dea74dc947d613cd4dc8c898ea9b4b9e7917d19c859890c9e64bffb9",
+   "public_sha256": "d3d5b66eef69cc59e9fce34aad4d7aa5a5c275ea37ad49e69b7e9d01f34ef521",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "notebooks/99_colab_intensity_wiki_chronos2_int_rehearsal_v01.ipynb",
+   "original_sha256": "fdc0e1ebfa2e2a946ce548eea34b0b0183a4298c4b9b4233714fb8f1bf17008d",
+   "public_sha256": "0651ad54ba6c2c992203d87a979028352ae06d11e2c267b1b1a9b977280298ef",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "osf_addendum_20261111/PREDICTION_RULES_v01.md",
+   "original_sha256": "1e3623c30c9c1dae473f2668ba60b9f74fe230ab2f92fa4a056f640bd8644bfb",
+   "public_sha256": "faa32333c6366718adeddb11f2367787702bb01dce6960c72e078be4336feda8",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "osf_addendum_20261111/README.md",
+   "original_sha256": "018c8ef57267d5b6ab991cc03a6ccbeae241d9cc696a1a431aaaaccf47493568",
+   "public_sha256": "0c7ee2dcdb5188b32d336ff91b9821b8617fc6fcea1668d94673a8ec671397cb",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "osf_addendum_hubble_comparison_eval_v01/MANIFEST.json",
+   "original_sha256": "543e071a374c1ae839fc472280fd6654aaf8b709095e792aff1fc186738965a7",
+   "public_sha256": "e9a971fe8da27fcf9ab824234672ec684ca5202c8a8ed66ca311f39d256d744a",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "osf_addendum_hubble_comparison_eval_v02/MANIFEST.json",
+   "original_sha256": "f39c103bc97b00ff146c38199621e655723109d3538bcdb50ccf6f584db9fe66",
+   "public_sha256": "3032fca2ea1eb2791b3fa5952d5f195a4c30c4145b49af3c3bb0a6b6bc1e76e3",
+   "pinned_by": [
+    "protocol/hubble_comparison_eval_registration_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "paper/DECONTAMINATION_SHARE_NOTE_v06.md",
+   "original_sha256": "3748fb73b3b86fc571bba287d76d685ce16a94635a4e3a4c8137b7c70dd60c4e",
+   "public_sha256": "232e75f0d89c25b1cbfaed9e9221a23e51367b87cf9f18d8dca3db94cdbed222",
+   "pinned_by": [
+    "osf_addendum_hubble_comparison_eval_v01/MANIFEST.json",
+    "osf_addendum_hubble_comparison_eval_v02/MANIFEST.json",
+    "protocol/HUBBLE_COMPARISON_EVAL_FREEZE_MANIFEST_draft_v01.json",
+    "protocol/HUBBLE_COMPARISON_EVAL_FREEZE_MANIFEST_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "paper/figures/style/topfig/qingyuan.py",
+   "original_sha256": "27385665e3bd968c8000e06cf8f3eefea3cee43f0078b4c2521b2c1a7f1a9377",
+   "public_sha256": "c5283aa8897d7a0b319f018e67c71030020460079b305cd90d3c065b037e7860",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "protocol/HUBBLE_FEASIBILITY_v01.md",
+   "original_sha256": "49096a5de11716b08ad75a000bf1961bfa5dcabb8807b0da1d2f3d990feac40f",
+   "public_sha256": "1d941ec1ad49252fd84d23677b00f055d05dfc0f772f355da2c4ace9b9a4d034",
+   "pinned_by": [
+    "osf_addendum_hubble_table_reanalysis_v01/MANIFEST.json",
+    "protocol/hubble_table_reanalysis_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/LLM_VARIANTS_PRECHECK_DESIGN_DRAFT_v03.md",
+   "original_sha256": "6091a76c08e5755afcbe1a437d9a084a67cd3a8a007a0cbf4081c30e113ec9b6",
+   "public_sha256": "2be2a339ae71fe8279926b2e2b5cd52df5c72eebeafeef0c25f19165387b2a3d",
+   "pinned_by": [
+    "osf_addendum_llm_variants_confirmatory_v01/MANIFEST.json",
+    "protocol/llm_variants_precheck_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/NEW_EXPERIMENTS_PLAN_v01.md",
+   "original_sha256": "1e239afd3da6ae46ee830b1d0ea22743bce13b28448da61b4a8f2ebef76b8d1e",
+   "public_sha256": "ade7d9eec435e2defbf5e5c91886ae9b15bce3a62ee29fc19c7507f74c4e6d46",
+   "pinned_by": [
+    "protocol/gradpred_intensity_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/NMI_UPGRADE_PLAN_v01.md",
+   "original_sha256": "c07ae40b6682ac8f3386f1fa985b0036f9b90eaa9742bec6360462a2a71f34f3",
+   "public_sha256": "82019c131089137220a277d014fc75da8c74549a0e5d03477bf2e7e1786b63c9",
+   "pinned_by": [
+    "protocol/gradpred_wiki_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/PERSISTENCE_DESIGN_DRAFT_v01.md",
+   "original_sha256": "319fa5e657153fe7ec4cf336c346d33ff46fe3be7a1dd4ff961160f25229df72",
+   "public_sha256": "688277dcb984e56769a8d54532cfaaa3d3d5010d105499f69551c3bc626e4a7d",
+   "pinned_by": [
+    "osf_addendum_persistence_v01/MANIFEST.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/STATION_SAME_DATE_DESIGN_DRAFT_v02.md",
+   "original_sha256": "48ecb8f9a19ef813e271cb3a38fec5e8a8c43b1c8dd25e539b4952b1fb53467d",
+   "public_sha256": "eb0948a393be71c97803c3717709636bbf7fa9e1c9ed3e1b564f0d152ec3e2da",
+   "pinned_by": [
+    "osf_addendum_station_same_date_v01/MANIFEST.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/STATION_SECOND_ATTEMPT_DRAFT_v04.md",
+   "original_sha256": "40da1680745559d94095b134e6a48c1688133f980589e37b9cbfb540261dda2f",
+   "public_sha256": "c83591380d17f2d34b996dab260588197ab2be0fe427bc2e850aeeb7e88658bd",
+   "pinned_by": [
+    "osf_addendum_second_attempt_v01/MANIFEST.json",
+    "protocol/station_second_attempt_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md",
+   "original_sha256": "5a70992327642f7551052fdbf09a81d78d19e9ab6b57f8925af1dd62e67f0667",
+   "public_sha256": "f0d1df3f4ac90cca5e5009b8d90ddb911953d7a643e057cc7b0e00dc17658f26",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/ghcn_freeze_record_v01.json",
+    "protocol/usgs_freeze_record_v01.json",
+    "protocol/wind_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/TPAMI_DOMAIN_REHEARSAL_2020_REPORT_v01.md",
+   "original_sha256": "ee8832191480552db371ea7a03c57c592295d43a3e902ecbf73465c570aec817",
+   "public_sha256": "c9c8bbd020d1dd6621956e3d68e1b7b67629abb0c7670ed79551b4bf7355b6b8",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/ghcn_freeze_record_v01.json",
+    "protocol/usgs_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/TPAMI_DOMAIN_REVIEW_v01.md",
+   "original_sha256": "ab5a8e60e7ec59593135b72acbbafa5fec558e3bcdf52924a51631433232cb63",
+   "public_sha256": "0d268693d8a8eb1669de11064e764382108d665e50206d72baae156e9a5193fd",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/ghcn_freeze_record_v01.json",
+    "protocol/usgs_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/TPAMI_WIND_REHEARSAL_2025_REPORT_v01.md",
+   "original_sha256": "a0af0dcfce821b32a6dad7763a564382c6ba027f55be27f8cc98535801b05eb9",
+   "public_sha256": "dc4b937d698df7b9b45ff435a8ab9412d8025b9394d9415aeba229a975591026",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/wind_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/TPAMI_WIND_REVIEW_v01.json",
+   "original_sha256": "d88b654f12c0eedbabfe4889e09a344216cbb533ba60fdf755208c2899160b29",
+   "public_sha256": "36f1d1275e544e525347e14eda5bd0b005980998b7d054a3c64105f305954b1a",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/TPAMI_WIND_REVIEW_v02.json",
+   "original_sha256": "bc300476819166d061c07149dbed7b9fd20cc51d28d35839fe67e6a96b73a33c",
+   "public_sha256": "0679ab33afbd726ab434e2fc498d14365ba37d90ae48e877b04e9e2fc9557d0e",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/wind_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/WIND_DESIGN_DRAFT_NOTES_v01.md",
+   "original_sha256": "ca9b05cc2600d2405e02a0ea72bac86997df86d2458ed2b288d15772689fc814",
+   "public_sha256": "a0c899c669ec069d97ae640be1b7b6545cadde6edc965281beeba625bfd5cc19",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/wind_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/blind_families_registration_record_v02.json",
+   "original_sha256": "28070a4972a69070ad5d1a8a6cdd0bf600cb781af5a86364b4e517a36f4d213a",
+   "public_sha256": "26e0a20b6e9a855c4ce6fe68afa85ad8779a6fcca835cfc0ef5090abcba26622",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/blind_families_stage1_registration_record_v02.json",
+   "original_sha256": "acc462081dbdf07a486f67b9e1208293c7d8abd1a915a6ea8394ad1710a4f6ff",
+   "public_sha256": "af58e2da8654ed9e8b2f8f3474515c13ac39b6e88ad922526ae959f901130eed",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/confirmation_design_v01.json",
+   "original_sha256": "09489f06a17ac213629cd5f822d531554c7b627bc55a8896280faf69ad670e9d",
+   "public_sha256": "2e45e792d650360f23d671a2e443ef90aa9594055fd1b1470aad5729b8b072d8",
+   "pinned_by": [],
+   "reason": "citation of a third-party library of research procedures; remark on publication"
+  },
+  {
+   "path": "protocol/correction_b_design_v01.json",
+   "original_sha256": "a7dfea0507d3fb406130a143ff8294cd15c3e31a435d93870c44bb604fc14774",
+   "public_sha256": "a17835adf817365f89d59a8296f1664a6d13b85a8b6fd665f2c86e5fc2db040e",
+   "pinned_by": [],
+   "reason": "citation of a third-party library of research procedures"
+  },
+  {
+   "path": "protocol/ghcn_design_v01.json",
+   "original_sha256": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+   "public_sha256": "365f673add89c16f37748cd07b9804d2e84d7d03d4f9beb8000c0247512acc90",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/ghcn_freeze_record_v01.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/gradpred_domain_prediction_design_v01.json",
+   "original_sha256": "74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c",
+   "public_sha256": "c3f7c752237542e8f481f31a517107da63c054a5dde4dbd6739b22796f361f23",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_domain_comparison_freeze_record_v01.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json",
+    "protocol/gradpred_domain_scoring_freeze_record_v01.json",
+    "protocol/gradpred_intensity_freeze_record_v01.json"
+   ],
+   "reason": "wording of decisions; internal remark"
+  },
+  {
+   "path": "protocol/gradpred_domain_prediction_freeze_record_v01.json",
+   "original_sha256": "700b0a78c5ea2d67c93b07b7157e71c74b25cd1050559574951e117ce85cf9e2",
+   "public_sha256": "80c0fef20ca8abd5c02f3b5feb541e74f85627d21f5eccfc56e8b13eafd809d2",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_domain_comparison_freeze_record_v01.json",
+    "protocol/gradpred_domain_scoring_freeze_record_v01.json"
+   ],
+   "reason": "wording of decisions; internal remark"
+  },
+  {
+   "path": "protocol/gradpred_intensity_registration_record_v01.json",
+   "original_sha256": "e6024b353b000d6fd931d963d3a07c98438dc8c6910365f938647a8059dd0b42",
+   "public_sha256": "23caf2d69f477ca91e9a4cf06e8536e4d0fc701d7f7380912f5b40112c4cd926",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/gradpred_trainmode_registration_record_v01.json",
+   "original_sha256": "460077d2084ab7dde62ae66970e9b5c00da39abf3b3f64ff233fd2b74c32839c",
+   "public_sha256": "5c3b81ee3567cbbe0b36b9defddbe4749bb63308a04afd4729d6169cd4d23525",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/gradpred_wiki_amendment_a_freeze_record_v01.json",
+   "original_sha256": "3c162455f9d757c59682cae9c927a6d5a701b6d8ad8f6b25e7dfaacc2e8b58af",
+   "public_sha256": "72e73bbcd0cfe395c1f7b7c4b5838081e8823e402f2ec10300c454477888b31d",
+   "pinned_by": [
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_domain_comparison_freeze_record_v01.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json",
+    "protocol/gradpred_domain_scoring_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/hubble_comparison_eval_registration_record_v01.json",
+   "original_sha256": "1699d882f61fb7c771a166a2ed512ce477842a9053c367aa794a367ff0fcad0c",
+   "public_sha256": "1c624619106c0d42d2d42e224eb1b312719eb7a08ff83d0609a3599f0914ab55",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/hubble_standard_control_eval_registration_record_v01.json",
+   "original_sha256": "85f114cbeb50b4a76d226c89f0e45a6c678b66704d8f23e64025b084df02b0c4",
+   "public_sha256": "ddd53cdd9c7a29f189f01a8cefc2f2c6d0b201bf4ca37f87a840888bb8b0edad",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/llm_module_lr_extension_design_v01.json",
+   "original_sha256": "c215ff5042d17d39b0db6deff5599ff95c8397bda75f5005f3ebf15a6536226c",
+   "public_sha256": "33a0a3c730baafebf00afb510575dd704423860239796e9c7ace10602a521a84",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json"
+   ],
+   "reason": "wording of decisions"
+  },
+  {
+   "path": "protocol/llm_module_pilot_acquisition_design_v01.json",
+   "original_sha256": "e2199eac8d3cd6dd621182e7f58830bd8457ac820b0760936b99c5c96b50dc6f",
+   "public_sha256": "38e57b7c82738864f4c5e9d13416cbfed8832c59b9175c2620877e4027b2fabf",
+   "pinned_by": [
+    "protocol/llm_module_pilot_acquisition_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_pilot_worlds_freeze_record_v01.json"
+   ],
+   "reason": "wording of decisions"
+  },
+  {
+   "path": "protocol/llm_module_pilot_design_v01.json",
+   "original_sha256": "e2c59d5e6546bd80c8589abd940ad319b6b5813b74481089143e751bff80bcc3",
+   "public_sha256": "05724e2f7120015fbc5eafacccb566272b7bdcea186ea0d2d617a65505c94f89",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "protocol/llm_module_formal_freeze_record_v01.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_strength_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/llm_module_pilot_worlds_design_v01.json",
+   "original_sha256": "955999806f7391346c36198abe3f4ab55b014675f745e620242e3c975308aced",
+   "public_sha256": "d9c49448e6c342eb61c4f3eac03883a02a3a59d0b4b3d992a88a527bf0787693",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_pilot_worlds_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/llm_module_strength_registration_record_v01.json",
+   "original_sha256": "79cc7022b4777b6d3115197501f0eef35b18b465b1841d355b44d186095d7a66",
+   "public_sha256": "507be74f4cc68129163a2f300bc657ba56d2f44c3a408a4e0f3805dd42afe5c9",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/llm_strength_predictions_registration_record_v01.json",
+   "original_sha256": "518ee51bc51331c041b1b09bc1a3a48bb1f5a6154d886898e8e3863388f92dff",
+   "public_sha256": "e951c1cade672cf4519ef714963bf31cbe143f1bcfc3613f8e562f3ecd18626f",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/persistence_wiki_registration_record_v01.json",
+   "original_sha256": "6849fbefd76e75344872e0384ac2d608acd7cea38099d5a055376f5c41f97666",
+   "public_sha256": "a762118760a3a0bb505d8462e0ff82995bb9b7102222e17d711dc07b26d97e3c",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/pretrain_scratch_usgs_osf_registration_v01.json",
+   "original_sha256": "4c29954536c690f04ed4a4ef131a705f79bf02170c0e8383eea1d529777dddd4",
+   "public_sha256": "18d8ed47b7a90acf10add1ad95de0b074c164742b31f355cbe3ff2e6fb9f6b49",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/prevalence_rules_amendment_a_registration_record_v01.json",
+   "original_sha256": "2ae7efd897778031a5ed5ae0bffccb667c8e0f7151473bcac9df827fac18fdc1",
+   "public_sha256": "2929c6154673151d4501674e59a8fbbe888a1a86cd3b0ffe929917f332c108f2",
+   "pinned_by": [
+    "osf_addendum_prevalence_rules_amendment_b_v01/MANIFEST.json",
+    "protocol/prevalence_rules_amendment_b_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/prevalence_rules_amendment_b_registration_record_v01.json",
+   "original_sha256": "c8dbbc9a9d5a512d5da4803e236f3b096eff569aa109b998970af7eac9dc1ab6",
+   "public_sha256": "578fec21e8f12867b7861c47d42edbef22caf0551bb35771f9f5b1bb5d7794be",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/prevalence_rules_registration_record_v01.json",
+   "original_sha256": "381c8ae3b383fa01a5ac13facd310beb6e0dcfd24487b7f28bf1e90f5654b620",
+   "public_sha256": "3fccdc09c34534a9f3c4b7be7a7ab73d9149982180347b4579a84d1332cd7790",
+   "pinned_by": [
+    "osf_addendum_prevalence_rules_amendment_a_v01/MANIFEST.json",
+    "protocol/prevalence_rules_amendment_a_record_v01.json",
+    "protocol/prevalence_rules_amendment_b_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/spillover_correction_design_v01.json",
+   "original_sha256": "420b19251d27b2b3371630be05406268f0c862c4af5acef6d916382675520643",
+   "public_sha256": "fc35317d0e459283a6de96a6fef746d16fb52a1256f5f0a2ce6cd9c66290f389",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "protocol/spillover_correction_execution_v01_part1.json",
+   "original_sha256": "23407283ce94e85d7529b257c45467c19bf48e0f0c88a7c28a2d649236191de9",
+   "public_sha256": "04c47f7dc889cfaa7c0db29c66c9de49aac5c69e740f9df7911ab0fe4c45117f",
+   "pinned_by": [],
+   "reason": "remark on publication; internal remark"
+  },
+  {
+   "path": "protocol/spillover_correction_execution_v01_part2.json",
+   "original_sha256": "fb1e85a30b1e9b85140d4860634286897127898e03325628a7dd305a9cb23071",
+   "public_sha256": "dff0b37422ebcefd31f38d3e7a029e8284ef2030cfe50ef62b49dd59a4f9ee55",
+   "pinned_by": [],
+   "reason": "remark on publication; internal remark"
+  },
+  {
+   "path": "protocol/spillover_design_v01.json",
+   "original_sha256": "a6ea71f7df2c047e07a519b9f55da741103cef911c029ffeb779804de55994b0",
+   "public_sha256": "dc474f3dcfb10fc7d2b7dcbcdcf6fa7a9dc9a5555e6e7bf0878b031413a2fbd7",
+   "pinned_by": [],
+   "reason": "citation of a third-party library of research procedures"
+  },
+  {
+   "path": "protocol/station_same_date_registration_record_v01.json",
+   "original_sha256": "9e63b9b9f4c4729dc4b4bf894d2107224262dd189990a357d79cc8e341d7998d",
+   "public_sha256": "0acb53b94b96a8e18990eab954ee3182b57fdc984d2107e8cd4425f48b251b28",
+   "pinned_by": [],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/tpami_domains_gpu_amendment_v01.json",
+   "original_sha256": "10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc",
+   "public_sha256": "33caf53ba1f8431799f3ee4f9562c0ea8559790fc6e356834379ef5c235c621e",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "protocol/blind_families_freeze_record_v01.json",
+    "protocol/blind_families_freeze_record_v02.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json"
+   ],
+   "reason": "wording of decisions; internal remark"
+  },
+  {
+   "path": "protocol/usgs_design_v01.json",
+   "original_sha256": "2850c294af3a2b7521cf864cd8eab7f8365bed678ea2c248653517e46f280884",
+   "public_sha256": "8aaa505d7b3035cde0d3de282fe041f80f2e2e6eaf1fd561d9df47d0127ad465",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json",
+    "protocol/usgs_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/wind_design_v01.json",
+   "original_sha256": "892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2",
+   "public_sha256": "20996211f4f3e438b05ed8b289e71c99cf5071a75e374606bd5317b9faf6b390",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json",
+    "protocol/wind_freeze_record_v01.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "protocol/wind_design_v01_rerun_7597cfd5.json",
+   "original_sha256": "7597cfd5c405c6f7b060c3d89ed675a195e780161fecc86d784a15126cfee487",
+   "public_sha256": "84b81230c5e191a919129c4f5bf3d145c7b891965994f2db9a4db7577348168e",
+   "pinned_by": [
+    "osf_registration_20261109/MANIFEST.json"
+   ],
+   "reason": "internal process record"
+  },
+  {
+   "path": "scripts/audit_complement_effects_v01.py",
+   "original_sha256": "97e40a8bca515f3a5f3cafe63544ccfd787e8fe60aa53ecf067410a0ad7e9963",
+   "public_sha256": "7ddaaf2a686a116ed5b42d88bada808993b364ea28d6f7715aca8bb7518bb6ab",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "scripts/audit_correction_a1_result_v01.py",
+   "original_sha256": "fb4408a11ae553591b988f9251816897f3ef100a977b51e83e418b8950e74691",
+   "public_sha256": "e2124f03d8e3a8a9771497bc68fc3ae7e3319b5a5782535db0f936c8eb5ea535",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/build_complement_colab_bundle_v01.py",
+   "original_sha256": "f879c187996d212e102a1223eb6cc1b22f7f0b3a8ba2926885a954550fa830ba",
+   "public_sha256": "2d9ec4d707dfab63802b7f79e28b063a652d19e33a0e0e2e7ea3e3c17a29e1a1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "scripts/build_confirmation_colab_bundle_v01.py",
+   "original_sha256": "9bb6c895a62096c50a3d42ba2b19970b038f15adf97a45d0db99d56610cafda7",
+   "public_sha256": "ede7ce590ecfb6293bd7cccc5b08a8e9468a91b029613384737c7826013bab69",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "scripts/build_confirmation_colab_bundle_v02.py",
+   "original_sha256": "355d797a14114a7e8729bf20324da61c28b794642c71ec19d6543afefc08eae7",
+   "public_sha256": "e1bbe514b76de881d6fac19a50ee879669cc5be6ad568060638650557bdfe171",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "scripts/build_controlled_colab_bundle.py",
+   "original_sha256": "72f386912c823a80b50557de65a6ac8be0dfa2efd87278165c358712eae18b0e",
+   "public_sha256": "1f81fb1f847c74cad658cb33b4b3b2edf0f4c7b980222468a0e03159ce8f7a8b",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_controlled_colab_bundle_v02.py",
+   "original_sha256": "05f765b94341de80c75008e420762872136507386222c97c3d549109b4279ea3",
+   "public_sha256": "0a8123597e324d3937f613f059c68114dced4c4c0000122cccb1eb51d8999430",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json",
+    "protocol/llm_module_formal_freeze_record_v01.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_strength_freeze_record_v01.json",
+    "protocol/pretrain_scratch_freeze_record_v01.json",
+    "protocol/pretrain_scratch_usgs_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_correction_a1_colab_v01.py",
+   "original_sha256": "ed66e944a2ef7e3ab3a5c5b773b41230411523887b7d1197b8c6ac2ff4379800",
+   "public_sha256": "04bafbce1311b610f2f42d5bc9f5f2c62b372ce291d9d7ec6c18cc37d375002d",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_correction_a2_colab_v01.py",
+   "original_sha256": "d9cf92ea532b75c005a4f19685cacf8a26f2e8aead3db9e249ebe78bc3b6d23f",
+   "public_sha256": "165c740e90ceaf2cfa39997c0c84a1cf4d528fc3ac0538f5f11b6586168f28c1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_correction_b_colab_v01.py",
+   "original_sha256": "7ac299d3a2607cd1d59746bd2b1cf1f001c2c8384c585d8c6c932bf35b9c4a52",
+   "public_sha256": "7de74734688ee129cc7a12a9b7675228a70088996bf95c3990f31a3ea8df569a",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_domain_colab_rehearsal_v01.py",
+   "original_sha256": "0c627e07f00aad4fc3990a111ee10f0d570973189d21647a882c9ed5df22508a",
+   "public_sha256": "1aefe0b1b08655ff07e93ff98c5b00a31f4bdc936d1a1a45408011cc6aadc1f5",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_domain_prediction_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_domain_colab_v01.py",
+   "original_sha256": "65415a7d5914d5f4fc2cec8f043a189b3ae4f9d5d1647f885ae24655dc2b6a5d",
+   "public_sha256": "213bc8be6d7017321bd039e52bf8dc409c2558ebe23830c445384cf6f68dd757",
+   "pinned_by": [
+    "osf_addendum_second_attempt_v01/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/station_second_attempt_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_intensity_colab_v01.py",
+   "original_sha256": "3702b8c425e744c29aa04364c46458541c18085459d97679c1b93a0d32eac9e5",
+   "public_sha256": "233ed9427b331c42f529af22b27fe3066e9c41c39ae293e0b1e753c6232ac6e1",
+   "pinned_by": [
+    "osf_addendum_gradpred_intensity_v01/MANIFEST.json",
+    "protocol/gradpred_intensity_freeze_record_v01.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_trainmode_colab_v01.py",
+   "original_sha256": "b27b311c3f86febeae9ac52e9adf5aa408306a412aafaf12f73f18ba47a1a075",
+   "public_sha256": "5c922bc84dc626711bc129776661ce87105e8c1aba5afe061041c035b9508412",
+   "pinned_by": [
+    "osf_addendum_gradpred_trainmode_v01/MANIFEST.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_wiki_colab_v01.py",
+   "original_sha256": "ff92c5a5557f545c00f6f0b3e05f5bd94fae854f50e079d3ce3137ecd075a317",
+   "public_sha256": "d4c70b3a00fe992be3627bec31c91dc8138782f566f37013da88df2effbde50f",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_wiki_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_wiki_colab_v01a.py",
+   "original_sha256": "ed5411d7b9c3066067e98adec2dbec981126e554459c2f157aa82a59012dfd1f",
+   "public_sha256": "7923ea4d284ccf811fc932626d7bef16f9b6b3b89b53e97ac4e448693d3198c7",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "protocol/gradpred_wiki_amendment_a_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_gradpred_wind_colab_v01.py",
+   "original_sha256": "83d94c9e522e982d0137198f432250a69111c47859c193b63b50461ca52221b4",
+   "public_sha256": "ff87efc4d35bb2bdc06276c1820e6218303114f2cf9fd90df7691dd748d59ba3",
+   "pinned_by": [
+    "osf_addendum_second_attempt_v01/MANIFEST.json",
+    "protocol/station_second_attempt_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_intensity_wiki_colab_v01.py",
+   "original_sha256": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+   "public_sha256": "f31b6c76850d31fb6a8c37c16020aee42b96ba11a13affd6b36617078e720560",
+   "pinned_by": [
+    "osf_addendum_20261115/MANIFEST.json",
+    "protocol/gradpred_intensity_freeze_record_v01.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json",
+    "protocol/intensity_wiki_freeze_record_v01.json",
+    "protocol/llm_variants_confirmatory_freeze_record_v01.json",
+    "protocol/llm_variants_pilot_freeze_record_v01.json",
+    "protocol/persistence_wiki_freeze_record_v01.json",
+    "protocol/pretrain_scratch_freeze_record_v01.json",
+    "protocol/pretrain_scratch_usgs_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_llm_module_emulation_rehearsal_colab_v01.py",
+   "original_sha256": "82e091ef529fb55e59b669480add89d753c28aa661034f21918871fc2a2ab504",
+   "public_sha256": "cf98b917494d78c79fecee1ba70153508579e2d6298eb1a08e0ea453d35261a5",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_llm_module_formal_colab_v01.py",
+   "original_sha256": "cde27ca9d37f340baf8fb0ed7990a5e6d6039811c2841d9c5c91d4ab55af17c4",
+   "public_sha256": "0b031e0399e91f1cfce941f8542d713a3caa4104a7224bef616345c3d5f13418",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "protocol/llm_module_formal_freeze_record_v01.json",
+    "protocol/llm_module_strength_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_llm_module_lr_extension_colab_v01.py",
+   "original_sha256": "f7767997cc1b23055c02109b724c294d39b36786e41e84ac7fa3f707fc6a0a83",
+   "public_sha256": "4cdf4ec8bcf0d361f8203e3f2eb93b35140a8480d461432bb308b3c0e11322f3",
+   "pinned_by": [
+    "protocol/llm_module_lr_extension_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_llm_module_pilot_colab_v01.py",
+   "original_sha256": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+   "public_sha256": "772ef5aa91ca5328328c85b0dfb7129cda1ed61e041c877c6d8be60675b2b8db",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "protocol/llm_module_formal_freeze_record_v01.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_strength_freeze_record_v01.json",
+    "protocol/llm_variants_confirmatory_freeze_record_v01.json",
+    "protocol/llm_variants_pilot_freeze_record_v01.json",
+    "protocol/llm_variants_precheck_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_llm_module_strength_colab_v01.py",
+   "original_sha256": "6c2d445e024a711c1e34999e78b10998e3cb2139a2e4b7546531b5ea3424f535",
+   "public_sha256": "edcf90696249364758a5acaeb8ab5c7c45c573d5ddd8fb8a574f236d46941b88",
+   "pinned_by": [
+    "osf_addendum_llm_strength_v01/MANIFEST.json",
+    "protocol/llm_module_strength_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_osf_addendum_persistence_v01.py",
+   "original_sha256": "035684cb1d2ed1703759bcd64aaa139946b2c39a66859d71b96297a31d316038",
+   "public_sha256": "ce2b26d2deaad42916ddf404cfb1bee6111c0fda5e1e98fd9749e2028aabf426",
+   "pinned_by": [
+    "osf_addendum_persistence_v01/MANIFEST.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session; wording of the steps of a registration"
+  },
+  {
+   "path": "scripts/build_persistence_wiki_colab_v01.py",
+   "original_sha256": "5e25d905de68581fdf6578519e7d82fb797b485f632d9b1e58b426b3e994dc50",
+   "public_sha256": "af8c859b29be8bcbfa9542f6627bd4c03cb4e2a2779c374e234a6e868fada18f",
+   "pinned_by": [
+    "osf_addendum_persistence_v01/MANIFEST.json",
+    "protocol/persistence_wiki_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_pretrain_scratch_colab_v01.py",
+   "original_sha256": "c08cf5c30f9952870ffd270da2a354a1db8579f49cfd144de55e74595cf5d16b",
+   "public_sha256": "c063924eafb508744562672f7f5d3507ac53133c70823c610dc5a822cc084f5b",
+   "pinned_by": [
+    "osf_addendum_pretrain_scratch_v01/MANIFEST.json",
+    "protocol/pretrain_scratch_freeze_record_v01.json",
+    "protocol/pretrain_scratch_usgs_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_prevalence_osf_addendum_v01.py",
+   "original_sha256": "d5781b1f7c190a7364eb17730c5e66ff4cc04bd92d43e7d70291dec33b39350c",
+   "public_sha256": "83e7792ee16df150038e9cf48f800312ad232bf7b75d0b5c0fda021ff5c1654f",
+   "pinned_by": [],
+   "reason": "wording of the steps of a registration"
+  },
+  {
+   "path": "scripts/build_prevalence_rules_amendment_b_osf_v01.py",
+   "original_sha256": "212116942ac42de5bc2b6eea844912a124d07938ade4c7181b64fe4cc1640b1b",
+   "public_sha256": "6ff12da58ae15d5979ec2fbdc04fc83a32bf729965855b87d4011747202b4af1",
+   "pinned_by": [],
+   "reason": "wording of the steps of a registration"
+  },
+  {
+   "path": "scripts/build_prevalence_rules_amendment_osf_v01.py",
+   "original_sha256": "75de64009afc3eda1840f9a1d7787413a009c7b6f4a3ea93d439a64b6bd80d77",
+   "public_sha256": "3bb6e36ec27f3260cf74547376b3d330ef1f49210fd0ab450c64be060dee38b4",
+   "pinned_by": [],
+   "reason": "wording of the steps of a registration"
+  },
+  {
+   "path": "scripts/build_prevalence_rules_osf_addendum_v01.py",
+   "original_sha256": "172654ed2a20b2e25bc09ed2e3efe33bd6f976af3573b5d2d5b7a5d7514ef155",
+   "public_sha256": "76472bbdaf35e8cacd007843bb1d6abfc9d793d0eafd26a1379cb7b440ed3807",
+   "pinned_by": [],
+   "reason": "wording of the steps of a registration"
+  },
+  {
+   "path": "scripts/build_real_exposure_colab_v01.py",
+   "original_sha256": "a0ea9bafc1dc76b369666499050842381673d10bb05642f80230659d88d98646",
+   "public_sha256": "79e2603fded696488bcaf58a86a0fa04b5f0723a33cb4251c04cf292672cec77",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "scripts/build_replication_colab_bundle_v01.py",
+   "original_sha256": "ab878c265e2287da4d077025a7a5eafae6095db9021ef20ebe240f0203b29edb",
+   "public_sha256": "2b56e1c817fd28b196e1d49a159aa5859afa7e4ccce7725127f1344d0ac69347",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "scripts/build_scientific_colab_bundle_v01.py",
+   "original_sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+   "public_sha256": "172393b801cd66c1bc2f500955840784460a35533aca260e5a6f8406b7322228",
+   "pinned_by": [
+    "osf_addendum_20261113/MANIFEST.json",
+    "osf_addendum_20261115/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json",
+    "protocol/intensity_wiki_freeze_record_v01.json",
+    "protocol/llm_module_formal_freeze_record_v01.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_strength_freeze_record_v01.json",
+    "protocol/llm_variants_confirmatory_freeze_record_v01.json",
+    "protocol/llm_variants_pilot_freeze_record_v01.json",
+    "protocol/llm_variants_precheck_freeze_record_v01.json",
+    "protocol/persistence_wiki_freeze_record_v01.json",
+    "protocol/pretrain_scratch_freeze_record_v01.json",
+    "protocol/pretrain_scratch_usgs_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "scripts/build_spillover_colab_bundle_v01.py",
+   "original_sha256": "2b9a2f771d8ca7ef47f092bb565fd0b4b2cb3aaa2d9a9f715a898308cd27737a",
+   "public_sha256": "a14537dfe11af991823c9e9dbf0ea9a976436946f80038420ce85e5e786fe377",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; remark on publication"
+  },
+  {
+   "path": "scripts/build_spillover_colab_bundle_v02.py",
+   "original_sha256": "36e677edaf4de3888017e3006447bf6c4a6c69dbbe404b3b82c82d7b133596e0",
+   "public_sha256": "cd4a96b1b6412fc787c83a6f3343f57103acb2880971be3a5fb20275653f7b61",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  },
+  {
+   "path": "scripts/build_spillover_correction_colab_v01.py",
+   "original_sha256": "0326bd0f2c17c86ac786c1e9533f37936010ac23d9889ca3c7512fe68565842d",
+   "public_sha256": "0ea8f5bc50506eee0704422ebc53d825db5a8d2958ee2e1350f58a770dfd11d4",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_tpami_domain_colab_rehearsal_v01.py",
+   "original_sha256": "e5cd76fa0cceb9472ff348d0115aaeaefd6ad885f5421845518ea654f16769e2",
+   "public_sha256": "bd9f650528d62d41c2b7cdee920a557b9e6a1a962ad6826ab41b932d7377c76b",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_tpami_domain_colab_v01.py",
+   "original_sha256": "b28956387ae30a0d3a486d4ea9afa9fd7ea9c53abadff6f8e96f9c9b75325077",
+   "public_sha256": "d4a0be06baf69ffc326ae4c3f6cf3d790b5a07ee3bd8620772200eea38284954",
+   "pinned_by": [
+    "osf_addendum_station_predictions_v01/MANIFEST.json",
+    "protocol/station_same_date_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_tpami_lr_pilot_colab_v01.py",
+   "original_sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+   "public_sha256": "cc62fb2d9ed065d1ef54b6b13857ac1fd1a0445d119b9dc9aab7c63e3da548ec",
+   "pinned_by": [
+    "osf_addendum_20261111/MANIFEST.json",
+    "osf_addendum_20261113/MANIFEST.json",
+    "osf_addendum_20261115/MANIFEST.json",
+    "protocol/gradpred_domain_bundle_freeze_record_ghcn_v01.json",
+    "protocol/gradpred_domain_bundle_freeze_record_usgs_v01.json",
+    "protocol/gradpred_intensity_freeze_record_v01.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json",
+    "protocol/gradpred_wiki_freeze_record_v01.json",
+    "protocol/intensity_wiki_freeze_record_v01.json",
+    "protocol/llm_module_formal_freeze_record_v01.json",
+    "protocol/llm_module_lr_extension_freeze_record_v01.json",
+    "protocol/llm_module_pilot_freeze_record_v01.json",
+    "protocol/llm_module_strength_freeze_record_v01.json",
+    "protocol/llm_variants_confirmatory_freeze_record_v01.json",
+    "protocol/llm_variants_pilot_freeze_record_v01.json",
+    "protocol/llm_variants_precheck_freeze_record_v01.json",
+    "protocol/persistence_wiki_freeze_record_v01.json",
+    "protocol/pretrain_scratch_freeze_record_v01.json",
+    "protocol/pretrain_scratch_usgs_freeze_record_v01.json",
+    "protocol/station_same_date_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_tpami_lr_pilot_colab_v01a.py",
+   "original_sha256": "c9f531a9740f6e9fc89ed1812f6bfc931ef26a67ac01f5b6a92c91aba5f3db03",
+   "public_sha256": "ee89b58d9783a4360e47eb7c6a3653707082ab6ca74c2cb1a805c3d1d1b711a1",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_tpami_lr_pilot_colab_v01b.py",
+   "original_sha256": "68b291c3932cdd8b1c3e19e7cb2cf200ed84a7362948dd84f01eac1c34092465",
+   "public_sha256": "c2a3c0bf8de9226d06cd09b8aa21fafd52fe1bab9c247c62c08c98210e36b024",
+   "pinned_by": [],
+   "reason": "wording of instructions to the person who runs a session; internal remark"
+  },
+  {
+   "path": "scripts/build_tpami_main_wiki_colab_v01.py",
+   "original_sha256": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+   "public_sha256": "50e711a3d3b1f5ccfc40e0c01b365c1b46fa2158a134aa92a02bd208a4e9baab",
+   "pinned_by": [
+    "osf_addendum_20261115/MANIFEST.json",
+    "protocol/gradpred_intensity_freeze_record_v01.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json",
+    "protocol/intensity_wiki_freeze_record_v01.json",
+    "protocol/persistence_wiki_freeze_record_v01.json",
+    "protocol/pretrain_scratch_freeze_record_v01.json",
+    "protocol/pretrain_scratch_usgs_freeze_record_v01.json",
+    "protocol/station_same_date_freeze_record_v01.json",
+    "protocol/tpami_domain_runs_freeze_record_v01.json",
+    "protocol/tpami_main_wiki_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/build_tpami_wind_colab_v01.py",
+   "original_sha256": "653ad3d9753b1cd977fa4fe292523fdcf0764fc9ea58c4bfcbdc78f6a4917054",
+   "public_sha256": "865a7b7f6fb40f79e4bdec38a128f848ecc31938abce626a1507313b95cb82d2",
+   "pinned_by": [
+    "osf_addendum_second_attempt_v01/MANIFEST.json",
+    "protocol/station_second_attempt_freeze_record_v01.json"
+   ],
+   "reason": "wording of instructions to the person who runs a session"
+  },
+  {
+   "path": "scripts/bulk_oldest_history.py",
+   "original_sha256": "24d98861f50e8eba6260ed491e5b9b6670112b36c82bb7f47f0c2cb3dd04bab8",
+   "public_sha256": "a5a2b2e28d8a5680ce7de06c97d2c9dc0d2d6bcec886e8b0971ccbe4a3f0af75",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/collect_prevalence_lists_v01.py",
+   "original_sha256": "9fe535e9b17b3421d6c00055ab91c5c35b8483ae341f8dde56ff83ee478247f8",
+   "public_sha256": "309ee56af99ce681aa43eacd4035c6d272e4ad6a341a49b88b723f0e1bb55e36",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/extract_correction_b_export_v01.py",
+   "original_sha256": "b7401ee425f99f4909f5ec97035dc2371479cb0abe05df6a3fba3a73dd6c9aff",
+   "public_sha256": "4caee131b9561fa6e2404b5cc9e71286d7f8c6a20a1d67a937f500802375979f",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/extract_real_exposure_export_v01.py",
+   "original_sha256": "52e5e68b091d3a0560cd0ca2280fa9910f02563ae65d0599d1ecd49637e61152",
+   "public_sha256": "a62fe0e178ac5edfe23be24334dbe1b673cf43dc134eea9d30bc67fed8838917",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/fetch_shane_topic_metadata.py",
+   "original_sha256": "ca6c94cdd3ec9b762d1c524f8f5ad6ade7b73aba5ebc40b125566d9b00e7a593",
+   "public_sha256": "c55a8d914c0f36e9cb90bfda4a0697e67442785218398a609cd378cfa4f6bdf8",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e10_v01.py",
+   "original_sha256": "947937d7c3ad759a22d32596cb2359747e3dd725091729aa96486b5a29aed5e3",
+   "public_sha256": "3ee1c8142dfdbedd0c8111bb8804f04e0abb000520eea5a8f3e6d48bb7fb49ce",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e11_v01.py",
+   "original_sha256": "932a85289c8f8062c1ccd7615757de4deb5246671cfaa3bec1dc2cd1496ec5d3",
+   "public_sha256": "73dd26e830beafdfb91397ca4b0629890bbb823e6087aa8ce7aca789eaeb457c",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e12_v01.py",
+   "original_sha256": "f52a0ad477edef7e4889595ba43cb382d05961b584cb5685a3180fc9553341fc",
+   "public_sha256": "484019a79edf02e504fd1597e43c09f3a5a07e83dc5df2dad4aefc2d3d95c01c",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e4_v01.py",
+   "original_sha256": "cabeeac1c64c7a812f2022ebd95eb7ab966a10100cfb2fc1703ef21026537ac8",
+   "public_sha256": "ec5d40329dc6456d675213476db431ee4d2e77d222065fdc9a805652c4188cdf",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e5_v01.py",
+   "original_sha256": "32e52135a29f18a629afbc98940b38c3745963b46404ffa01d9dc014423d76e8",
+   "public_sha256": "553d17bd032e27ff4ceb40dbde665760743980b3ef859218de0e204d4a47c251",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e6_v01.py",
+   "original_sha256": "6505ef68d4036023c769d3f2983b63f9e8884bd929de20fba2fc9d7cea4c412c",
+   "public_sha256": "66c175e36a120f080f4a02bf4adcd3e0b71e118adb78ad952caa66e581f392b8",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e7_v01.py",
+   "original_sha256": "a2c3579cb94187fbbd9a63f91133ff83bfedea8dc6258ba45427f70ce2b3543a",
+   "public_sha256": "5340efd90b35713e3081702ca6914c59bcb33a9381e1e0b17ad24df28aae7d2c",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e8_v01.py",
+   "original_sha256": "e50c5b0974256d2c26b23625ac186b0e5ce696769876fa53c449bca750945880",
+   "public_sha256": "1575b429208aef57a6fd2408728536d9ac5ed4320caed8e1f64b0432f8f810d7",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_e9_v01.py",
+   "original_sha256": "edac060672a0fc025c3fdb3098508e671a34f5eee5d7b7091d79afdb2502dab6",
+   "public_sha256": "1da88e2c0880946e385626a06c82aa2bf537685db5f59843ef997f33b663dbdb",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/hubble_comparison_exploratory_v01.py",
+   "original_sha256": "552d6f5c33483740ff7e72b52e4d26b7a3ba84f9af9f89cc3bee81e0dea161b2",
+   "public_sha256": "8ad4ea140ddfb49e22ca7dfe1cc7ceb0c64c8feefc6619aa70d51ff89e98513d",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/leaderboard_tolerance_exploratory_l1_v01.py",
+   "original_sha256": "e88636772a83c8d0a0d7b90af6175bd35267e21f7102a085312e09b745bda19e",
+   "public_sha256": "46fcd028030ee791b138d3f2bde8d6da546b0cbc30dc1f711eef7765171c3b16",
+   "pinned_by": [],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/leaderboard_tolerance_v01.py",
+   "original_sha256": "3ff46e14c9f3486175894b5c2979a52cea8d12e1a7894ae8f4bf34ef640017e9",
+   "public_sha256": "022a93f665e9ee97b17727be558d58b631a9520437f5dadae396d1f3b2dbac0c",
+   "pinned_by": [
+    "protocol/leaderboard_tolerance_freeze_record_v01.json"
+   ],
+   "reason": "path of the analysis machine"
+  },
+  {
+   "path": "scripts/probe_export_oldest.py",
+   "original_sha256": "3efbc2340aead46e8a9d31fb1b2124834a7285f570d2e18f0079e32e68523434",
+   "public_sha256": "b62b5ba8f8cf257e683c3c4f8477580ca1645d08dcc941d2a7d4a8741a99c540",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/read_station_g2_v01.py",
+   "original_sha256": "dc5f6378ebe6a04e5fedacd893fad39ee5d4b0d9fd498a5f2dded84743535e75",
+   "public_sha256": "50e8fa93bf5d3edf9cc5b3039aa4b642bff3a22f05c410dfff2b20fa9b975c93",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/repack_llm_module_lr_extension_mirror_v01.py",
+   "original_sha256": "4b577eb1bac2575d68af08cc13439b57ab12c9c1dcfb93a775cf4f3af74d92dc",
+   "public_sha256": "abc330b195314becdc60e78f8c389d7fa129ed11e6c4ddd41efbb1b8afc465a2",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/retrieve_prevalence_fev_results_v01.py",
+   "original_sha256": "2020f97304d9d43d509c4dea7733eedb8ed829f30c2a4eabcd3b424f8ff7c989",
+   "public_sha256": "1d857ea6fd0163b1ea138ebc9a56d7aac590ea1b92ee4ac502cccf1f88a76b05",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/review_correction_design_v01.py",
+   "original_sha256": "025f6e0c4f7633ad38ac88dfe80f8ad57b21da7ead10d514bdbb29916aa7a85b",
+   "public_sha256": "e524f2f004838da0f17dc29fc41643050c4d9777c71fbacbd0548ec108cb839a",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/test_analyze_tpami_wind_review_v01.py",
+   "original_sha256": "b17b9089ead660fc09434c4fd31cafae41097125305281ac44ab3b11f7eba358",
+   "public_sha256": "c41d2f2687f8352ccb7edb38e9e68c953c075b8bbe5f596a2093e1541aa47405",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/test_freeze_gradpred_trainmode_v01.py",
+   "original_sha256": "9d41358610cdb64555790ce7dba0623ea0738502a15be6966463ec4c2e4bec79",
+   "public_sha256": "05f9f3180599520bad0baee20df885abacb5f5cd5e2f9b5cb6a08db2c745fedf",
+   "pinned_by": [
+    "osf_addendum_gradpred_trainmode_v01/MANIFEST.json",
+    "protocol/gradpred_trainmode_freeze_record_v01.json"
+   ],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/tpami_wind_bruteforce_v01.py",
+   "original_sha256": "27b33ff59de97dec9fbb1b2b3107b037b4f7bdb15e8a26520997ca325a7898c0",
+   "public_sha256": "46245ca75b524fa0813c9b832b2bb42f308b605d555aa40f30847cba0436a06b",
+   "pinned_by": [],
+   "reason": "internal remark"
+  },
+  {
+   "path": "scripts/verify_complement_result_v01_independent.py",
+   "original_sha256": "e7ad78703ebb0b3c5f326bd18717bc8a9a548858afa418eec9fa89f0c300ae57",
+   "public_sha256": "3fc5fe31a8e63854a1436e35da2676a570d7e44cafbe4b647d9a5ee5bcd7704a",
+   "pinned_by": [],
+   "reason": "remark on publication"
+  }
+ ]
+}

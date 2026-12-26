@@ -1,0 +1,59 @@
+{
+ "record_id": "station_same_date_analysis_freeze_record_v01",
+ "created_utc": "2026-11-26T13:02:41.479796+00:00",
+ "first_freeze_record_sha256": "f148da832718acd9c150188e004b777b6e2b037378f5744562a5b5ac99b70234",
+ "design_sha256": "1fbe92534121f38e94a1a7695b0800b32e9705884556f4bb01a71b1f92443f41",
+ "files": {
+  "scripts/verify_station_same_date_session_v01.py": "e2471ad470b733c1b282ad4e3d099c2b0727d21463cbff55587cff452bed97e3",
+  "scripts/analyze_station_same_date_v01.py": "0c6100e15858ecd1e1ce4ebfcf4d96e4c1f32af331a9c25c2cfa2c21d7e1fbf0",
+  "scripts/test_verify_station_same_date_session_v01.py": "90fb4d847397cca58a73bad1b08a076c5ad921642fbe500a86a3634defd4decb",
+  "scripts/test_analyze_station_same_date_v01.py": "6698420cc3bdd2718e21f159082c3d397a5520f88a2160d3947e842262fb61ae",
+  "scripts/freeze_station_same_date_analysis_v01.py": "16bba802d3458bf6ae9e98ae35c4543456626902e9dff21ca0f1c6c7d269d31a"
+ },
+ "session_bundle": {
+  "zip": "pretraining_exposure_station_same_date_v01.zip",
+  "zip_sha256": "05cebfb3d0f9986d08e79ce35b44c3582694a8cdf59d44ca94c2e1512e052af9",
+  "zip_bytes": 5516485,
+  "manifest": {
+   "path": "dist/station_same_date_bundle_manifest_v01.json",
+   "sha256": "a3bd0be54d2214e761a7b447d8d021ae8ad7b180e32d412c8ef280dc0bc8e774"
+  },
+  "files": 215,
+  "notebooks": {
+   "143_colab_station_same_date_chronos2_usgs_sd_v01.ipynb": "af32a55d7c96b73140f44c2240acd1d261ce3539d93907aebffa6e69560fd8bc",
+   "144_colab_station_same_date_timesfm25_usgs_sd_v01.ipynb": "322f313f8c1dffb018453d0136dbfdb32650b01f019a00f572d5a59cfc48d307",
+   "145_colab_station_same_date_moirai2_usgs_sd_v01.ipynb": "8c74c95a8f0cebfd5379d05a7efe39d1fe03013ba3741d141d2732bbfb9f8483",
+   "146_colab_station_same_date_tirex_usgs_sd_v01.ipynb": "28a0890ed1b4fae773406d5a52f455633286d9d08f49d1d61a63d03acc067cc1",
+   "147_colab_station_same_date_chronos2_ghcn_sd_v01.ipynb": "7c4bf57405b7af81d32db6e74d0a100dc047ef08b81c5f7202eecfa06c445749",
+   "148_colab_station_same_date_timesfm25_ghcn_sd_v01.ipynb": "78e77d673510b32f66d3d17d1a76bd892081412e70051da8e9415a50bfe085a7",
+   "149_colab_station_same_date_moirai2_ghcn_sd_v01.ipynb": "fdfd7f2d4458961889073141980a93566c9a2df4b0c54dc94bf16c7837d4d237",
+   "150_colab_station_same_date_tirex_ghcn_sd_v01.ipynb": "9364795e33d128634757a345e5c27d1574678a38c5ebe39546f7bce3b029c152"
+  },
+  "sessions": {
+   "chronos2_usgs_sd": 47,
+   "timesfm25_usgs_sd": 48,
+   "moirai2_usgs_sd": 48,
+   "tirex_usgs_sd": 48,
+   "chronos2_ghcn_sd": 35,
+   "timesfm25_ghcn_sd": 36,
+   "moirai2_ghcn_sd": 36,
+   "tirex_ghcn_sd": 36
+  }
+ },
+ "state": "no export of a session of the study had been opened: evidence/station_same_date_v01 held no folder exports, run_copies, sessions, analysis when this record was written",
+ "dry_run": {
+  "file": "evidence/station_same_date_v01/dry_run/analysis_dry_run_v01.json",
+  "sha256": "41d16fde31acfcd661128e945da90dbe23fe4d53bb8efcfb7c749f197067c050",
+  "cells": 8,
+  "largest_difference_from_the_registered_control_bridge": 0.0,
+  "note": "bridge worlds only, from the registered sessions; the per-world values were known; the pooled values with intervals over four worlds are not a result of the study"
+ },
+ "registered_functions": "records of the frozen scorer, pooling, world bootstrap, spatial bootstrap and distance bins are those of scripts/analyze_tpami_domain_v01.py, called unchanged",
+ "pairs": "a world enters a paired difference of a family when its records under both controls are defined; otherwise it is left out of that pair on both sides and listed",
+ "draws": "the registered draw matrices when a set is the registered set of worlds of the domain; otherwise SeedSequence([master_seed, 60, s]) for worlds and [master_seed, 61, s] for worlds and clusters (s: 0 primary, 1 new worlds, 2 sensitivity)",
+ "readings": "the two readings of the design as written; a reading is not read when the world-bootstrap interval of a tau it divides by includes 0",
+ "registration_time": "the session verifier takes the time at which the registration of the design took effect and requires that every job started after it",
+ "tests": "23 passed in 30.83s",
+ "python": "3.10.12",
+ "numpy": "2.2.6"
+}

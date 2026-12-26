@@ -1,0 +1,123 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "460077d2084ab7dde62ae66970e9b5c00da39abf3b3f64ff233fd2b74c32839c",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "gradpred_trainmode_registration_record_v01",
+ "created_utc": "2026-11-26T07:51:59.682981+00:00",
+ "registration_url": "https://osf.io/ej7da",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "seventeenth",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: training-mode emulation of Chronos-2 under two conditions of the exposure-intensity study (diagnostic of osf.io/urhs2), post hoc",
+ "registered_utc": "2026-11-26T07:45:24.343028+00:00",
+ "read_back_utc": "2026-11-26T07:51:19.416865+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 18,
+ "freeze_record": {
+  "path": "protocol/gradpred_trainmode_freeze_record_v01.json",
+  "sha256": "ff88a7f0a52fb84aaf7394b2b19e6ce53de110b1f538b9fded9f4100a9478c27",
+  "created_utc": "2026-11-26T04:07:16.146373+00:00",
+  "design": "protocol/gradpred_trainmode_design_v01.json",
+  "design_sha256": "0971e7392c2202ceae96f740806d5076af1d3f77ab758eb57ad84454616d7e8c",
+  "frozen_files": 59
+ },
+ "files": {
+  "osf_addendum_gradpred_trainmode_v01/Gradpred_trainmode_addendum_v01.zip": "79ced7750a57b60fd36d67ab2e2882af0fb93357a650723fe617384538dcfad8",
+  "osf_addendum_gradpred_trainmode_v01/README.md": "83ba482d928dbeec64e44a21bd3d13dc06b40c377cc94afb9c988c15cfcce765",
+  "osf_addendum_gradpred_trainmode_v01/MANIFEST.json": "cfb63021976f7815f03049e33ab2aeafafb5754be2ea884fbd179b97064909de",
+  "osf_addendum_gradpred_trainmode_v01/OSF_ADDENDUM_TEXT_en.md": "2e98963c9c6107f03b1d7ea959e4f66280c57d608369d4a61274043c7661e398"
+ },
+ "remote_check": {
+  "files": {
+   "Gradpred_trainmode_addendum_v01.zip": {
+    "sha256": "79ced7750a57b60fd36d67ab2e2882af0fb93357a650723fe617384538dcfad8",
+    "size": 88467,
+    "versions": 1,
+    "uploaded_utc": "2026-11-26T05:25:05.107841+00:00",
+    "path": "Archive of OSF Storage/addendum_gradpred_trainmode_v01/Gradpred_trainmode_addendum_v01.zip"
+   },
+   "README.md": {
+    "sha256": "83ba482d928dbeec64e44a21bd3d13dc06b40c377cc94afb9c988c15cfcce765",
+    "size": 8433,
+    "versions": 1,
+    "uploaded_utc": "2026-11-26T05:25:23.853114+00:00",
+    "path": "Archive of OSF Storage/addendum_gradpred_trainmode_v01/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "9676e43ac105a949cde995e6c9bb09f5d8191526df09e803fd576e55f3972110",
+    "chars": 167
+   },
+   "description": {
+    "sha256": "21b95d3b245380a0990bfad768afa25ef504f68618bbe17cc7b21d9a3cd4948e",
+    "chars": 875
+   },
+   "summary": {
+    "sha256": "ff1a7edb83d855d4ad26efafdd27eac5475ca4a3a4e40660cb3aa564a1d228e8",
+    "chars": 4459,
+    "stored": "as prepared, without HTML entities"
+   }
+  },
+  "registrations": [
+   "f8up7",
+   "dyg8e",
+   "hkcs6",
+   "gfn5z",
+   "twqfg",
+   "2pk5x",
+   "fgmcu",
+   "suy6g",
+   "bm6k2",
+   "btqaw",
+   "2eqj4",
+   "9e4ng",
+   "y42m7",
+   "5dcxg",
+   "urhs2",
+   "sqxjg",
+   "vsk3w",
+   "ej7da"
+  ],
+  "source": "OSF API v2 read in a browser, last request shortly before 2026-11-26T07:51:19Z: the registrations of project b8yr7 (18: f8up7 and seventeen addenda, the newest ej7da), registrations/ej7da with its responses, licence, schema, provider, subjects and tags, and its archived files in Archive of OSF Storage/addendum_gradpred_trainmode_v01 (two files); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared with the local values. Earlier requests to the API that day returned 502 (Bad Gateway) and were repeated."
+ },
+ "data_access_statement": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "schema_version": 4,
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "data contamination",
+   "gradient emulation",
+   "preregistration",
+   "pretraining exposure",
+   "time series foundation models"
+  ]
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. The registered title, description and summary are the prepared texts. No session of the diagnostic had been run when this record was written."
+}

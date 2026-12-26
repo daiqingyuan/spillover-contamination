@@ -1,0 +1,134 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "85f114cbeb50b4a76d226c89f0e45a6c678b66704d8f23e64025b084df02b0c4",
+  "fields": [
+   "read_back"
+  ],
+  "reason": "internal process record"
+ },
+ "id": "hubble_standard_control_eval_registration_record_v01",
+ "created_utc": "2026-12-18T08:58:00.633302+00:00",
+ "registration_url": "https://osf.io/c9y82",
+ "addendum": "twenty-third addendum to https://osf.io/f8up7",
+ "registered_utc": "2026-12-18T08:43:55.206644+00:00",
+ "embargo_end": "2028-11-30T00:00:00Z",
+ "state": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "public": false
+ },
+ "read_back": {
+  "utc": [
+   "2026-12-18T08:48:28.039Z",
+   "2026-12-18T08:48:52.094Z"
+  ],
+  "source": "OSF API v2, read twice in a browser; file hashes as OSF reports them, text hashes computed in the browser and compared there"
+ },
+ "form": {
+  "template": "Open-Ended Registration",
+  "licence": "CC-By Attribution 4.0 International",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "benchmark contamination",
+   "language models",
+   "preregistration",
+   "pretraining exposure",
+   "spillover"
+  ],
+  "data_statement": "Authors have observed the data, but have not performed the proposed analyses."
+ },
+ "texts": {
+  "title_sha256": "f7457165b224e7924719d135489c133c441b9e90f2d556fc7dd765311d88bc78",
+  "description_sha256": "d4f7fc8ca0bd277f3979cea179a29634a62d9f74f7a8b4a614ff2d7475d50cad",
+  "summary_sha256": "c451fd56a6544955bee82a85d83a5fd7c8b39d300f800ea42a6f4fa520588560",
+  "characters": {
+   "title": 199,
+   "description": 1223,
+   "summary": 8651
+  },
+  "summary_as_stored": {
+   "characters": 8684,
+   "signs_stored_as_entities": {
+    "<": 7,
+    ">": 4
+   }
+  },
+  "note": "OSF stores the signs < and > of the summary as HTML entities and shows them as signs; with the entities restored the stored summary equals the prepared one."
+ },
+ "archive_folder": "Archive of OSF Storage/addendum_hubble_standard_control_eval_v01",
+ "archived_files": [
+  {
+   "name": "Hubble_standard_control_eval_addendum_v01.zip",
+   "size": 10404152,
+   "sha256": "6be15d880168a5e656c48fdcfab337275f46ea85769fcf4483c91a357f02d889"
+  },
+  {
+   "name": "README.md",
+   "size": 14582,
+   "sha256": "2c9c2bb1a3cf5c313255dc0215c9917609bcaa39c3b4236bf707fcce10bf0dc5"
+  },
+  {
+   "name": "pretraining_exposure_hubble_eval_v02.zip",
+   "size": 10171478,
+   "sha256": "1966a2dc4643deb138f2c9d15427ebfd7d8cd358d77d154f4b44943107812f65"
+  }
+ ],
+ "freeze_manifest": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_FREEZE_MANIFEST_v02.json",
+  "sha256": "2995333af96099460a870a5afb161b645a10e71dbcb65a166aed8b2c53b69e63",
+  "written_utc": "2026-12-18T04:29:33+00:00",
+  "files_fixed": 179
+ },
+ "design": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v04_en.md",
+  "sha256": "f593ad66af6187d0e551eea749bdf67496a70346cdc14323c53da5eafc3db74b"
+ },
+ "bundle": {
+  "path": "dist/pretraining_exposure_hubble_eval_v02.zip",
+  "bytes": 10171478,
+  "sha256": "1966a2dc4643deb138f2c9d15427ebfd7d8cd358d77d154f4b44943107812f65"
+ },
+ "notebooks": {
+  "notebooks/101_colab_hubble_eval_self_check_v02.ipynb": "10ec77185e1beda6481e8afec690fd4456f45de173373a43d8f12f5cbdfc9a87",
+  "notebooks/102_colab_hubble_eval_evaluate_v02.ipynb": "0c45a0a24b00b99730fd5ea11c86124d782af6a08d2ad185e2a1fd41099f8886"
+ },
+ "colab_self_check": {
+  "run": "hubble_eval_self_check_20261218T033514_682105Z_8873",
+  "finished_utc": "2026-12-18T04:15:45+00:00",
+  "marker_sha256": "891615a31c5925a6e20573198be4c054d2a00dedbd564dc3a7e4ef7a50e401fb",
+  "report_sha256": "fd660170efc8ba147909f4fab903b8a5e1476ca8ea34d99b29f933e7857b7eea"
+ },
+ "drive": {
+  "listed_before_utc": "2026-12-18T08:56:48Z",
+  "base": "runs/hubble_eval_v02",
+  "held": [
+   "SELF_CHECK_PASSED_1966a2dc4643deb1.json",
+   "self_checks",
+   "sessions"
+  ],
+  "sessions": [
+   "hubble_eval_self_check_20261218T032947_004657Z_aa48",
+   "hubble_eval_self_check_20261218T033514_682105Z_8873"
+  ]
+ },
+ "checks": {
+  "the freeze manifest is that of the package and every file it fixes is unchanged": true,
+  "the local archive, README and bundle are those of the package manifest, the bundle that of the freeze manifest": true,
+  "the self-check in Colab passed on this bundle, by the records that the package names": true,
+  "OSF holds the three files with the SHA-256 values and sizes of the local ones": true,
+  "title, description and summary on OSF equal the prepared texts": true,
+  "the stored summary differs from the prepared one only by the entities of its signs < and >": true,
+  "approved, under embargo to the end date of the twenty-second addendum, nothing pending, not withdrawn, archived": true,
+  "the two reads agree": true,
+  "registered from the project, as its newest registration after c457r": true,
+  "self-check, freeze and registration in this order": true,
+  "no model has been evaluated: no evaluation session or result in the project or on Drive": true
+ },
+ "note": "Written before any model was evaluated; the evaluation notebook runs once after this record, with the registration address above."
+}

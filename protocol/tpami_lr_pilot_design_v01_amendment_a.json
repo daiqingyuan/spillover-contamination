@@ -1,0 +1,39 @@
+{
+ "amendment_id": "tpami_lr_pilot_v01_amendment_a",
+ "status": "frozen_before_any_pilot_execution",
+ "created_date_perth": "2026-11-07",
+ "amends": {
+  "path": "protocol/tpami_lr_pilot_design_v01.json",
+  "sha256": "c23c978994e9c87eaebc97bf8c107dbf5484468e42754ab41d3dd015181fe798"
+ },
+ "pilot_executed_before_this_amendment": false,
+ "reason": "Second independent review of the TPAMI domain design (protocol/TPAMI_DOMAIN_DESIGN_REVIEW_v02.md, item new-1): under the v01 failure policy a single non-finite training stops the whole pilot, so the admissibility branch of the selection rule can never be reached, and one diverging grid point (most likely TimesFM 2.5 at 1e-5) would leave every later family without a learning rate. The same review notes that the Block-1 reproduction check can only be exact on the Block-1 GPU model, and (item new-3) that learning rates chosen by matching tau to Chronos-2 make the size of each family's Wikipedia tau a consequence of the choice.",
+ "changes": {
+  "nonfinite_training": {
+   "scope": "train jobs of the three new families (timesfm25, moirai2, tirex) on pilot_01 and pilot_02, including the repeat jobs",
+   "detection": "at every optimizer step: the native training loss, then the gradient norm before clipping; after training: every value of the trained model's median predictions on the 3 x 64 evaluation contexts",
+   "action": "training ends before the update of the step at which the non-finite value appears (no further steps, no evaluation if the loss or gradient was non-finite); the job is recorded with status 'nonfinite', the stage (loss, gradient or prediction), the step, the finite losses and gradient norms of the completed steps, and the final state SHA-256; the runner exits with code 0 and the run continues with the next job in the frozen order",
+   "equivalence": "for finite runs the guarded training loop performs the same operations in the same order as scripts/tpami_model_adapters_v01.py train_steps (clip_grad_norm_ with error_if_nonfinite=False differs from error_if_nonfinite=True only when the norm is non-finite); a CPU test compares both loops step by step",
+   "analysis": "a (family, learning rate) with any 'nonfinite' training job is not admissible; tau_rel is computed only when all four of its trainings (C and Z on both worlds) passed; a repeat that differs in status from its original is reported as a determinism failure",
+   "still_stopping_failures": "any other error; any failure of an engineering gate (gates keep their v01 rule of finite losses on synthetic series); any failure of a Chronos-2 job (Chronos-2 runs only the Block-1 learning rate and code path); non-finite predictions of a base model (F evaluation)"
+  },
+  "gpu": {
+   "rule": "the worker must be an NVIDIA A100-SXM4-40GB, the GPU model of both Block-1 workers; the notebook stops before installing anything if another GPU is allocated, and every job re-checks the model name",
+   "driver": "recorded for every job; Block-1 used driver 580.82.07; a different driver is reported next to the Block-1 reproduction result and is not a stopping condition (driver >= 580 is still required for CUDA 13.2)",
+   "replaces": "v01 jobs.workers 'SXM4 40GB or 80GB'"
+  },
+  "reporting_added": [
+   "tau_rel(f, lr) computed on pilot_01 and on pilot_02 separately, for every grid point whose four trainings passed",
+   "the learning rate the frozen choice rule would pick from each world alone, and whether it equals the pooled choice (stability of the selection; descriptive, the selection rule itself is unchanged)",
+   "the status of every training job (passed or nonfinite) with stage and step"
+  ],
+  "interpretation_added": "Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia. This sentence is copied into the main-grid frozen designs and the paper."
+ },
+ "unchanged": "everything else in the v01 design: master seed, pilot worlds and their inputs, fragments, training recipe, learning-rate grid, the 56 jobs and their order, the selection statistic and choice rule, the engineering gates, leak checks and the Block-1 reproduction job",
+ "files": {
+  "runner": "scripts/run_tpami_lr_pilot_v01a.py (replaces scripts/run_tpami_lr_pilot_v01.py; pins this amendment)",
+  "analysis": "scripts/analyze_tpami_lr_pilot_v01a.py (replaces scripts/analyze_tpami_lr_pilot_v01.py)",
+  "builder": "scripts/build_tpami_lr_pilot_colab_v01a.py -> dist/pretraining_exposure_tpami_lr_pilot_v01a.zip and notebooks/17_colab_tpami_lr_pilot_v01a.ipynb; the v01 bundle and notebook 16 are withdrawn unrun",
+  "hashes": "recorded in dist/tpami_lr_pilot_bundle_manifest_v01a.json at build time"
+ }
+}

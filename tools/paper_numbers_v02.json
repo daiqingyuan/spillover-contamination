@@ -1,0 +1,2092 @@
+{
+ "manuscript": "Spillover biases contamination audits and decontaminated comparisons of foundation models, with its online appendix; the numbers as the article prints them",
+ "note": "Numbers as the paper prints them, with the place where it prints them. tools/check_paper_numbers_v02.py computes each again from the outputs of the reproduction or from the records and compares it at the printed precision. Model names: Q1 to Q4 are ir_0_25, ir_25_50, ir_50_75 and ir_75_100; H1 and H2 are ir_0_50 and ir_50_100.",
+ "abstract": {
+  "where": "Abstract; Sections 1 and 6.2 to 6.4; Online Appendix E",
+  "P1_comparisons": 180,
+  "P1_B0_declared": 117,
+  "P1_B0_opposite": 28,
+  "P1_B0_clear_reversals": 18,
+  "E6_corrected": 9,
+  "E6_reversed": 4,
+  "P1_B3_declared": 70,
+  "P1_B3_opposite": 10,
+  "P1_Bunknown_declared": 30,
+  "P1_Bunknown_opposite": 0,
+  "P1_Bunknown_smallest_abs_clean_gap": "4.80"
+ },
+ "text": {
+  "where": "Sections 6.2 and 10",
+  "P2_comparisons": 126,
+  "P2_B0_declared": 59,
+  "P1_B0_opposite_all_with_abs_clean_gap_below_3": true,
+  "P1_B3_opposite_all_with_abs_clean_gap_below_3": true,
+  "P1_B0_intervals_containing_the_clean_gap": 66,
+  "P3_B0_declared_opposite_clear": [
+   114,
+   7,
+   6
+  ]
+ },
+ "table4": {
+  "where": "Table 4 (calibration spillovers and margins)",
+  "tasks": {
+   "popqa_hubble": {
+    "spillovers": {
+     "1B/100B": "8.800",
+     "1B/500B": "9.475",
+     "8B/100B": "7.850",
+     "8B/500B": "8.175",
+     "1B/100B half depth": "11.225",
+     "1B/100B double depth": "10.250"
+    },
+    "B_t": "11.225",
+    "B_unknown": "11.225"
+   },
+   "mmlu_hubble": {
+    "spillovers": {
+     "1B/100B": "-0.100",
+     "1B/500B": "0.525",
+     "8B/100B": "1.100",
+     "8B/500B": "-5.675",
+     "1B/100B half depth": "1.775",
+     "1B/100B double depth": "0.375"
+    },
+    "B_t": "5.675",
+    "B_unknown": "7.450"
+   },
+   "hellaswag_hubble": {
+    "spillovers": {
+     "1B/100B": "0.725",
+     "1B/500B": "2.650",
+     "8B/100B": "-3.150",
+     "8B/500B": "-2.025",
+     "1B/100B half depth": "1.275",
+     "1B/100B double depth": "-0.375"
+    },
+    "B_t": "3.150",
+    "B_unknown": "5.800"
+   },
+   "piqa_hubble": {
+    "spillovers": {
+     "1B/100B": "-1.025",
+     "1B/500B": "0.550",
+     "8B/100B": "-5.300",
+     "8B/500B": "-1.750",
+     "1B/100B half depth": "-1.300",
+     "1B/100B double depth": "-2.150"
+    },
+    "B_t": "5.300",
+    "B_unknown": "5.850"
+   },
+   "winogrande_hubble_infill": {
+    "spillovers": {
+     "1B/100B": "-4.850",
+     "1B/500B": "-4.875",
+     "8B/100B": "-8.775",
+     "8B/500B": "-3.700",
+     "1B/100B half depth": "-2.400",
+     "1B/100B double depth": "-7.800"
+    },
+    "B_t": "8.775",
+    "B_unknown": "8.775"
+   },
+   "winogrande_hubble_mcq": {
+    "spillovers": {
+     "1B/100B": "-0.550",
+     "1B/500B": "0.700",
+     "8B/100B": "4.075",
+     "8B/500B": "1.100",
+     "1B/100B half depth": "1.050",
+     "1B/100B double depth": "1.125"
+    },
+    "B_t": "4.075",
+    "B_unknown": "4.625"
+   }
+  }
+ },
+ "table5": {
+  "where": "Table 5",
+  "all": {
+   "P1": {
+    "n": 180,
+    "B=0": {
+     "declared": 117,
+     "opposite": 28,
+     "coverage": "0.367"
+    },
+    "B=3": {
+     "declared": 70,
+     "opposite": 10,
+     "coverage": "0.722",
+     "judgement": "X"
+    },
+    "B_unknown": {
+     "declared": 30,
+     "opposite": 0,
+     "coverage": "0.994",
+     "judgement": "C"
+    }
+   },
+   "P2": {
+    "n": 126,
+    "B=0": {
+     "declared": 59
+    },
+    "B=3": {
+     "declared": 18,
+     "judgement": "N"
+    },
+    "B_unknown": {
+     "declared": 0,
+     "judgement": "H"
+    }
+   },
+   "P3": {
+    "n": 180,
+    "B=0": {
+     "declared": 114,
+     "opposite": 7,
+     "coverage": "0.639"
+    },
+    "B_t": {
+     "declared": 43,
+     "opposite": 0,
+     "coverage": "1.000",
+     "judgement": "U"
+    },
+    "B_unknown": {
+     "declared": 38,
+     "opposite": 0,
+     "coverage": "1.000",
+     "judgement": "U"
+    }
+   },
+   "P4": {
+    "n": 36,
+    "B=0": {
+     "declared": 16
+    },
+    "B_t": {
+     "declared": 0,
+     "judgement": "H"
+    },
+    "B_unknown": {
+     "declared": 0,
+     "judgement": "H"
+    }
+   }
+  },
+  "without": {
+   "P1": {
+    "n": 96,
+    "B=0": {
+     "declared": 59,
+     "opposite": 13
+    },
+    "B=3": {
+     "declared": 37,
+     "opposite": 5,
+     "judgement": "X"
+    },
+    "B_unknown": {
+     "declared": 21,
+     "opposite": 0,
+     "judgement": "U"
+    }
+   },
+   "P2": {
+    "n": 60,
+    "B=0": {
+     "declared": 30
+    },
+    "B=3": {
+     "declared": 8,
+     "judgement": "N"
+    },
+    "B_unknown": {
+     "declared": 0,
+     "judgement": "H"
+    }
+   },
+   "P3": {
+    "n": 96,
+    "B=0": {
+     "declared": 58,
+     "opposite": 4
+    },
+    "B_t": {
+     "declared": 22,
+     "opposite": 0,
+     "judgement": "U"
+    },
+    "B_unknown": {
+     "declared": 18,
+     "opposite": 0,
+     "judgement": "C"
+    }
+   },
+   "P4": {
+    "n": 24,
+    "B=0": {
+     "declared": 13
+    },
+    "B_t": {
+     "declared": 0,
+     "judgement": "H"
+    },
+    "B_unknown": {
+     "declared": 0,
+     "judgement": "H"
+    }
+   }
+  },
+  "acc_mutual_info": {
+   "P1": {
+    "n": 120,
+    "B=0": {
+     "declared": 75,
+     "opposite": 16
+    },
+    "B=3": {
+     "declared": 31,
+     "opposite": 1,
+     "judgement": "X"
+    },
+    "B_unknown": {
+     "declared": 6,
+     "opposite": 0,
+     "judgement": "C"
+    }
+   },
+   "P2": {
+    "n": 84,
+    "B=0": {
+     "declared": 34
+    },
+    "B=3": {
+     "declared": 7,
+     "judgement": "N"
+    },
+    "B_unknown": {
+     "declared": 0,
+     "judgement": "H"
+    }
+   },
+   "P3": {
+    "n": 120,
+    "B=0": {
+     "declared": 78,
+     "opposite": 6
+    },
+    "B_t": {
+     "declared": 20,
+     "opposite": 0,
+     "judgement": "C"
+    },
+    "B_unknown": {
+     "declared": 13,
+     "opposite": 0,
+     "judgement": "C"
+    }
+   },
+   "P4": {
+    "n": 24,
+    "B=0": {
+     "declared": 9
+    },
+    "B_t": {
+     "declared": 0,
+     "judgement": "H"
+    },
+    "B_unknown": {
+     "declared": 0,
+     "judgement": "H"
+    }
+   }
+  }
+ },
+ "figure4": {
+  "where": "Figure 4 (P1)",
+  "B=0": {
+   "clean_direction": 89,
+   "clear_reversal": 18,
+   "none": 63,
+   "opposite_clean_unclear": 10
+  },
+  "B_unknown": {
+   "clean_direction": 30,
+   "none": 150
+  }
+ },
+ "table6": {
+  "where": "Table 6 (PopQA, seed 20261219, B_unknown = 11.225)",
+  "B_unknown": "11.225",
+  "retained_items": 4000,
+  "rows": [
+   {
+    "comparison": "H1 against half depth",
+    "a": "H1",
+    "b": "half_depth",
+    "A": "ir_0_50",
+    "B": "1B/100B half depth",
+    "gap": "-7.25",
+    "interval": [
+     "-8.25",
+     "-6.25"
+    ],
+    "B_crit": "6.25",
+    "declaration": "none",
+    "clean_gap": "+2.15"
+   },
+   {
+    "comparison": "H2 against half depth",
+    "a": "H2",
+    "b": "half_depth",
+    "A": "ir_50_100",
+    "B": "1B/100B half depth",
+    "gap": "+0.90",
+    "interval": [
+     "0.10",
+     "1.725"
+    ],
+    "B_crit": "0.10",
+    "declaration": "none",
+    "clean_gap": "+2.15"
+   },
+   {
+    "comparison": "H1 against 8B/500B",
+    "a": "H1",
+    "b": "8B_500B",
+    "A": "ir_0_50",
+    "B": "8B/500B",
+    "gap": "-16.15",
+    "interval": [
+     "-17.375",
+     "-14.95"
+    ],
+    "B_crit": "14.95",
+    "declaration": "8B_500B",
+    "clean_gap": "-9.80"
+   }
+  ]
+ },
+ "construction": {
+  "where": "Section 6.4 (comparisons that the construction of the range rules covers)",
+  "condition_holds": {
+   "P1 B_unknown": [
+    168,
+    180
+   ],
+   "P2 B_unknown": [
+    125,
+    126
+   ],
+   "P3 B_unknown": [
+    180,
+    180
+   ],
+   "P4 B_unknown": [
+    36,
+    36
+   ],
+   "P3 B_t": [
+    175,
+    180
+   ],
+   "P4 B_t": [
+    35,
+    36
+   ]
+  },
+  "outside_P1_B_unknown": {
+   "comparisons": 12,
+   "declared": 0,
+   "widened_interval_covers_clean_gap": 11
+  },
+  "outside_P2_B_unknown": {
+   "comparisons": 1
+  },
+  "outside_P3_B_t": {
+   "comparisons": 5,
+   "declared": 3,
+   "declared_in_clean_direction": 3
+  }
+ },
+ "fixed_margins": {
+  "where": "Section 6.3",
+  "P1": {
+   "3.5": {
+    "declared": 67,
+    "opposite": 9,
+    "coverage": "0.756"
+   },
+   "5.9625": {
+    "declared": 44,
+    "opposite": 6,
+    "coverage": "0.889"
+   }
+  },
+  "P2": {
+   "3.5": {
+    "declared": 15
+   },
+   "5.9625": {
+    "declared": 8
+   }
+  },
+  "tolerance_of_Q1_against_half_depth_on_PopQA": "9.375",
+  "opposite_at_3_by_task": {
+   "popqa_hubble": 8,
+   "winogrande_hubble_infill": 2
+  }
+ },
+ "cost": {
+  "where": "Section 6.5; E2, E3 and E7",
+  "below_3": {
+   "comparisons": 108,
+   "clear_clean_orders": 48,
+   "B_unknown_declared_P1": 0,
+   "B_unknown_declared_P3": 0,
+   "B_t_declared_P3": 2,
+   "B3_declared_P1": 16,
+   "B3_clean_direction_P1": 6,
+   "B3_opposite_P1": 10
+  },
+  "at_least_6": {
+   "clear_clean_orders_P1": 54,
+   "B_unknown_percent_P1": "50",
+   "B_unknown_percent_P3": "70"
+  },
+  "B_unknown_declarations_P1_and_P3": 68,
+  "on_clean_gaps": 11,
+  "against_8B_500B": [
+   48,
+   5
+  ],
+  "equal_number": {
+   "margin": 8.3,
+   "declared": 30,
+   "opposite": 3,
+   "only_by_the_fixed_margin": 6,
+   "their_tasks": [
+    "popqa_hubble"
+   ],
+   "shared": 24,
+   "interval_P1": [
+    "8.25",
+    "8.40"
+   ],
+   "interval_P3": [
+    "7.5",
+    "7.825"
+   ],
+   "declared_P3": 38
+  },
+  "clean_gaps": {
+   "with_opposite": 10,
+   "with_clear_reversal": 5,
+   "with_B_unknown_declaration": 8
+  }
+ },
+ "curves": {
+  "where": "Online Appendix D, declarations of fixed margins",
+  "margins": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "rows": {
+   "P1 declared": [
+    117,
+    93,
+    76,
+    70,
+    63,
+    54,
+    44,
+    36,
+    32,
+    29,
+    26,
+    23,
+    17
+   ],
+   "P1 opposite": [
+    28,
+    17,
+    13,
+    10,
+    8,
+    6,
+    6,
+    4,
+    3,
+    2,
+    1,
+    0,
+    0
+   ],
+   "P2 declared": [
+    59,
+    35,
+    23,
+    18,
+    13,
+    9,
+    7,
+    7,
+    4,
+    3,
+    1,
+    0,
+    0
+   ],
+   "P3 declared": [
+    114,
+    96,
+    85,
+    75,
+    64,
+    57,
+    49,
+    42,
+    37,
+    31,
+    24,
+    21,
+    19
+   ],
+   "P3 opposite": [
+    7,
+    5,
+    4,
+    3,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "P4 declared": [
+    16,
+    8,
+    5,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "c1": {
+  "where": "Section 6.4 and Online Appendix D, spillovers of the timing models",
+  "tasks": {
+   "popqa_hubble": {
+    "ir_0_25": "-1.350*",
+    "ir_25_50": "0.300",
+    "ir_50_75": "4.100",
+    "ir_75_100": "8.800",
+    "ir_0_50": "1.825",
+    "ir_50_100": "9.975",
+    "range": [
+     "0.000",
+     "11.225"
+    ]
+   },
+   "mmlu_hubble": {
+    "ir_0_25": "0.050",
+    "ir_25_50": "-0.600",
+    "ir_50_75": "0.450",
+    "ir_75_100": "1.225",
+    "ir_0_50": "0.275",
+    "ir_50_100": "0.000",
+    "range": [
+     "-5.675",
+     "1.775"
+    ]
+   },
+   "hellaswag_hubble": {
+    "ir_0_25": "0.575",
+    "ir_25_50": "0.800",
+    "ir_50_75": "1.750",
+    "ir_75_100": "2.200",
+    "ir_0_50": "1.075",
+    "ir_50_100": "3.200",
+    "range": [
+     "-3.150",
+     "2.650"
+    ]
+   },
+   "piqa_hubble": {
+    "ir_0_25": "0.400",
+    "ir_25_50": "0.250",
+    "ir_50_75": "0.850",
+    "ir_75_100": "-1.650",
+    "ir_0_50": "1.325",
+    "ir_50_100": "-0.500",
+    "range": [
+     "-5.300",
+     "0.550"
+    ]
+   },
+   "winogrande_hubble_infill": {
+    "ir_0_25": "-0.300",
+    "ir_25_50": "0.100",
+    "ir_50_75": "1.350*",
+    "ir_75_100": "-1.400",
+    "ir_0_50": "-0.900",
+    "ir_50_100": "-4.850",
+    "range": [
+     "-8.775",
+     "0.000"
+    ]
+   },
+   "winogrande_hubble_mcq": {
+    "ir_0_25": "-1.850",
+    "ir_25_50": "-0.925",
+    "ir_50_75": "0.000",
+    "ir_75_100": "-0.925",
+    "ir_0_50": "-2.275",
+    "ir_50_100": "-0.400",
+    "range": [
+     "-0.550",
+     "4.075"
+    ]
+   }
+  },
+  "intervals_that_overlap": 34,
+  "points_inside": 26,
+  "outside": [
+   [
+    "popqa_hubble",
+    "ir_0_25",
+    "1.35"
+   ],
+   [
+    "winogrande_hubble_infill",
+    "ir_50_75",
+    "1.35"
+   ]
+  ]
+ },
+ "e5": {
+  "where": "Section 6.2 and Online Appendix E (E5)",
+  "all_models": {
+   "3_or_more": {
+    "declared": 85,
+    "opposite": 17,
+    "clear_reversals": 13
+   },
+   "below_3": {
+    "declared": 32,
+    "opposite": 11,
+    "clear_reversals": 5
+   },
+   "3_or_more_also_declared_B3": {
+    "declared": 70,
+    "opposite": 10
+   },
+   "3_or_more_not_declared_B3": {
+    "declared": 15,
+    "opposite": 7,
+    "clear_reversals": 7
+   },
+   "largest_abs_gap_opposite": "11.1",
+   "largest_abs_gap_clear_reversal": "10.425",
+   "3_to_6": {
+    "declared": 27,
+    "opposite": 10,
+    "clear_reversals": 9
+   },
+   "6_or_more": {
+    "declared": 58,
+    "opposite": 7,
+    "clear_reversals": 4
+   }
+  },
+  "without_models_not_passed": {
+   "3_or_more": {
+    "declared": 43,
+    "opposite": 7,
+    "clear_reversals": 5
+   },
+   "below_3": {
+    "declared": 16,
+    "opposite": 6,
+    "clear_reversals": 3
+   }
+  },
+  "opposite_3_or_more_by_task": {
+   "popqa_hubble": 8,
+   "winogrande_hubble_infill": 5,
+   "winogrande_hubble_mcq": 4
+  },
+  "opposite_3_or_more_distinct_clean_gaps": 4,
+  "at_exactly_3_points": {
+   "task": "hellaswag_hubble",
+   "A": "ir_75_100",
+   "B": "1B/100B half depth",
+   "direction": "clean"
+  },
+  "opposite_3_or_more_clean_gaps": [
+   [
+    "winogrande_hubble_infill",
+    "1B/100B double depth",
+    "-2.975",
+    5
+   ],
+   [
+    "popqa_hubble",
+    "1B/100B half depth",
+    "2.15",
+    4
+   ],
+   [
+    "popqa_hubble",
+    "1B/100B double depth",
+    "0.50",
+    4
+   ],
+   [
+    "winogrande_hubble_mcq",
+    "8B/100B",
+    "1.80",
+    4
+   ]
+  ]
+ },
+ "e6": {
+  "where": "Sections 1 and 6.2 and Online Appendix E (E6)",
+  "all_models": {
+   "comparisons": 180,
+   "ranking_changed": 40,
+   "clear_reversals": 17,
+   "clean_agree_among_clear_reversals": 13,
+   "deletion_corrects": 9,
+   "deletion_breaks": 4,
+   "clear_reversals_by_task": {
+    "popqa_hubble": 3,
+    "hellaswag_hubble": 5,
+    "piqa_hubble": 6,
+    "winogrande_hubble_infill": 3
+   }
+  },
+  "without_models_not_passed": {
+   "comparisons": 96,
+   "ranking_changed": 30,
+   "clear_reversals": 12,
+   "clean_agree_among_clear_reversals": 10,
+   "deletion_corrects": 7,
+   "deletion_breaks": 3,
+   "clear_reversals_by_task": {
+    "popqa_hubble": 3,
+    "hellaswag_hubble": 3,
+    "piqa_hubble": 4,
+    "winogrande_hubble_infill": 2
+   }
+  },
+  "breaks_all_against": "1B/100B double depth",
+  "overlap_with_e5": 2,
+  "example_piqa_H1_double_depth": {
+   "before": [
+    "-2.60",
+    "-3.42",
+    "-1.76"
+   ],
+   "after": [
+    "1.90",
+    "0.75",
+    "3.075"
+   ],
+   "clean_full": [
+    "-1.34",
+    "-1.96",
+    "-0.70"
+   ],
+   "clean_retained": [
+    "-1.575",
+    "-2.425",
+    "-0.675"
+   ]
+  },
+  "breaks": [
+   [
+    "piqa_hubble",
+    "ir_50_75"
+   ],
+   [
+    "piqa_hubble",
+    "ir_0_50"
+   ],
+   [
+    "winogrande_hubble_infill",
+    "ir_0_25"
+   ],
+   [
+    "winogrande_hubble_infill",
+    "ir_0_50"
+   ]
+  ],
+  "P1_point_estimates_opposite_and_against_a_clear_clean_order": [
+   64,
+   24
+  ]
+ },
+ "e7": {
+  "where": "Online Appendix E, table of E7",
+  "columns": [
+   "declared",
+   "opposite",
+   "clear_reversals",
+   "clean_gaps_with_declaration",
+   "clean_gaps_with_opposite",
+   "clean_gaps_with_clear_reversal",
+   "largest_opposite_on_one_clean_gap"
+  ],
+  "all_models": {
+   "P1 B=0": [
+    117,
+    28,
+    18,
+    26,
+    10,
+    5,
+    6
+   ],
+   "P1 B=3": [
+    70,
+    10,
+    6,
+    17,
+    3,
+    2,
+    4
+   ],
+   "P1 B_unknown": [
+    30,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0
+   ],
+   "P3 B=0": [
+    114,
+    7,
+    6,
+    21,
+    4,
+    3,
+    3
+   ],
+   "P3 B_t": [
+    43,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0
+   ],
+   "P3 B_unknown": [
+    38,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0
+   ]
+  },
+  "without_models_not_passed": {
+   "P1 B=0": [
+    59,
+    13,
+    8,
+    19,
+    7,
+    4,
+    3
+   ],
+   "P1 B=3": [
+    37,
+    5,
+    3,
+    14,
+    3,
+    2,
+    2
+   ],
+   "P1 B_unknown": [
+    21,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0
+   ],
+   "P3 B=0": [
+    58,
+    4,
+    4,
+    17,
+    2,
+    2,
+    3
+   ],
+   "P3 B_t": [
+    22,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0
+   ],
+   "P3 B_unknown": [
+    18,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "e8": {
+  "where": "Section 6.6 and Online Appendix E, table of E8",
+  "eps": [
+   "0",
+   "0.005",
+   "0.01",
+   "0.02",
+   "0.03",
+   "0.05",
+   "0.1"
+  ],
+  "all_models": {
+   "P1 B_unknown M=100": {
+    "kept": [
+     30,
+     27,
+     24,
+     21,
+     18,
+     14,
+     5
+    ],
+    "eps_crit_percent": [
+     "0.03",
+     "4.59",
+     "11.72"
+    ]
+   },
+   "P1 B_unknown M=200": {
+    "kept": [
+     30,
+     24,
+     21,
+     15,
+     12,
+     5,
+     0
+    ],
+    "eps_crit_percent": [
+     "0.01",
+     "2.20",
+     "5.63"
+    ]
+   },
+   "P3 B_t M=100": {
+    "kept": [
+     43,
+     39,
+     36,
+     30,
+     26,
+     24,
+     12
+    ],
+    "eps_crit_percent": [
+     "0.03",
+     "5.68",
+     "19.43"
+    ]
+   },
+   "P3 B_unknown M=100": {
+    "kept": [
+     38,
+     36,
+     34,
+     28,
+     24,
+     19,
+     7
+    ],
+    "eps_crit_percent": [
+     "0.05",
+     "4.78",
+     "17.88"
+    ]
+   }
+  },
+  "without_models_not_passed": {
+   "P1 B_unknown M=100": {
+    "kept": [
+     21,
+     20,
+     18,
+     16,
+     14,
+     10,
+     3
+    ],
+    "eps_crit_percent": [
+     "0.05",
+     "4.57",
+     "11.05"
+    ]
+   },
+   "P1 B_unknown M=200": {
+    "kept": [
+     21,
+     18,
+     16,
+     12,
+     8,
+     3,
+     0
+    ],
+    "eps_crit_percent": [
+     "0.03",
+     "2.26",
+     "5.31"
+    ]
+   },
+   "P3 B_t M=100": {
+    "kept": [
+     22,
+     20,
+     18,
+     16,
+     16,
+     14,
+     9
+    ],
+    "eps_crit_percent": [
+     "0.28",
+     "7.80",
+     "18.74"
+    ]
+   },
+   "P3 B_unknown M=100": {
+    "kept": [
+     18,
+     17,
+     17,
+     16,
+     16,
+     14,
+     6
+    ],
+    "eps_crit_percent": [
+     "0.39",
+     "8.92",
+     "17.18"
+    ]
+   }
+  }
+ },
+ "e9": {
+  "where": "Section 6.4 and Online Appendix E (E9)",
+  "all_models": {
+   "P3": [
+    61,
+    1,
+    43
+   ],
+   "P4": [
+    2,
+    null,
+    0
+   ]
+  },
+  "without_models_not_passed": {
+   "P3": [
+    29,
+    0,
+    22
+   ],
+   "P4": [
+    1,
+    null,
+    0
+   ]
+  },
+  "columns": [
+   "sharp rule: declared",
+   "sharp rule: opposite",
+   "B_t: declared"
+  ]
+ },
+ "e10": {
+  "where": "Section 6.3 and Online Appendix E, table of E10",
+  "sets": {
+   "P1": {
+    "n": 180,
+    "all_three": null,
+    "lowest_share": [
+     4,
+     36
+    ],
+    "no_opposite": 25,
+    "range": {
+     "B_unknown": [
+      30,
+      0
+     ]
+    }
+   },
+   "P1 without PopQA": {
+    "n": 150,
+    "all_three": [
+     43,
+     1
+    ],
+    "lowest_share": null,
+    "no_opposite": 39,
+    "range": {
+     "B_unknown": [
+      24,
+      0
+     ]
+    }
+   },
+   "P1 without MMLU": {
+    "n": 150,
+    "all_three": null,
+    "lowest_share": [
+     4,
+     30
+    ],
+    "no_opposite": 19,
+    "range": {
+     "B_unknown": [
+      24,
+      0
+     ]
+    }
+   },
+   "P1 without HellaSwag": {
+    "n": 150,
+    "all_three": null,
+    "lowest_share": [
+     4,
+     30
+    ],
+    "no_opposite": 19,
+    "range": {
+     "B_unknown": [
+      20,
+      0
+     ]
+    }
+   },
+   "P1 without PIQA": {
+    "n": 150,
+    "all_three": null,
+    "lowest_share": [
+     3,
+     33
+    ],
+    "no_opposite": 25,
+    "range": {
+     "B_unknown": [
+      28,
+      0
+     ]
+    }
+   },
+   "P1 without WinoGrande fill-in": {
+    "n": 150,
+    "all_three": null,
+    "lowest_share": [
+     6,
+     46
+    ],
+    "no_opposite": 20,
+    "range": {
+     "B_unknown": [
+      24,
+      0
+     ]
+    }
+   },
+   "P1 without WinoGrande MC": {
+    "n": 150,
+    "all_three": null,
+    "lowest_share": [
+     3,
+     33
+    ],
+    "no_opposite": 25,
+    "range": {
+     "B_unknown": [
+      30,
+      0
+     ]
+    }
+   },
+   "P3": {
+    "n": 180,
+    "all_three": [
+     85,
+     4
+    ],
+    "lowest_share": null,
+    "no_opposite": 38,
+    "range": {
+     "B_t": [
+      43,
+      0
+     ],
+     "B_unknown": [
+      38,
+      0
+     ]
+    }
+   },
+   "P1 without three models": {
+    "n": 96,
+    "all_three": [
+     20,
+     1
+    ],
+    "lowest_share": null,
+    "no_opposite": 18,
+    "range": {
+     "B_unknown": [
+      21,
+      0
+     ]
+    }
+   },
+   "P3 without three models": {
+    "n": 96,
+    "all_three": [
+     22,
+     1
+    ],
+    "lowest_share": null,
+    "no_opposite": 19,
+    "range": {
+     "B_t": [
+      22,
+      0
+     ],
+     "B_unknown": [
+      18,
+      0
+     ]
+    }
+   },
+   "P1, acc_mutual_info": {
+    "n": 120,
+    "all_three": null,
+    "lowest_share": null,
+    "no_opposite": 20,
+    "range": {
+     "B_unknown": [
+      6,
+      0
+     ]
+    }
+   },
+   "P3, acc_mutual_info": {
+    "n": 120,
+    "all_three": [
+     66,
+     3
+    ],
+    "lowest_share": null,
+    "no_opposite": 30,
+    "range": {
+     "B_t": [
+      20,
+      0
+     ],
+     "B_unknown": [
+      13,
+      0
+     ]
+    }
+   }
+  },
+  "window_P1": {
+   "from": "4.925",
+   "declared": 54,
+   "to": "7.15",
+   "opposite_throughout": 4
+  }
+ },
+ "e11": {
+  "where": "Section 6.7 and Online Appendix E, table of E11",
+  "tasks": {
+   "PopQA": {
+    "pairs": 15,
+    "beyond": 0,
+    "at_most": 5,
+    "beyond_without_zero": 3,
+    "shared": null
+   },
+   "MMLU": {
+    "pairs": 15,
+    "beyond": 5,
+    "at_most": 5,
+    "beyond_without_zero": 5,
+    "shared": [
+     "8B/500B",
+     "-5.675"
+    ]
+   },
+   "HellaSwag": {
+    "pairs": 15,
+    "beyond": 2,
+    "at_most": 5,
+    "beyond_without_zero": 2,
+    "shared": [
+     "1B/500B",
+     "+2.650"
+    ]
+   },
+   "PIQA": {
+    "pairs": 15,
+    "beyond": 5,
+    "at_most": 5,
+    "beyond_without_zero": 5,
+    "shared": [
+     "8B/100B",
+     "-5.300"
+    ]
+   },
+   "WinoGrande fill-in": {
+    "pairs": 15,
+    "beyond": 0,
+    "at_most": 5,
+    "beyond_without_zero": 2,
+    "shared": null
+   },
+   "WinoGrande MC": {
+    "pairs": 15,
+    "beyond": 5,
+    "at_most": 5,
+    "beyond_without_zero": 5,
+    "shared": [
+     "8B/100B",
+     "+4.075"
+    ]
+   }
+  },
+  "domains": {
+   "temperature stations": {
+    "designs": 8,
+    "pairs": 48,
+    "beyond": 0,
+    "at_most": 24,
+    "beyond_without_zero": 24
+   },
+   "stream gauges": {
+    "designs": 8,
+    "pairs": 48,
+    "beyond": 3,
+    "at_most": 24,
+    "beyond_without_zero": 24
+   },
+   "page views": {
+    "designs": 6,
+    "pairs": 36,
+    "beyond": 12,
+    "at_most": 18,
+    "beyond_without_zero": 18
+   }
+  },
+  "pairs": 90,
+  "beyond": 17,
+  "beyond_and_declared": 7,
+  "simulation": {
+   "n": [
+    2,
+    4,
+    6,
+    18,
+    38
+   ],
+   "normal": [
+    "0.40",
+    "0.20",
+    "0.12",
+    "0.021",
+    "0.0057"
+   ],
+   "cauchy": [
+    "0.45",
+    "0.27",
+    "0.19",
+    "0.070",
+    "0.034"
+   ],
+   "bound": [
+    "0.50",
+    "0.33",
+    "0.25",
+    "0.10",
+    "0.05"
+   ],
+   "panels": 200000
+  }
+ },
+ "e12": {
+  "where": "Section 6.8 and Online Appendix E, table of E12",
+  "rows": {
+   "temperature stations both": {
+    "n": 48,
+    "usual": [
+     46,
+     4
+    ],
+    "range": [
+     25,
+     0
+    ],
+    "covered": 48,
+    "within": 48
+   },
+   "temperature stations one": {
+    "n": 96,
+    "usual": [
+     83,
+     8
+    ],
+    "range": [
+     54,
+     0
+    ],
+    "covered": 92,
+    "within": 64
+   },
+   "stream gauges both": {
+    "n": 48,
+    "usual": [
+     17,
+     0
+    ],
+    "range": [
+     13,
+     0
+    ],
+    "covered": 48,
+    "within": 45
+   },
+   "stream gauges one": {
+    "n": 96,
+    "usual": [
+     46,
+     3
+    ],
+    "range": [
+     28,
+     0
+    ],
+    "covered": 96,
+    "within": 64
+   },
+   "page views both": {
+    "n": 36,
+    "usual": [
+     7,
+     0
+    ],
+    "range": [
+     4,
+     0
+    ],
+    "covered": 36,
+    "within": 24
+   },
+   "page views one": {
+    "n": 72,
+    "usual": [
+     14,
+     0
+    ],
+    "range": [
+     7,
+     0
+    ],
+    "covered": 72,
+    "within": 48
+   },
+   "all": {
+    "n": 396,
+    "usual": [
+     213,
+     15
+    ],
+    "range": [
+     131,
+     0
+    ],
+    "covered": 392,
+    "within": 293
+   }
+  },
+  "same_date_control": {
+   "usual": 44,
+   "range": 34
+  },
+  "declared_beyond_the_margin": 39,
+  "bootstrap_intervals": {
+   "temperature stations": [
+    83,
+    130
+   ],
+   "stream gauges": [
+    44,
+    72
+   ],
+   "page views": [
+    24,
+    36
+   ]
+  },
+  "unscaled_error": {
+   "temperature stations": [
+    78,
+    129
+   ],
+   "stream gauges": [
+    28,
+    37
+   ],
+   "page views": [
+    0,
+    1
+   ]
+  },
+  "hubble": {
+   "P1": {
+    "margins_changed": 36,
+    "declared": 37,
+    "opposite": 2,
+    "coverage": "0.889"
+   },
+   "P3": {
+    "declared": 48,
+    "opposite": 0
+   },
+   "P1 without three models": {
+    "declared": 23,
+    "opposite": 0,
+    "coverage": "0.885"
+   },
+   "P1, acc_mutual_info": {
+    "declared": 8,
+    "opposite": 1
+   }
+  }
+ },
+ "new_families": {
+  "where": "Section 6.8 and Online Appendix D, declarations on new model families",
+  "sets": {
+   "S1": {
+    "Temperature stations": {
+     "n": 36,
+     "usual": [
+      36,
+      0,
+      "0.833",
+      "X"
+     ],
+     "range": [
+      31,
+      0,
+      "1.000",
+      "U"
+     ]
+    },
+    "Stream gauges": {
+     "n": 36,
+     "usual": [
+      29,
+      0,
+      "1.000",
+      "U"
+     ],
+     "range": [
+      28,
+      0,
+      "1.000",
+      "U"
+     ]
+    },
+    "Both domains": {
+     "n": 72,
+     "usual": [
+      65,
+      0,
+      "0.917",
+      "U"
+     ],
+     "range": [
+      59,
+      0,
+      "1.000",
+      "U"
+     ]
+    }
+   },
+   "S2": {
+    "Temperature stations": {
+     "n": 72,
+     "usual": [
+      71,
+      0,
+      "0.833",
+      "X"
+     ],
+     "range": [
+      61,
+      0,
+      "1.000",
+      "U"
+     ]
+    },
+    "Stream gauges": {
+     "n": 72,
+     "usual": [
+      60,
+      0,
+      "1.000",
+      "U"
+     ],
+     "range": [
+      55,
+      0,
+      "1.000",
+      "U"
+     ]
+    },
+    "Both domains": {
+     "n": 144,
+     "usual": [
+      131,
+      0,
+      "0.917",
+      "U"
+     ],
+     "range": [
+      116,
+      0,
+      "1.000",
+      "U"
+     ]
+    }
+   },
+   "S3": {
+    "Temperature stations": {
+     "n": 96,
+     "usual": [
+      82,
+      4,
+      "0.646",
+      ""
+     ],
+     "range": [
+      58,
+      0,
+      "1.000",
+      ""
+     ]
+    },
+    "Stream gauges": {
+     "n": 96,
+     "usual": [
+      69,
+      0,
+      "0.979",
+      ""
+     ],
+     "range": [
+      59,
+      0,
+      "1.000",
+      ""
+     ]
+    },
+    "Both domains": {
+     "n": 192,
+     "usual": [
+      151,
+      4,
+      "0.813",
+      ""
+     ],
+     "range": [
+      117,
+      0,
+      "1.000",
+      ""
+     ]
+    }
+   }
+  },
+  "given_up": {
+   "S1": 6,
+   "S2": 15
+  },
+  "spillovers": {
+   "all": 48,
+   "below_zero": 48,
+   "inside": 45
+  },
+  "clean_gap_over_margin_median": "6.2"
+ },
+ "new_spillovers": {
+  "where": "Online Appendix D, spillovers of the new model families",
+  "columns": [
+   "Range",
+   "Time-MoE",
+   "Timer",
+   "FlowState",
+   "t0-gamma"
+  ],
+  "rows": {
+   "Temperature stations": {
+    "1/2, pooled with its complement": [
+     "-92.84",
+     "-26.92",
+     "-22.84",
+     "-81.98",
+     "-27.30"
+    ],
+    "1/2, a second assignment": [
+     "-92.76",
+     "-26.51",
+     "-22.61",
+     "-82.96",
+     "-26.94"
+    ],
+    "1/4": [
+     "-50.46",
+     "-13.34",
+     "-9.63",
+     "-48.67",
+     "-13.15"
+    ],
+    "1/8": [
+     "-31.86",
+     "-7.37",
+     "-5.71",
+     "-25.61",
+     "-6.78"
+    ],
+    "1/16": [
+     "-14.76",
+     "-3.46",
+     "-2.59",
+     "-14.45",
+     "-3.02"
+    ],
+    "1/16 in two strata": [
+     "-8.06",
+     "-2.05",
+     "-2.05",
+     "-9.53*",
+     "-1.84"
+    ]
+   },
+   "Stream gauges": {
+    "1/2, pooled with its complement": [
+     "-34.16",
+     "-15.21",
+     "-21.08",
+     "-34.41*",
+     "-10.24"
+    ],
+    "1/2, a second assignment": [
+     "-34.27",
+     "-16.43",
+     "-21.52",
+     "-32.49",
+     "-10.12"
+    ],
+    "1/4": [
+     "-16.45",
+     "-6.34",
+     "-8.17",
+     "-15.16",
+     "-5.26"
+    ],
+    "1/8": [
+     "-8.98",
+     "-3.90",
+     "-4.56",
+     "-8.93",
+     "-2.05"
+    ],
+    "1/16": [
+     "-3.61",
+     "-2.17",
+     "-2.32",
+     "-3.64*",
+     "-1.19"
+    ],
+    "1/16 in two strata": [
+     "-4.39",
+     "-1.89",
+     "-1.59",
+     "-2.38",
+     "-0.72"
+    ]
+   }
+  }
+ },
+ "leaderboards": {
+  "where": "Sections 1 and 9 and Online Appendix I, table of tolerances",
+  "benchmarks": [
+   "arc",
+   "gsm8k",
+   "hellaswag",
+   "mmlu",
+   "all"
+  ],
+  "rows": [
+   [
+    "Items",
+    "1,000",
+    "659",
+    "1,000",
+    "1,032",
+    "3,691"
+   ],
+   [
+    "Score of the top model",
+    "73.00",
+    "92.87",
+    "89.00",
+    "77.13",
+    ""
+   ],
+   [
+    "Neighbour gap, median",
+    "0.50",
+    "1.59",
+    "0.30",
+    "0.63",
+    "0.59"
+   ],
+   [
+    "Neighbour gap, median, first and third quartiles",
+    "0.10, 1.08",
+    "0.46, 3.15",
+    "0.10, 0.68",
+    "0.29, 1.36",
+    "0.19, 1.41"
+   ],
+   [
+    "Neighbouring leads holding, b=0",
+    "1",
+    "8",
+    "2",
+    "5",
+    "16"
+   ],
+   [
+    "Neighbouring leads holding, b=0.5",
+    "1",
+    "5",
+    "2",
+    "3",
+    "11"
+   ],
+   [
+    "Neighbouring leads holding, b=1",
+    "1",
+    "4",
+    "1",
+    "2",
+    "8"
+   ],
+   [
+    "Neighbouring leads holding, b=2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "4"
+   ],
+   [
+    "Neighbouring leads holding, b=3",
+    "0",
+    "1",
+    "0",
+    "1",
+    "2"
+   ],
+   [
+    "Neighbouring leads holding, b=5",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "All leads holding (%), b=0",
+    "83.1",
+    "92.8",
+    "82.6",
+    "84.1",
+    "85.6"
+   ],
+   [
+    "All leads holding (%), b=1",
+    "77.7",
+    "91.0",
+    "73.7",
+    "81.0",
+    "80.9"
+   ],
+   [
+    "All leads holding (%), b=3",
+    "68.2",
+    "87.1",
+    "56.8",
+    "73.6",
+    "71.4"
+   ],
+   [
+    "All leads holding (%), b=5",
+    "59.4",
+    "83.1",
+    "42.4",
+    "66.3",
+    "62.8"
+   ],
+   [
+    "Spearman \\rho, original against paraphrased",
+    "0.986",
+    "0.990",
+    "0.976",
+    "0.988",
+    ""
+   ],
+   [
+    "Kendall \\tau_b, original against paraphrased",
+    "0.921",
+    "0.940",
+    "0.885",
+    "0.933",
+    ""
+   ],
+   [
+    "Ties among neighbours",
+    "5",
+    "5",
+    "6",
+    "3",
+    "19"
+   ],
+   [
+    "Neighbouring leads reversed on paraphrases",
+    "14",
+    "11",
+    "13",
+    "10",
+    "48"
+   ],
+   [
+    "Ties falling the other way on paraphrases",
+    "2",
+    "3",
+    "5",
+    "1",
+    "11"
+   ],
+   [
+    "Leads with zero tolerance, reversed",
+    "14 of 40",
+    "10 of 33",
+    "13 of 38",
+    "10 of 38",
+    "47 of 149"
+   ],
+   [
+    "Leads with positive tolerance, reversed",
+    "0 of 1",
+    "1 of 8",
+    "0 of 2",
+    "0 of 5",
+    "1 of 16"
+   ],
+   [
+    "Rivals of the top model, b=0",
+    "3",
+    "1",
+    "5",
+    "1",
+    ""
+   ],
+   [
+    "Rivals of the top model, b=1",
+    "6",
+    "1",
+    "9",
+    "3",
+    ""
+   ],
+   [
+    "Rivals of the top model, b=3",
+    "8",
+    "1",
+    "16",
+    "6",
+    ""
+   ],
+   [
+    "Rivals of the top model, b=5",
+    "9",
+    "2",
+    "22",
+    "7",
+    ""
+   ]
+  ],
+  "intervals_containing_zero": 168,
+  "neighbours": 184
+ }
+}

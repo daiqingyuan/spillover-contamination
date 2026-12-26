@@ -1,0 +1,90 @@
+{
+ "addendum": "nineteenth addendum to osf.io/f8up7: same-date control in every station world (E2), before any training session",
+ "this_addendum": 19,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2",
+  "sqxjg",
+  "vsk3w",
+  "ej7da",
+  "x5wv8"
+ ],
+ "osf_folder": "addendum_station_same_date_v01",
+ "zip": {
+  "name": "Station_same_date_addendum_v01.zip",
+  "sha256": "f6ff74f2c85603d941660b184b9d670518f828974cf1d9ab31642f4ff956af6d",
+  "bytes": 170309,
+  "members": 26
+ },
+ "design_sha256": "1fbe92534121f38e94a1a7695b0800b32e9705884556f4bb01a71b1f92443f41",
+ "first_freeze_record_sha256": "f148da832718acd9c150188e004b777b6e2b037378f5744562a5b5ac99b70234",
+ "second_freeze_record_sha256": "3626ed628d9f697f147b76f6191b39e85c13d92c545d70993ad6920655ffc7e7",
+ "frozen_utc": {
+  "first": "2026-11-26T13:01:13.272836+00:00",
+  "second": "2026-11-26T13:02:41.479796+00:00"
+ },
+ "inputs_manifest_sha256": {
+  "usgs": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9",
+  "ghcn": "bd37ded12683978504d7f772314e8acb49bd661cd49acf67d1ee316a123c3ee4"
+ },
+ "bundle": {
+  "zip": "pretraining_exposure_station_same_date_v01.zip",
+  "sha256": "05cebfb3d0f9986d08e79ce35b44c3582694a8cdf59d44ca94c2e1512e052af9",
+  "manifest_sha256": "a3bd0be54d2214e761a7b447d8d021ae8ad7b180e32d412c8ef280dc0bc8e774",
+  "notebooks": {
+   "143_colab_station_same_date_chronos2_usgs_sd_v01.ipynb": "af32a55d7c96b73140f44c2240acd1d261ce3539d93907aebffa6e69560fd8bc",
+   "144_colab_station_same_date_timesfm25_usgs_sd_v01.ipynb": "322f313f8c1dffb018453d0136dbfdb32650b01f019a00f572d5a59cfc48d307",
+   "145_colab_station_same_date_moirai2_usgs_sd_v01.ipynb": "8c74c95a8f0cebfd5379d05a7efe39d1fe03013ba3741d141d2732bbfb9f8483",
+   "146_colab_station_same_date_tirex_usgs_sd_v01.ipynb": "28a0890ed1b4fae773406d5a52f455633286d9d08f49d1d61a63d03acc067cc1",
+   "147_colab_station_same_date_chronos2_ghcn_sd_v01.ipynb": "7c4bf57405b7af81d32db6e74d0a100dc047ef08b81c5f7202eecfa06c445749",
+   "148_colab_station_same_date_timesfm25_ghcn_sd_v01.ipynb": "78e77d673510b32f66d3d17d1a76bd892081412e70051da8e9415a50bfe085a7",
+   "149_colab_station_same_date_moirai2_ghcn_sd_v01.ipynb": "fdfd7f2d4458961889073141980a93566c9a2df4b0c54dc94bf16c7837d4d237",
+   "150_colab_station_same_date_tirex_ghcn_sd_v01.ipynb": "9364795e33d128634757a345e5c27d1574678a38c5ebe39546f7bce3b029c152"
+  }
+ },
+ "dry_run_sha256": "41d16fde31acfcd661128e945da90dbe23fe4d53bb8efcfb7c749f197067c050",
+ "texts_sha256": {
+  "README.md": "d987ada8771921e425a429f8c543224e8484a03c9db5dcb7fbbbd9de06b903d9",
+  "OSF_ADDENDUM_TEXT_en.md": "06be14cbc239c4dd11217c4a97fae274f3485ebfcb716040d998f6ed6564e906"
+ },
+ "files": {
+  "data/domains_v02/ghcn/same_date_v01/manifest.json": "bd37ded12683978504d7f772314e8acb49bd661cd49acf67d1ee316a123c3ee4",
+  "data/domains_v02/usgs/same_date_v01/manifest.json": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9",
+  "dist/station_same_date_bundle_manifest_v01.json": "a3bd0be54d2214e761a7b447d8d021ae8ad7b180e32d412c8ef280dc0bc8e774",
+  "evidence/station_same_date_v01/dry_run/analysis_dry_run_v01.json": "41d16fde31acfcd661128e945da90dbe23fe4d53bb8efcfb7c749f197067c050",
+  "evidence/station_same_date_v01/feasibility/reserve_count_ghcn_v01.json": "33e878002188d99853cfad546b6ba5315a78878bf419d20be5a6c5dc02e37aa5",
+  "evidence/station_same_date_v01/feasibility/reserve_count_usgs_v01.json": "e5104b9ff187930cad6c524d491d70471d425edc4dbe269959b0d1040def1c3b",
+  "protocol/STATION_SAME_DATE_DESIGN_DRAFT_v02.md": "48ecb8f9a19ef813e271cb3a38fec5e8a8c43b1c8dd25e539b4952b1fb53467d",
+  "protocol/station_same_date_analysis_freeze_record_v01.json": "3626ed628d9f697f147b76f6191b39e85c13d92c545d70993ad6920655ffc7e7",
+  "protocol/station_same_date_design_v01.json": "1fbe92534121f38e94a1a7695b0800b32e9705884556f4bb01a71b1f92443f41",
+  "protocol/station_same_date_freeze_record_v01.json": "f148da832718acd9c150188e004b777b6e2b037378f5744562a5b5ac99b70234",
+  "scripts/analyze_station_same_date_v01.py": "0c6100e15858ecd1e1ce4ebfcf4d96e4c1f32af331a9c25c2cfa2c21d7e1fbf0",
+  "scripts/build_osf_addendum_station_same_date_v01.py": "c871e64199b149faa9d87fb42618385f60a43192bc68b66e7f960c1573d42ca0",
+  "scripts/build_station_same_date_colab_v01.py": "de363c0a5012dfc4fd8d3000c4eced9d805980f313e3244ad3c3e24e84df67cc",
+  "scripts/e2_reserve_count_v01.py": "454369f443e7baaa89c61d1005e431171274d043102a3e399691706732ad101e",
+  "scripts/freeze_station_same_date_analysis_v01.py": "16bba802d3458bf6ae9e98ae35c4543456626902e9dff21ca0f1c6c7d269d31a",
+  "scripts/freeze_station_same_date_v01.py": "0b54877b6ba565d58aa4e4971319f01f401403164130c73175a8ef07f6844acc",
+  "scripts/prepare_station_same_date_v01.py": "d347115d26932a0d10bdfd8130e4766ce08c562d9042dbc479770dcdafc98bdf",
+  "scripts/run_station_same_date_v01.py": "0d757d5ba9e32c4501ad72b10644f469220fe5081cf47341d836b039d75cc43b",
+  "scripts/test_analyze_station_same_date_v01.py": "6698420cc3bdd2718e21f159082c3d397a5520f88a2160d3947e842262fb61ae",
+  "scripts/test_build_station_same_date_colab_v01.py": "59797110bc81a284065a1365761bdaeac1c0f4a30505b3b10a77e2e90c3dff09",
+  "scripts/test_freeze_station_same_date_v01.py": "9f78e415cf322229a5a4ca1fead7b9106eabcabd1145e121662a177559c6bdf9",
+  "scripts/test_freeze_station_same_date_v01b.py": "b828c82d876d5aa94a8ad7253e84df78792a7c1b2e5639146bf31249c5842a32",
+  "scripts/test_prepare_station_same_date_v01.py": "d6a4d0e428fa9299ae1d2be5c052fce2195dd1b2727e8bc0aa12be25d965031d",
+  "scripts/test_run_station_same_date_v01.py": "e73b939e21280022e93d8ba6fc98ce2cc0fd53bd94b22be35ddf539e6d9d6507",
+  "scripts/test_verify_station_same_date_session_v01.py": "90fb4d847397cca58a73bad1b08a076c5ad921642fbe500a86a3634defd4decb",
+  "scripts/verify_station_same_date_session_v01.py": "e2471ad470b733c1b282ad4e3d099c2b0727d21463cbff55587cff452bed97e3"
+ }
+}

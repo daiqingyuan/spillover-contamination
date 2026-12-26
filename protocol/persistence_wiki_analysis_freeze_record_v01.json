@@ -1,0 +1,43 @@
+{
+ "record_id": "persistence_wiki_analysis_freeze_record_v01",
+ "created_utc": "2026-11-26T05:47:14.150803+00:00",
+ "first_freeze_record_sha256": "5e78efdbf75141941a68a3304477bae715f1c5854c51c273c0e52fecd8c75350",
+ "design_sha256": "63b1d7a127ee7a3dc228a0076f233b0067d305509dc9cbc84b1c5f226d973885",
+ "files": {
+  "scripts/verify_persistence_wiki_session_v01.py": "560c4cfecec475f4844e4a28468f10d8b7bffb1df95662d570cfb672ded76737",
+  "scripts/analyze_persistence_wiki_v01.py": "15ae03337742563c58b9c689aecc30dbf67408942d6c5e3aafa07d4169325f48",
+  "scripts/test_verify_persistence_wiki_session_v01.py": "6791357cde8bd550a0366dda10db6c4b3974176ad31aa8567580cf96df994897",
+  "scripts/test_analyze_persistence_wiki_v01.py": "fbb1904fc72cc8a430b5e437dae32274c65e7805d5c6ef0eeaf4948613f29260",
+  "scripts/freeze_persistence_wiki_analysis_v01.py": "27960c7645036b239a555246acbc9d1ae1505e953181ec5d8fa1d7bcd1aef1dd",
+  "scripts/test_freeze_persistence_wiki_analysis_v01.py": "f85ad85603598bb6abc5a8d646ec555ab568ebaa4e1251bc6a00eb4c01961d93",
+  "scripts/dry_run_persistence_analysis_v01.py": "ef92cd105c91924ac20c950703965ab51e4f6e5a8c7263b18b7e1d6b86e08de8",
+  "evidence/persistence_wiki_v01/dry_run/analysis_dry_run_v01.json": "f5dcd61f244c8833fe5728e5bff97b88115941a383a2a9886c84d46854572b2c"
+ },
+ "state": "no export of a training session of the study had been opened: evidence/persistence_wiki_v01 held no folder exports, run_copies, sessions, analysis when this record was written",
+ "readings": "the analysis script applies the two criteria of the design as they are written, each on its own: changed (the interval of the difference excludes 0) and stable (the interval lies inside the margin); an interval that meets both is reported as changed_within_stable_margin; the readings at k384 are the primary readings, those at k128 and k256 the course",
+ "comparison_worlds": "a checkpoint is compared with k000 on the worlds where both are defined (design: a checkpoint without its control and its policy models in a world is undefined in that world)",
+ "nonfinite": "a training job that ends as nonfinite in the background phase keeps the checkpoints evaluated before the failure; they are used at their checkpoints, and the later checkpoints of that world are undefined",
+ "registration_time": "the session verifier takes the time at which the registration of the design took effect and requires that the run started after it",
+ "identity": "for the two half-saturation policies pooled together the baseline term of the between-group comparison cancels (the exposed units of Z are the unexposed units of Z_complement, with one control), so the pooled recovery_G equals 1 - lambda_X and the difference of recovery_G equals minus the difference of lambda_X; the two readings of the design are therefore one difference read against two margins (0.10 and 0.15); both are reported as the design states",
+ "pooling": "the pooled quantities are those of Z and Z_complement together (design); the half_pooled values of the main grid also contain policy R, which this study does not train",
+ "dry_run": {
+  "file": "evidence/persistence_wiki_v01/dry_run/analysis_dry_run_v01.json",
+  "sha256": "f5dcd61f244c8833fe5728e5bff97b88115941a383a2a9886c84d46854572b2c",
+  "result": {
+   "chronos2": {
+    "values_compared": 360,
+    "max_abs_difference": 1.7763568394002505e-15,
+    "max_abs_recovery_G_plus_lambda_X_minus_1": 2.220446049250313e-16
+   },
+   "timesfm25": {
+    "values_compared": 360,
+    "max_abs_difference": 4.440892098500626e-16,
+    "max_abs_recovery_G_plus_lambda_X_minus_1": 2.220446049250313e-16
+   }
+  },
+  "text": "the main-grid predictions of F, C, Z and Z_complement were put in the place of every checkpoint; the pooled values at k000 equal those formed from the registered main-grid results of Z and Z_complement, and every later checkpoint compares as equal to k000; no prediction of this study existed"
+ },
+ "tests": "50 passed in 5.96s",
+ "python": "3.10.12",
+ "numpy": "2.2.6"
+}

@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-11-06T00:46:51.258321+00:00",
+  "status": "post_hoc_diagnostic_plan_recorded_after_complete_trial_results",
+  "original_results_already_seen": true,
+  "role": "descriptive_mechanism_localization_not_confirmation",
+  "scope": "all8Gcells,4bases,4families,2metrics,3periods; same native predictions and prepared inputs; training logs for rivals only",
+  "new_model_execution": false,
+  "analysis_axes": [
+    "four own/twin states with exact selected E-policy IDs and regime pair histograms",
+    "same-state signed loss mean, centered variance, RMS and prediction/horizon differences",
+    "finite-target bias=C-V and C-M00 perunit/perhorizon; correction change=V-M00",
+    "lowG weekly base02 contribution concentration, other seven cells retained; raw highG AR1 sensitivity",
+    "fixed lag7 scaling and raw/normalized contrast; compare C/M00/V with F without refitting",
+    "training reset/device/order/seed evidence and limitations of missing exact-policy duplicates",
+    "algebraic rank/identifiability with global pair-state composition vs unit saturation"
+  ],
+  "prohibited": [
+    "change frozen trial gate or reported score",
+    "drop adverse units,families,worlds,horizons",
+    "fit correction to C then report independent performance",
+    "claim regression/correlation identifies causal training channel",
+    "count units,policies,states,periods as independent base worlds"
+  ],
+  "report_requirements": [
+    "facts proven by assignments/algebra",
+    "descriptive concentration/associations",
+    "competing explanations not distinguishable from current data",
+    "next design proposal distinct from execution freeze; no automatic Colab or upload"
+  ]
+}

@@ -1,0 +1,26 @@
+Data license
+
+Copyright (c) 2026 Qingyuan Dai
+
+The data files of SpillCheck are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). The full license text is at
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+They are:
+- src/spillcheck/data/hubble_v1.json and src/spillcheck/data/hubble_v1_env_passed.json,
+  the calibration tables;
+- examples/popqa/scores.csv and examples/popqa/exposure.csv, the example;
+- reproduce/records/*.json, the records of the reproduction checks.
+
+The item scores and frozen records of the paper, which the reproduction scripts read, carry
+the same license.
+
+You may share and adapt these files for any purpose, provided that you credit the source,
+link to the license and say whether you changed them. To credit them, cite the paper that
+introduces SpillCheck: Qingyuan Dai, "Spillover biases contamination audits and
+decontaminated comparisons of foundation models".
+
+The scores come from public models of the Hubble suite evaluated on public benchmarks. The
+files hold item identifiers and scores, and no text of the benchmarks.
+
+The code of SpillCheck is licensed under the MIT License (LICENSE).

@@ -1,0 +1,108 @@
+{
+ "addendum": "sixteenth addendum to osf.io/f8up7: the predictions of E4 archived before any training session, amendment A of E4, and the wind domain",
+ "this_addendum": 16,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2",
+  "sqxjg"
+ ],
+ "osf_folder": "addendum_llm_strength_predictions_v01",
+ "zip": {
+  "name": "Llm_strength_predictions_addendum_v01.zip",
+  "sha256": "24eb721879886fb9507cb3d97e6e671fd934d445fe444e9f62e5ac79e2ab9135",
+  "bytes": 668345,
+  "members": 35
+ },
+ "design_sha256": "1e1fd82f57edb75c07932d212d223c3063a4527daaea264c0fab25edb5fd99df",
+ "freeze_record_sha256": "75377ae98ea68cd369822855a20f8ff180faa6f90f638589d1e9c90e4415dc2e",
+ "archive_manifest_sha256": "8fcadce92b5dabcd27dba75e2038493e2b9a8c6cbe87c2ba9eabfdf8db3bd03e",
+ "archived_utc": "2026-11-25T14:47:02.573691+00:00",
+ "predictions": {
+  "qwen3_17b": [
+   0.018596253476245845,
+   0.028848617258415296,
+   0.06478750457092794,
+   0.1546097468042701
+  ],
+  "eurollm_17b": [
+   0.026981981927634943,
+   0.04595634140904184,
+   0.0806209627990983,
+   0.199485305346171
+  ],
+  "granite4_1b": [
+   0.023982005789049795,
+   0.043369281144126,
+   0.06570607193094363,
+   0.15306840301366095
+  ]
+ },
+ "training_bundle": {
+  "zip": "pretraining_exposure_llm_strength_training_v01.zip",
+  "sha256": "61d83eabc86c0f259a62e7aaa1c04d2ce1030c680a6fb0ab80de0f413e02e4db",
+  "manifest_sha256": "16393bcdf067797df54b5c9203eeb1098e9fb9c318b1dd5f3e63b573d677736a",
+  "notebooks": {
+   "130_colab_llm_strength_qwen3_17b_train_a_v01.ipynb": "c2dc768b851c9d23eb39898fc325f5ac363029dbdffe2a2944b0c03932fddf92",
+   "131_colab_llm_strength_qwen3_17b_train_b_v01.ipynb": "6b74df8d910e11634d75e12684510ae186a1810efe15293620d7267784cefbca",
+   "132_colab_llm_strength_eurollm_17b_train_a_v01.ipynb": "e07424975ca6442dcd67e089be39586c40ee814d78f062fba98ef47188a4e8db",
+   "133_colab_llm_strength_eurollm_17b_train_b_v01.ipynb": "bd18409f3adcd218a9eded2c273f8a1c3e1560854de6a53cd2c4e857d795c237",
+   "134_colab_llm_strength_granite4_1b_train_a_v01.ipynb": "81258183fda929946658cd7cc817440672efc9b0cb5ed88da03213aea75a9261",
+   "135_colab_llm_strength_granite4_1b_train_b_v01.ipynb": "002b67779a365921aac39c86d2711576afc845e1415c4feb94599278b0d5052d"
+  }
+ },
+ "amendment_a_sha256": "122fb4b7242f9fb9a368d3973bc75a6e8a9d45cffb6db2316fdf0b2f5e5db37b",
+ "wind_decision_sha256": "2fd7e6ce7398fb449afc2441ac90ca7b4c81666429c784a2d9cc6e8d0fe32f8b",
+ "texts_sha256": {
+  "README.md": "a13b885c31f7149d2583cac6aa6f75873e5f3ed99a7986cd5d0fcc47ca9a83dc",
+  "OSF_ADDENDUM_TEXT_en.md": "25837973924c842ead128f4505f13b04dcf1cd5146a9db37ff86bb0bfee75572"
+ },
+ "files": {
+  "dist/START_HERE_LLM_STRENGTH_TRAINING_v01.txt": "77bd66423988c963c84bd120ee81822edcf0f0ddc42207a47ae79ff45083bd0f",
+  "dist/llm_strength_continuation_qwen3_17b_emu_b_r1_v01.json": "e7684554bae2bd5d756693a2c3010dbb1c287b49e01308c796b948dae5689f3b",
+  "dist/llm_strength_emulation_bundle_manifest_v01.json": "5d8f6b8159094261181e183b7df71ed2ecbf18a679b8f892a4e98397033d7a40",
+  "dist/llm_strength_training_bundle_manifest_v01.json": "16393bcdf067797df54b5c9203eeb1098e9fb9c318b1dd5f3e63b573d677736a",
+  "evidence/llm_strength_v01/analysis/emu/eurollm_17b/RECORDS.csv": "6594dc70b138e774e902c1176d897da10a6349b3f57fd1c48da7b9d27d688452",
+  "evidence/llm_strength_v01/analysis/emu/eurollm_17b/RESULT.json": "8fcc2d7a4903e8bdd2aea4dac9f3b9a64dd7188335aa24cd0e136ba3f9cf368e",
+  "evidence/llm_strength_v01/analysis/emu/granite4_1b/RECORDS.csv": "a3e67813258463dea78166ab730eab8c35d66916770ec280298e8fee6544c626",
+  "evidence/llm_strength_v01/analysis/emu/granite4_1b/RESULT.json": "e14e273a451a45c1f4c3f17048cf01b4fe3e77dda0da2e7092eca51d9e356b30",
+  "evidence/llm_strength_v01/analysis/emu/qwen3_17b/RECORDS.csv": "6042f69e61ff73eff0321e7d4bf00991a24aa9492124a82e9998918d674a3a93",
+  "evidence/llm_strength_v01/analysis/emu/qwen3_17b/RESULT.json": "2f72e4ac71665c4f837553d179a1e0027689609f09b32f175da3e01f2f339cf1",
+  "evidence/llm_strength_v01/exports/eurollm_17b_emu_a/export_index.json": "8f8b3430aa93cdb44553df1bc72f705bdb7b89205bcc2c171d775e318c2a83c3",
+  "evidence/llm_strength_v01/exports/eurollm_17b_emu_b/export_index.json": "c66a14850c781167adecdc15fbcba8140a8a88b05ea9ff25d3c2203dc0e83909",
+  "evidence/llm_strength_v01/exports/granite4_1b_emu_a/export_index.json": "40e6436bd539129fd1bf0761b524f552fb3d5b639d67fbe2371d44adb0768e2c",
+  "evidence/llm_strength_v01/exports/granite4_1b_emu_b/export_index.json": "5197736d0d1a4e56bacef71338a15fc06421bd929c58fce30dec68a9fa17c8ef",
+  "evidence/llm_strength_v01/exports/qwen3_17b_emu_a/export_index.json": "1d32a0109f66720e4418a0f49aa395c66532afbf4b5bfdf037095acd8bfa1289",
+  "evidence/llm_strength_v01/exports/qwen3_17b_emu_b/export_index.json": "4cc38293dd964068844796d8b207cd7183cd6c09dd1bba3747f7490cc58271f5",
+  "evidence/llm_strength_v01/exports/qwen3_17b_emu_b_drive_mirror/MIRROR_RECEIPT.json": "4cdb4a3652b02a4d7b21cc1fce19705ef421ee7b8d9d66f2da4552d7b73c9afb",
+  "evidence/llm_strength_v01/exports/qwen3_17b_emu_b_r1/export_index.json": "35dd33c6d38c176516ac3bfe70c2894c96f8d604e9c9a17950f80221e688d315",
+  "evidence/llm_strength_v01/predictions/ARCHIVE_MANIFEST.json": "8fcadce92b5dabcd27dba75e2038493e2b9a8c6cbe87c2ba9eabfdf8db3bd03e",
+  "evidence/llm_strength_v01/predictions/REFERENCES.json": "f5cda9bf0971c89bfe50c86225d835daed53393a429a1160b8ed90f53df90ff7",
+  "evidence/llm_strength_v01/sessions/eurollm_17b_emu_a_verification.json": "0217c449e1a53a759d6bcdbcbf7857a8decf1ad165754c6095d92ce261904c65",
+  "evidence/llm_strength_v01/sessions/eurollm_17b_emu_b_verification.json": "3dd2c60d6ec841d62b0cddd5bcf0c0abedd9a2daad069b715bc87b356839f621",
+  "evidence/llm_strength_v01/sessions/granite4_1b_emu_a_verification.json": "abb1d616fa5361f1fb10af5649de42797705631e78562be65c1d66ce712b9db7",
+  "evidence/llm_strength_v01/sessions/granite4_1b_emu_b_verification.json": "735f601e067e5da374ac499c7643f38c32298e188377f4f6af9775f711937c66",
+  "evidence/llm_strength_v01/sessions/qwen3_17b_emu_a_verification.json": "071c13b0838da790699e49bf750fee8e54558d6aec79e8773cbe5250915d3092",
+  "evidence/llm_strength_v01/sessions/qwen3_17b_emu_b_r1_verification.json": "73dad39ac634f465dacbd2a62b96c41109b91497eb1ac664dfb8de9a556451dd",
+  "evidence/llm_strength_v01/sessions/qwen3_17b_emu_b_verification.json": "6502d2799a3cd81ce5c009149ad690774815be78198ada4b05417fc1fa88bba4",
+  "notebooks/125_colab_llm_strength_qwen3_17b_emu_b_r1_v01.ipynb": "a91cb1c5db69610d48d1b9d37511b2c3f3516bbfd5b4781ebb0593c50532f753",
+  "protocol/llm_module_formal_worlds_pin_v01.json": "84078fe8f16eba85d4585a9cebd328d4039cbaeb5895550d8e221e3640504644",
+  "protocol/llm_module_strength_amendment_a_v01.json": "122fb4b7242f9fb9a368d3973bc75a6e8a9d45cffb6db2316fdf0b2f5e5db37b",
+  "protocol/wind_domain_decision_v01.json": "2fd7e6ce7398fb449afc2441ac90ca7b4c81666429c784a2d9cc6e8d0fe32f8b",
+  "scripts/build_llm_module_strength_colab_release_v01.py": "13f1a74804c7ba731490b0537862b8d16c2a783b7f25e1d53b262f814e670ece",
+  "scripts/build_osf_addendum_llm_strength_predictions_v01.py": "6ec50b1a7b438244a377b379f455633e58902cb12e7ea6fc21870057b457b2ed",
+  "scripts/record_llm_module_strength_amendment_a_v01.py": "622d6c1073279e8692a463238f2ab5f972b70709366220a2110e68217d5732b6",
+  "scripts/test_build_llm_module_strength_colab_release_v01.py": "78963d9154db798891242b5f203f7ac74db5700aaabab3b2cf1f677e6e47b659"
+ }
+}

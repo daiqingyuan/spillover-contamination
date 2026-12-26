@@ -1,0 +1,58 @@
+{
+ "zip": {
+  "name": "Prevalence_rules_amendment_b_v01.zip",
+  "sha256": "8f261e51a0e4764b94945a2878732a6e69f32fe6b5446092a202a81badf06225",
+  "bytes": 98985
+ },
+ "readme_sha256": "a28d60414bad8aee9808598c906a9f3a0b75b1ceb6b255a0fa20157e08025072",
+ "osf_folder": "addendum_prevalence_rules_amendment_b_v01",
+ "amendment_record": {
+  "path": "protocol/prevalence_rules_amendment_b_record_v01.json",
+  "sha256": "0d69436b3f3a17e870f128854176a179fb29ebf00bc4db022e4c93a3d11f4817",
+  "created_utc": "2026-11-23T22:58:15.957434+00:00"
+ },
+ "twelfth_addendum": {
+  "url": "https://osf.io/y42m7",
+  "archive": "osf_addendum_prevalence_rules_amendment_a_v01/Prevalence_rules_amendment_a_v01.zip",
+  "sha256": "50d28916a4f6a6548558d164171498cbf144e2d2d2a7fbe3adcb8dc498c61f36"
+ },
+ "form_sha256": {
+  "title": "90fd2f7387aa69098abcca72f8d8f02f8d216e88d4bb5968dd8302be8ae0ff27",
+  "description": "3aea74a37d08b436e4a61bf9053e213dfb1db81baf3b78e2a3edaf4b0d8860a7",
+  "summary": "1ded402602791b43ba4610574788deecb9c1c529bf3d4526a3a9cfc9ef1f6558"
+ },
+ "files": {
+  "evidence/prevalence_v01/rules_v01/RECOMPUTE_AMENDMENT_B_v01.json": "eea790b0b8538f7f80810825616e984c99e6a229cda0eee9c46b0a99c3a98e3f",
+  "evidence/prevalence_v01/rules_v01/TESTS_AMENDMENT_B_v01.log": "32f4b895f3a652408f56d253888a0a6c3a7450113fd342fd651872e02780f236",
+  "evidence/prevalence_v01/rules_v01/as_amended_a/prevalence_engine_v01.py": "dd1410d140e5b09036885943b14b2fa05a8ce0436088c02f81d1df4011330b72",
+  "evidence/prevalence_v01/rules_v01/as_amended_a/prevalence_run_v01.py": "07f8d5d91f9d7d8da8abda4e58dd1d35d685a79359fd552ce548a3828a4037fa",
+  "evidence/prevalence_v01/rules_v01/as_amended_a/test_prevalence_engine_v01.py": "6968f4104540e64446d041aa13425ba252a328031f492f2de32559e06d12b8d4",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_B_v01.md": "29459279e700de9d6e059de0deceee60b5824d9a9071dd56231ac4ccb71e2dc8",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_B_v01_en.md": "9fa3903de6ad052d532f432e656870c847d2bdd4086ec8b6b742aca6b33e8155",
+  "protocol/prevalence_rules_amendment_a_registration_record_v01.json": "2ae7efd897778031a5ed5ae0bffccb667c8e0f7151473bcac9df827fac18fdc1",
+  "protocol/prevalence_rules_amendment_b_record_v01.json": "0d69436b3f3a17e870f128854176a179fb29ebf00bc4db022e4c93a3d11f4817",
+  "scripts/amend_prevalence_rules_b_v01.py": "d536efaf03a2832178469e967027c9a5fa5ac04481059ea485f82464d1cb3582",
+  "scripts/prevalence_engine_v01.py": "2648b92a0763b7fcb50c080d50dea8310357438d8b1c7a194c8b0a908bbb444c",
+  "scripts/prevalence_run_v01.py": "7e4a67494df7c1eca12d202939511a907cdaec513a5fdbb2b9b5f13166dcf5c5",
+  "scripts/record_prevalence_rules_amendment_a_registration_v01.py": "6b6c83cfbd912b71d0af1fd4db8abfe9b7bc9eef8520a418a6248e440a23cdcd",
+  "scripts/test_amend_prevalence_rules_b_v01.py": "9f59808c142ee927b52cb215fd65c1bc500ebab6afc1be375a5954f5dc626b16",
+  "scripts/test_prevalence_amendment_b_v01.py": "78054ba2332399ffabae8d2ce7ef2f1388aeafc1d843a379362b2b4ad9e04249",
+  "scripts/test_prevalence_engine_v01.py": "e0d7b49e18b8c75970bebac15aec4463260834998b2e0f34f0ebc5b0219b0f95",
+  "scripts/test_record_prevalence_rules_amendment_a_registration_v01.py": "770bb9136e11600c2966e95f53c9cb43ef00f7374d97e136eb4c79e36dcf86dc"
+ },
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7"
+ ],
+ "this_addendum": 13
+}

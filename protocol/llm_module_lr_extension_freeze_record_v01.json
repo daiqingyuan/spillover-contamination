@@ -1,0 +1,55 @@
+{
+ "record_id": "llm_module_lr_extension_freeze_record_v01",
+ "created_utc": "2026-11-12T13:22:15.505724+00:00",
+ "design": {
+  "path": "protocol/llm_module_lr_extension_design_v01.json",
+  "sha256": "c215ff5042d17d39b0db6deff5599ff95c8397bda75f5005f3ebf15a6536226c"
+ },
+ "runner_sha256": "72d9e7e630bb2db54dfa5efecb2a145e6abb35788720943a5ee887c69c65f63e",
+ "verifier_sha256": "a9a24ce0120a9f15f98272d9aa30e2a768ec44ca70fecd52cdbac0531d5378df",
+ "base": {
+  "pilot_design": "protocol/llm_module_pilot_design_v01.json",
+  "pilot_design_sha256": "e2c59d5e6546bd80c8589abd940ad319b6b5813b74481089143e751bff80bcc3",
+  "pilot_freeze_record": "protocol/llm_module_pilot_freeze_record_v01.json",
+  "pilot_freeze_record_sha256": "0f0279a3f38730047805eab6aad190dcd2169d439acf0a52b09cd3f22cb034b8",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "worlds_manifest_sha256": "8d3f1c2bf631865508589b50f7b5bc7402ac0559c714402d4dcd386fefd5df95",
+  "pilot_g1_result": "evidence/llm_module_v01/pilot/analysis/G1_RESULT.json",
+  "pilot_g1_result_sha256": "e6e9e801a9ab19069462b872edbab3aa2e22886622c9de63526ea3ef9a37ae23"
+ },
+ "pilot_sessions": {
+  "qwen3_17b": {
+   "run_id": "llm_pilot_qwen3_17b_pilot_v01_20261112T091923_352722Z",
+   "verification_record_sha256": "c79c01c6597c901c142330a3be523b161084271873c10e282c07f95627cbb53c",
+   "gpu": "NVIDIA A100-SXM4-40GB"
+  },
+  "eurollm_17b": {
+   "run_id": "llm_pilot_eurollm_17b_pilot_v01_20261112T092213_953304Z",
+   "verification_record_sha256": "c6a2f4a762661457f9a22a59c1548a1869618347120a0df3dfc5fc9547264ef1",
+   "gpu": "NVIDIA A100-SXM4-40GB"
+  },
+  "granite4_1b": {
+   "run_id": "llm_pilot_granite4_1b_pilot_v01_20261112T093058_580042Z",
+   "verification_record_sha256": "4019f3cda4935f7017c66c043aa59df4c558dba0c45572dc71a376cccb77d7a7",
+   "gpu": "NVIDIA A100-SXM4-40GB"
+  }
+ },
+ "files": {
+  "scripts/build_llm_module_lr_extension_colab_v01.py": "f7767997cc1b23055c02109b724c294d39b36786e41e84ac7fa3f707fc6a0a83",
+  "scripts/build_llm_module_pilot_colab_v01.py": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_controlled_colab_bundle_v02.py": "05f765b94341de80c75008e420762872136507386222c97c3d549109b4279ea3",
+  "scripts/test_run_llm_module_lr_extension_v01.py": "4f731d769e8a0da1fe8d4e181d47dac4a1ddc1926a5a76ff80c8155cb7350bdb",
+  "scripts/test_verify_llm_module_lr_extension_v01.py": "d8274ff55964b00869c0091faf57761eac7137f8755f3eb0b3605ca9c5e41756",
+  "scripts/test_build_llm_module_lr_extension_colab_v01.py": "9b9b674b059d438897e4231618440e781a8e716cd0bcbd2337112cfdaa8a8bf1",
+  "scripts/freeze_llm_module_lr_extension_v01.py": "a4dfd109f0f6970a78a4582a35e023273f1752b7904a8e82808c64653843eba3",
+  "scripts/test_freeze_llm_module_lr_extension_v01.py": "eed8b215fc25fde694c9635badc1d3cc47b0769c76c03a5d670b0122f6c94dec",
+  "protocol/llm_module_pilot_worlds_design_v01.json": "955999806f7391346c36198abe3f4ab55b014675f745e620242e3c975308aced",
+  "protocol/llm_module_pilot_worlds_freeze_record_v01.json": "fe87f473d5df2896e7e1b32f76e37318008c26c59c8a0879d0e47e1152f9c408"
+ },
+ "note": "Frozen after the pilot sessions were verified and G1 was decided, before any training of the extension. The extension runner refuses real jobs unless the design SHA-256 equals DESIGN_SHA and the pilot design, runner and worlds are the pinned ones; the verifier refuses to run unless design, runner and verifier equal the values here."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "correction_b_worker_independent_integrity_v01",
+  "purpose": "Required independent local integrity proof before global B numeric loading; produced only after actual worker completion, never from package preflight",
+  "required_true_fields": [
+    "audit_passed",
+    "completed_worker",
+    "all_actual_input_batches_verified",
+    "all_serialization_reload_chains_verified",
+    "remote_weight_current_inventory_verified"
+  ],
+  "required_identity_fields": [
+    "worker_id",
+    "run_id",
+    "execution_config_sha256",
+    "runner_sha256",
+    "worker_aggregator_sha256",
+    "bundle_sha256"
+  ],
+  "required_payload_records": [
+    "backup_manifest",
+    "scientific_batch_result"
+  ],
+  "record_format": {
+    "bytes": "exact integer payload size",
+    "sha256": "lowercase full raw SHA256"
+  },
+  "required_per_worker_counts": {
+    "trained_models": 48,
+    "optimizer_updates": 4608,
+    "evaluated_models": 54,
+    "evaluation_forwards": 1296,
+    "remote_weight_files": 48,
+    "remote_weight_bytes": 22846241664
+  },
+  "execution_scope": "All96actualorderedinputhashes/model, freshmodels, gradients/statechains, 6unscoredcells, actualGPUdriverbuild,sourcepackagepins,mutualpeercontrolproofs, wholepayloadreadback andcurrentDriveinventory. No production scorer import and no effect-based passcriterion.",
+  "weight_boundary": "Remote-only weights may be established through current inventory plus audited full-byte readback and serialized/reloadedstate chains. Report actual local tensor count explicitly; do not claim local tensors were read when zero.",
+  "separate_arithmetic_audit_required_after_global_analysis": true,
+  "not_a_cryptographic_signature": true,
+  "required_weight_reporting": {
+    "actual_local_weight_tensors_read": "integer0..8160 perworker",
+    "weight_verification_boundary": "nonempty explicit description of actual local reads versus remoteinventory/readback/statechain evidence"
+  },
+  "global_release_check": "Both peerbundleSHA must equal the local frozen ZIP and manifest; analyzer verifiesconfig/runner/workeraggregate/scorer/analyzer source records against localrelease",
+  "prediction_snapshot": "After both integrity proofs pass, read each predictionpayloadonce, hashverified then decode the samebytes from memory"
+}

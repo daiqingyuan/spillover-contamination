@@ -1,0 +1,50 @@
+{
+ "record_id": "tpami_main_wiki_freeze_record_v01",
+ "created_utc": "2026-11-07T04:41:50.991083+00:00",
+ "design": {
+  "path": "protocol/tpami_main_wiki_design_v01.json",
+  "sha256": "4f67dcedf60680675afa2b1909012694bced8fc836929aecb256be3c4d33649f"
+ },
+ "learning_rates": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06,
+  "moirai2": 1e-05,
+  "tirex": 1e-05
+ },
+ "learning_rate_flags": {
+  "timesfm25": null,
+  "moirai2": null,
+  "tirex": null
+ },
+ "families_not_run": [],
+ "runner_sha256": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+ "plan_sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189",
+ "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+ "analysis_script_sha256": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+ "pilot_result_sha256": "078fdb49af78b8af6bd0fd5dd2910b48b855a3b8f8cbf03343480338f9103ba8",
+ "input_manifests": {
+  "block1": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3",
+  "block1_extension": "30770e3dbaf3dd3264fb40a378cb6abea87ac44788032ff9e0ede7dfa705a222",
+  "batch2": "88925498748c73b9e734ef04bd6dd836285fb2f8c17796af42312fa12d0c1ebd"
+ },
+ "files": {
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/build_tpami_main_wiki_colab_v01.py": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "scripts/test_run_tpami_main_wiki_v01.py": "8600419525bf625103c3a22ea21ed9ec4909c8825248710ce8b9aa64a59e1e70",
+  "scripts/test_score_tpami_wiki_v01.py": "17c655028d719b3c592e1db6df4b972ea65bdc471ccd74b46e6a81d46862bcc1",
+  "scripts/test_analyze_tpami_main_wiki_v01.py": "a75b082816209227838d9fc284ca4d7c71505fa11bcabe4914d9926366124e47",
+  "scripts/verify_tpami_main_wiki_session_v01.py": "007dbca6c52583d670f75ed09697c828c37cec4b7359128258d3c01ee50ed3f7",
+  "scripts/test_verify_tpami_main_wiki_session_v01.py": "24ff025e81a0326ca3d8b1f68f7632e684de01432fe04cb15f94308248a67a60",
+  "scripts/freeze_tpami_main_wiki_v01.py": "aeb120ca103236324500087a76df7ac42d686480d305e4ac5979c1e86b36fb9a",
+  "scripts/analyze_tpami_lr_pilot_v01b.py": "ab82e20fcac504f7ed1890322617a4f50d66b935e4a1198bb32f367e2d91c10c",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/smoke_real_exposure_cuda_v01.py": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536",
+  "protocol/wiki_batch2_design_v01.json": "b3c1b8c42a00711abf4fa9d0d0f85419f5be8492e6e3125d35cd9c64c28511ff",
+  "protocol/wiki_batch2_freeze_record_v01.json": "ec11486fc2fa676542ce83d3aece2d9ddf58b5a839ff47aeb9a71c5ed71ff589",
+  "protocol/tpami_analysis_plan_v01_draft_at_batch2_freeze.json": "d285ea97a520a2f40868bd77885d03a0907d8814deb4c51c3ecde50d8fd6e770"
+ },
+ "note": "Frozen before any main-grid prediction. The analysis script refuses to run unless its SHA-256 equals analysis_script_sha256 here; later changes to any file above are deviations reported with both versions."
+}

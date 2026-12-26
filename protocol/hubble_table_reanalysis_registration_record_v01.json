@@ -1,0 +1,62 @@
+{
+ "id": "hubble_table_reanalysis_registration_record_v01",
+ "created_utc": "2026-11-29T02:37:45.907157+00:00",
+ "registration_url": "https://osf.io/c457r",
+ "addendum": "twenty-second addendum to https://osf.io/f8up7",
+ "registered_utc": "2026-11-29T02:34:38.000131+00:00",
+ "embargo_end": "2028-11-30T00:00:00Z",
+ "read_back_utc": [
+  "2026-11-29T02:36:49.181Z",
+  "2026-11-29T02:37:03.442Z"
+ ],
+ "state": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "public": false
+ },
+ "design": "protocol/hubble_table_reanalysis_design_v01.json",
+ "design_sha256": "7419b562d17b95f392bfd77f95ccb9e62bdcad367fb9c057eef510fbca0cf87e",
+ "freeze_record": "protocol/hubble_table_reanalysis_freeze_record_v01.json",
+ "freeze_record_sha256": "ad3d8cb52ffcf8b52e93e400438699ee4d9f9db8551a8439fb7202cf19ec5647",
+ "frozen_utc": "2026-11-29T02:20:58.817872+00:00",
+ "table": {
+  "repository": "allegro-lab/hubble",
+  "commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+  "path": "plotting_data/testset.csv",
+  "bytes": 534900,
+  "rows": 4560,
+  "sha256": "48a9b1727b7cfe3eac1f88a7443641e9534c1c2565f60eb66585b9f72fb8b679",
+  "licence": "Apache-2.0"
+ },
+ "archived_files": [
+  {
+   "name": "Hubble_table_reanalysis_addendum_v01.zip",
+   "size": 55535,
+   "sha256": "e2724949bd4e93252d09e08128f2e06564c79353287cf52ec2f3a5495d629eb7"
+  },
+  {
+   "name": "README.md",
+   "size": 9567,
+   "sha256": "93489fb4a858376c4b405f7fdb16456bb1b4dcc5a094ec4e8cb7b6676fd2e8f4"
+  }
+ ],
+ "archive_folder": "Archive of OSF Storage/addendum_hubble_table_reanalysis_v01",
+ "texts": {
+  "title_sha256": "5d27ff10a085316c84a11c5c900f9732885eba06f08d5cf99ed111eced01c2a7",
+  "description_sha256": "afa6b03eef109ee2ad16df48f21abd00b377a8008025dbe7b002dcdf3d40415a",
+  "summary_sha256": "85171d3f4d0da11a80367784f697df1695b2305b3508f7a3a1fb5737bd270794",
+  "data_statement": "Authors have observed the data, but have not performed the proposed analyses."
+ },
+ "checks": {
+  "the frozen files are unchanged": true,
+  "the package carries this design and this freeze record": true,
+  "the local archive and README are those of the manifest": true,
+  "the archived files equal the local ones": true,
+  "title, description and summary equal the prepared texts": true,
+  "approved, under embargo, nothing pending, not withdrawn, archived": true,
+  "registered from the project, as its newest registration after p9rxs": true,
+  "the design was fixed before the registration": true,
+  "the table has not been retrieved into the project and no result exists": true
+ },
+ "note": "Written before the table was retrieved; the analysis runs once after this record."
+}

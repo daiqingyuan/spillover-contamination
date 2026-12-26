@@ -1,0 +1,148 @@
+{
+ "plan_id": "tpami_analysis_plan_v01",
+ "status": "frozen_before_main_grid_predictions",
+ "created_date_perth": "2026-11-07",
+ "freeze_rule": "frozen, with the scorer's SHA-256, before any batch-2 or Block-1-extension prediction is generated; any later change is a deviation reported with both versions",
+ "scope": "Wikipedia main grid (Block-1 worlds world_01..08 retrained in the TPAMI session, batch-2 worlds world_09..16). The USGS, GHCN and wind designs reference this plan and add only their domain-specific items (distance covariate, spatial clusters, scale window).",
+ "metrics": {
+  "unit_loss": "Y_it = mean over the 16 horizon steps of |native median - target| divided by the unit's scale",
+  "primary_scale": "lag-7 seasonal-naive MAE of the unit's 128-day pre context (scale_lag7_fixed_pre_context, strictly positive by construction)",
+  "secondary": "raw MAE (no scaling)",
+  "sensitivity_scale": "lag-1 scale: mean absolute first difference over the same pre context",
+  "sensitivity_scope": "the lag-1 scale enters every per-world record, every pooled quantity, the Block-1 records, pairs and summary (block1_analysis_lag1: the frozen Block-1 scorer is called with the lag-1 scaled MAE in its scaled slot and the rows are relabelled), the control bridge and the cross-session estimand differences"
+ },
+ "per_world_estimands": {
+  "means": "m_g^t[v]: within each stratum the mean of v over its units with exposure g in period t, then the strata weighted equally (strata that contain no such unit are left out; for T only its two exposed strata are in scope)",
+  "tau_sigma_DE_I": "as Block 1 (scripts/real_exposure_scoring_v01.py) with these means; I is the stratum-weighted mean of Y(z) - Y(0) over all units in scope",
+  "sigma_sib_sigma_far": "sigma_sib: mean change of unexposed units whose sibling is exposed; sigma_far: of unexposed units whose sibling is unexposed; within-stratum means, strata weighted equally; Z, Z_complement and R have sigma_sib only",
+  "composition_identity": "within each stratum sigma_X = w * sigma_sib + (1 - w) * sigma_far with w the stratum's share of unexposed units whose sibling is exposed; checked per record by the scorer (relative tolerance 1e-12); each record carries composition_identity_residual (maximum over its strata) and the output reports the maximum per batch set",
+  "lambda": "sigma / tau; undefined only when tau is exactly 0"
+ },
+ "T_policy": {
+  "scope": "a world's two exposed strata t_strata(w) (32 units, 2 exposed; pi = 1/16; sibling share 1/15 as for S)",
+  "pooled_ratio": "numerator and denominator are each averaged within a stratum across the worlds that use it, the four strata are weighted equally, then the ratio is taken",
+  "unexposed_strata_quantity": "mean change of all units in a world's two unexposed strata; per stratum averaged over the worlds in which that stratum is unexposed, strata weighted equally; reported with its ratio to tau(T); not part of sigma_far",
+  "saturation_axis": "T is plotted at its global saturation 1/32 and labelled as differing from S only in global saturation"
+ },
+ "pooling": {
+  "ratio_of_means": "pooled ratios are mean over worlds of the numerator divided by mean over worlds of the denominator",
+  "batches": "Block-1 and batch-2 worlds pooled by each batch's own stratum numbers (no restratification over 512 pairs)",
+  "confirmatory_worlds": "sigma_sib, sigma_far, the composition identity and the saturation dependence are confirmed on batch-2 worlds only; 16-world pools are secondary",
+  "nonfinite": "a quantity that needs a nonfinite job is undefined for that family and world; pools use the records where it is defined and report the records left out (worlds; for half_pooled world:policy; for the T unexposed-strata quantity and the bins the worlds)",
+  "half_pooled": "Z, Z_complement and R are also pooled together (every defined record of the three policies; as Block-1 summarize 'saturation_half_pooled')",
+  "per_stratum": "every policy is also pooled within each stratum (records of scope stratum_k); for T, stratum k is pooled over the worlds that use it"
+ },
+ "bootstrap": {
+  "generator": "rng = numpy.random.default_rng(numpy.random.SeedSequence([2420474105, 40]))",
+  "draws": "draws_old = rng.integers(0, 8, size=(10000, 8)) then draws_new = rng.integers(0, 8, size=(10000, 8)); index j refers to the j-th world of its batch in key order (world_01..08, world_09..16)",
+  "use": "16-world quantities resample both batches (draw b uses row b of each matrix); batch-only quantities use their own matrix; all families, policies, periods and quantities share the same draws",
+  "statistics": "for each draw the pooled quantity is recomputed exactly as for the point estimate; interval = numpy.quantile(values, [0.025, 0.975]) (default linear method)",
+  "undefined_draws": "any draw in which a quantity is undefined under the point-estimate rules is dropped for that quantity and the number dropped is reported: a denominator exactly 0; a T stratum with no world in the draw; no world with a defined value after nonfinite jobs are excluded; a bin without exposed units",
+  "quantities": "every ratio of means (including the recovery fractions), every difference sigma_sib - sigma_far, the means of tau, of each sigma, of DE, of I and of the comparison numerators, the saturation contrasts, the similarity-bin quantities and the exposure-mapping quantities",
+  "cross_domain_ratio": "for 'tau in a new domain / tau on Wikipedia' the two domains are resampled independently with their own generators (key [domain master seed, 40]); draw b of one is paired with draw b of the other; the Wikipedia per-draw pooled tau (overall scope, all16 and batch2) is saved in DRAWS.npz for this",
+  "descriptive": "intervals describe resampling variability over worlds conditional on the calendar; no p-values",
+  "unit_level": "bins and the exposure-mapping covariate are recomputed in each draw from the units of the drawn worlds (with multiplicity)",
+  "cross_family": "all families use the same draw matrices; paired cross-family (and cross-domain) differences are recomputed exactly from the families' RECORDS.csv with this script's functions (group_arrays, pooled_draws, bootstrap_index); for convenience DRAWS.npz also keeps the per-draw pooled tau (every metric) and lambda_sib, lambda_far and the recovery fractions (scaled MAE), overall scope, batch sets all16 and batch2"
+ },
+ "similarity_bins": {
+  "measure": "per pair: (1) log1p of the series (Wikipedia, streamflow; raw values for temperature and wind), (2) subtract, within the 128-day pre context, the mean of each day of the week, (3) first differences (127 values), (4) Pearson correlation between the two members, 0 if either variance is 0",
+  "bins": "r < 0.3, 0.3 <= r < 0.6, r >= 0.6",
+  "aggregation": "unit level, pooled over all worlds of the batch set, no stratum weights: tau_b over exposed units whose pair is in bin b, sigma_sib_b and sigma_far_b over the corresponding unexposed units; lambda_b = sigma_b / tau_b; counts reported; undefined when the bin has no exposed unit",
+  "weekday": "day of the week = position modulo 7 within the 128-day pre context (all units of a world share its calendar)",
+  "T_scope": "T bins and the exposure-mapping covariate use the units of its two exposed strata (T_policy.scope)",
+  "undefined": "in a bin, tau and the ratios to tau (lambda_sib, lambda_far) are undefined when the bin has no exposed unit; sigma_sib and sigma_far are undefined when the bin has no unit of that group; a draw is dropped only for the quantities it leaves undefined",
+  "which_first_difference_measure": "'the first-difference measure' always means this weekday-removed measure; the similarity_diff field stored in the batch-2 world metadata (first differences of log1p without weekday removal) is not used"
+ },
+ "exposure_mapping_covariate": {
+  "definition": "for each unexposed unit whose sibling is unexposed (in the policy's scope; T: its two exposed strata): the largest signed correlation (similarity_bins.measure, between the two series) with any exposed non-sibling unit of the same world; computed from inputs only",
+  "bins": "(a) the fixed bins r < 0.3, 0.3 <= r < 0.6, r >= 0.6 (cross-domain comparability; on Wikipedia the upper bin is nearly empty, so its quantities are mostly undefined); (b) tertiles of the covariate over the far units of the batch set (edges from inputs only, fixed across draws, reported); (c) the within-world least-squares slope of the far-unit change on the covariate (sum over worlds of the centred cross-products divided by the sum of the centred squares, worlds with multiplicity in a draw), also divided by the pooled tau; a pooled slope without world centring would mix in differences between worlds",
+  "report": "sigma_far per bin and divided by the pooled tau of that policy (T by its stratum rule), with counts; bootstrap intervals with the shared draws",
+  "caution": "the covariate is a maximum over the exposed units, so its distribution shifts with the number of exposed units (16 for Q, 2 for T); it is compared within a policy, not across saturations",
+  "change_note": "tertiles and slope added after the review of 2026-11-07 found the fixed upper bin empty for L, S and T on the frozen inputs (counts from pre contexts and masks only, no outcomes)"
+ },
+ "control_bridge": {
+  "comparisons": "Z vs Z_py and Q vs Q_py (C and C_py are their controls) on world_09..12",
+  "quantities": "tau, sigma_sib, sigma_far (Q only), sigma_sib - sigma_far (Q only), DE, sigma_T near and far; difference = same-date minus previous-year control",
+  "metrics": "scaled MAE (primary) and raw MAE",
+  "report": "per world and the mean over the four worlds; no intervals",
+  "mean": "mean over the worlds where all four models of a comparison are finite, with the count"
+ },
+ "cross_session_reproduction": {
+  "models": "Chronos-2 C, Z, Z_complement, R, L on world_01..08: TPAMI session versus the Block-1 first session",
+  "report": "per world, policy and period: maximum absolute difference and RMS of the native median predictions; per world: differences of tau, sigma_X, DE and I",
+  "additions": "F is compared as well; each model also gets a bitwise-identity flag"
+ },
+ "diagnostics": {
+  "reserve_probe_correlation": "per world, the maximum absolute Pearson correlation between first differences of log1p (15 values) of each of the 64 reserve probe labels of C and each of the 64 evaluation pre targets (64 x 64 comparisons); the same for C_py on world_09..12",
+  "similarity_measures": "both the log1p correlation (strata) and the first-difference correlation for every pair of both batches"
+ },
+ "scorer": {
+  "file": "scripts/score_tpami_wiki_v01.py (its SHA-256 is recorded when this plan is frozen)",
+  "validation": [
+   "masks: C none; Z, Z_complement, R one member of every pair; Q four pairs per stratum; L two; S one; T exactly one exposed unit in each stratum of t_strata(w) and none elsewhere; bridge policies use the masks of C, Z and Q",
+   "identity I = pi * tau + (1 - pi) * sigma_X checked within each policy's scope (pi = 1/16 for T within its two strata)",
+   "every prediction file verified against its job record hash before use"
+  ],
+  "sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92"
+ },
+ "freeze_note": "at freezing, status becomes frozen and the scorer SHA-256 is filled; changes_from_recorded_draft lists every difference from the draft recorded at the batch-2 freeze",
+ "block1_analysis": "the Block-1 preregistered summary (scripts/real_exposure_scoring_v01.py world_records and summarize: estimands overall and by stratum, lambdas, lambda at saturation 1/8 versus 1/2, captured shares of single policies and of the complement and random pairs, identity checks and complement cancellation) per family on each batch set; worlds in which F or any of C, Z, Z_complement, R, L is nonfinite are left out of that summary and listed; the lag-1 run (block1_analysis_lag1) reports its tables under the key scaled_mae_lag1 and keeps only the lag-1 rows (its raw-MAE half duplicates the primary run)",
+ "integrity": "inputs are the two records of the frozen session verifier (scripts/verify_tpami_main_wiki_session_v01.py: archive, run identity, bundle ZIP, GPU, job list, stages, Chronos-2 two-update gate); the analysis checks their status, verifier SHA-256 and run folder. Every file of the freeze record must equal its recorded SHA-256 (design, runner, plan, scorer, this script, execution core, adapters, Block-1 scorer, policies, verifier, ...). Then, before any prediction is decoded, every job record of both sessions: job identity equal to the frozen job list, frozen design SHA-256, runner, execution core and adapter SHA-256, no test mode, GPU NVIDIA A100-SXM4-40GB, jobs started after the freeze, in frozen order without overlap, and finished no later than the run's completion time recorded by the verifier, status passed (nonfinite allowed only for training jobs of the new families), gate passed, training seed and intended batch hashes equal to the frozen inputs, 96 completed steps and a changed final state for passed training jobs, Chronos-2 audit passed, prediction file hashes; all non-gate jobs of a family start from one initial state hash. The pooling self-check compares the vectorized and fsum point estimates relative to the mean absolute summand",
+ "analysis_script": "scripts/analyze_tpami_main_wiki_v01.py, frozen with this plan and the scorer; protocol/tpami_main_wiki_freeze_record_v01.json records the SHA-256 values; the script refuses to run unless the design, this plan and the scorer are frozen and its own SHA-256 equals the freeze record",
+ "outputs": "evidence/tpami_main_wiki_v01/<family>/RESULT.json (with analysis_map naming the output key and confirmatory batch set of each preregistered item), RECORDS.csv, BLOCK1_RECORDS.csv, BLOCK1_PAIRS.csv, BLOCK1_RECORDS_LAG1.csv, BLOCK1_PAIRS_LAG1.csv, DRAWS.npz; the analysis runs once per family",
+ "changes_from_recorded_draft": {
+  "recorded_draft_sha256": "d285ea97a520a2f40868bd77885d03a0907d8814deb4c51c3ecde50d8fd6e770",
+  "recorded_in": "protocol/wiki_batch2_freeze_record_v01.json",
+  "changes": [
+   "metrics.sensitivity_scope (lag-1 for every estimand, including the Block-1 pairs and summary, the bridge and the cross-session differences)",
+   "per_world_estimands.composition_identity: per-record residual and its maximum per batch set reported",
+   "pooling.half_pooled and pooling.per_stratum (additions); pooling.nonfinite: exclusions reported per record",
+   "recovery_fractions (definition of the term used in the preregistered interpretation sentence; addition)",
+   "saturation_contrasts (paired contrasts that describe the confirmatory saturation dependence; addition)",
+   "bootstrap.quantities extended; bootstrap.unit_level; bootstrap.cross_domain_ratio: per-draw Wikipedia tau saved in DRAWS.npz",
+   "bootstrap.cross_family (route for paired cross-family differences; DRAWS.npz contents)",
+   "similarity_bins.weekday, T_scope, undefined, which_first_difference_measure (clarifications)",
+   "exposure_mapping_covariate: tertiles and a within-world slope added to the fixed bins; caution on the dependence on the number of exposed units",
+   "diagnostics.reserve_probe_correlation: log1p first differences specified (clarification)",
+   "block1_analysis (addition: the Block-1 preregistered summary per family, also with the lag-1 scale)",
+   "control_bridge.mean and cross_session_reproduction.additions (precision, addition)",
+   "integrity (addition: session verification records, freeze-record pins, frozen order and timing)",
+   "scorer.file written; analysis_script and outputs (additions)",
+   "freeze_note reworded"
+  ],
+  "estimands_changed": false
+ },
+ "recovery_fractions": {
+  "definition": "the share of the exposure effect that an observational comparison recovers: Ghat / tau (between-group comparison in the pre period), That / tau (before/after comparison of exposed units, near and far) and Theta / tau (difference-in-differences, near and far); named 'recovery fractions' in the preregistered interpretation sentence; the Block-1 captured shares per record",
+  "quantities": [
+   "recovery_G",
+   "recovery_T_near",
+   "recovery_T_far",
+   "recovery_Theta_near",
+   "recovery_Theta_far"
+  ],
+  "pooling": "ratios of means over worlds (T by its stratum rule), every group, scope and batch set, with bootstrap intervals"
+ },
+ "saturation_contrasts": {
+  "definition": "the saturation dependence is described by paired differences of pooled ratios computed from the same bootstrap draws: lambda_sib of each low-saturation policy minus lambda_sib of the half-saturation pool, lambda_far of L, S and T minus lambda_far of Q, and lambda_T_near minus lambda_T_far of every group; point estimate = difference of the pooled ratios; interval from the draws in which both terms are defined; descriptive, no tests",
+  "contrasts": [
+   "lambda_sib[Q]-lambda_sib[half_pooled]",
+   "lambda_sib[L]-lambda_sib[half_pooled]",
+   "lambda_sib[S]-lambda_sib[half_pooled]",
+   "lambda_sib[T]-lambda_sib[half_pooled]",
+   "lambda_far[L]-lambda_far[Q]",
+   "lambda_far[S]-lambda_far[Q]",
+   "lambda_far[T]-lambda_far[Q]",
+   "lambda_T_near[Z]-lambda_T_far[Z]",
+   "lambda_T_near[Z_complement]-lambda_T_far[Z_complement]",
+   "lambda_T_near[R]-lambda_T_far[R]",
+   "lambda_T_near[Q]-lambda_T_far[Q]",
+   "lambda_T_near[L]-lambda_T_far[L]",
+   "lambda_T_near[S]-lambda_T_far[S]",
+   "lambda_T_near[T]-lambda_T_far[T]",
+   "lambda_T_near[half_pooled]-lambda_T_far[half_pooled]"
+  ],
+  "confirmatory_batch_set": "batch2"
+ },
+ "frozen_utc": "2026-11-07T04:41:50.991083+00:00"
+}

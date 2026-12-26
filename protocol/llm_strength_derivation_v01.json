@@ -1,0 +1,573 @@
+{
+ "derivation_id": "llm_strength_derivation_v01",
+ "created_date_perth": "2026-11-25",
+ "purpose": "the differences of the scripts, tests and design of E4 from those of the formal run of the language-model module",
+ "formal_freeze_record": {
+  "path": "protocol/llm_module_formal_freeze_record_v01.json",
+  "sha256": "948e7755c0e753d7b1e80d9c328d2571e19cc08ca97bad8c929f2f384900b181"
+ },
+ "rule": "a derived file is the header line with the source path filled in, followed by the source text after the replacements of its entry, applied in the listed order with str.replace; before each replacement the old text occurs exactly `count` times in the text as it stands. The source SHA-256 is the one of the formal freeze record. The derived runner carries the line of the placeholder until the freeze of E4 writes the hash of the frozen E4 design into it. Nothing else differs",
+ "header": "# E4 copy of {source} (the formal run of the language-model module with ten times the learning rates). Every difference from {source} is listed in protocol/llm_strength_derivation_v01.json and checked by scripts/test_llm_strength_derivation_v01.py.\n",
+ "kinds": {
+  "design file": "the path of the design: protocol/llm_module_strength_design_v01.json for protocol/llm_module_formal_design_v01.json",
+  "design hash (written by the freeze of E4)": "the frozen hash of the formal design is removed from the runner; the freeze of E4 writes the hash of the E4 design",
+  "freeze record": "protocol/llm_module_strength_freeze_record_v01.json for protocol/llm_module_formal_freeze_record_v01.json",
+  "evidence directory": "evidence/llm_strength_v01 for evidence/llm_module_v01/formal",
+  "script name": "the E4 copy of a script of the formal run for the script (module names and paths)",
+  "run name": "llm_strength for llm_formal in the names of runs, exports, completion lines, results, records and temporary test folders",
+  "bundle name": "the names of the instruction files of the bundles",
+  "notebook number": "notebooks 124-129 (emulation) and 130-135 (training) for 78-83 and 84-89",
+  "notebook text: run name": "the Chinese titles and lines of the notebooks and instructions name E4 instead of the formal run",
+  "notebook text: no durations": "the notebooks and instructions give no expected duration",
+  "learning rate (tests)": "the copies of the tests expect the learning rates of the E4 design, and put wrong learning rates into the records they tamper with, ten times the formal values"
+ },
+ "files": [
+  {
+   "source": "scripts/run_llm_module_formal_v01.py",
+   "source_sha256": "55a54719908aa1cef5c4540c9faa625481295c609b2c5cde43af4e646da1ef79",
+   "derived": "scripts/run_llm_module_strength_v01.py",
+   "replacements": [
+    {
+     "old": "DESIGN_SHA = '7c630ca4569ffa6496afd274d98af6ce1d5ca89b35572d31f676516859e93ab8'      # frozen formal design (protocol/llm_module_formal_freeze_record_v01.json)\n",
+     "new": "DESIGN_SHA = None      # written when the E4 design is frozen\n",
+     "count": 1,
+     "kind": "design hash (written by the freeze of E4)"
+    },
+    {
+     "old": "protocol/llm_module_formal_design_v01.json",
+     "new": "protocol/llm_module_strength_design_v01.json",
+     "count": 2,
+     "kind": "design file"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 1,
+     "kind": "script name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/verify_llm_module_formal_session_v01.py",
+   "source_sha256": "dca6a1a30f4a7ad6ad8fbdddfe257c18be6e986bade24f9f7e7f353a4dfdf40f",
+   "derived": "scripts/verify_llm_module_strength_session_v01.py",
+   "replacements": [
+    {
+     "old": "protocol/llm_module_formal_design_v01.json",
+     "new": "protocol/llm_module_strength_design_v01.json",
+     "count": 1,
+     "kind": "design file"
+    },
+    {
+     "old": "protocol/llm_module_formal_freeze_record_v01.json",
+     "new": "protocol/llm_module_strength_freeze_record_v01.json",
+     "count": 1,
+     "kind": "freeze record"
+    },
+    {
+     "old": "evidence/llm_module_v01/formal",
+     "new": "evidence/llm_strength_v01",
+     "count": 1,
+     "kind": "evidence directory"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 3,
+     "kind": "run name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/analyze_llm_module_formal_v01.py",
+   "source_sha256": "4a9d0b8764201b7dbed234e1fc243f37264ed15d41c98b29020db0addab6eb1c",
+   "derived": "scripts/analyze_llm_module_strength_v01.py",
+   "replacements": [
+    {
+     "old": "evidence/llm_module_v01/formal",
+     "new": "evidence/llm_strength_v01",
+     "count": 2,
+     "kind": "evidence directory"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "verify_llm_module_formal_session_v01",
+     "new": "verify_llm_module_strength_session_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_module_formal_family_result_v01",
+     "new": "llm_module_strength_family_result_v01",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "llm_module_formal_module_result_v01",
+     "new": "llm_module_strength_module_result_v01",
+     "count": 1,
+     "kind": "run name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/compare_llm_module_formal_predictions_v01.py",
+   "source_sha256": "b331f46ffc44a39a2599b4cdd2f094d5fe8671063ae15f3aafd9754e8c6b4237",
+   "derived": "scripts/compare_llm_module_strength_predictions_v01.py",
+   "replacements": [
+    {
+     "old": "evidence/llm_module_v01/formal",
+     "new": "evidence/llm_strength_v01",
+     "count": 1,
+     "kind": "evidence directory"
+    },
+    {
+     "old": "analyze_llm_module_formal_v01",
+     "new": "analyze_llm_module_strength_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "compare_llm_module_formal_predictions_v01",
+     "new": "compare_llm_module_strength_predictions_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "verify_llm_module_formal_session_v01",
+     "new": "verify_llm_module_strength_session_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_module_formal_references_v01",
+     "new": "llm_module_strength_references_v01",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "llm_module_formal_prediction_archive_v01",
+     "new": "llm_module_strength_prediction_archive_v01",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "llm_module_formal_prediction_comparison_v01",
+     "new": "llm_module_strength_prediction_comparison_v01",
+     "count": 1,
+     "kind": "run name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/build_llm_module_formal_colab_v01.py",
+   "source_sha256": "cde27ca9d37f340baf8fb0ed7990a5e6d6039811c2841d9c5c91d4ab55af17c4",
+   "derived": "scripts/build_llm_module_strength_colab_v01.py",
+   "replacements": [
+    {
+     "old": "NOTEBOOK_START = dict(emu=78, train=84)          # 78-83: the six emulation sessions; 84-89: the six training sessions",
+     "new": "NOTEBOOK_START = dict(emu=124, train=130)        # 124-129: the six emulation sessions; 130-135: the six training sessions",
+     "count": 1,
+     "kind": "notebook number"
+    },
+    {
+     "old": "预计 {hours(jobs)} 小时（含安装与下载），期间请保持这个页面开着。",
+     "new": "运行期间请保持这个页面开着。",
+     "count": 2,
+     "kind": "notebook text: no durations"
+    },
+    {
+     "old": "3. 每个预计 {longest} 小时，期间保持页面开着；",
+     "new": "3. 运行期间保持页面开着；",
+     "count": 1,
+     "kind": "notebook text: no durations"
+    },
+    {
+     "old": "语言模型模块正式运行",
+     "new": "语言模型模块 E4（学习率乘 10）",
+     "count": 6,
+     "kind": "notebook text: run name"
+    },
+    {
+     "old": "这个 Notebook 是正式运行的一个",
+     "new": "这个 Notebook 是 E4 的一个",
+     "count": 2,
+     "kind": "notebook text: run name"
+    },
+    {
+     "old": "任何正式训练之前",
+     "new": "任何 E4 训练会话之前",
+     "count": 1,
+     "kind": "notebook text: run name"
+    },
+    {
+     "old": "protocol/llm_module_formal_design_v01.json",
+     "new": "protocol/llm_module_strength_design_v01.json",
+     "count": 1,
+     "kind": "design file"
+    },
+    {
+     "old": "evidence/llm_module_v01/formal",
+     "new": "evidence/llm_strength_v01",
+     "count": 1,
+     "kind": "evidence directory"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "verify_llm_module_formal_session_v01",
+     "new": "verify_llm_module_strength_session_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "compare_llm_module_formal_predictions_v01",
+     "new": "compare_llm_module_strength_predictions_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "repack_llm_module_formal_mirror_v01",
+     "new": "repack_llm_module_strength_mirror_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "build_llm_module_formal_colab_v01",
+     "new": "build_llm_module_strength_colab_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_module_formal_continuation_v01",
+     "new": "llm_module_strength_continuation_v01",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "START_HERE_LLM_FORMAL_",
+     "new": "START_HERE_LLM_STRENGTH_",
+     "count": 3,
+     "kind": "bundle name"
+    },
+    {
+     "old": "LLM formal session",
+     "new": "LLM strength session",
+     "count": 3,
+     "kind": "run name"
+    },
+    {
+     "old": "LLM formal rehearsal",
+     "new": "LLM strength rehearsal",
+     "count": 3,
+     "kind": "run name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 14,
+     "kind": "run name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/repack_llm_module_formal_mirror_v01.py",
+   "source_sha256": "94dab652810273b8812572804208240e2b2ebdf11e871c1c5bb2b4c92c8ec769",
+   "derived": "scripts/repack_llm_module_strength_mirror_v01.py",
+   "replacements": [
+    {
+     "old": "repack_llm_module_formal_mirror_v01",
+     "new": "repack_llm_module_strength_mirror_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 3,
+     "kind": "run name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_run_llm_module_formal_v01.py",
+   "source_sha256": "0c85ec548cd5e798a6e72391d736ca2ff7b7195eb7abac54f62d5e23fa8a70a8",
+   "derived": "scripts/test_run_llm_module_strength_v01.py",
+   "replacements": [
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "dict(qwen3_17b=1e-07, eurollm_17b=1e-07, granite4_1b=3e-08)",
+     "new": "dict(qwen3_17b=1e-06, eurollm_17b=1e-06, granite4_1b=3e-07)",
+     "count": 1,
+     "kind": "learning rate (tests)"
+    },
+    {
+     "old": "j['lr'] == 3e-08",
+     "new": "j['lr'] == 3e-07",
+     "count": 2,
+     "kind": "learning rate (tests)"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_verify_llm_module_formal_session_v01.py",
+   "source_sha256": "c9fe5102fff3aaf8a1f51784aba1cc2d8126d92ebf39f72f9b05ac66656d25ab",
+   "derived": "scripts/test_verify_llm_module_strength_session_v01.py",
+   "replacements": [
+    {
+     "old": "verify_llm_module_formal_session_v01",
+     "new": "verify_llm_module_strength_session_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 2,
+     "kind": "run name"
+    },
+    {
+     "old": "update(lr=1e-06)",
+     "new": "update(lr=1e-05)",
+     "count": 1,
+     "kind": "learning rate (tests)"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_analyze_llm_module_formal_v01.py",
+   "source_sha256": "670d7c602164003cb139b6486771450ba5c5f749a011ac8c51754afecbf4a938",
+   "derived": "scripts/test_analyze_llm_module_strength_v01.py",
+   "replacements": [
+    {
+     "old": "analyze_llm_module_formal_v01",
+     "new": "analyze_llm_module_strength_v01",
+     "count": 2,
+     "kind": "script name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_analyze_llm_module_formal_sessions_v01.py",
+   "source_sha256": "d99341d019261b23db8548a5c0d2e87eaf1f4bfd5fc0f568becda5b24aa79967",
+   "derived": "scripts/test_analyze_llm_module_strength_sessions_v01.py",
+   "replacements": [
+    {
+     "old": "analyze_llm_module_formal_v01",
+     "new": "analyze_llm_module_strength_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "verify_llm_module_formal_session_v01",
+     "new": "verify_llm_module_strength_session_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "result['learning_rate'] == 1e-07",
+     "new": "result['learning_rate'] == 1e-06",
+     "count": 1,
+     "kind": "learning rate (tests)"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_compare_llm_module_formal_predictions_v01.py",
+   "source_sha256": "3e5faae6f417f74225109a0b470699a8239a5b5af52e9f67833aa41847f9762b",
+   "derived": "scripts/test_compare_llm_module_strength_predictions_v01.py",
+   "replacements": [
+    {
+     "old": "compare_llm_module_formal_predictions_v01",
+     "new": "compare_llm_module_strength_predictions_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "analyze_llm_module_formal_v01",
+     "new": "analyze_llm_module_strength_v01",
+     "count": 1,
+     "kind": "script name"
+    },
+    {
+     "old": "verify_llm_module_formal_session_v01",
+     "new": "verify_llm_module_strength_session_v01",
+     "count": 1,
+     "kind": "script name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_build_llm_module_formal_colab_v01.py",
+   "source_sha256": "c1b44a513b1d66af749392fb1369dad28fdb568b6381cae0722554ee27c1bed3",
+   "derived": "scripts/test_build_llm_module_strength_colab_v01.py",
+   "replacements": [
+    {
+     "old": "{78 + k}",
+     "new": "{124 + k}",
+     "count": 2,
+     "kind": "notebook number"
+    },
+    {
+     "old": "{84 + k}",
+     "new": "{130 + k}",
+     "count": 1,
+     "kind": "notebook number"
+    },
+    {
+     "old": "'89_colab_llm_formal_",
+     "new": "'135_colab_llm_formal_",
+     "count": 2,
+     "kind": "notebook number"
+    },
+    {
+     "old": "build_llm_module_formal_colab_v01",
+     "new": "build_llm_module_strength_colab_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "run_llm_module_formal_v01",
+     "new": "run_llm_module_strength_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_module_formal_prediction_archive_v01",
+     "new": "llm_module_strength_prediction_archive_v01",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "LLM formal session",
+     "new": "LLM strength session",
+     "count": 2,
+     "kind": "run name"
+    },
+    {
+     "old": "LLM formal rehearsal",
+     "new": "LLM strength rehearsal",
+     "count": 1,
+     "kind": "run name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 17,
+     "kind": "run name"
+    }
+   ]
+  },
+  {
+   "source": "scripts/test_repack_llm_module_formal_mirror_v01.py",
+   "source_sha256": "9bdbf79c54f3eb7f0d67c4c4db1073a9f66797a229aef6498d92e0a1624a5278",
+   "derived": "scripts/test_repack_llm_module_strength_mirror_v01.py",
+   "replacements": [
+    {
+     "old": "repack_llm_module_formal_mirror_v01",
+     "new": "repack_llm_module_strength_mirror_v01",
+     "count": 2,
+     "kind": "script name"
+    },
+    {
+     "old": "llm_formal_",
+     "new": "llm_strength_",
+     "count": 2,
+     "kind": "run name"
+    }
+   ]
+  }
+ ],
+ "design": {
+  "formal": "protocol/llm_module_formal_design_v01.json",
+  "derived": "protocol/llm_module_strength_design_v01.json",
+  "changes": {
+   "design_id": "name",
+   "status": "draft; the freeze writes frozen_before_any_emulation_or_training",
+   "created_date_perth": "date",
+   "role": "E4",
+   "purpose": "E4",
+   "decisions": "the decisions of E4",
+   "design_document": "the working draft of E4",
+   "master_seed_note": "added: the master seed is that of the formal design",
+   "base.note": "the freeze record of E4",
+   "base.formal_design": "added",
+   "base.formal_design_sha256": "added",
+   "base.formal_freeze_record": "added",
+   "base.formal_freeze_record_sha256": "added",
+   "base.formal_module_result": "added",
+   "base.formal_module_result_sha256": "added",
+   "base.formal_prediction_comparison": "added",
+   "base.formal_prediction_comparison_sha256": "added",
+   "base.derivation": "added",
+   "base.derivation_sha256": "added",
+   "families.qwen3_17b.learning_rate": "ten times",
+   "families.eurollm_17b.learning_rate": "ten times",
+   "families.granite4_1b.learning_rate": "ten times",
+   "families.qwen3_17b.learning_rate_formal": "added",
+   "families.eurollm_17b.learning_rate_formal": "added",
+   "families.granite4_1b.learning_rate_formal": "added",
+   "families_rule": "ten times the formal learning rate",
+   "learning_rate_rule": "added",
+   "sessions.bundles": "script name",
+   "sessions.continuation": "script name",
+   "sessions.notebooks": "added",
+   "sessions.run_ids": "added",
+   "emulation.rehearsals": "no rehearsal for E4",
+   "prediction_comparison.script": "script name",
+   "prediction_comparison.reported_beside": "added",
+   "analysis.script": "script name",
+   "analysis.written_once": "evidence directory",
+   "reading_rules.reported_not_decisive": "the comparison with the formal run added",
+   "reading_rules.stated_before_the_run": "what is known and expected before E4",
+   "comparison_with_formal": "added",
+   "derivation": "added",
+   "frozen_utc": "none until the freeze of E4"
+  },
+  "rule": "the E4 design equals the formal design at every path not listed here (dotted paths of nested keys; lists compared whole)"
+ },
+ "not_copied": {
+  "scripts/llm_module_formal_inputs_v01.py": "acquisition and worlds: E4 uses the pinned formal worlds; the copies of the tests still build their synthetic worlds with it",
+  "scripts/freeze_llm_module_formal_v01.py": "E4 has its own freeze script (scripts/freeze_llm_module_strength_v01.py)",
+  "scripts/check_llm_module_formal_rehearsal_v01.py": "the engineering rehearsal of the formal runner is not run for E4",
+  "scripts/recompute_llm_module_formal_independent_v01.py": "written after the formal results; not part of the frozen formal run"
+ }
+}

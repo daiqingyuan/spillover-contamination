@@ -1,0 +1,82 @@
+[
+ {
+  "path": "scripts/score_tpami_wiki_v01.py",
+  "sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/real_exposure_scoring_v01.py",
+  "sha256": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/tpami_policies_v01.py",
+  "sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/build_tpami_lr_pilot_colab_v01.py",
+  "sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/build_tpami_main_wiki_colab_v01.py",
+  "sha256": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/build_intensity_wiki_colab_v01.py",
+  "sha256": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/run_tpami_main_wiki_v01.py",
+  "sha256": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/build_scientific_colab_bundle_v01.py",
+  "sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "scripts/build_controlled_colab_bundle_v02.py",
+  "sha256": "05f765b94341de80c75008e420762872136507386222c97c3d549109b4279ea3",
+  "reason": "registered with an earlier addendum with the same SHA-256"
+ },
+ {
+  "path": "data/controlled/pretrain_scratch_v01/worlds_v01.npz",
+  "sha256": "f884256c0586bba306fa2cdc148bb92f044630b3abac48933d1dbc8946cb1db5",
+  "reason": "the world pack that the sessions read (arrays); its SHA-256 is pinned by the design and the freeze record, and it is rebuilt from the worlds of the main grid by scripts/prepare_pretrain_scratch_v01.py"
+ },
+ {
+  "path": "protocol/PRETRAIN_SCRATCH_DESIGN_DRAFT_v06.md",
+  "sha256": "3e7109196f6b0a281070a411138f4ee5e54a3cbbdeef4b1ca826db96e8bdd817",
+  "reason": "the design text as it was reviewed; version 07, which is included, is built from it by protocol/build_pretrain_scratch_design_text_v07.py"
+ },
+ {
+  "path": "protocol/NMI_IMPROVEMENT_PLAN_v01.md",
+  "sha256": "33befc56dce744a4828e5f9b8f895ffeb3fbf38c3044210e89da3382f175f388",
+  "reason": "internal planning note in Chinese that the design text names as its starting point; it holds no rule of this study"
+ },
+ {
+  "path": "evidence/tpami_main_wiki_v01/chronos2/RECORDS.csv",
+  "sha256": "a1c6db369740c487907193bf12536ae499adc119f1b9c2b4fecba0f4380c8309",
+  "reason": "records of the main grid (continued training) of one model family; the confirmatory analysis reads them for a descriptive side-by-side table; pinned by the freeze record"
+ },
+ {
+  "path": "evidence/tpami_main_wiki_v01/timesfm25/RECORDS.csv",
+  "sha256": "860dc8c465f8f1f98fbcbc6339fb97f5eca80190175be45d93c63a1254fae40c",
+  "reason": "records of the main grid (continued training) of one model family; the confirmatory analysis reads them for a descriptive side-by-side table; pinned by the freeze record"
+ },
+ {
+  "path": "evidence/tpami_main_wiki_v01/moirai2/RECORDS.csv",
+  "sha256": "e496373f08085785cf8b5b5194c89c0bf7292579c011a7972201b610918b85b2",
+  "reason": "records of the main grid (continued training) of one model family; the confirmatory analysis reads them for a descriptive side-by-side table; pinned by the freeze record"
+ },
+ {
+  "path": "evidence/tpami_main_wiki_v01/tirex/RECORDS.csv",
+  "sha256": "58aef8ae1ab3e1b0c6742e9396929e27750624a66520a58dcd0469140d9003fd",
+  "reason": "records of the main grid (continued training) of one model family; the confirmatory analysis reads them for a descriptive side-by-side table; pinned by the freeze record"
+ }
+]

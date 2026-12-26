@@ -1,0 +1,73 @@
+{
+ "record_id": "pretrain_scratch_osf_registration_v01",
+ "created_utc": "2026-11-22T03:30:15.748146+00:00",
+ "registration_url": "https://osf.io/2eqj4",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "tenth",
+ "registration_type": "Open-Ended Registration (OSF Registries)",
+ "title": "Addendum to osf.io/f8up7: a control pretrained from scratch with randomized exposure (design frozen before the pilot)",
+ "registered_utc": "2026-11-22T03:17:19+00:00",
+ "registered_as_displayed": "Nov 22, 2026, 11:17:19 AM, in a browser with time zone UTC+08:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": "Embargoed registration; the page says it remains private until Thu Nov 30 2028; no approval and no withdrawal shown as pending",
+ "freeze_record_sha256": "4caed03d9900c81b12849318bc4fd6b7852036637e450d9a6908820205a901ed",
+ "design_sha256": "ee37059763fc34fb06ef42e1e760977b4feb98ec53739489bec0ca07bb50a3a4",
+ "freeze_record": {
+  "path": "protocol/pretrain_scratch_freeze_record_v01.json",
+  "sha256": "4caed03d9900c81b12849318bc4fd6b7852036637e450d9a6908820205a901ed",
+  "created_utc": "2026-11-22T03:01:12.128213+00:00"
+ },
+ "files": {
+  "osf_addendum_pretrain_scratch_v01/Pretrain_scratch_design_v01.zip": "19a20ef58815058a83ac955a5a1dba1183a79c01ca837d25ca36fb3237c5c137",
+  "osf_addendum_pretrain_scratch_v01/README.md": "02463a44139020995ab9b7adf444b36acd4699bd884002bda7edd53a48cdd270",
+  "osf_addendum_pretrain_scratch_v01/MANIFEST.json": "8f2568b6a302c7b2616074629ce2b79f40c271caf5152d109b403c42f8b55512",
+  "osf_addendum_pretrain_scratch_v01/NOT_INCLUDED.json": "340a987175f0bd7b4e83240a58ce82a0cf2166ef8659a2dd3e5de2d468b57b77",
+  "osf_addendum_pretrain_scratch_v01/OSF_ADDENDUM_TEXT_en.md": "aee6d95926338e7e408bc952da8e8beff333854c2287355e0dde93157ae783da",
+  "protocol/pretrain_scratch_freeze_record_v01.json": "4caed03d9900c81b12849318bc4fd6b7852036637e450d9a6908820205a901ed",
+  "protocol/pretrain_scratch_design_v01.json": "ee37059763fc34fb06ef42e1e760977b4feb98ec53739489bec0ca07bb50a3a4"
+ },
+ "remote_check": {
+  "files": {
+   "addendum_pretrain_scratch_v01/Pretrain_scratch_design_v01.zip": "19a20ef58815058a83ac955a5a1dba1183a79c01ca837d25ca36fb3237c5c137",
+   "addendum_pretrain_scratch_v01/README.md": "02463a44139020995ab9b7adf444b36acd4699bd884002bda7edd53a48cdd270"
+  },
+  "file_revisions": "one revision of each file, dated Nov 22, 2026 11:13 in the same time zone (03:13 UTC)",
+  "text": {
+   "title": "equal to the local title",
+   "description": {
+    "characters": 823,
+    "sha256": "829115b3734cd15115d2953293b08af06847828a64850125dd27be78ca7ced23"
+   },
+   "summary": {
+    "characters": 2779,
+    "sha256": "c48efea49a782a948657eb7b010512b4fefbea1bf89a6f873490461cade4f8c8"
+   }
+  },
+  "metadata": {
+   "license": "CC-By Attribution 4.0 International",
+   "subjects": [
+    "Artificial Intelligence and Robotics",
+    "Computer Sciences",
+    "Physical Sciences and Mathematics",
+    "Statistics and Probability"
+   ],
+   "tags": [
+    "data contamination",
+    "preregistration",
+    "pretraining exposure",
+    "pretraining from scratch",
+    "time series foundation models"
+   ],
+   "associated_project": "https://osf.io/b8yr7"
+  },
+  "source": "Read from the pages of the registration. The SHA-256 of the two files of its archive is the value that OSF reports for each file; the files were not downloaded. The description and the summary were hashed as shown on the pages and compared with the sections of the same name in OSF_ADDENDUM_TEXT_en.md."
+ },
+ "absent_when_written": [
+  "protocol/pretrain_scratch_pilot_choice_v01.json",
+  "evidence/pretrain_scratch_v01/pilot",
+  "evidence/pretrain_scratch_v01/analysis",
+  "dist/pretraining_exposure_pretrain_scratch_pilot_r10_v01.zip"
+ ],
+ "note": "The registration was read back before this record was written: its archive holds the zip and the README of the folder osf_addendum_pretrain_scratch_v01 with the hashes above, and the zip holds the freeze record and the frozen design named here (MANIFEST.json). The builder of the formal bundles checks this record against the freeze record and the design before it writes a bundle; no pilot or confirmatory bundle existed when the record was written."
+}

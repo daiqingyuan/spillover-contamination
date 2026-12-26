@@ -1,0 +1,154 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "518ee51bc51331c041b1b09bc1a3a48bb1f5a6154d886898e8e3863388f92dff",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "llm_strength_predictions_registration_record_v01",
+ "created_utc": "2026-11-25T15:14:11.348989+00:00",
+ "registration_url": "https://osf.io/vsk3w",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "sixteenth",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: predictions of E4 archived before any training session, amendment A of E4, and the wind domain",
+ "registered_utc": "2026-11-25T15:05:16.980405+00:00",
+ "read_back_utc": "2026-11-25T15:13:09.704000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 17,
+ "prediction_archive": {
+  "path": "evidence/llm_strength_v01/predictions/ARCHIVE_MANIFEST.json",
+  "sha256": "8fcadce92b5dabcd27dba75e2038493e2b9a8c6cbe87c2ba9eabfdf8db3bd03e",
+  "archived_utc": "2026-11-25T14:47:02.573691+00:00",
+  "predictions": {
+   "qwen3_17b": [
+    0.018596253476245845,
+    0.028848617258415296,
+    0.06478750457092794,
+    0.1546097468042701
+   ],
+   "eurollm_17b": [
+    0.026981981927634943,
+    0.04595634140904184,
+    0.0806209627990983,
+    0.199485305346171
+   ],
+   "granite4_1b": [
+    0.023982005789049795,
+    0.043369281144126,
+    0.06570607193094363,
+    0.15306840301366095
+   ]
+  }
+ },
+ "training_bundle": {
+  "zip": "pretraining_exposure_llm_strength_training_v01.zip",
+  "sha256": "61d83eabc86c0f259a62e7aaa1c04d2ce1030c680a6fb0ab80de0f413e02e4db",
+  "manifest_sha256": "16393bcdf067797df54b5c9203eeb1098e9fb9c318b1dd5f3e63b573d677736a",
+  "notebooks": {
+   "130_colab_llm_strength_qwen3_17b_train_a_v01.ipynb": "c2dc768b851c9d23eb39898fc325f5ac363029dbdffe2a2944b0c03932fddf92",
+   "131_colab_llm_strength_qwen3_17b_train_b_v01.ipynb": "6b74df8d910e11634d75e12684510ae186a1810efe15293620d7267784cefbca",
+   "132_colab_llm_strength_eurollm_17b_train_a_v01.ipynb": "e07424975ca6442dcd67e089be39586c40ee814d78f062fba98ef47188a4e8db",
+   "133_colab_llm_strength_eurollm_17b_train_b_v01.ipynb": "bd18409f3adcd218a9eded2c273f8a1c3e1560854de6a53cd2c4e857d795c237",
+   "134_colab_llm_strength_granite4_1b_train_a_v01.ipynb": "81258183fda929946658cd7cc817440672efc9b0cb5ed88da03213aea75a9261",
+   "135_colab_llm_strength_granite4_1b_train_b_v01.ipynb": "002b67779a365921aac39c86d2711576afc845e1415c4feb94599278b0d5052d"
+  }
+ },
+ "amendment_a_sha256": "122fb4b7242f9fb9a368d3973bc75a6e8a9d45cffb6db2316fdf0b2f5e5db37b",
+ "wind_decision_sha256": "2fd7e6ce7398fb449afc2441ac90ca7b4c81666429c784a2d9cc6e8d0fe32f8b",
+ "files": {
+  "osf_addendum_llm_strength_predictions_v01/Llm_strength_predictions_addendum_v01.zip": "24eb721879886fb9507cb3d97e6e671fd934d445fe444e9f62e5ac79e2ab9135",
+  "osf_addendum_llm_strength_predictions_v01/README.md": "a13b885c31f7149d2583cac6aa6f75873e5f3ed99a7986cd5d0fcc47ca9a83dc",
+  "osf_addendum_llm_strength_predictions_v01/MANIFEST.json": "1cf9751a5be92dc2d7148ce9faf4b6ab6d8fe38f1d87b4638abea3663a14cd3d",
+  "osf_addendum_llm_strength_predictions_v01/OSF_ADDENDUM_TEXT_en.md": "25837973924c842ead128f4505f13b04dcf1cd5146a9db37ff86bb0bfee75572"
+ },
+ "remote_check": {
+  "files": {
+   "Llm_strength_predictions_addendum_v01.zip": {
+    "sha256": "24eb721879886fb9507cb3d97e6e671fd934d445fe444e9f62e5ac79e2ab9135",
+    "size": 668345,
+    "versions": 1,
+    "uploaded_utc": "2026-11-25T14:57:56.186903+00:00",
+    "path": "Archive of OSF Storage/addendum_llm_strength_predictions_v01/Llm_strength_predictions_addendum_v01.zip"
+   },
+   "README.md": {
+    "sha256": "a13b885c31f7149d2583cac6aa6f75873e5f3ed99a7986cd5d0fcc47ca9a83dc",
+    "size": 8939,
+    "versions": 1,
+    "uploaded_utc": "2026-11-25T14:58:22.480363+00:00",
+    "path": "Archive of OSF Storage/addendum_llm_strength_predictions_v01/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "9412ebf4ee2f2edf9f4ff35612c00a8714bf1e18b64d490df8c9a5b68b84ef8b",
+    "chars": 133
+   },
+   "description": {
+    "sha256": "d89d2d09d27ab54cf0fe20bb38220b9158f09128755e9d6779203c11ea694fa1",
+    "chars": 702
+   },
+   "summary": {
+    "sha256": "e6e2687eedc9b03922c548154e923afb352330055e9837998d2c3820905ede9d",
+    "chars": 4919,
+    "stored": "as prepared, without HTML entities"
+   }
+  },
+  "registrations": [
+   "f8up7",
+   "dyg8e",
+   "hkcs6",
+   "gfn5z",
+   "twqfg",
+   "2pk5x",
+   "fgmcu",
+   "suy6g",
+   "bm6k2",
+   "btqaw",
+   "2eqj4",
+   "9e4ng",
+   "y42m7",
+   "5dcxg",
+   "urhs2",
+   "sqxjg",
+   "vsk3w"
+  ],
+  "source": "OSF API v2 read in a browser, last request at 2026-11-25T15:13:09Z: the registrations of project b8yr7 (17: f8up7 and sixteen addenda, the newest vsk3w), registrations/vsk3w with its responses, licence, schema, subjects and tags, and its archived files in Archive of OSF Storage/addendum_llm_strength_predictions_v01 (two files); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared there with the local values"
+ },
+ "data_access_statement": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "schema_version": 4,
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "data contamination",
+   "gradient emulation",
+   "language models",
+   "preregistration",
+   "pretraining exposure"
+  ]
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. The registered title, description and summary are the prepared texts. No training session of E4 had been run when this record was written; the training sessions (notebooks 130 to 135) start after it."
+}

@@ -1,0 +1,58 @@
+{
+ "record_id": "blind_families_shared_runtime_note_v01",
+ "created_utc": "2026-12-22T10:35:07.103904+00:00",
+ "registration_url": "https://osf.io/692p7",
+ "design": {
+  "path": "protocol/blind_families_design_v02.json",
+  "sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d"
+ },
+ "what": "The last three formal sessions, flowstate_ghcn_b, t0gamma_ghcn_a and t0gamma_ghcn_b, are run one after the other in one Colab runtime, from one notebook, instead of in three runtimes.",
+ "why": "After the first thirteen sessions the computing service limited further starts of runtimes.",
+ "unchanged": [
+  "the sessions: 16, one per family, domain and world group, each with its own run folder, engineering gate, job list, repeat, export and verification",
+  "the code of each session: the notebook carries the frozen notebooks 114, 115 and 116 byte for byte, checks their SHA-256 at the start and executes their code cells in order, except the last cell of each, which releases the runtime",
+  "the bundle, the worlds, the order of the jobs within a session, the training seeds, the learning rates, the environment (installed anew for each session), the pinned model files and the admitted GPUs",
+  "the rule for failures: a failure stops the session, and no session is run again"
+ ],
+ "changed": [
+  "the three sessions share one runtime, and with it one GPU and one mount of the Drive; every session records its GPU itself",
+  "the runtime is released once, after the last session or after a failure, instead of after each session",
+  "a failure in one of the three sessions also keeps the later ones from starting; a session whose jobs have not started can be started later",
+  "a session is skipped when the Drive holds, from an earlier run of it, a log of the engineering gate, the first job of a session, or the mark that is written after the gate; the frozen notebooks look for the mark"
+ ],
+ "under_the_design": "The failure policy of the design asks for a written amendment before a rerun, another seed or another order of the jobs; none of these happens here. The design asks for one GPU model per session (gpu_note). The run design that it pins for the station domains (protocol/tpami_domain_runs_design_v01.json) describes one Colab notebook per session (sessions.notebooks) and one GPU model, one Colab runtime, per session (gpu). Every session still runs in one runtime on one GPU; the difference is that one runtime serves three sessions and that one notebook carries their three notebooks. This note puts the difference on record before the three sessions start.",
+ "state_when_written": {
+  "finished_sessions": [
+   "timemoe_usgs_a",
+   "timemoe_usgs_b",
+   "timer_usgs_a",
+   "timer_usgs_b",
+   "flowstate_usgs_a",
+   "flowstate_usgs_b",
+   "t0gamma_usgs_a",
+   "t0gamma_usgs_b",
+   "timemoe_ghcn_a",
+   "timemoe_ghcn_b",
+   "timer_ghcn_a",
+   "timer_ghcn_b",
+   "flowstate_ghcn_a"
+  ],
+  "sessions_not_started": [
+   "flowstate_ghcn_b",
+   "t0gamma_ghcn_a",
+   "t0gamma_ghcn_b"
+  ],
+  "basis": "the run folders on the Drive: one per finished session, each with an export; none for the three sessions of this note",
+  "results_seen": "none: no export of a formal session had been downloaded or opened"
+ },
+ "files": {
+  "protocol/tpami_domain_runs_design_v01.json": "371e866bca4c1db5d8e2838716fb28744f1115689deb957cfb08856a2adb5b52",
+  "notebooks/114-116_colab_blind_families_combined_v02.ipynb": "74d43356c4236b379018f1e3ee519440c48fdbd458e9eb43f5903491b4fb4cc8",
+  "scripts/build_blind_families_combined_notebook_v01.py": "5cdc6a04fd96c2b42d2c3516ef488ae42000eebe4fb771169699ecccae73d5a2",
+  "notebooks/114_colab_blind_families_flowstate_ghcn_b_v02.ipynb": "8cce95e1fc04979a113ac054e64bceb04f595f95ef3f981223cc92a61b054343",
+  "notebooks/115_colab_blind_families_t0gamma_ghcn_a_v02.ipynb": "f3fba21c9c917542cc1c571d1d8a7f3e418b9aee49a297762f3cb00397f20786",
+  "notebooks/116_colab_blind_families_t0gamma_ghcn_b_v02.ipynb": "34ec408c7d5d33e80f37d49f946948304e90307eb328fd0c9f46755357e1aff0",
+  "dist/blind_families_ghcn_v02.zip": "e5996fdc7cafc916b481e6729896e466cccbcd832ca975ef5149770f90d1226e"
+ },
+ "reporting": "The report of the result names the sessions that shared a runtime."
+}

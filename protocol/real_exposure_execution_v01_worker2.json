@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "execution_id": "real_exposure_execution_v01_worker2",
+  "experiment_id": "real_exposure_v01",
+  "worker_id": 2,
+  "part_id": 2,
+  "created_utc": "2026-11-06T12:30:00+00:00",
+  "status_at_freeze": "before_any_block1_model_training_or_prediction",
+  "prospective_frozen_design": true,
+  "development_only": false,
+  "statistical_confirmation_claimed": false,
+  "cohort_role": "prospective_real_data_controlled_exposure_block1",
+  "design": {
+    "path": "protocol/real_exposure_design_v01.json",
+    "bytes": 8539,
+    "sha256": "415442d72b1fe651e0b6aaec57c76dc3d97f93f3fe51857a66c654800c23fd0e"
+  },
+  "amendment": {
+    "path": "protocol/real_exposure_design_v01_amendment_a.json",
+    "bytes": 2342,
+    "sha256": "6ce89929ddc9b9b3ca3783438f5a735febedd239056fbc80ba18ca73d031a338"
+  },
+  "data_manifest": {
+    "path": "data/controlled/real_exposure_v01/manifest.json",
+    "bytes": 23058,
+    "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3"
+  },
+  "provenance_not_runtime_verified": {
+    "input_verification": {
+      "path": "evidence/REAL_EXPOSURE_INPUT_VERIFICATION_v01.json",
+      "bytes": 1697,
+      "sha256": "0b61fe078dd5ebd885a58d37503b630d3de8ce90242e2b708b622cddda668d9c"
+    },
+    "base_fingerprint": {
+      "path": "evidence/REAL_EXPOSURE_BASE_FINGERPRINT_v01.json",
+      "bytes": 1609,
+      "sha256": "bd7526da1eed725e16c95fb7603899d19e274c56d8da53d1570e3da44c46a852"
+    },
+    "data_builder_sha256": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a",
+    "scope": "Local evidence files (not shipped in the ZIP); checked by the release verifier"
+  },
+  "model": {
+    "id": "autogluon/chronos-2",
+    "revision": "60088152a34e242427b44c3100014473a0157d53",
+    "expected_initial_state_sha256": "f0bbb6385210732175906dc4b13db750cb061fef068b60f388f43241d0ec762e",
+    "artifacts": {
+      "config.json": {
+        "bytes": 1067,
+        "sha256": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031"
+      },
+      "model.safetensors": {
+        "bytes": 477930472,
+        "sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+      }
+    },
+    "native_quantiles": 21,
+    "prediction": "native 0.5 quantile"
+  },
+  "environment": {
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "training_python": "3.12.11",
+    "required_packages": {
+      "torch": "2.15.0+cu132",
+      "chronos-forecasting": "2.3.2",
+      "transformers": "5.22.1",
+      "accelerate": "1.15.0",
+      "numpy": "2.5.4"
+    },
+    "torch_cuda": "13.2",
+    "device_count": 1,
+    "historical_driver": "580.82.07",
+    "driver_policy": "Record actual NVIDIA driver; a changed driver is allowed only if frozen CUDA runtime compatibility gate passes, and reported as a cross-run difference. No dependency/dtype/device fallback.",
+    "exact_bitwise_reproducibility_claimed": false,
+    "host_python_policy": "Host Colab Python need not be 3.12; use managed isolated CPython 3.12.11 for all child workloads",
+    "gpu_names_allowed_exact": [
+      "NVIDIA A100-SXM4-40GB",
+      "NVIDIA A100-SXM4-80GB"
+    ],
+    "historical_gpu_name": "NVIDIA A100-SXM4-40GB",
+    "batch_gpu_policy": "Each worker binds the exact allowed A100 model found by its own fresh two-update engineering gate and requires that model for every world, training and evaluation of that worker. Worlds are the independent units, so the two workers may use different allowed A100 models; no cross-worker hardware equality or bitwise cross-capacity equivalence is claimed.",
+    "cross_worker_gpu_equality_required": false
+  },
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "schedule": {
+    "fragments": 256,
+    "fragment_blocks": [
+      "background 0-63 (reserve pages)",
+      "early_history 64-127",
+      "internal_pre_context 128-191",
+      "probe_slot 192-255"
+    ],
+    "rounds": 3,
+    "presentations_per_fragment": 3,
+    "batches": 96,
+    "batch_size": 8,
+    "same_batches_for_all_policies_in_a_world": true,
+    "fresh_model_per_policy": true,
+    "training_seed_source": "world_metadata.json / data manifest"
+  },
+  "engineering_gate": {
+    "script": "scripts/smoke_real_exposure_cuda_v01.py",
+    "base": "autogluon/chronos-2@60088152a34e242427b44c3100014473a0157d53",
+    "steps": 2,
+    "batch_size": 8,
+    "seed": 73190421,
+    "timeout_seconds": 300,
+    "expected_base_initial_state_sha256": "f0bbb6385210732175906dc4b13db750cb061fef068b60f388f43241d0ec762e",
+    "requires_new_independent_engineering_fragments": true,
+    "must_pass_before_loading_scientific_arrays": true,
+    "failure_action": "Stop the new run and preserve evidence. Do not lower batch size, change dtype/device/model or alter the scientific configuration automatically."
+  },
+  "limits": {
+    "engineering_seconds": 300,
+    "preflight_seconds": 120,
+    "train_seconds": 1200,
+    "evaluation_seconds": 300,
+    "aggregate_seconds": 300,
+    "batch_aggregate_seconds": 600,
+    "scientific_launch_budget_seconds": 21600,
+    "minimum_local_free_bytes": 25769803776,
+    "maximum_evidence_total_bytes": 25769803776,
+    "maximum_evidence_file_bytes": 1073741824,
+    "scope": "21600-second per-worker scientific launch/subprocess deadline after the fresh gate; elapsed backups count against the next launch; Drive I/O not forcibly interruptible"
+  },
+  "failure_policy": {
+    "stop_first_failed_stage": true,
+    "automatic_retry": false,
+    "resume": false,
+    "seed_replacement": false,
+    "partial_batch_estimate": false,
+    "preserve_partial_evidence": true,
+    "effect_based_stopping": false,
+    "relabel_old_prediction_as_new_policy": false
+  },
+  "evaluation": {
+    "context_length": 128,
+    "prediction_length": 16,
+    "batch_size": 8,
+    "cross_learning": false,
+    "quantile": 0.5,
+    "period_order": [
+      "pre",
+      "post_near",
+      "post_far"
+    ],
+    "native_dtype": "float32",
+    "scoring_dtype": "float64",
+    "fixed_scale": "scale_lag7_fixed_pre_context",
+    "models": [
+      "F",
+      "C",
+      "Z",
+      "Z_complement",
+      "R",
+      "L"
+    ],
+    "per_model_forward_calls": 24,
+    "independent_inputs_per_model": 192,
+    "expected_prediction_shape": [
+      3,
+      64,
+      16
+    ],
+    "saved_prediction_fields": [
+      "median"
+    ],
+    "metrics": [
+      "scaled_mae",
+      "mae"
+    ],
+    "primary_metric": "scaled_mae",
+    "strata": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "old_predictions_allowed": false,
+    "scoring_deferred_until_both_workers_locally_validated": true
+  },
+  "policies": [
+    "C",
+    "Z",
+    "Z_complement",
+    "R",
+    "L"
+  ],
+  "models": [
+    "F",
+    "C",
+    "Z",
+    "Z_complement",
+    "R",
+    "L"
+  ],
+  "canonical_dose": {
+    "C": 0,
+    "Z": 96,
+    "Z_complement": 96,
+    "R": 96,
+    "L": 24
+  },
+  "exposed_units": {
+    "C": 0,
+    "Z": 32,
+    "Z_complement": 32,
+    "R": 32,
+    "L": 8
+  },
+  "saturation": {
+    "C": 0.0,
+    "Z": 0.5,
+    "Z_complement": 0.5,
+    "R": 0.5,
+    "L": 0.125
+  },
+  "policy_order_rule": "canonical order (C, Z, Z_complement, R, L) rotated left by (world - 1) mod 5; fixed before any result",
+  "world_count": 4,
+  "world_order": [
+    "world_05",
+    "world_06",
+    "world_07",
+    "world_08"
+  ],
+  "worlds": [
+    {
+      "world_key": "world_05",
+      "world": 5,
+      "world_id": "real_exposure_v01_world_05",
+      "worker_id": 2,
+      "training_seed": 117504507,
+      "dataset_dir": "data/controlled/real_exposure_v01/world_05",
+      "arm_order": [
+        "L",
+        "C",
+        "Z",
+        "Z_complement",
+        "R"
+      ]
+    },
+    {
+      "world_key": "world_06",
+      "world": 6,
+      "world_id": "real_exposure_v01_world_06",
+      "worker_id": 2,
+      "training_seed": 2291911536,
+      "dataset_dir": "data/controlled/real_exposure_v01/world_06",
+      "arm_order": [
+        "C",
+        "Z",
+        "Z_complement",
+        "R",
+        "L"
+      ]
+    },
+    {
+      "world_key": "world_07",
+      "world": 7,
+      "world_id": "real_exposure_v01_world_07",
+      "worker_id": 2,
+      "training_seed": 3648095146,
+      "dataset_dir": "data/controlled/real_exposure_v01/world_07",
+      "arm_order": [
+        "Z",
+        "Z_complement",
+        "R",
+        "L",
+        "C"
+      ]
+    },
+    {
+      "world_key": "world_08",
+      "world": 8,
+      "world_id": "real_exposure_v01_world_08",
+      "worker_id": 2,
+      "training_seed": 216675488,
+      "dataset_dir": "data/controlled/real_exposure_v01/world_08",
+      "arm_order": [
+        "Z_complement",
+        "R",
+        "L",
+        "C",
+        "Z"
+      ]
+    }
+  ],
+  "run_prefix": "real_exposure_v01_worker2_",
+  "output_root": "evidence/controlled_scientific",
+  "pairing_handshake": false,
+  "peer_config": "protocol/real_exposure_execution_v01_worker1.json",
+  "drive_project": "/content/drive/MyDrive/Pretraining_Exposure_Audit",
+  "drive_runs_subfolder": "runs",
+  "replay_policy": "Refuse to start if any earlier run of this worker recorded a scientific stage attempt or a scientific folder",
+  "completion": {
+    "training_arms": 20,
+    "optimizer_updates": 1920,
+    "evaluation_models": 24,
+    "evaluation_forwards": 576,
+    "canonical_windows": 1248,
+    "canonical_labels": 19968,
+    "fragment_presentations": 15360,
+    "final_weight_files": 20,
+    "approximate_weight_bytes": 9558609440,
+    "world_stage": "preflight; fresh F; five fresh train/evaluate pairs in the frozen order; unscored completion; full readback",
+    "score_stage": "Worker saves unscored records only; scripts/analyze_real_exposure_v01.py scores all eight worlds locally after both deliveries pass",
+    "effect_metrics_computed": false,
+    "automatic_next_experiment": false
+  },
+  "analysis": {
+    "preregistered": [
+      "tau, sigma_X, sigma_T (near and far separately), sigma_XT, DE, I per world and policy",
+      "lambda_X by similarity stratum; lambda_T for post_near vs post_far",
+      "lambda at saturation 1/8 (L) vs 1/2 (Z, Z_complement, R)",
+      "captured share of group, temporal and combined contrasts for single policies and for complement vs random pairs",
+      "worlds are the independent units (n=8); descriptive only, no p-values"
+    ],
+    "scorer": "scripts/analyze_real_exposure_v01.py",
+    "scoring_module": "scripts/real_exposure_scoring_v01.py",
+    "primary_metric": "scaled_mae",
+    "secondary_metric": "mae",
+    "scopes": [
+      "overall",
+      "stratum_0",
+      "stratum_1",
+      "stratum_2",
+      "stratum_3"
+    ],
+    "independent_unit": "world",
+    "worlds": 8,
+    "pairs": {
+      "complement": [
+        "Z",
+        "Z_complement"
+      ],
+      "random": [
+        "Z",
+        "R"
+      ]
+    },
+    "saturation_comparison": "L (1/8) versus pooled Z, Z_complement, R (1/2)",
+    "p_values": false,
+    "confidence_intervals": false
+  },
+  "frozen_files": {
+    "protocol/real_exposure_design_v01.json": {
+      "bytes": 8539,
+      "sha256": "415442d72b1fe651e0b6aaec57c76dc3d97f93f3fe51857a66c654800c23fd0e"
+    },
+    "protocol/real_exposure_design_v01_amendment_a.json": {
+      "bytes": 2342,
+      "sha256": "6ce89929ddc9b9b3ca3783438f5a735febedd239056fbc80ba18ca73d031a338"
+    },
+    "data/controlled/real_exposure_v01/manifest.json": {
+      "bytes": 23058,
+      "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3"
+    },
+    "data/controlled/real_exposure_v01/world_05/evaluation.npz": {
+      "bytes": 112720,
+      "sha256": "421a02288bcf3f21595c294c8d51662cddb2a509585ad6d50d6b05596d6c74ff"
+    },
+    "data/controlled/real_exposure_v01/world_05/assignments.npz": {
+      "bytes": 1534,
+      "sha256": "150863c915f511b5b8f0494d0c98e80b5a6e58e1d6ba4988ea0323c4632032bd"
+    },
+    "data/controlled/real_exposure_v01/world_05/world_metadata.json": {
+      "bytes": 20255,
+      "sha256": "d9633ebe0cb611b7b6417e43826684f343b5950cbb64c2706489684932fc1211"
+    },
+    "data/controlled/real_exposure_v01/world_05/C/train.npz": {
+      "bytes": 147728,
+      "sha256": "ab6529f235ecd932d64962544a22039392ffbd7cb8ec834f6370e2dbf9be0926"
+    },
+    "data/controlled/real_exposure_v01/world_05/C/schedule.json": {
+      "bytes": 13425,
+      "sha256": "6206f4381efecb6635f1076131784e94f7a715398854f32f6180767ab78a3789"
+    },
+    "data/controlled/real_exposure_v01/world_05/Z/train.npz": {
+      "bytes": 147728,
+      "sha256": "6e312f073bcc7f4900e2167f41eac9dcb1da2aeca7e38cbc303f60fa421cb313"
+    },
+    "data/controlled/real_exposure_v01/world_05/Z/schedule.json": {
+      "bytes": 13425,
+      "sha256": "877d8809063af07e1f083f1a843aec733c573e0aaa331112316cabf292acb665"
+    },
+    "data/controlled/real_exposure_v01/world_05/Z_complement/train.npz": {
+      "bytes": 147728,
+      "sha256": "4faa4052c2750deefe11a728867ac7b2175e3f116a450164a99f9c6a94b89ce0"
+    },
+    "data/controlled/real_exposure_v01/world_05/Z_complement/schedule.json": {
+      "bytes": 13436,
+      "sha256": "d2655248fa98af5cb992856c67729afa6a1f63d45279f2f0c3bf5ea9b55de272"
+    },
+    "data/controlled/real_exposure_v01/world_05/R/train.npz": {
+      "bytes": 147728,
+      "sha256": "80afd876c7f4f7f10e7c6738521a1040e7810764a9e6c51c600e23a949989670"
+    },
+    "data/controlled/real_exposure_v01/world_05/R/schedule.json": {
+      "bytes": 13425,
+      "sha256": "1ffdc747634a2db590250c4d13908e80c9eb62f1c9415f549550f8a774de7d18"
+    },
+    "data/controlled/real_exposure_v01/world_05/L/train.npz": {
+      "bytes": 147728,
+      "sha256": "1013988f872d2f454ae2cad89382630a395b1ab0bb8f1e0fe21fb7d493c9ce5f"
+    },
+    "data/controlled/real_exposure_v01/world_05/L/schedule.json": {
+      "bytes": 13425,
+      "sha256": "ec4de35e553455317b180dc5e27a7ffddab158d09bb8945bfe95c9d849f29c48"
+    },
+    "data/controlled/real_exposure_v01/world_06/evaluation.npz": {
+      "bytes": 112720,
+      "sha256": "c927d442f12ec4fb8825a08b469c17d6e2e5f1512a4aa8746f9e3ebb85b6b3cd"
+    },
+    "data/controlled/real_exposure_v01/world_06/assignments.npz": {
+      "bytes": 1534,
+      "sha256": "e62a28917aabb426229cdf3bc74ddbf099678901a2a099fd4a5924cececfbd01"
+    },
+    "data/controlled/real_exposure_v01/world_06/world_metadata.json": {
+      "bytes": 20249,
+      "sha256": "64eb546b766694a9b22bf9900a8f2d2384bf12577afd569de2739e04cecbec6d"
+    },
+    "data/controlled/real_exposure_v01/world_06/C/train.npz": {
+      "bytes": 147728,
+      "sha256": "97e9b8f6eedaa7eec28ed982260cf76991a2652a8f1be7d5f05d8cdb7512bdaf"
+    },
+    "data/controlled/real_exposure_v01/world_06/C/schedule.json": {
+      "bytes": 13425,
+      "sha256": "fc9f3dd947db9b57053da804f88e37d7463c698d5e9e23b026cedf0ed0057997"
+    },
+    "data/controlled/real_exposure_v01/world_06/Z/train.npz": {
+      "bytes": 147728,
+      "sha256": "47a236304106100fb5df677eb5b185a1599b9bc597d2d1ff4160b2ab7d9cad3e"
+    },
+    "data/controlled/real_exposure_v01/world_06/Z/schedule.json": {
+      "bytes": 13425,
+      "sha256": "2cc8b4afb9e8c46b7d16eb84d2fb59f7010d8c14b9a397cb1eb754916359cb8c"
+    },
+    "data/controlled/real_exposure_v01/world_06/Z_complement/train.npz": {
+      "bytes": 147728,
+      "sha256": "ab3ddbcf300f07406e7ef9cd10e2568616c9063f126b69924e1d9ec8aa57dd24"
+    },
+    "data/controlled/real_exposure_v01/world_06/Z_complement/schedule.json": {
+      "bytes": 13436,
+      "sha256": "cc9ce95818c4139405568c01a86e9900426846c498453c9c6877ba40fe900994"
+    },
+    "data/controlled/real_exposure_v01/world_06/R/train.npz": {
+      "bytes": 147728,
+      "sha256": "8315532e963df0bdeab7f9ba14f6f423368f6df6d845b222859a8196f1927f2b"
+    },
+    "data/controlled/real_exposure_v01/world_06/R/schedule.json": {
+      "bytes": 13425,
+      "sha256": "b7618998201c1e1a2d4f70bc23122aed1888cceda286fa1cbcbcb554145a68bd"
+    },
+    "data/controlled/real_exposure_v01/world_06/L/train.npz": {
+      "bytes": 147728,
+      "sha256": "4402761c120766351dc06166369d293298a7c1ad1b6a7b26516b440adb2f8dd6"
+    },
+    "data/controlled/real_exposure_v01/world_06/L/schedule.json": {
+      "bytes": 13425,
+      "sha256": "1d6b898edb02595de330898d03eedfe840d5a1935476266e12dea0b382c758a2"
+    },
+    "data/controlled/real_exposure_v01/world_07/evaluation.npz": {
+      "bytes": 112720,
+      "sha256": "d2aadade7809cab2a834fafa27ac42b1679126de32cd81796bf6ee6b178cb842"
+    },
+    "data/controlled/real_exposure_v01/world_07/assignments.npz": {
+      "bytes": 1534,
+      "sha256": "83cd27e2ea10b50aa9e05e8e09525663e696642ffa5aec2a465839e83ae84f59"
+    },
+    "data/controlled/real_exposure_v01/world_07/world_metadata.json": {
+      "bytes": 20356,
+      "sha256": "8d92e53df598b4467b84e9ffb4034f3546c7677a5cf1191076e0a1f12afdfa81"
+    },
+    "data/controlled/real_exposure_v01/world_07/C/train.npz": {
+      "bytes": 147728,
+      "sha256": "597ab11be2bc1225aaf2d5a3db45691387521d66138ef8263627f32dd82321a7"
+    },
+    "data/controlled/real_exposure_v01/world_07/C/schedule.json": {
+      "bytes": 13425,
+      "sha256": "adaf718697ab1b3ca12553a0b06218c8a42a4ba4a0c59ea27fda4e10dd411a18"
+    },
+    "data/controlled/real_exposure_v01/world_07/Z/train.npz": {
+      "bytes": 147728,
+      "sha256": "fedee9b3e995f15902398eec4a5a8bfb6e466f3c5aa8468f40eaea47fbf1c4ea"
+    },
+    "data/controlled/real_exposure_v01/world_07/Z/schedule.json": {
+      "bytes": 13425,
+      "sha256": "5522116e312f345888596d3b8cf02930821a279f3cb8f8883496f8f5f703b44b"
+    },
+    "data/controlled/real_exposure_v01/world_07/Z_complement/train.npz": {
+      "bytes": 147728,
+      "sha256": "abeb9cf32250da5da379e00858e423dbfee085c395a81b5f89baf280aa43bb29"
+    },
+    "data/controlled/real_exposure_v01/world_07/Z_complement/schedule.json": {
+      "bytes": 13436,
+      "sha256": "504750cad91eb1808e4ec44a709e6514d6b96b28846d245d5536f8c1db885cb2"
+    },
+    "data/controlled/real_exposure_v01/world_07/R/train.npz": {
+      "bytes": 147728,
+      "sha256": "9fa71adc52d27cb5aa1a1019874cca1803156880f0144c0dce265b1317789db9"
+    },
+    "data/controlled/real_exposure_v01/world_07/R/schedule.json": {
+      "bytes": 13425,
+      "sha256": "b83bd3b875f8e603647a63189d43d57a1c9ebab784a31cd2a9f957ae728484b1"
+    },
+    "data/controlled/real_exposure_v01/world_07/L/train.npz": {
+      "bytes": 147728,
+      "sha256": "d449d4f3549e1abae3f8c3270fdaa6a30a669666e433debd9c3b0a6e295b41c4"
+    },
+    "data/controlled/real_exposure_v01/world_07/L/schedule.json": {
+      "bytes": 13425,
+      "sha256": "0c38b90b4129382b2292ee1fe8defdefce78ae01a52606892aaa8e0775557a30"
+    },
+    "data/controlled/real_exposure_v01/world_08/evaluation.npz": {
+      "bytes": 112720,
+      "sha256": "06fe81c7f35e23f2f15f639429c3e93c624f6056ffdc2f9591959bd3aba83662"
+    },
+    "data/controlled/real_exposure_v01/world_08/assignments.npz": {
+      "bytes": 1534,
+      "sha256": "d42906f429b9c6cda0e4a7b31f21204660719eeed2874f755d2defb9a12127df"
+    },
+    "data/controlled/real_exposure_v01/world_08/world_metadata.json": {
+      "bytes": 20419,
+      "sha256": "9ee9fb5ee498713a38600ead91f1b30adfb12376fb9201d7aa12e6025873b436"
+    },
+    "data/controlled/real_exposure_v01/world_08/C/train.npz": {
+      "bytes": 147728,
+      "sha256": "b63dc83e4aa2017bcfe40fda39399c1ed7438b2e3cf228f3b765fb7e0e1c5235"
+    },
+    "data/controlled/real_exposure_v01/world_08/C/schedule.json": {
+      "bytes": 13425,
+      "sha256": "137cbbe45672f4d53a2333286052bb0a909abea044729e7486b41219c71d87b1"
+    },
+    "data/controlled/real_exposure_v01/world_08/Z/train.npz": {
+      "bytes": 147728,
+      "sha256": "bb7b9b9d33ed1d2b922161383d226aed3de020dff2ca90b08c87cdeae9f5ae73"
+    },
+    "data/controlled/real_exposure_v01/world_08/Z/schedule.json": {
+      "bytes": 13425,
+      "sha256": "805dcddc36502d8aae8156b6d29438edf44028214cb14b827c5d3f5bb96ff4ca"
+    },
+    "data/controlled/real_exposure_v01/world_08/Z_complement/train.npz": {
+      "bytes": 147728,
+      "sha256": "63783df961f64192f52ff9575b4082a9b421d39420d1aab0a2f31389e698e482"
+    },
+    "data/controlled/real_exposure_v01/world_08/Z_complement/schedule.json": {
+      "bytes": 13436,
+      "sha256": "267b080fe648edffac64a95a0229f003590de5ddd175d04505ece336c071e4d3"
+    },
+    "data/controlled/real_exposure_v01/world_08/R/train.npz": {
+      "bytes": 147728,
+      "sha256": "2d53b0df054f47492b8769216ac4c2c448a97aff269b4ef3d24410ed5c971dde"
+    },
+    "data/controlled/real_exposure_v01/world_08/R/schedule.json": {
+      "bytes": 13425,
+      "sha256": "ef64bbc35846a0b95d38c76a2199ba98de8ee64d108ccbd1fb7cf3aba6e31ab4"
+    },
+    "data/controlled/real_exposure_v01/world_08/L/train.npz": {
+      "bytes": 147728,
+      "sha256": "6006c0f5081b2ce0602e358955f19d5be503bd9b96dd1d1195ff2cb72e6bf0aa"
+    },
+    "data/controlled/real_exposure_v01/world_08/L/schedule.json": {
+      "bytes": 13425,
+      "sha256": "b4df4d8fe0820daee5cf2db2949b90f43f99734fa8e0eda3a4304df9a6c40ad1"
+    },
+    "scripts/controlled_training_cuda_runtime.py": {
+      "bytes": 22103,
+      "sha256": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea"
+    },
+    "scripts/run_controlled_replication_world_v01.py": {
+      "bytes": 45858,
+      "sha256": "ee8ad524acf32dd8384243b4fd69fb1a09b831445db5a73d0c0cc70e9928894e"
+    },
+    "scripts/prepare_controlled_exposure.py": {
+      "bytes": 11103,
+      "sha256": "222c33296db3dc215da3b1a80cda67580c4f1719421fcae9477bf9ba25c6f3a2"
+    },
+    "scripts/controlled_exposure_scoring.py": {
+      "bytes": 3353,
+      "sha256": "dd30cb146c9e0b7511f8008c6311306ca6c1190b5c89879de5cc6849890e2b69"
+    },
+    "scripts/smoke_real_exposure_cuda_v01.py": {
+      "bytes": 15842,
+      "sha256": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536"
+    },
+    "scripts/aggregate_real_exposure_worker_v01.py": {
+      "bytes": 11155,
+      "sha256": "0efea7036f5c42778cdccd55f8423b7a0e53795b99493c4aa852a2ecddf5a345"
+    },
+    "scripts/real_exposure_scoring_v01.py": {
+      "bytes": 16584,
+      "sha256": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57"
+    },
+    "scripts/analyze_real_exposure_v01.py": {
+      "bytes": 17634,
+      "sha256": "2edf3d5f53a005463aa3d55c77ad633e669b38a160d1a2f053587ee02d4488f6"
+    }
+  }
+}

@@ -1,0 +1,720 @@
+{
+ "design_id": "blind_families_v02",
+ "status": "frozen_before_the_pilot_and_before_any_new_family_on_a_formal_world",
+ "frozen_utc": "2026-12-21T13:58:31.294979+00:00",
+ "created_date_perth": "2026-12-21",
+ "text": "protocol/BLIND_FAMILIES_DESIGN_v02_zh.md",
+ "text_note": "reading copy in Chinese; where the two differ, this file holds",
+ "scripts": {
+  "adapters": "scripts/blind_families_adapters_v02.py",
+  "cpu_gates": "scripts/collect_blind_families_cpu_gates_v02.py",
+  "runner": "scripts/run_blind_families_v02.py",
+  "bundles_and_notebooks": "scripts/build_blind_families_colab_v02.py",
+  "session_verification": "scripts/verify_blind_families_session_v02.py",
+  "pilot_analysis": "scripts/analyze_blind_families_pilot_v02.py",
+  "analysis": "scripts/blind_families_analysis_v02.py",
+  "independent_recomputation": "scripts/blind_families_recompute_v02.py",
+  "analysis_tests": "scripts/test_blind_families_analysis_v02.py",
+  "freeze": "scripts/freeze_blind_families_v02.py",
+  "stage1_registration_package": "scripts/build_osf_addendum_blind_families_stage1_v02.py"
+ },
+ "known_before_registration": [
+  "all results of the four calibration families on the two station domains, including the post hoc analysis of comparisons between them after deletion",
+  "the spillovers of the four calibration families are negative in every cell (two domains, six designs), so each range is [r_minus, 0] and B_unk equals B_t",
+  "a replay of the analysis code on the stored records of the four calibration families: the plain interval declares 48 of the 72 comparisons with both models exposed, 4 of them opposite to the clean comparison, and covers 57; the range margin declares 27, none opposite, and covers 72. The 4 opposite declarations all belong to one pair of families (Chronos-2 and Moirai-2, GHCN, designs Z+Zc, R, Q, L), and their clean gaps have intervals that contain zero. Of the 21 declarations of the plain interval that the margin gives up, 4 are these and 17 are in the direction of a clear clean gap. These families set the margins, so the counts show only that the code agrees with the stored tables and that the plain interval does err in this setting",
+  "a review of design v01 (2026-12-21) recomputed the calibration results and formed, on these in-sample records, the equal-number lists that this design adds: among the 27 comparisons of S1 with the largest tolerances 1 is opposite (range margin: 0 of 27); among the 55 of S2, 3 are opposite (range margin: 0 of 55); within each domain the lists of S1 have no opposite declaration (GHCN 17, USGS 10). The replay of the code of this design gives the same counts and, for S2 within each domain, 2 opposite of 35 (GHCN) and 0 of 20 (USGS). The equal-number comparison and the counts by pair were added to the design after these in-sample outcomes were known; they carry no evidence for the margins",
+  "public material on the candidates: model cards, papers, licences, parameter counts",
+  "the weights of the candidates were downloaded on 2026-12-21 and passed the engineering gate on synthetic series on CPU",
+  "the bundles were rehearsed on CPU in the test mode of the execution code (two training steps per job instead of 96). Under design v01: every pilot job on the two pilot worlds; on two rehearsal worlds of the USGS domain (data of 2020, not formal worlds), the jobs of one session of FlowState and twelve jobs of the other three candidates. Under this design, with a draft of its pilot bundle: every pilot job on the two pilot worlds. The runner computes no score. The pilot analysis was run on the rehearsal output of the pilot to check that it runs and what its result file holds (keys and types); it computes the statistic of the learning-rate rule and base losses from the two-step trainings; these values were not inspected and no choice of this design depends on them. The builder of the formal bundles was run in a scratch folder with a made-up selection record; it packs the world files and runs no model",
+  "in the rehearsal on the USGS rehearsal worlds one job of Timer ended with non-finite forecasts, because one evaluation context is constant over its last 96 points. The inputs of the formal and pilot worlds were then counted for constant windows (input data only, no model), and the handling of constant windows was written into the adapters of Time-MoE and Timer (adapters.constant_windows)",
+  "the released code of t0-gamma was run on synthetic series on CPU, some of them constant, to see whether it replaces non-finite prediction values there: it replaced none",
+  "no candidate family was trained or evaluated on a formal world of either domain"
+ ],
+ "known_replay_of_the_calibration_families": {
+  "values_compared": 1200,
+  "S1": {
+   "plain": {
+    "declared": 48,
+    "opposite": 4,
+    "covered": 57,
+    "clearly_correct": 44
+   },
+   "margin": {
+    "declared": 27,
+    "opposite": 0,
+    "covered": 72,
+    "clearly_correct": 27
+   }
+  },
+  "S2": {
+   "plain": {
+    "declared": 100,
+    "opposite": 11,
+    "covered": 82,
+    "clearly_correct": 79
+   },
+   "margin": {
+    "declared": 55,
+    "opposite": 0,
+    "covered": 144,
+    "clearly_correct": 55
+   }
+  },
+  "equal_number_opposite": {
+   "S1": {
+    "pooled": {
+     "number": 27,
+     "range_margin": 0,
+     "largest_tolerances": 1
+    },
+    "ghcn": {
+     "number": 17,
+     "range_margin": 0,
+     "largest_tolerances": 0
+    },
+    "usgs": {
+     "number": 10,
+     "range_margin": 0,
+     "largest_tolerances": 0
+    }
+   },
+   "S2": {
+    "pooled": {
+     "number": 55,
+     "range_margin": 0,
+     "largest_tolerances": 3
+    },
+    "ghcn": {
+     "number": 35,
+     "range_margin": 0,
+     "largest_tolerances": 2
+    },
+    "usgs": {
+     "number": 20,
+     "range_margin": 0,
+     "largest_tolerances": 0
+    }
+   }
+  },
+  "pairs_with_an_opposite_declaration_of_the_plain_interval": {
+   "S1": {
+    "pairs": 6,
+    "with_one": 1
+   },
+   "S2": {
+    "pairs": 12,
+    "with_one": 5
+   }
+  },
+  "given_up_by_the_margin": {
+   "S1": {
+    "number": 21,
+    "opposite": 4,
+    "clearly_correct": 17
+   },
+   "S2": {
+    "number": 45,
+    "opposite": 11,
+    "clearly_correct": 24
+   }
+  },
+  "note": "of 72 (S1) and 144 (S2) comparisons; in-sample, no evidence for the margins; the freeze compares these counts with the replay it records"
+ },
+ "not_known_at_registration": "any forecast, spillover, clean gap or gap after deletion of a candidate family on a formal world, and the result of the learning-rate pilot",
+ "purpose": "Blind test of the range margins on model families that took no part in their calibration. The margins are set from the spillovers of the four calibration families on the two station domains and frozen before any new family is trained or evaluated on any world of the study. New pretrained forecasting families are then fine-tuned and evaluated under the station protocol, unchanged, and comparisons between them after deletion of exposed units are judged with the frozen margins against the clean comparisons of the control models.",
+ "calibration_families": [
+  "chronos2",
+  "moirai2",
+  "timesfm25",
+  "tirex"
+ ],
+ "margins": {
+  "path": "evidence/blind_families_v01/BLIND_MARGINS_v01.json",
+  "sha256": "5f4a12fc4efe6dfb77b21c9a9f6a3da40f945e28c676a6c6b10d58a20369809f",
+  "script": "scripts/blind_families_margins_v01.py",
+  "script_sha256": "e4aaf50fcff28776f79ff7e7b33dcd0122a4ec4062575c4e17efd91fcb9372c2",
+  "input": {
+   "path": "evidence/model_comparison_v03/STATION_MODELS.csv",
+   "sha256": "0baa18c4ce78de3e49a5d15e36714a093c4c4e01ff6c03f1973e041b65339b58"
+  },
+  "rule": "r_minus = min(0, min_k sigma_k), r_plus = max(0, max_k sigma_k) over the four calibration families; B_unk = r_plus - r_minus; B_t = max(-r_minus, r_plus)",
+  "never_recomputed": true
+ },
+ "candidates": [
+  "timemoe",
+  "timer",
+  "flowstate",
+  "t0gamma"
+ ],
+ "candidate_names": {
+  "timemoe": "Time-MoE (50M)",
+  "timer": "Timer (base, 84M)",
+  "flowstate": "FlowState (Granite r1.1)",
+  "t0gamma": "t0-gamma"
+ },
+ "candidate_laboratories": {
+  "timemoe": "Time-MoE authors (Maple728)",
+  "timer": "THUML, Tsinghua University",
+  "flowstate": "IBM Research",
+  "t0gamma": "The Forecasting Company"
+ },
+ "candidates_considered_and_not_tested": {
+  "Timestral (mistralai/Timestral-209M)": "its package is distributed from a code host that the gate environment cannot reach; no gate was run and it is not a candidate",
+  "Toto (Datadog/Toto-Open-Base-1.0)": "its released point forecast is the median of 256 random samples, so there is no deterministic forecast that a training path can reproduce; it does not meet the forecast condition and is not a candidate"
+ },
+ "eligibility": [
+  "public weights under a licence that allows research use",
+  "released by a laboratory that released none of the calibration families; at most one family per laboratory",
+  "the released forecasting interface returns a deterministic median or point forecast for a context of 128 steps and a horizon of 16",
+  "the engineering gate passes on CPU before the freeze and on the GPU of the pilot",
+  "the learning-rate rule selects a rate without a flag, every pilot job of the family ran, and its repeat is identical"
+ ],
+ "selection_of_families": "after the pilot, the eligible candidates in the order of the list, at most four; with fewer than three the blind test does not start and a new design is written; a family that leaves after the formal runs started is not replaced",
+ "pins": {
+  "timemoe": {
+   "repo": "Maple728/TimeMoE-50M",
+   "revision": "446753ee48ff3726d0606a81d0092d54acee995e",
+   "package": "transformers==4.40.1",
+   "license": "Apache-2.0"
+  },
+  "timer": {
+   "repo": "thuml/timer-base-84m",
+   "revision": "70077a71acce1b4c00d98332fcaabc694255d8e5",
+   "package": "transformers==4.40.1",
+   "license": "Apache-2.0"
+  },
+  "flowstate": {
+   "repo": "ibm-granite/granite-timeseries-flowstate-r1",
+   "revision": "b80e0f1b1c2d90edebe3d4f243ad046a3f935daa",
+   "package": "granite-tsfm==0.3.12 installed with --no-deps",
+   "license": "Apache-2.0"
+  },
+  "t0gamma": {
+   "repo": "theforecastingcompany/t0-gamma",
+   "revision": "fef67abad3eed4f227c7b536a6e8ee4e9ab1080d",
+   "package": "tfc-t0==0.6.1",
+   "license": "Apache-2.0"
+  }
+ },
+ "model_files": {
+  "timemoe": {
+   "config.json": [
+    891,
+    "e8cb5b0866ec0c56eefa016a6e3c667f35c2d92ff077148213d5d054eb00a9f9"
+   ],
+   "configuration_time_moe.py": [
+    2503,
+    "d9b2e91a18fcc79753af7504a93382d43fa87d168318db01eb8431ef8d1b1125"
+   ],
+   "generation_config.json": [
+    69,
+    "d90f7f1d9ef012f9ec0bd76fdf42e6979d086f157d65910b3b273edfb100e748"
+   ],
+   "model.safetensors": [
+    226760264,
+    "0127209833663df6f5ae3cf1c3316f739a8dd1dae27e59036268bbfdb48f91a4"
+   ],
+   "modeling_time_moe.py": [
+    51921,
+    "afd34fc6799799ef7784ae55425da7e58f4dabe49f2873744af201c06ebcfae6"
+   ],
+   "ts_generation_mixin.py": [
+    11529,
+    "b8ed9708bb450dda5443093ce46fa84890ae119823bd897e7f86c4f50dd2814d"
+   ]
+  },
+  "timer": {
+   "config.json": [
+    682,
+    "8cf274b6192f6114a0988d1e70277c69531db3611866ae7d4c6f82819c469c7e"
+   ],
+   "configuration_timer.py": [
+    1370,
+    "bec2d7ed868b57d7046f097cad166d8e935920aa082cc6e9bb2cc53b9b626173"
+   ],
+   "generation_config.json": [
+    73,
+    "f6f95f062b96cc8c5d0954c6540beff706aa6d0982b5474925c6639bc3b5def9"
+   ],
+   "model.safetensors": [
+    336580760,
+    "9c3d18f12ffe1ea7d4fa70eb3304b26e3841164a6a265fbae4f7a05cd213aa3d"
+   ],
+   "modeling_timer.py": [
+    23962,
+    "a625da46370e044609f1cd601eb2899aaf8a8e2dd5966bcfadc9d7f89a5092ad"
+   ],
+   "ts_generation_mixin.py": [
+    13353,
+    "357d4aa6fd24f107bef5665f82fe2c7df278f4ff151c4493dbaa9f43655b55a1"
+   ]
+  },
+  "flowstate": {
+   "config.json": [
+    696,
+    "e3996b95dc06812087d742e2a1db5cb5061c3cf77549d7843220baccfac02980"
+   ],
+   "model.safetensors": [
+    74111496,
+    "a4a745458cfef1cce84ef060a2e7fe515e40a2e5b0ea54fb079570a75f324862"
+   ]
+  },
+  "t0gamma": {
+   "config.json": [
+    544,
+    "8812c71c56ed97c7e765f7381442b98d91a30804a6b8651643d3ff9fde57d942"
+   ],
+   "model.safetensors": [
+    1022492908,
+    "1603e255629be22ea45518b502f16c55d06821c7090a1a851673e779e9c245a6"
+   ]
+  }
+ },
+ "model_files_note": "file name -> [bytes, SHA-256] at the pinned revision; the notebooks download these files and check them before any job",
+ "python": "cpython-3.12.11-linux-x86_64-gnu",
+ "torch": {
+  "pin": "torch==2.15.0+cu132",
+  "wheel_sha256": "84936484ed0a2e55fc89f29c7e580be2eff4fb4c9c2c46c88849cf8062281f96",
+  "index": "https://download.pytorch.org/whl/cu132",
+  "note": "the wheel of the station sessions of the calibration families"
+ },
+ "environments": {
+  "tmoe": {
+   "families": [
+    "timemoe",
+    "timer"
+   ],
+   "packages": [
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "filelock==4.6.1",
+    "fsspec==2026.9.0",
+    "hf-xet==1.8.2",
+    "huggingface-hub==0.36.2",
+    "idna==3.22",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.3",
+    "mpmath==1.3.0",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "packaging==26.4",
+    "pyyaml==6.0.5",
+    "regex==2026.12.19",
+    "requests==2.34.2",
+    "safetensors==0.8.0",
+    "setuptools==78.1.0",
+    "sympy==1.14.0",
+    "tokenizers==0.19.1",
+    "tqdm==4.70.2",
+    "transformers==4.40.1",
+    "typing-extensions==4.16.0",
+    "urllib3==2.8.1"
+   ],
+   "no_deps": [],
+   "pip_check_expected_prefixes": []
+  },
+  "flow": {
+   "families": [
+    "flowstate"
+   ],
+   "packages": [
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "click==8.5.1",
+    "cloudpickle==3.1.3",
+    "datasets==5.2.0",
+    "deprecated==3.0.1",
+    "dill==0.4.1",
+    "einops==0.8.2",
+    "filelock==4.6.1",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.2",
+    "httpcore2==2.18.1",
+    "httpx2==2.18.1",
+    "huggingface-hub==2.8.0",
+    "idna==3.22",
+    "jinja2==3.1.6",
+    "joblib==1.6.0",
+    "kernels==0.19.3",
+    "markdown-it-py==4.4.0",
+    "markupsafe==3.0.3",
+    "mdurl==0.1.2",
+    "mpmath==1.3.0",
+    "multiprocess==0.70.19",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "packaging==26.4",
+    "pandas==2.3.3",
+    "pyarrow==26.0.1",
+    "pydantic-core==2.50.5",
+    "pydantic==2.14.4",
+    "pygments==2.21.0",
+    "python-dateutil==4.0.0",
+    "pytz==2026.6",
+    "pyyaml==6.0.5",
+    "regex==2026.12.19",
+    "rich==15.0.0",
+    "safetensors==0.8.0",
+    "scikit-learn==1.7.2",
+    "scipy==1.18.1",
+    "setuptools==78.1.0",
+    "shellingham==1.5.4",
+    "sympy==1.14.0",
+    "threadpoolctl==3.8.0",
+    "tokenizers==0.23.3",
+    "tomlkit==0.15.3",
+    "tqdm==4.70.2",
+    "transformers==5.27.1",
+    "truststore==0.10.5",
+    "typer==0.29.5",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.5",
+    "tzdata==2026.6",
+    "urllib3==2.8.1",
+    "wrapt==2.5.2",
+    "xxhash==4.1.0"
+   ],
+   "no_deps": [
+    "granite-tsfm==0.3.12"
+   ],
+   "pip_check_expected_prefixes": [
+    "granite-tsfm 0.3.12 "
+   ]
+  },
+  "t0": {
+   "families": [
+    "t0gamma"
+   ],
+   "packages": [
+    "anyio==4.16.0",
+    "click==8.5.1",
+    "einops==0.8.2",
+    "filelock==4.6.1",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.2",
+    "httpcore2==2.18.1",
+    "httpx2==2.18.1",
+    "huggingface-hub==2.8.0",
+    "idna==3.22",
+    "jaxtyping==0.3.11",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.3",
+    "mpmath==1.3.0",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "packaging==26.4",
+    "pyyaml==6.0.5",
+    "rotary-embedding-torch==0.9.2",
+    "safetensors==0.8.0",
+    "setuptools==78.1.0",
+    "sympy==1.14.0",
+    "tfc-t0==0.6.1",
+    "tqdm==4.70.2",
+    "truststore==0.10.5",
+    "typing-extensions==4.16.0",
+    "wadler-lindig==0.1.8"
+   ],
+   "no_deps": [],
+   "pip_check_expected_prefixes": []
+  }
+ },
+ "environments_note": "one isolated environment per package set; packages are installed from PyPI as wheels under a constraint that pins torch; the lists are the full sets of the environments in which the CPU gates ran, every package but torch (the CUDA libraries that the torch wheel brings are not listed)",
+ "adapters": {
+  "module": "scripts/blind_families_adapters_v02.py",
+  "base_module": "scripts/tpami_model_adapters_v01.py",
+  "forecast": {
+   "timemoe": "point forecast: context standardised with its mean and sample standard deviation, generate(max_new_tokens=16), rescaled",
+   "timer": "point forecast: the last 96 points of the context standardised with their mean and sample standard deviation, as the released code does inside the model, generate(max_new_tokens=16) with the model standardisation off, rescaled; equal to the released default call generate(series, max_new_tokens=16)",
+   "flowstate": "0.5 quantile of quantile_outputs, scale_factor = get_fixed_factor(\"D\") = 24/365, prediction_length=16",
+   "t0gamma": "median of predict(context, horizon=16, quantile_levels=(0.5,)), default settings"
+  },
+  "loss": {
+   "timemoe": "Huber (delta 2.0) on the 16 values of the two-pass path, standardised space; no auxiliary router term",
+   "timer": "squared error on the first 16 values of the next token, standardised space",
+   "flowstate": "pinball over the nine decoder curves (0.1..0.9), 16 steps, causally normalised space",
+   "t0gamma": "pinball over the 21 trained levels, equal weights, 16 steps, scaled space (causal location and scale at the last context step, arcsinh)"
+  },
+  "trained_parameters": "all parameters of the released module",
+  "weights_saved": false,
+  "constant_windows": {
+   "rule": "the released standardisation of Time-MoE (all 128 context points) and of Timer (the last 96) divides by the standard deviation of the window and is undefined when every value of the window is the same; for such a window these two adapters take the standard deviation as 1, in the forecast and in the loss; every other window is treated as released. For Timer the adapter standardises the window itself with the statistics of the released code and calls generate with the model standardisation off; the forecast-setting check compares this with the released default call. FlowState and t0-gamma are used as released",
+   "counted_on_input_data_only": {
+    "usgs": {
+     "evaluation_contexts": 2880,
+     "constant_over_the_last_96_points": 1,
+     "constant_over_all_128_points": 0,
+     "where": "world_01, period post_far (not the scored pre period)",
+     "training_fragments": 30720,
+     "fragments_with_constant_128_point_context": 16,
+     "fragments_where": "one per policy in world_05 and in world_10",
+     "fragments_with_constant_last_96_context_points": 16,
+     "fragments_note": "the 16 fragments whose context is constant over its last 96 points are the 16 whose 128-point context is constant"
+    },
+    "ghcn": {
+     "evaluation_contexts": 2304,
+     "constant_over_the_last_96_points": 0,
+     "constant_over_all_128_points": 0,
+     "training_fragments": 24576,
+     "fragments_with_constant_128_point_context": 0,
+     "fragments_with_constant_last_96_context_points": 0
+    },
+    "pilot_worlds": "none"
+   }
+  },
+  "notes": {
+   "t0gamma": "the released configuration has dropout 0.1, which is active in training; the other three candidates have no active dropout. Training is seeded and repeats bit for bit"
+  },
+  "replaced_values": {
+   "rule": "the released predict of t0-gamma replaces non-finite prediction values by 0.0 and reports their number in a warning of its logger. The adapter reads that number during every forecast. A forecast in which a value was replaced is not used: a training job with such a forecast is recorded like a training job with non-finite forecasts (status nonfinite, stage prediction), as for the other families, and any other job with such a forecast fails; the number recorded is that of the first forecast batch with a replaced value. A forecast in which nothing was replaced is the released forecast, bit for bit",
+   "gate": "the forecast-setting check of t0-gamma gives one non-finite value to the released replacement and requires that it is counted once"
+  }
+ },
+ "engineering_gate": {
+  "data": "synthetic series only (tpami_model_adapters_v01.synthetic)",
+  "checks": [
+   "official forecast against the training path: max relative difference <= 1e-5",
+   "finite loss on each of six steps at learning rate 1e-5",
+   "final state SHA-256 equal across two runs",
+   "loss after six steps below the first",
+   "official forecast changed after training",
+   "forecast-setting check of the family (blind_families_adapters_v02.released_forecast_check)"
+  ],
+  "failure": "the family is not eligible",
+  "cpu_record": "evidence/blind_families_v02/ENGINEERING_GATES_CPU_v02.json"
+ },
+ "pilot": {
+  "worlds": [
+   "pilot_01",
+   "pilot_02"
+  ],
+  "worlds_path": "data/controlled/tpami_lr_pilot_v01",
+  "worlds_manifest_sha256": "723e524d23134d4ee9ce2d9c4cd89f1e587cb15334be1e4165be9727f7d49375",
+  "policies": [
+   "C",
+   "Z"
+  ],
+  "learning_rates": [
+   1e-06,
+   3e-06,
+   1e-05
+  ],
+  "design_of_the_first_pilot": {
+   "path": "protocol/tpami_lr_pilot_design_v01.json",
+   "sha256": "c23c978994e9c87eaebc97bf8c107dbf5484468e42754ab41d3dd015181fe798"
+  },
+  "tau_ref": -0.008997826139463025,
+  "tau_ref_source": {
+   "path": "evidence/TPAMI_LR_PILOT_RESULT_v01b.json",
+   "sha256": "078fdb49af78b8af6bd0fd5dd2910b48b855a3b8f8cbf03343480338f9103ba8",
+   "key": "tau_ref",
+   "note": "tau_rel(chronos2, 1e-6) of the first pilot; Chronos-2 is not trained again"
+  },
+  "statistic": "tau_rel(f, lr) of the first pilot design, unchanged",
+  "admissible": "as the first pilot design: every training of (f, lr) finite, and mean s_C(pre) <= 1.10 x mean s_F(pre) over the 128 pseudo-units",
+  "choice": "as the first pilot design: among admissible rates with tau_rel < 0 the one minimising |ln(tau_rel / tau_ref)|, ties to the smaller rate",
+  "not_eligible": "a family without an admissible rate; a family with no admissible rate at which tau_rel < 0 (the rule of the first pilot names this flag no_detectable_effect; it is a condition on the sign of the point estimate, and no significance test is made); a family whose gate failed, whose jobs did not all run, or whose repeat differs",
+  "jobs_per_family": "gate; F on each world; C and Z at each rate on each world (12 trainings); one repeat (pilot_01, Z, 1e-6)",
+  "order": "candidates in the order of the list; a failed job ends the jobs of its family and the session continues with the next family",
+  "session": "one Colab session for all candidates",
+  "analysis": "run once on the copy of the pilot run that passed the session verification; it writes the selection record protocol/blind_families_selection_v02.json",
+  "scored_data": "the two pilot worlds only (Wikipedia reserve pages that are never evaluation units); no station data",
+  "scope": "the families tested are therefore those in which, at an admissible learning rate, exposure lowers the loss on the exposed pages of the pilot (tau_rel < 0); the test says nothing about a family that the screen leaves out"
+ },
+ "formal": {
+  "domains": [
+   "usgs",
+   "ghcn"
+  ],
+  "policies": [
+   "C",
+   "Z",
+   "Z_complement",
+   "R",
+   "Q",
+   "L",
+   "S",
+   "T"
+  ],
+  "domain_run_design": {
+   "path": "protocol/tpami_domain_runs_design_v01.json",
+   "sha256": "371e866bca4c1db5d8e2838716fb28744f1115689deb957cfb08856a2adb5b52"
+  },
+  "worlds": "the 15 USGS and 12 GHCN worlds that the domain-run design pins; fragment schedules, training seeds and exposure masks are those of the calibration families",
+  "sessions": "one per family, domain and world group (a: world_01..08, b: world_09..16): gate, F on each world, the eight policies on each world, one repeat of the first training",
+  "training": "the recipe of the station runs: 96 steps, batch 8, AdamW non-fused, weight decay 0, betas (0.9, 0.999), eps 1e-8, gradient-norm clipping 1.0, linear decay without warm-up, fp32, fresh model per training",
+  "learning_rates": "from protocol/blind_families_selection_v02.json, the same in both domains",
+  "not_run": [
+   "same-date control",
+   "bridge policies",
+   "gradient predictions"
+  ],
+  "failure_policy": "a training job with a non-finite loss, gradient or forecast is recorded as nonfinite and the session continues (for t0-gamma a forecast with replaced values counts as non-finite, adapters.replaced_values); any other failure stops the session; no rerun, reseed or reorder without a written amendment",
+  "repeat": "the repeat of a formal session must equal its original: the same status, the same loss at every step, the same final state and, when both passed, the same forecasts; a non-finite original must repeat as non-finite with the same losses and final state. Otherwise the session does not pass the verification",
+  "verification": "every exported session, the pilot session included, is verified locally (integrity only, no score) against the freeze record; the export is extracted into a holding folder and enters the run copies only when every check passed; record evidence/blind_families_v02/sessions/<session>_verification.json",
+  "registration_time": "every job must have started after the registration of this design. The time is registered_utc of protocol/blind_families_registration_record_v02.json: the registration time that the registry reports for the addendum, written into that record when the registration has been read back as approved. Keys of the record: record_id (blind_families_registration_record_v02), registration_url, registered_utc (ISO time ending in +00:00), design_sha256",
+  "sessions_left_out": "a formal session that cannot be verified is left out of the analysis by a dated record (evidence/blind_families_v02/sessions/<session>_left_out.json) that names its kind, no_export or failed_check, and a reason that names the failed check; its worlds then do not count for its family. A session left out can take a family below eight worlds in a domain and so remove the verdict of a set; the reason is part of the sealed stage-1 file",
+  "evaluation": "64 units, three periods, context 128, horizon 16",
+  "counts": "four families: 16 sessions, 864 trainings, 108 base evaluations"
+ },
+ "gpus": [
+  "NVIDIA A100-SXM4-40GB",
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "gpu_note": "one model per session; the pilot has no reproduction job of an earlier run, so both models of protocol/tpami_domains_gpu_amendment_v01.json are admitted for it as well",
+ "analysis": {
+  "script": "scripts/blind_families_analysis_v02.py",
+  "metric": "scaled MAE, pre period, stratum-weighted, as scripts/model_comparison_v03.py",
+  "designs": [
+   "Z+Zc",
+   "R",
+   "Q",
+   "L",
+   "S",
+   "T"
+  ],
+  "interval": "95% t interval over worlds",
+  "rule": "tolerance = max(0, l, -u); the plain interval declares when the tolerance is above 0, the range margin when it is above the margin of the cell",
+  "sets": {
+   "S1": "both models exposed, pairs of new families, margin B_unk (primary)",
+   "S2": "one new family exposed and one clean, ordered pairs, margin B_t",
+   "S3": "a new family and a calibration family, both exposed, margin B_unk; reported, not judged"
+  },
+  "stages": "stage 1 opens no prediction of control C; it writes the declarations of S1 and the equal-number lists of S1 and seals the file (SHA-256 and time). The sealed file is then registered (stage1_registration). Stage 2 requires the seal and the record of that registration, opens control C and scores. A comparison of S2 uses the clean forecasts of its second model, so the declarations and lists of S2 can only be formed in stage 2, by the rules fixed here: S1 is the sealed primary test and S2 a registered secondary check that is not sealed",
+  "min_worlds": 8,
+  "worlds": "a world counts for a family when its eight training jobs passed; a pair of families is judged in a domain on the worlds that count for both, when there are at least 8; otherwise the pair is not judged in that domain and is reported",
+  "verified_sessions_only": true,
+  "sessions": "the formal stages require, for every session of the selected families (family, domain, world group), the record of a passed verification or a record that leaves it out, and that this script and the margins equal the freeze record; stage 2 requires the sessions and the worlds of stage 1",
+  "scores": {
+   "coverage": "the clean gap (point estimate) lies in [l - B, u + B]; B = 0 for the plain interval",
+   "opposite_declaration": "declared, and the gap and the clean gap have opposite signs",
+   "clear_reversal": "an opposite declaration whose clean gap has a t interval that excludes 0",
+   "clearly_correct": "declared, the gap and the clean gap have the same sign, and the t interval of the clean gap excludes 0",
+   "in_range": "|sigma_a - sigma_b| <= B_unk (S1, S3); |sigma_a| <= B_t (S2); the spillovers are those on the worlds of the comparison"
+  },
+  "family_table": "spillover of each new family per domain and design with its t interval, and whether the interval meets the calibration range [r_minus, r_plus]",
+  "by_domain": "every count, and the status of the three lines, is also given for each domain. A verdict for the two domains together does not say that the lines hold in each domain; the report states both",
+  "replay": "the same code run on the stored records of the four calibration families agrees with evidence/model_comparison_v03/STATION_PAIRS.csv and STATION_MODELS.csv and with the margins",
+  "independent_recomputation": "scripts/blind_families_recompute_v02.py, which imports neither the analysis nor the comparison module, recomputes the comparisons from the same records and compares every column of the four tables (for a comparison that is not judged: its set and its worlds), every row of the sealed stage-1 file with its lists, and every value of the summary (sets, domains, levels, lists, pairs, families, each family left out); a column that it does not compare stops it. It first ties the files to one another: the tables to the hashes that stage 2 recorded, the sealed file to its seal, and the worlds that count for each family to the worlds it finds. A flag that differs while its quantity lies within 1e-12 of the threshold is listed and taken from the analysis; such ties arise for a family whose spillover is itself an end of the calibration range, in the replay and in S3",
+  "stage1_registration": {
+   "record": "protocol/blind_families_stage1_registration_record_v02.json",
+   "package": "scripts/build_osf_addendum_blind_families_stage1_v02.py builds the package from STAGE1_DECLARATIONS.json and STAGE1_SEAL.json",
+   "rule": "after stage 1 the sealed file is registered as a further addendum to the registration of this study. The record is written when that registration has been read back as approved: its address, the registration time that the registry reports (registered_utc), the SHA-256 of the sealed file and of this design. Stage 2 refuses to run without the record, or when it names another file or design, or when registered_utc is not later than the time of the seal or lies in the future",
+   "record_keys": [
+    "record_id (blind_families_stage1_registration_record_v02)",
+    "registration_url",
+    "registered_utc (ISO time ending in +00:00)",
+    "stage1_sha256",
+    "design_sha256"
+   ],
+   "what_it_shows": "that the declarations existed at a time a third party recorded and were not changed afterwards. The clean forecasts are exported by the same sessions and exist on disk before stage 1; that stage 1 did not use them rests on its code, which refuses the control and lists every file it read"
+  },
+  "relations": "on the worlds of a comparison the gap equals the clean gap plus s, where s is the spillover difference of the two models (S1, S3) or the spillover of the exposed model (S2). Hence, for every judged comparison: an opposite declaration is not covered; a comparison that the margin does not cover has |s| above the margin; and |s| above the margin has a model whose spillover on these worlds lies outside the calibration range [r_minus, r_plus]. Both scripts check these relations on their own values (relative rounding slack 1e-12) and stop when one fails",
+  "levels": "for each set, under the range margin, four counts are reported for the two domains together and for each domain: comparisons with a model outside the calibration range; with |s| above the margin; not covered; declared in the opposite direction. By the relations each is contained in the one before, so a failure of the margin is always traced to a family outside the range of the four calibration families",
+  "equal_number": {
+   "rule": "in a scope (the two domains together, and each domain) the range margin declares D judged comparisons of a set. The equal-number list of that scope holds the D judged comparisons with the largest tolerances, ties in the fixed order of the comparisons: domains in the order ghcn, usgs; designs in the order of analysis.designs; pairs in the order of the candidates (in S2 by the exposed family, then by the clean family). Every listed comparison has a declaration of the plain interval. The list is what one threshold on the tolerance, the same in every cell, would declare when it declares as many comparisons as the margins do",
+   "sealed": "the lists of S1 are written in stage 1 and sealed with the declarations; those of S2 are formed in stage 2",
+   "reported": "for the declarations of the range margin and for the list, in each scope: the number, the opposite declarations, the clear reversals, the clearly correct declarations, and the comparisons in both",
+   "domain_order": [
+    "ghcn",
+    "usgs"
+   ],
+   "use": "descriptive; no line and no verdict. Fewer opposite declarations under the margins than in the list of the same size would be consistent with margins set by domain and design doing more than lowering the number of declarations; equal numbers show no difference; more would mean that one threshold did better here. The comparisons are few and share families, so a difference of one or two declarations settles nothing"
+  },
+  "descriptive": {
+   "by_pair": "for each pair of new families (S1: 6 pairs; S2: 12 ordered pairs), under both rules: declared, covered, opposite, clear reversals, clearly correct, and the comparisons with |s| above the margin; and the number of pairs with at least one opposite declaration",
+   "by_family": "for each new family: the judged comparisons it takes part in, the opposite declarations and the uncovered comparisons among them; in S2 also by its role",
+   "given_up_by_the_margin": "the declarations of the plain interval that the margin does not make: their number, the opposite ones and the clearly correct ones",
+   "leave_one_family_out": "the counts with each new family removed in turn, and the status of the three lines when at least three families remain in each domain (so only when four families are tested)",
+   "dependence": "comparisons that share a family are not independent. With complete worlds, whether the spillover of the exposed model exceeds B_t takes 48 values in the 144 comparisons of S2 (four families, twelve cells), and the 72 comparisons of S1 rest on 6 pairs",
+   "use": "descriptive; none of these counts enters a verdict"
+  }
+ },
+ "judgement": {
+  "lines": {
+   "coverage_at_least": 0.85,
+   "opposite_share_at_most": 0.05,
+   "declaration_rate_at_least": 0.2
+  },
+  "applies_to": "S1 and S2 separately, both domains pooled, for the range margin; the plain interval is counted the same way for comparison",
+  "denominators": {
+   "coverage": "covered comparisons over the judged comparisons n of the set",
+   "declaration_rate": "declarations D over n",
+   "share_above_the_margin": "comparisons with |s| above the margin over n",
+   "opposite_declarations": "counted against the declarations: the line holds when their number is at most floor(0.05 x D), which is 0 below 20 declarations and 1 from 20 to 39; their share is opposite declarations over D",
+   "judged": "a comparison is judged when its pair has at least 8 common worlds in its domain",
+   "no_declaration": "with D = 0 the share of opposite declarations is not defined and its line holds; the declaration rate is below its line, so the status is reliable_but_too_conservative when coverage holds and unreliable when it does not. No direction was declared, so the error of declared directions cannot be assessed"
+  },
+  "minimum": "a verdict is given for a set only when, in each of the two domains, its judged comparisons involve at least three new families. Otherwise every count is reported, the verdict is not given, and the report says that the test across the two domains is incomplete",
+  "verdicts": [
+   "reliable_and_usable",
+   "reliable_but_too_conservative",
+   "unreliable"
+  ],
+  "primary": "the verdict of S1 for the range margin; the verdict of S2 is reported beside it, and where the two differ both are reported and the conclusion follows S1",
+  "calibration_size_reference": {
+   "S1": "for one pair of new families exchangeable with the n = 4 calibration families, the spillover difference exceeds B_unk with probability at most 2/(n+2) = 1/3",
+   "S2": "for one new family exchangeable with them, the absolute spillover exceeds B_t with probability at most 1/(n+1) = 1/5; B_t is the largest absolute spillover of the calibration families, so the probability equals 1/5 when ties among the five absolute values have probability zero",
+   "four_families": "for one cell and four new families exchangeable with the four calibration families, when ties among the eight values and among their absolute values have probability zero: the probability that at least one new family has an absolute spillover above B_t is 1/2, and the probability that at least one lies outside the signed range [r_minus, r_plus] is between 1/2 and 11/14, depending on the signs. These are probabilities before any family is observed, for one cell; nothing is stated jointly for the twelve cells",
+   "use": "descriptive only. The shares above the margin (S1: spillover difference of the pair; S2: spillover of the exposed family) are reported beside the two bounds, with, for each domain and design, the new families whose spillover lies outside the calibration range. No share triggers a verdict or a reading"
+  },
+  "readings": [
+   "S1 reliable and usable: the margins hold on these families, which took no part in their calibration, for the two domains together; whether the lines also hold in each domain is stated beside it",
+   "S1 reliable but too conservative: coverage held and the opposite declarations stayed within their line, but the margins give up too many declarations to serve as a usable rule; with no declaration at all, the direction of declarations could not be tested",
+   "S1 unreliable: the range of four calibration families does not protect comparisons between the new families. The four failure levels are reported, with each opposite declaration and each uncovered comparison, its families, and their spillovers against the calibration range",
+   "S1 without a verdict: fewer than three new families were judged in a domain; the counts are reported and the test across the two domains is incomplete",
+   "the plain interval has no opposite declaration in S1 and in S2: the test carries no information on whether the margin reduces errors; the declarations the margin gives up are reported",
+   "the equal-number lists and the counts by pair and by family are read as descriptions under every verdict"
+  ],
+  "fixed_after_registration": "the margins, the candidates and their order, the adapters, the learning-rate rule, the comparison sets, the interval, the rules, the equal-number lists and the three lines; an analysis defined after the results is labelled as such",
+  "rule": "all three lines hold: reliable_and_usable; the lines of coverage and of opposite declarations hold and the line of the declaration rate does not: reliable_but_too_conservative; otherwise: unreliable",
+  "minimum_families": 3,
+  "not_given": "not_given_fewer_than_three_new_families_in_a_domain",
+  "by_domain": "the three lines are also applied to each domain; that status is descriptive and is reported beside the verdict. It is given for a domain when at least three new families are judged there; the same holds for the status with one family left out, which therefore exists only when four families are tested, and for the status of set S3, which is a description as well"
+ },
+ "missing_and_deviations": [
+  "a family has no separate status in the analysis: it is judged wherever the world rule allows. A family leaves a domain when fewer than 8 of its worlds count there, so that no comparison with it is judged in that domain; it is not replaced, and the remaining families are reported",
+  "every deviation is reported with its date and effect"
+ ],
+ "reporting": "the result is reported whatever it is: all declarations, scores, family spillovers, the verdicts of the three lines for the two domains together and their status in each domain, the failure levels, the equal-number lists, the counts by pair and by family, and the comparison with the calibration-size bounds",
+ "not_included": [
+  "designs under the same-date control",
+  "the page-view domain",
+  "language models",
+  "gradient predictions",
+  "a search over fixed margins"
+ ],
+ "frozen_files_used_unchanged": {
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/run_tpami_domain_v01.py": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/model_comparison_v03.py": "f327411f7b6621d5040731680691d5068c955e1b3124c94850b58d7f40a2bed6",
+  "scripts/analyze_tpami_lr_pilot_v01b.py": "ab82e20fcac504f7ed1890322617a4f50d66b935e4a1198bb32f367e2d91c10c",
+  "notebooks/44_colab_tpami_domain_moirai2_usgs_a_v01.ipynb": "cee0e72147660dced7a64b2380bb502f184943a7e6e77a2895dc0c46cbda8930",
+  "protocol/tpami_domains_gpu_amendment_v01.json": "10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc",
+  "protocol/tpami_domain_runs_freeze_record_v01.json": "ec63179addefb8a7cfaaf8394a179cbd01cdbf65ff65820f326daad73f16febe"
+ },
+ "supersedes": {
+  "design": "protocol/blind_families_design_v01.json",
+  "sha256": "a8e6f0ad3b8125d64a751d8670f51ee02ba9c5765d42c7d8f8655c1d0c384b68",
+  "freeze_record": "protocol/blind_families_freeze_record_v01.json",
+  "freeze_record_sha256": "6b7fc18be8ead3a2402dd3cb03c44a265f97f24aa45f3a9d1e7fdf29f95efd0d",
+  "note": "design v01 was frozen on 2026-12-21 and withdrawn on the same day after a review, before any registration; no pilot or formal job ran under it (its bundles were rehearsed on CPU, as listed under known_before_registration) and its files stay as they are. The margins, the candidates, the training and evaluation, the pilot rule, the comparison sets and the three lines are unchanged.",
+  "changes": [
+   "the statements on the calibration-size bounds are corrected (judgement.calibration_size_reference)",
+   "the denominators of the three lines are stated one by one, with the case of no declaration (judgement.denominators)",
+   "a verdict needs judged comparisons of at least three new families in each of the two domains (judgement.minimum)",
+   "failure levels and the relations between them replace the reading on failures inside the range (analysis.relations, analysis.levels)",
+   "the sealed stage-1 file is registered before stage 2 (analysis.stage1_registration)",
+   "equal-number lists are added as a descriptive comparison (analysis.equal_number)",
+   "counts by pair of families and by family, the declarations the margin gives up, and each family left out in turn are added (analysis.descriptive)",
+   "the screen of the learning-rate rule is stated as a sign condition (pilot.not_eligible)",
+   "a t0-gamma forecast in which the released code replaced values is treated as non-finite (adapters.replaced_values)",
+   "the independent recomputation compares every column and every summary value (analysis.independent_recomputation)",
+   "the rule for the repeat of a formal session is stated for non-finite jobs (formal.repeat), and the score clearly_correct is added (analysis.scores)",
+   "a record that leaves a session out names its kind (formal.sessions_left_out)"
+  ]
+ }
+}

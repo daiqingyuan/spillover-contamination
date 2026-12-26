@@ -1,0 +1,11 @@
+{
+ "created_utc": "2026-11-09T05:25:41.912105+00:00",
+ "n_files": 5,
+ "files": {
+  "README.md": "72ddf5ea263c6b073bc9692b514e38d7351f1124bac7ee54588be0a66641d28c",
+  "REPLICATION_READING_RULES_v01.md": "8494d2df7ba234bb91520ccead46d4de8d34815e4d29b0fe4222ca41f4334d77",
+  "files/PLAN_CHANGE_vs_registration_v01.json": "141e775bbcf152bc9c6e9b2e9712c4b700ce62a8b82d4e05a376ff7b15cd4a37",
+  "files/protocol/tpami_domain_analysis_plan_v01.json": "35ab9d55c36a74a5b764bfbeafccbb2defea799c50cbb408444c159815484246",
+  "files/replication_criteria_v01.json": "dbad963944952c2bfcdfa176222229a22c7505cd5f13988883bb40c287964391"
+ }
+}

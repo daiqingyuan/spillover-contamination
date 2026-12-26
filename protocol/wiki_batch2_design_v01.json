@@ -1,0 +1,195 @@
+{
+ "design_id": "wiki_batch2_v01",
+ "status": "frozen_before_batch2_acquisition",
+ "created_date_perth": "2026-11-07",
+ "purpose": "Wikipedia batch 2 for the TPAMI expansion: eight new worlds drawn from the Block-1 (amendment A) candidate pool after the point where Block 1 stopped, so that old and new worlds come from one population and can be pooled into 16 worlds; the eight TPAMI policies and a control bridge on four of the new worlds; and the rules for retraining all eight policies on the eight Block-1 worlds in the TPAMI session. All four model families use the same worlds.",
+ "master_seed_string": "wiki_batch2_v01|wikipedia_en_de|amendment_a_pool_continuation|2026-11-07",
+ "master_seed": 2420474105,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16), as in Block 1; checked at run time by the acquisition script and both builders",
+ "numpy_version": "2.2.6",
+ "block1_pins": {
+  "design": {
+   "path": "protocol/real_exposure_design_v01.json",
+   "sha256": "415442d72b1fe651e0b6aaec57c76dc3d97f93f3fe51857a66c654800c23fd0e"
+  },
+  "amendment_a": {
+   "path": "protocol/real_exposure_design_v01_amendment_a.json",
+   "sha256": "6ce89929ddc9b9b3ca3783438f5a735febedd239056fbc80ba18ca73d031a338"
+  },
+  "acquisition_manifest": {
+   "path": "data/real_exposure_v01/acquisition_manifest.json",
+   "sha256": "ea6fb7cf72ecafd59f319ca9483718417aa5614720dfb4d2d63b3fcc5b3608fe"
+  },
+  "screening_log": {
+   "path": "data/real_exposure_v01/screening_log.json",
+   "sha256": "69e6488b312bdd139fe4ac3f8ba31ea02dc810d33edeb00ebd4a6eb04d9f11ab"
+  },
+  "candidate_pairs": {
+   "path": "data/real_exposure_v01/candidate_pairs.json",
+   "sha256": "56f21ffba1b636e438e1eb8ff3007c37aee80e75e97786adf8c51e185536e848"
+  },
+  "block1_controlled_manifest": {
+   "path": "data/controlled/real_exposure_v01/manifest.json",
+   "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3"
+  },
+  "acquisition_script": {
+   "path": "scripts/acquire_real_exposure_v01.py",
+   "sha256": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6"
+  },
+  "amendment_acquisition_script": {
+   "path": "scripts/acquire_real_exposure_v01a.py",
+   "sha256": "a851de02673db333a71cbccf303169677819cab4c9dac413482ad18102261b73"
+  },
+  "world_builder": {
+   "path": "scripts/prepare_real_exposure_v01.py",
+   "sha256": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a"
+  }
+ },
+ "candidate_pool": {
+  "rule": "identical to amendment A: union of de.wikipedia monthly top-1000 lists 2025-01..2026-04, resolved to en langlinks, deduplicated by de title and by en title, permuted with default_rng(SeedSequence([2277197805, 5])); rebuilt from the cached Block-1 raw responses only; serialised as json.dumps(pairs, ensure_ascii=False, indent=1) + newline it must equal data/real_exposure_v01/candidate_pairs.json byte for byte (5,701 pairs)",
+  "continuation": "candidates at positions 736..5700 of that order (Block 1 screened positions 0..735: 512 passed, 224 failed)",
+  "exclusion_set": "exactly the pageview responses listed in raw_file_records of the pinned Block-1 acquisition manifest: 777 files under data/raw/real_exposure_v01/pageviews/en.wikipedia/ and 777 under .../de.wikipedia/ (the 736 screened pairs and the 41 pairs fetched from the original 100k pool), each verified by SHA-256 before the loop; the acquisition records the SHA-256 of the sorted path list and the two counts",
+  "exclusions": "skip a candidate if the Block-1 cache path of its en title (en.wikipedia) or of its de title (de.wikipedia) is in the exclusion set; because the candidate list is deduplicated by de and by en title, the 736 screened pairs cannot reappear after position 735, so only pages of the 41 original-pool pairs can be excluded in practice; every skipped candidate is listed in data/wiki_batch2_v01/skipped_block1_pages.json",
+  "remaining_before_exclusions": 4965
+ },
+ "pageviews": "identical to Block 1 (per-article daily user views 2024-01-01..2026-10-31; missing days treated as 0 views and counted in the audit; at most 5 requests per second; contact supplied at run time only through WIKIMEDIA_CONTACT and never written to project files); new raw responses cached under data/raw/wiki_batch2_v01/",
+ "fetch_and_stop_rule": "fetch candidate pairs in continuation order, screen each pair immediately using only data through 2026-04-30, stop when 512 pairs pass; if candidates are exhausted, stop and report without changing any rule",
+ "screening_only_uses_data_through": "2026-04-30",
+ "screening_rules": "identical to Block 1 S1-S3",
+ "split": "the 512 passing pairs in fetch order, permuted with default_rng(SeedSequence([master_seed, 2])); first 256 evaluation pairs, last 256 reserve pairs",
+ "similarity": {
+  "stratification": "Pearson correlation of log1p(views) between en and de over pre_context (as Block 1)",
+  "also_reported": "first-difference correlation as defined in protocol/tpami_analysis_plan_v01.json, computed by the frozen analysis script from the saved evaluation arrays for both batches and the Block-1 worlds"
+ },
+ "strata": "quartiles over the 256 batch-2 evaluation pairs (ties by fetch order); boundaries reported next to Block 1's",
+ "worlds": {
+  "count": 8,
+  "keys": [
+   "world_09",
+   "world_10",
+   "world_11",
+   "world_12",
+   "world_13",
+   "world_14",
+   "world_15",
+   "world_16"
+  ],
+  "local_index": "w = 0..7 for world_09..world_16 in every key below (0-based, as Block 1 where world_01 is w = 0); the T rotation also uses this w",
+  "rule": "within each stratum permute its 64 pairs with default_rng(SeedSequence([master_seed, 3, stratum])); world w gets positions 8w..8w+7",
+  "reserve_rule": "permute the 256 reserve pairs with default_rng(SeedSequence([master_seed, 4])); world w gets pairs 32w..32w+31; reserve page for slot i = member (i % 2) of reserve pair i // 2 (as Block 1)",
+  "unit_layout": "unit 16*s + 2*k = en page, 16*s + 2*k + 1 = de page of the k-th pair of stratum s",
+  "training_seed": "int(SeedSequence([master_seed, 10, w]).generate_state(1)[0])",
+  "schedule_seed": "SeedSequence([master_seed, 11, w, round])"
+ },
+ "policies": {
+  "C": "no unit exposed",
+  "Z": "bits = default_rng(SeedSequence([master_seed, 20, w])).integers(0, 2, 32); expose en if bit == 0 else de",
+  "Z_complement": "1 - Z",
+  "R": "independent bits from default_rng(SeedSequence([master_seed, 21, w]))",
+  "Q": "per stratum choose 4 of 8 pairs with default_rng(SeedSequence([master_seed, 24, w, stratum])).permutation(8)[:4]; member bits default_rng(SeedSequence([master_seed, 25, w])).integers(0, 2, 32) indexed by pair_id",
+  "L": "per stratum choose 2 of 8 pairs with default_rng(SeedSequence([master_seed, 22, w, stratum])).permutation(8)[:2]; member bits from SeedSequence([master_seed, 23, w]) (as Block 1)",
+  "S": "per stratum choose 1 of 8 pairs with default_rng(SeedSequence([master_seed, 26, w, stratum])).permutation(8)[:1]; member bits from SeedSequence([master_seed, 27, w])",
+  "T": "in strata s1 = w mod 4 and s2 = (w + 1 + (floor(w / 4) mod 2)) mod 4 only, choose 1 of 8 pairs each with default_rng(SeedSequence([master_seed, 28, w, stratum])).permutation(8)[:1]; member bits from SeedSequence([master_seed, 29, w]); every 8 consecutive worlds use each stratum 4 times and all six stratum pairs, so the 8 Block-1 and 8 batch-2 worlds together use every stratum 8 times",
+  "independence": "Q, L, S and T are drawn independently of Z and of each other; member bits are drawn for all 32 pairs and used by pair_id",
+  "implementation": "scripts/tpami_policies_v01.py (reproduces the Block-1 C, Z, Z_complement, R and L masks of all eight Block-1 worlds exactly; tested)",
+  "keys_statement": "key numbers 24-29 were assigned in sequence after 20-23 of Block 1; the Q, S and T masks of the Block-1 worlds were not inspected against any Block-1 outcome before this design was frozen"
+ },
+ "block1_world_extension": {
+  "policies_trained_in_tpami_session": [
+   "C",
+   "Z",
+   "Z_complement",
+   "R",
+   "Q",
+   "L",
+   "S",
+   "T"
+  ],
+  "families": "all four families, Chronos-2 included",
+  "inputs": "C, Z, Z_complement, R and L from the frozen Block-1 files (data/controlled/real_exposure_v01); Q, S and T from data/controlled/wiki_block1_extension_v01, built by scripts/prepare_wiki_block1_extension_v01.py, which first rebuilds every Block-1 world with the shared code and requires the rebuilt arrays, masks, fragments, schedules, units, reserve pages and seeds to equal the frozen Block-1 inputs exactly",
+  "keys": "Block-1 master_seed 2277197805 with the key numbers above and w = 0..7 (world_01..world_08); T strata from the same rotation formula",
+  "session_rule": "saturation comparisons on the Block-1 worlds use only the eight policies trained in the same TPAMI session (review v02 item new-4); the Block-1 first-session C, Z, Z_complement, R and L of Chronos-2 are reported only as a cross-session reproduction",
+  "gpu": "NVIDIA A100-SXM4-40GB as in Block 1; the driver is recorded and a difference from 580.82.07 is reported",
+  "replaces": "the earlier draft's C_prime rule"
+ },
+ "fragments": "identical to Block 1 (same-date reserve probe fragments; four blocks of 64)",
+ "windows": "identical to Block 1",
+ "training": "Chronos-2: the Block-1 recipe and code path; new families: the pilot design's training section (protocol/tpami_lr_pilot_design_v01.json) with the learning rate selected by the pilot; all policies of a world and family trained in one session; GPU, session order and interruption rules in protocol/tpami_main_wiki_design_v01.json",
+ "evaluation": "identical to Block 1: F plus every trained model, periods pre, post_near, post_far, context 128, horizon 16, native median of each family",
+ "analysis_preregistered": [
+  "everything listed in protocol/real_exposure_design_v01.json analysis_preregistered, per family",
+  "sigma_sib (unexposed units whose sibling is exposed) and sigma_far (unexposed units whose sibling is unexposed), lambda_sib and lambda_far; Z, Z_complement and R have sigma_sib only; within-stratum means, strata weighted equally (framework v03 section 13.4); T uses its two exposed strata only",
+  "estimands by saturation (1/32, 1/16, 1/8, 1/4, 1/2) as ratios of means across worlds; within its scoring scope T has pi = 1/16 and sibling share 1/15 like S, so T differs from S only in global saturation",
+  "T scoring, pooled ratios, the unexposed-strata quantity and the scorer's T validation as defined in protocol/tpami_analysis_plan_v01.json",
+  "cross-domain primary quantities: sigma_sib - sigma_far and (sigma_sib - sigma_far)/tau for Q, L, S and T, and each family's tau in a new domain divided by its Wikipedia tau (per policy, pooled over the 16 worlds, TPAMI-session models)",
+  "16-world summaries pooling Block-1 and batch-2 worlds (secondary; see confirmatory_worlds); the two batches reported separately with their own stratum bounds, pooled by each batch's own stratum numbers",
+  "both similarity measures for every stratified result; the binned cross-domain comparison and the exposure-mapping covariate as defined in protocol/tpami_analysis_plan_v01.json",
+  "control bridge and cross-session reproduction as defined in protocol/tpami_analysis_plan_v01.json",
+  "sensitivity: lag-1 scaled MAE (scale = mean absolute first difference over pre_context) for every estimand",
+  "diagnostic: for every world, the maximum absolute first-difference correlation between the 64 reserve probe labels of C and the evaluation pre targets (Block-1 and batch-2 worlds; and between C_py probe labels and the pre targets on world_09..world_12)",
+  "uncertainty: world-level bootstrap intervals as defined in protocol/tpami_analysis_plan_v01.json; descriptive only, no p-values",
+  "lambda is undefined only when tau is exactly 0 (as Block-1 _ratio); tau and sigma always reported together",
+  "worlds are the independent units",
+  "interpretation (copied from the pilot amendment A): Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia."
+ ],
+ "leak_checks": "identical to Block 1, applied to every policy including C_py, Z_py and Q_py; any failure stops the construction and is reported; no reselection",
+ "prior_contact": {
+  "summary": "No Wikipedia page view on or after 2026-05-01 of any page outside the exclusion set had been requested or seen in this project before this design was frozen.",
+  "earlier_phases": [
+   "boundary screening (en.wikipedia; 307 per-article pageview requests, all for 2015-07-01..2022-12-31; plus en.wikipedia and Wikidata metadata requests): data/raw/boundary_screen",
+   "measurement and zero/missing-day checks (en.wikipedia; 78 pageview requests for 2015-07, 2020-01 and 2022-12 only): data/raw/measurement",
+   "Chronos wiki_daily_100k rows from the Hugging Face datasets server (12 requests; the Chronos training corpus, no 2024-2026 values): data/raw/source_anchor_values",
+   "Shane identity matching (26 pages; article revision histories, no page views): data/processed/shane_identity_history",
+   "Block 1 (amendment A) and the TPAMI learning-rate pilot (Block-1 reserve pages, all four families trained and evaluated on their 2026 pre and post windows): every page is in the exclusion set"
+  ],
+  "check": "all 385 earlier pageview requests were parsed from their cached sidecars on 2026-11-07; the latest requested date is 2022-12-31, so no earlier page needs to join the exclusion set"
+ },
+ "design_document": "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md (sections 0, 1 and 4); reviews protocol/TPAMI_DOMAIN_DESIGN_REVIEW_v01.md, _v02.md, protocol/WIKI_BATCH2_REVIEW_v01.md and protocol/WIKI_BATCH2_REVIEW_v01_RECHECK.md",
+ "control_bridge": {
+  "worlds": "world_09..world_12 (w = 0..3)",
+  "policies": {
+   "C_py": "policy C with the 64 probe slots replaced by the world's reserve pages' previous-year same-date fragments (context 2024-12-24..2025-04-30, label 2025-05-01..05-16); background, early-history and internal blocks unchanged; mask of C",
+   "Z_py": "the Z mask of the same world applied to the C_py fragments (exposed units' probe slots hold their true pre windows)",
+   "Q_py": "the Q mask of the same world applied to the C_py fragments; added so that the bridge also measures sigma_far and sigma_sib - sigma_far (review of batch 2, item 6)"
+  },
+  "families": "all four families (12 extra models per family)",
+  "purpose": "design v03 section 1.2 (review v02 item new-2): the new domains use previous-year reserve probes, Wikipedia same-date reserve probes; the bridge measures how the control construction changes the estimands on Wikipedia",
+  "weekday_phase": "the previous-year window is shifted by 365 days, so its weekday phase differs by one day (2025-05-01 is a Thursday, 2026-05-01 a Friday); Wikipedia page views have a weekly cycle, so the Wikipedia bridge differences include this component",
+  "report": "as specified in protocol/tpami_analysis_plan_v01.json (control_bridge)",
+  "leak_checks": "identical to the other policies"
+ },
+ "learning_rates": "per family from protocol/tpami_lr_pilot_design_v01.json with amendments A and B (Chronos-2 fixed at 1e-6); recorded in protocol/tpami_main_wiki_design_v01.json before any batch-2 or extension training",
+ "code_files": {
+  "acquisition": "scripts/acquire_wiki_batch2_v01.py",
+  "world_construction": [
+   "scripts/tpami_wiki_worlds_v01.py",
+   "scripts/tpami_policies_v01.py",
+   "scripts/prepare_wiki_batch2_v01.py",
+   "scripts/prepare_wiki_block1_extension_v01.py"
+  ],
+  "freeze_record": "protocol/wiki_batch2_freeze_record_v01.json records the SHA-256 of this design, of v03, of the analysis plan draft and of every code file above, written when the design is frozen and before any batch-2 request; later changes to these files are deviations and are reported with the outputs of both versions"
+ },
+ "fetch_errors": {
+  "title_related_4xx": "responses 400, 410 and 414 are cached with their status like a 404; the pair fails with reason httpNNN",
+  "other_4xx_429_5xx_network": "401, 403, 407, 408 and any other 4xx, 429, 5xx and network errors are retried as in Block 1 where Block 1 retries (Retry-After honoured, up to five retries); then the run stops; nothing is cached for that request",
+  "repeated_aborts": "a candidate at which three runs stopped is recorded as fetch_failed (not passing) and never fetched again; every stop is logged with its UTC time and error message in data/raw/wiki_batch2_v01/fetch_aborts.json",
+  "interrupted_write": "a cached response without its .meta.json sidecar is renamed aside (.orphan_<utc>) and fetched again; recorded in orphans_moved.json; this is the allowed crash repair",
+  "contact": "WIKIMEDIA_CONTACT must be non-empty before any request (Wikimedia User-Agent policy); it is used in memory only",
+  "block1_experience": "Block 1 never met any of these cases",
+  "implementation": "scripts/acquire_wiki_batch2_v01.py (Client2 subclass of the Block-1 client; Block-1 code unchanged)"
+ },
+ "confirmatory_worlds": "The sibling/far split was found post hoc on the Block-1 Chronos-2 results (scripts/explore_block1_sibling_far_v01.py). Therefore sigma_sib, sigma_far, the composition identity and the saturation dependence are confirmed only on the eight batch-2 worlds (world_09..world_16), for every family; summaries pooling all 16 worlds are secondary.",
+ "analysis_plan": "protocol/tpami_analysis_plan_v01.json defines the details named above (bootstrap, bins, T pooling, bridge and cross-session reports, scorer checks). It and the scorer are frozen, with their SHA-256 recorded, before any batch-2 or extension prediction is generated; a later change is a deviation.",
+ "scope_notes": [
+  "titles were resolved when Block 1 acquired its data (November 2026); a page moved after 2026-04-30 is fetched under its new title, whose series starts at the move and fails S1; this follows Block 1 and does not affect assignment",
+  "results concern pages that were popular on German Wikipedia during 2025-01..2026-04 (amendment A scope note)"
+ ],
+ "precedence": "If this JSON and protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md differ, this JSON governs. The SHA-256 of v03 at freezing is recorded in the freeze record; later changes of v03 do not apply to batch 2 unless an amendment says so.",
+ "models_per_world": {
+  "world_01..world_08": "C, Z, Z_complement, R, Q, L, S, T per family (8)",
+  "world_09..world_12": "the 8 policies plus C_py, Z_py, Q_py per family (11)",
+  "world_13..world_16": "the 8 policies per family (8)",
+  "base_model_evaluations": "F per world and family"
+ },
+ "frozen_utc": "2026-11-07T02:34:45.032298+00:00"
+}

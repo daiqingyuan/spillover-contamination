@@ -1,0 +1,97 @@
+{
+ "plan_id": "tpami_domain_analysis_plan_v01",
+ "status": "frozen_before_domain_predictions",
+ "created_date_perth": "2026-11-08",
+ "freeze_rule": "frozen together with protocol/tpami_domain_runs_design_v01.json, the runner, verifier and this plan's analysis script, before any domain prediction exists; any later change is a deviation reported with both versions",
+ "base_plan": {
+  "path": "protocol/tpami_analysis_plan_v01.json",
+  "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189",
+  "rule": "every item of the base plan applies per family and domain unchanged, except where this plan states a domain change; the domain items below are those the frozen domain designs list in analysis_preregistered (protocol/usgs_design_v01.json, protocol/ghcn_design_v01.json)"
+ },
+ "scope": "USGS daily streamflow and GHCN-Daily TMAX, four model families, all W worlds of a domain (worlds_of_a_domain; W <= 16)",
+ "worlds_of_a_domain": "the worlds the domain's manifest lists, in key order (ascending world number); W is their number. Under the second attempt of the station domains (protocol/station_second_attempt_v01.json, world_rule) a world left out by the leak check is not listed and the remaining worlds keep their numbers: the local index of world_NN is NN - 1 whatever W is (the index its policies, T strata and masks were built with), the batch set 'all' and every bootstrap position refer to the listed worlds in key order, and W in every formula of this plan is the number of listed worlds. Sessions go by world number (group a: 01..08, group b: 09..16; one session when W <= 8, which then holds every world); the column 'batch' of RECORDS.csv names the group by world number and enters no computation",
+ "confirmatory": "all worlds of a domain are confirmatory for every item the base plan confirms on batch 2 (sigma_sib, sigma_far, the composition identity, the saturation dependence); design v03 section 1.10",
+ "batch_sets": "one batch set per domain, named 'all', holding the W worlds in key order; the base plan's 'block1', 'batch2' and 'all16' do not apply",
+ "metrics": {
+  "as_base": "scaled_mae (primary, lag-7 scale), mae (secondary), scaled_mae_lag1 (sensitivity; float32 rounding of the lag-1 scale as in the main grid)",
+  "flagged_target_masking": "scaled_mae_flag_masked (preregistered sensitivity, flagged_target_sensitivity of the domain design): the unit loss is the mean of the absolute errors over the target days that carry no flag (target_flags.npz of the world), divided by the lag-7 scale, for every model alike; a unit and period whose 16 target days are all flagged has no loss and is left out of every mean that would use it, for all models alike; a record whose scope holds such a unit and period reports saturation_kept, the exposed share among the units of the scope that keep a pre-period loss (equal to saturation_in_scope when none is left out), and the relative residual of the base-plan identity I = pi*tau + (1-pi)*sigma_X with pi = saturation_kept, with a flag telling whether that form is exact: it is exact when every stratum of the scope keeps the same exposed share, and only then is it checked with the scorer's tolerance and included in max_identity_residual; otherwise the residual measures the departure caused by the left-out units, is reported as a descriptive column and is not part of max_identity_residual, which covers exact identities only; like every identity residual of the scorer it is the absolute difference divided by max(1, the largest absolute loss of the three models over the kept unit-periods of the scope), so it reads smaller than the departure relative to the estimands (on the review's synthetic W = 16 inputs the largest was 1.2e-3 for moirai2 and 1.7e-3 for tirex, which is 0.76% and 1.0% of max(|I|, |tau|, |sigma_X|)); the per-stratum form, with each stratum's own kept share, is exact and always checked"
+ },
+ "per_world_estimands": {
+  "scorer": "the frozen scorer scripts/score_tpami_wiki_v01.py, function record(), called with the domain losses; the world index passed as w is the world's local index (world_01 -> 0), which is the index the domain world builder used for tpami_policies_v01.t_strata",
+  "controls": "C for C, Z, Z_complement, R, Q, L, S, T; C_sd for the bridge policies Z_sd and Q_sd",
+  "masks": "the main masks are checked with score_tpami_wiki_v01.validate_masks; C_sd must be all zero and Z_sd, Q_sd must equal Z, Q",
+  "nonfinite": "as the base plan"
+ },
+ "pooling": {
+  "as_base": "ratios of means over worlds, strata weighted equally, T by its stratum rule (each stratum averaged over the worlds whose two T strata include it, using t_strata of the world's local index), half_pooled over every defined record of Z, Z_complement and R",
+  "batch_set": "all"
+ },
+ "bootstrap": {
+  "generator": "rng = numpy.random.default_rng(numpy.random.SeedSequence([domain master_seed, 40])) with the master_seed of the frozen domain design (USGS 527245142, GHCN 1475126061)",
+  "draws": "draws = rng.integers(0, W, size=(10000, W)); index j refers to the j-th world in key order",
+  "use": "every quantity of the domain (all families, metrics, groups, scopes) uses the same draw matrix; cross-family differences within a domain use it for both families",
+  "statistics_and_undefined_draws": "as the base plan"
+ },
+ "saturation_contrasts": "the base plan's contrasts, batch set 'all'",
+ "T_unexposed_strata": "as the base plan, batch set 'all'",
+ "recovery_fractions": "as the base plan, batch set 'all'",
+ "block1_analysis": "as the base plan, batch set 'all': the frozen function block1_analysis of scripts/analyze_tpami_main_wiki_v01.py, unchanged (frozen Block-1 scorer: world_records and summarize), per family on the W worlds of the domain, for the metrics the base plan uses: scaled MAE (block1_analysis; the scorer adds raw MAE) and the lag-1 scale (block1_analysis_lag1, reported under scaled_mae_lag1); worlds in which F or any of C, Z, Z_complement, R, L is nonfinite are left out of the summary and listed; the flag-masked metric does not enter it (the Block-1 scorer needs a loss for every unit and period); records and pairs in BLOCK1_RECORDS.csv, BLOCK1_PAIRS.csv, BLOCK1_RECORDS_LAG1.csv and BLOCK1_PAIRS_LAG1.csv next to RESULT.json, which lists them with their SHA-256",
+ "similarity_bins": "as the base plan, with step (1) of the measure replaced by the domain transform: USGS log1p of the discharge after clipping negative values at 0; GHCN raw TMAX; then weekday removal, first differences and Pearson correlation as the base plan",
+ "exposure_mapping_covariate": "as the base plan (fixed bins, tertiles with edges from the inputs of the domain's worlds, within-world slope), with the domain transform; bin edges as the frozen bin_index, a value equal to an edge going to the bin above it: fixed bins r < 0.3, 0.3 <= r < 0.6, r >= 0.6; tertiles r < e1, e1 <= r < e2, r >= e2 with e1, e2 = numpy.quantile of the far units' covariates at 1/3 and 2/3 (linear); when (N - 1) is divisible by 3 (N far units) the edges are order statistics of the covariates, so the unit at e1 is in the middle third and the unit at e2 in the upper third",
+ "distance_covariate": {
+  "definition": "for each unexposed unit whose sibling is unexposed (in the policy's scope; T: its two exposed strata): the great-circle distance to the nearest exposed non-sibling unit of the same world, haversine on a sphere of radius 6371.0088 km, from the station coordinates of the formal acquisition (candidates.json of data/domains_v01/<domain>/acquisition)",
+  "bins": "< 100, 100-300, 300-1000, >= 1000 km (lower edges inclusive)",
+  "aggregation": "unit level over all worlds, no stratum weights, as the base plan's similarity_bins aggregation: sigma_far per bin, its count, and sigma_far per bin divided by the pooled tau of that policy (T by its stratum rule)",
+  "bootstrap": "the shared draws; units of a drawn world enter with its multiplicity; a bin without units in a draw is undefined for that draw"
+ },
+ "spatial_bootstrap": {
+  "status": "sensitivity",
+  "clusters": "USGS: HUC2, the first two digits of the station's huc8 in candidates.json of the formal acquisition; GHCN: 5-degree cells, (floor(latitude / 5), floor(longitude / 5)) of the station",
+  "generator": "rng = numpy.random.default_rng(numpy.random.SeedSequence([domain master_seed, 41])); for each of 10,000 draws first world multiplicities (rng.integers(0, W, size=W)), then cluster multiplicities (rng.integers(0, K, size=K) over the K clusters that hold an evaluation unit of any world, in sorted cluster order)",
+  "weights": "a unit's weight in a draw is the multiplicity of its cluster; every within-stratum mean of the scorer becomes the weighted mean with these weights over the same units; a stratum whose units of the required group all have weight 0 is left out of the equal-weight average over strata, as a stratum without such units is; then the world records are pooled with the world multiplicities as in the main bootstrap",
+  "quantities": "tau, sigma_sib, sigma_far, lambda_sib, lambda_far and (sigma_sib - sigma_far)/tau for Q, L, S, T and half_pooled, overall scope, scaled MAE; (sigma_sib - sigma_far)/tau is in each draw the pooled sigma_sib minus the pooled sigma_far, divided by the pooled tau, each pooled over the drawn worlds whose record defines it (with their multiplicities); a draw in which one of the three is undefined, or tau is 0, is dropped for it; for scaled MAE this equals the main pooled quantity, because every defined record defines sigma_sib and sigma_far; the main pools of the flag-masked metric keep the frozen per-record sigma_sib - sigma_far, pooled over the records that define both, which differs from the pooled sigma_sib minus the pooled sigma_far where exclusions leave only one of them defined in a record; the hemispheres use the definition given here",
+  "point": "the point estimates are the main ones (all weights 1)"
+ },
+ "hemispheres": {
+  "domain": "GHCN only",
+  "status": "descriptive: reported with its counts (pairs and worlds per hemisphere, and the unit counts); a quantity is undefined where a hemisphere lacks the units it needs; no minimum count",
+  "rule": "the records of every world are recomputed with only the units of one hemisphere (a pair belongs to the hemisphere of the mean latitude of its two stations, north if >= 0); strata without units of the required group are left out as in the base plan; pooled and bootstrapped with the main draws",
+  "quantities": "the same as spatial_bootstrap.quantities, (sigma_sib - sigma_far)/tau being the pooled sigma_sib minus the pooled sigma_far over the pooled tau of the hemisphere's records, plus their unit counts"
+ },
+ "control_bridge": {
+  "comparisons": "Z vs Z_sd and Q vs Q_sd (controls C and C_sd) on the domain's bridge worlds (world metadata bridge = true)",
+  "quantities_metrics_report": "as the base plan: tau, sigma_sib, sigma_far (Q only), sigma_sib - sigma_far (Q only), DE, sigma_T near and far; scaled MAE and raw MAE; per world and the mean over the bridge worlds, no intervals",
+  "difference": "same-date minus previous-year control, as the base plan: here the same-date pair is (Z_sd, C_sd) or (Q_sd, C_sd) and the previous-year pair is the main (Z, C) or (Q, C)"
+ },
+ "cross_domain": {
+  "primary": "sigma_sib - sigma_far and (sigma_sib - sigma_far)/tau for Q, L, S and T (overall scope, scaled MAE), point and interval from the domain draws",
+  "tau_ratio": "each family's pooled tau in the domain divided by its pooled tau on Wikipedia, for Z and half_pooled (overall scope, scaled MAE): per draw b, the domain's draw b over the Wikipedia per-draw tau of draw b (DRAWS.npz of evidence/tpami_main_wiki_v01/<family>/, batch sets all16 and batch2, both reported); point = ratio of the two point estimates; a draw with an undefined or zero Wikipedia tau is dropped and counted; the four families' RESULT.json and DRAWS.npz are pinned by their SHA-256 at the domain-run freeze (wikipedia_inputs of protocol/tpami_domain_runs_freeze_record_v01.json), and outside the test mode only these files are used",
+  "interpretation": "tau, lambda_far and lambda_T are interpreted within a domain only (design v03 section 1.10)"
+ },
+ "cross_family": "paired differences between families within a domain, recomputed from the families' RECORDS.csv with the shared domain draws, as the base plan",
+ "diagnostics": {
+  "reserve_probe_correlation": "per world, the maximum absolute Pearson correlation between the first differences of the domain transform (15 values) of each of the 64 probe labels of C and each of the 64 evaluation pre targets; the same for C_sd on the bridge worlds",
+  "similarity_measures": "both stratification similarity (as stored in the world metadata) and the weekday-removed first-difference measure for every pair"
+ },
+ "not_applicable": [
+  "cross_session_reproduction (Chronos-2 on the Wikipedia Block-1 worlds only)"
+ ],
+ "integrity": "as the base plan, with the domain verifier records (scripts/verify_tpami_domain_session_v01.py) of both sessions of the family and domain (one if W <= 8), the domain-run freeze record, the domain worlds pinned by protocol/tpami_domain_runs_design_v01.json input_pins, and every job record's worlds_manifest_sha256 equal to the pin and worlds_mode formal; outside the test mode also candidates.json of the formal acquisition equal to input_pins.<domain>.candidates_sha256 and the family's Wikipedia RESULT.json and DRAWS.npz equal to wikipedia_inputs of the domain-run freeze record; in both modes scripts/run_tpami_main_wiki_v01.py, which the frozen Wikipedia analysis imports, in the domain-run freeze record and equal to runner_sha256 of protocol/tpami_main_wiki_freeze_record_v01.json",
+ "outputs": "evidence/tpami_domain_v01/<domain>/<family>/RESULT.json (with analysis_map), RECORDS.csv, DRAWS.npz, BLOCK1_RECORDS.csv, BLOCK1_PAIRS.csv, BLOCK1_RECORDS_LAG1.csv, BLOCK1_PAIRS_LAG1.csv; evidence/tpami_domain_v01/<domain>/CROSS_FAMILY_v01.json; the analysis runs once per family and domain",
+ "analysis_script": "scripts/analyze_tpami_domain_v01.py, frozen with this plan; it uses the frozen scorer and the pure pooling helpers of scripts/analyze_tpami_main_wiki_v01.py (pooled_draws, pooled_point, summarize_draws, ratio_values, ratio_point) and its block1_analysis unchanged",
+ "p_values": "none; intervals are descriptive",
+ "interpretation": "Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia.",
+ "replication_criteria": {
+  "added": "2026-11-09, before any formal domain data exist (formal acquisition from 2026-11-20): pre-specified reading rules; they change no estimand, pooling, metric or interval of this plan",
+  "unit": "one family in one domain: overall scope, scaled MAE, batch set all, world-bootstrap interval as the primary interval, with the world x cluster interval of spatial_bootstrap reported beside it",
+  "near_spillover": "the Wikipedia finding (near-neighbour spillover beyond the far effect) is called replicated for a family in a domain when the pooled (sigma_sib - sigma_far)/tau at Q is positive and its world-bootstrap 95% interval lies above 0; L, S and T are reported under the same rule as supporting items; the domain statement counts the families that meet the rule (k of 4) and reads 'replicated in all four families' (k = 4), 'replicated in k of four families' (k = 1..3) or 'not replicated' (k = 0)",
+  "cluster_check": "when the world interval lies above 0 but the world x cluster interval includes 0, the statement adds 'under world resampling only'",
+  "far_spillover": "lambda_far is called consistent with Wikipedia when its world-bootstrap interval includes 0; an interval that excludes 0 is reported with its sign",
+  "audit_bias": "the audit-bias finding is called replicated for a family when the recovery fraction Ghat/tau of the half-saturation pool (Z, Z_complement and R) has a world-bootstrap interval below 1; the before/after and difference-in-differences recovery fractions are reported descriptively (direction and range), because their background terms are specific to a domain",
+  "no_new_tests": "these readings use the descriptive intervals of this plan; no p-values and no multiplicity adjustment are introduced",
+  "explaining_strength": "differences in spillover strength between domains are described, not tested, through (i) lambda_sib by similarity stratum (similarity_bins), (ii) by pair distance (distance_covariate), (iii) the distribution of pair similarity in each domain beside that of the Wikipedia pairs, and (iv) the tau ratio of cross_domain; candidate explanations written before the data: a different kind of sibling (geographic neighbours instead of two language versions of one article), smoother series (temperature) or different flow regimes (streamflow), and family-specific sensitivity",
+  "non_replication": "a domain or family where the rule fails is reported as not replicated, with the same tables; the estimands, scope and metric are not changed after the data are seen",
+  "wind": "the wind analysis plan, written and frozen before any wind prediction, takes over these rules for its supplementary, non-blind report"
+ },
+ "frozen_utc": "2026-11-20T12:40:23.326922+00:00"
+}

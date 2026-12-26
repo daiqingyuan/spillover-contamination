@@ -1,0 +1,50 @@
+{
+ "record_id": "ghcn_freeze_record_v01",
+ "created_utc": "2026-11-07T11:38:43.788901+00:00",
+ "design": {
+  "path": "protocol/ghcn_design_v01.json",
+  "sha256": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4"
+ },
+ "code_files": {
+  "scripts/acquire_usgs_v01.py": "60e44226e22264ce657d4de63ec0ca01f83cb7041012be5e34fd2866bce8490a",
+  "scripts/acquire_ghcn_v01.py": "2d6dc40735b2df16b3b8b68d3030e18a1ec8147c98c1a98ca3f727559d4013c4",
+  "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+  "scripts/prepare_station_worlds_v01.py": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8",
+  "scripts/invariance_test_station_v01.py": "2450112121b41ab605b460062b113fe85e1e9ed0869a97b208fbcc60f0cb78c2",
+  "scripts/report_a_removed_v01.py": "62d26e591c0f3cbba9e7f6b29bbaace036335fc8ce791b6371d0e8fbf3d38420",
+  "scripts/station_freeze_v01.py": "3242a3dd41a883c2ee7315684a97e8188e948f0a5c7c6eaef8486fc9ad5edd3f",
+  "scripts/test_station_domains_v01.py": "0775118fff4952ba119cb9bfbf54273aa7af26daf9507f56a71adb36f8b1a134",
+  "scripts/test_prepare_station_worlds_v01.py": "fce830c6fa4a250fb0b4ddecb442bc145c19091662bc6be62bcdcb5313e0fabf",
+  "scripts/test_acquire_ghcn_v01.py": "e327084c2967c91507e979f9c5195006a83b045fcbc92db992c3ca0260a9a64f",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+  "scripts/prepare_real_exposure_v01.py": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a",
+  "scripts/acquire_real_exposure_v01.py": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6"
+ },
+ "records": {
+  "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md": "5a70992327642f7551052fdbf09a81d78d19e9ab6b57f8925af1dd62e67f0667",
+  "protocol/TPAMI_DOMAIN_REHEARSAL_2020_REPORT_v01.md": "ee8832191480552db371ea7a03c57c592295d43a3e902ecbf73465c570aec817",
+  "protocol/TPAMI_DOMAIN_REVIEW_v01.md": "ab5a8e60e7ec59593135b72acbbafa5fec558e3bcdf52924a51631433232cb63"
+ },
+ "numpy_version": "2.2.6",
+ "tests_log": {
+  "path": "evidence/TPAMI_DOMAIN_TESTS_20261107c.txt",
+  "sha256": "20eb791cc99db775f62da0190ef960d3aeb867d7040def1db3e211667d05f2a2"
+ },
+ "snapshot": {
+  "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt": {
+   "file": "bcd4c7aa68b772837fae53cf.bin",
+   "sha256": "437ee87f0343bcad408a492cf7a02163fb69255364c541b4006d5d76055d0dc3",
+   "bytes": 11441526,
+   "utc": "2026-11-07T11:38:34.840710+00:00"
+  },
+  "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt": {
+   "file": "e07248a4e3d10561972b69e3.bin",
+   "sha256": "3d7378c3ecad6841340b47392f10b391c42a5f47369765e6bb032704d2301125",
+   "bytes": 36402100,
+   "utc": "2026-11-07T11:38:43.679528+00:00"
+  }
+ },
+ "candidate_stations": 10202,
+ "note": "Formal mode refuses unless the design, the code files and numpy match this record, and reads the candidate stage only from the snapshot responses listed here."
+}

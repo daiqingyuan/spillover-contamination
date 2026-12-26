@@ -1,0 +1,490 @@
+{
+  "public_redaction": {
+    "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The field provenance, a reference to a third-party library of research procedures, and one remark on publication are removed. No rule, number or conclusion is changed.",
+    "original_sha256": "09489f06a17ac213629cd5f822d531554c7b627bc55a8896280faf69ad670e9d",
+    "fields": [
+      "interpretation",
+      "provenance"
+    ],
+    "reason": "citation of a third-party library of research procedures; remark on publication"
+  },
+  "schema_version": 1,
+  "design_id": "confirmation_policy_v01",
+  "status_at_freeze": "before_new_world_generation_or_model_results",
+  "created_utc": "2026-11-05T02:21:02.915036+00:00",
+  "cohort_role": "prospective_independent_validation",
+  "independent_validation_design": true,
+  "development_only": false,
+  "statistical_confirmation_claimed": false,
+  "old_development_worlds_included": false,
+  "world_count": 8,
+  "training_seeds_per_world": 1,
+  "policies": [
+    "C",
+    "E_original",
+    "E_complement",
+    "E_random"
+  ],
+  "frozen_model": "F",
+  "master_seed": 2026110507,
+  "numpy_version": "2.5.4",
+  "worlds": [
+    {
+      "world_key": "world_01",
+      "world_id": "confirmation_policy_v01_world_01",
+      "data_seed": 2266297760,
+      "training_seed": 1095710817,
+      "arm_order": [
+        "E_random",
+        "E_complement",
+        "E_original",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_01"
+    },
+    {
+      "world_key": "world_02",
+      "world_id": "confirmation_policy_v01_world_02",
+      "data_seed": 1969112143,
+      "training_seed": 1389789174,
+      "arm_order": [
+        "E_complement",
+        "C",
+        "E_random",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_02"
+    },
+    {
+      "world_key": "world_03",
+      "world_id": "confirmation_policy_v01_world_03",
+      "data_seed": 3872872832,
+      "training_seed": 1399021731,
+      "arm_order": [
+        "C",
+        "E_original",
+        "E_complement",
+        "E_random"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_03"
+    },
+    {
+      "world_key": "world_04",
+      "world_id": "confirmation_policy_v01_world_04",
+      "data_seed": 2951739156,
+      "training_seed": 2441440411,
+      "arm_order": [
+        "E_original",
+        "E_random",
+        "C",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_04"
+    },
+    {
+      "world_key": "world_05",
+      "world_id": "confirmation_policy_v01_world_05",
+      "data_seed": 3679892936,
+      "training_seed": 4144592288,
+      "arm_order": [
+        "E_complement",
+        "C",
+        "E_random",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_05"
+    },
+    {
+      "world_key": "world_06",
+      "world_id": "confirmation_policy_v01_world_06",
+      "data_seed": 1324764861,
+      "training_seed": 188443259,
+      "arm_order": [
+        "C",
+        "E_original",
+        "E_complement",
+        "E_random"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_06"
+    },
+    {
+      "world_key": "world_07",
+      "world_id": "confirmation_policy_v01_world_07",
+      "data_seed": 918229254,
+      "training_seed": 4204891691,
+      "arm_order": [
+        "E_random",
+        "E_complement",
+        "E_original",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_07"
+    },
+    {
+      "world_key": "world_08",
+      "world_id": "confirmation_policy_v01_world_08",
+      "data_seed": 4186063771,
+      "training_seed": 1901366067,
+      "arm_order": [
+        "E_original",
+        "E_random",
+        "C",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/confirmation_policy_v01/world_08"
+    }
+  ],
+  "world_order": [
+    "world_06",
+    "world_04",
+    "world_08",
+    "world_03",
+    "world_05",
+    "world_01",
+    "world_07",
+    "world_02"
+  ],
+  "order_layout": {
+    "labels": [
+      "C",
+      "E_original",
+      "E_random",
+      "E_complement"
+    ],
+    "row_indices": [
+      2,
+      3,
+      0,
+      1,
+      3,
+      0,
+      2,
+      1
+    ]
+  },
+  "excluded_prior_seeds": [
+    20261104,
+    20261105,
+    73190421,
+    96342678,
+    147068000,
+    335793119,
+    502295343,
+    518164608,
+    561722604,
+    683891002,
+    1162006756,
+    1393552261,
+    1692946210,
+    2026110501,
+    2026110502,
+    2131508753,
+    2623008560,
+    2817679341,
+    3211028931,
+    3895369059,
+    4146859930
+  ],
+  "seed_recipe": {
+    "data": "SeedSequence([master,w,0]).generate_state(1,uint32)[0]",
+    "training": "SeedSequence([master,w,1]).generate_state(1,uint32)[0], shared within each world across all four fresh fits",
+    "original_assignment": "Unchanged generator: SeedSequence([data_seed,family_index,99]) permutation, first 8 of 16",
+    "random_assignment": "SeedSequence([master,w,2,family_index]) permutation, first 8 of 16; no overlap conditioning or redraw",
+    "label_permutation": "default_rng(SeedSequence([master,0,20])).permutation(POLICIES)",
+    "williams_rows": "default_rng(SeedSequence([master,0,21])).permutation(tile(arange(4),2)); matrix [[0,1,3,2],[1,2,0,3],[2,3,1,0],[3,0,2,1]]",
+    "world_order": "default_rng(SeedSequence([master,0,22])).permutation(arange(1,9))",
+    "collision_policy": "Stop without replacement; no data/results examined to select seeds"
+  },
+  "generator_config": {
+    "version": "0.1-development-preflight",
+    "status": "data_and_schedule_only_no_training_results",
+    "families": [
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "units_per_family": 16,
+    "context_length": 128,
+    "prediction_length": 16,
+    "series_length": 1024,
+    "pre_origin": 384,
+    "post_origin": 896,
+    "drift_time": 640,
+    "batch_size": 8,
+    "schedule_rounds": 4,
+    "gradient_accumulation_steps": 1,
+    "scenario": "balanced_drift",
+    "base_model": "autogluon/chronos-2-synth",
+    "base_revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "training_mode": "not_selected_until_startup_audit",
+    "training_executed": false,
+    "independent_confirmation": false,
+    "estimand": "Paired checkpoint loss change under a fixed 50-percent target-window replacement policy; not original-pretraining contamination and not an isolated individual direct effect.",
+    "control_semantics": "All arms see identical probe contexts and common earlier history; control labels are independent conditional futures. Only E target-unit probe labels use the canonical evaluation realization.",
+    "scoring": "Median MAE and MAE divided by each unit's fixed pre-context lag-7 naive scale, reused for pre/post and C/E/F.",
+    "runtime_budget": "Not estimated in GPU hours until an actual instrumented startup measures time and memory."
+  },
+  "model": {
+    "id": "autogluon/chronos-2-synth",
+    "revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "expected_initial_state_sha256": "8ef35054319c8002c037b7f4bcdc93f7f3d08b998a6714ab8a61867e22d548a8",
+    "artifacts": {
+      "config.json": {
+        "sha256": "01fd2b164b1ea49588624d369c37fcd67acfc12735c1082d79f5ec14a4d7cf37",
+        "bytes": 971
+      },
+      "model.safetensors": {
+        "sha256": "920a3344726a8026c9335d38ae1a2bfa9b7d659c1b8fe0b0af8d5f775863422e",
+        "bytes": 475963368
+      }
+    }
+  },
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "environment": {
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "training_python": "3.12.11",
+    "required_packages": {
+      "torch": "2.15.0+cu132",
+      "chronos-forecasting": "2.3.2",
+      "transformers": "5.22.1",
+      "accelerate": "1.15.0",
+      "numpy": "2.5.4"
+    },
+    "torch_cuda": "13.2",
+    "gpu_name_exact": "NVIDIA A100-SXM4-40GB",
+    "device_count": 1,
+    "historical_driver": "580.82.07",
+    "driver_policy": "Record actual NVIDIA driver; a changed driver is allowed only if frozen CUDA runtime compatibility gate passes, and reported as a cross-run difference. No dependency/dtype/device fallback.",
+    "exact_bitwise_reproducibility_claimed": false,
+    "host_python_policy": "Host Colab Python need not be 3.12; use managed isolated CPython 3.12.11 for all child workloads"
+  },
+  "evaluation": {
+    "context_length": 128,
+    "prediction_length": 16,
+    "batch_size": 8,
+    "cross_learning": false,
+    "quantile": 0.5,
+    "period_order": [
+      "pre",
+      "post"
+    ],
+    "native_dtype": "float32",
+    "scoring_dtype": "float64",
+    "fixed_scale": "scale_lag7_fixed_pre_context",
+    "models": [
+      "F",
+      "C",
+      "E_original",
+      "E_complement",
+      "E_random"
+    ],
+    "per_model_forward_calls": 16,
+    "expected_prediction_shape": [
+      2,
+      64,
+      16
+    ],
+    "metrics": [
+      "scaled_mae",
+      "mae"
+    ],
+    "primary_metric": "scaled_mae",
+    "family_descriptive": [
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "old_predictions_allowed": false,
+    "score_only_after_all_eight_worlds_complete": true
+  },
+  "analysis": {
+    "independent_unit": "One new generated world with one shared training seed across four fresh policy fits; 8 world-level paired observations, not 32 models or 512 units",
+    "primary_metric": "scaled_mae",
+    "primary_world_statistic": "b_complement**2 - b_random**2",
+    "primary_batch_statistic": "equal_world_mean(primary_world_statistic)",
+    "reference_target": "Each pair own_exposed_policy_average_effect; targets are different realized finite policy quantities",
+    "risk_target": "Expected squared tracking error for each design relative to its own realized finite policy benefit, averaged over the frozen world/assignment/training-seed generator; not MSE against one common fixed marginal mean",
+    "direction_rule": {
+      "negative": "direction_reproduced_in_frozen_batch",
+      "zero": "no_direction_in_frozen_batch",
+      "positive": "direction_not_reproduced_in_frozen_batch"
+    },
+    "direction_rule_exact_float64_comparison": true,
+    "minimum_practical_improvement_threshold": null,
+    "statistical_significance_claimed": false,
+    "secondary": [
+      "raw_mae",
+      "both_pair_RMSE_and_MAE",
+      "all_worlds_and_four_families",
+      "finite_reference_differences",
+      "all_policy_four_cells",
+      "cross_pre_and_post_remainders",
+      "point_sign_and_exact_zero_counts"
+    ],
+    "confidence_intervals": false,
+    "p_values": false,
+    "bootstrap": false,
+    "power_calculated": false,
+    "world_selection": false,
+    "unit_level_inference": false,
+    "combine_with_old_development_worlds": false,
+    "score_once_after_complete_batch": true
+  },
+  "engineering_gate": {
+    "script": "scripts/smoke_controlled_training_cuda.py",
+    "steps": 2,
+    "batch_size": 8,
+    "seed": 73190421,
+    "timeout_seconds": 300,
+    "requires_new_independent_engineering_fragments": true,
+    "must_pass_before_loading_scientific_arrays": true,
+    "failure_action": "Stop the new run and preserve evidence. Do not lower batch size, change dtype/device or alter the scientific configuration automatically."
+  },
+  "limits": {
+    "engineering_seconds": 300,
+    "preflight_seconds": 60,
+    "train_seconds": 1200,
+    "evaluation_seconds": 300,
+    "aggregate_seconds": 300,
+    "scientific_launch_budget_seconds": 21600,
+    "minimum_local_free_bytes": 25769803776,
+    "maximum_evidence_total_bytes": 25769803776,
+    "maximum_evidence_file_bytes": 1073741824,
+    "scope": "Subprocess/launch deadline; includes elapsed inter-stage backups but Drive I/O is not forcibly time bounded",
+    "batch_aggregate_seconds": 600
+  },
+  "failure_policy": {
+    "stop_first_failed_stage": true,
+    "automatic_retry": false,
+    "resume": false,
+    "seed_replacement": false,
+    "partial_batch_estimate": false,
+    "preserve_partial_evidence": true,
+    "effect_based_stopping": false,
+    "relabel_old_prediction_as_new_policy": false
+  },
+  "completion": {
+    "training_arms": 32,
+    "optimizer_updates": 3072,
+    "fragment_presentations": 24576,
+    "canonical_windows": 3072,
+    "canonical_labels": 49152,
+    "evaluation_models": 40,
+    "evaluation_forwards": 640,
+    "final_weight_files": 32,
+    "weight_bytes": 15230827776,
+    "world_stage": "preflight, evaluate F, four train/evaluate pairs in frozen order, completion without effects, full Drive readback",
+    "score_stage": "Validate all eight completions before calculating all world and batch effects; final full readback required"
+  },
+  "budget_basis": {
+    "rationale": "Fixed budget-limited independent directional validation, not a power-derived sufficient sample size; n fixed before any new scientific array or model output",
+    "source_run_id": "complement_policy_v01_20261105T004310_480827Z",
+    "source_integrity_report_sha256": "8336b48874a4939916c18df504e35fa130c009594ca9f3bf404e3e657e07a664",
+    "projected_training_stage_seconds": 7564.6422105759975,
+    "projected_evaluation_stage_seconds": 484.8305974799993,
+    "projected_train_eval_minutes": 134.1578801342666,
+    "scope": "Measured 06 A100 stage timings scaled by 32/16 training fits and 40/16 evaluated models. Aggregation/process overhead, installation/download, engineering and Drive add time. Not a bound."
+  },
+  "frozen_source_files": {
+    "scripts/prepare_confirmation_policy_v01.py": {
+      "bytes": 10113,
+      "sha256": "2c9cae52f23073fc4a582a3bb519ec520610c40a69c70b12f7abac01ae5c800e"
+    },
+    "scripts/prepare_controlled_exposure.py": {
+      "bytes": 11103,
+      "sha256": "222c33296db3dc215da3b1a80cda67580c4f1719421fcae9477bf9ba25c6f3a2"
+    },
+    "scripts/prepare_complement_policy_v01.py": {
+      "bytes": 11119,
+      "sha256": "ad42d90577a17055d96962a574579717f1fd3406311a2ecfe3de057faae2b1f5"
+    },
+    "scripts/controlled_exposure_scoring.py": {
+      "bytes": 3353,
+      "sha256": "dd30cb146c9e0b7511f8008c6311306ca6c1190b5c89879de5cc6849890e2b69"
+    },
+    "scripts/controlled_training_cuda_runtime.py": {
+      "bytes": 22103,
+      "sha256": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea"
+    },
+    "scripts/smoke_controlled_training_cuda.py": {
+      "bytes": 14346,
+      "sha256": "4ed52d187e127d6b0e99004f406c903670100cd1f4ae4c352a38eb4979ea45c6"
+    },
+    "scripts/run_controlled_replication_world_v01.py": {
+      "bytes": 45858,
+      "sha256": "ee8ad524acf32dd8384243b4fd69fb1a09b831445db5a73d0c0cc70e9928894e"
+    },
+    "scripts/run_controlled_scientific_pilot.py": {
+      "bytes": 40980,
+      "sha256": "bfc23b87012525127211a502a99fba7b5eacb21bf14de87aa6192cccbf460a62"
+    },
+    "scripts/run_complement_policy_v01.py": {
+      "bytes": 42281,
+      "sha256": "d65129b36196d231ed994914333198595ff5dcb994fcb841b144fd621b04da16"
+    },
+    "scripts/complement_policy_scoring_v01.py": {
+      "bytes": 12932,
+      "sha256": "0c4d5fa136535d5469c6bc37f72cc286c1fb5b7bf6f357be429f06552fe4915b"
+    },
+    "scripts/aggregate_complement_policy_v01.py": {
+      "bytes": 24446,
+      "sha256": "2554a983950818173a6a90417929a4a85fc7ad0c1cf4cd9fdd19e08d18255d98"
+    },
+    "protocol/controlled_scientific_pilot_v01.json": {
+      "bytes": 9743,
+      "sha256": "e12b46f01404311849d506cc327e30e92d8621c4b30f7d6f98f958686c29a03a"
+    },
+    "protocol/controlled_exposure_config_v0.1.json": {
+      "bytes": 1345,
+      "sha256": "c354fd2a5a3dd786ded7d862874710f4ae4a06484cbf1c1ae378c3986b07000b"
+    },
+    "pyproject.toml": {
+      "bytes": 396,
+      "sha256": "721d164f3312698424ee6f3ba93c26ee5ea70172b4f421ae077da4f3a9d2e04a"
+    },
+    "uv.lock": {
+      "bytes": 136670,
+      "sha256": "265f682e080cb5853e0f165172420b1b3af56ee0d055b702faef79d7045243f2"
+    },
+    "protocol/CONFIRMATION_DESIGN_REVIEW_v01.md": {
+      "bytes": 7373,
+      "sha256": "e7b04fb1fb6be053f2099701a342e6e207200d5ace7525d81a8f6c1ae02aa8fa"
+    }
+  },
+  "interpretation": "Independent unseen-world directional validation within the frozen synthetic DGP and training access. No blanket original-pretraining contamination, black-box identification, population superiority or statistical-significance guarantee."
+}

@@ -1,0 +1,482 @@
+{
+  "public_redaction": {
+    "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. One remark on publication is removed. No rule, number or conclusion is changed.",
+    "original_sha256": "420b19251d27b2b3371630be05406268f0c862c4af5acef6d916382675520643",
+    "fields": [
+      "analysis"
+    ],
+    "reason": "remark on publication"
+  },
+  "schema_version": 1,
+  "status_at_freeze": "before_new_world_generation_or_model_results",
+  "numpy_version": "2.5.4",
+  "model": {
+    "id": "autogluon/chronos-2-synth",
+    "revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "expected_initial_state_sha256": "8ef35054319c8002c037b7f4bcdc93f7f3d08b998a6714ab8a61867e22d548a8",
+    "artifacts": {
+      "config.json": {
+        "sha256": "01fd2b164b1ea49588624d369c37fcd67acfc12735c1082d79f5ec14a4d7cf37",
+        "bytes": 971
+      },
+      "model.safetensors": {
+        "sha256": "920a3344726a8026c9335d38ae1a2bfa9b7d659c1b8fe0b0af8d5f775863422e",
+        "bytes": 475963368
+      }
+    }
+  },
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "factors": {
+    "G": {
+      "values": [
+        0.0,
+        0.95
+      ],
+      "meaning": "Correlation of canonical and sham Gaussian innovations between fixed twins; latent parameters shared at both levels"
+    },
+    "T": {
+      "values": [
+        0.0,
+        0.95
+      ],
+      "meaning": "Correlation of pre and held-out post window innovations; T changes evaluation only, never training"
+    }
+  },
+  "generator": {
+    "paired_units": 32,
+    "units": 64,
+    "families": [
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "window_length": 144,
+    "context_length": 128,
+    "horizon": 16,
+    "window_model": "Separated 144-point synthetic windows with stationary AR innovations; not a continuous series",
+    "parameter_draw_order": [
+      "mean U20,60",
+      "sigma U.5,2",
+      "ar_rho U.1,.85",
+      "amplitude U2,8 with ar1 zero",
+      "phase U0,2pi"
+    ],
+    "group_noise": "sqrt(G)*common_pair + sqrt(1-G)*individual; both standard Gaussian",
+    "temporal_noise": "T*pre_noise + sqrt(1-T*T)*fresh_post_noise including stationary initial draw",
+    "post_drift": "level_shift +8*sigma, variance_shift sigma*4, same deterministic weekly phase at both T levels",
+    "randomization": "Original: one coin per twin. B: independently choose four of eight pairs per family for joint exposure. P0-P3: independent family permutations of balanced pair phases and four-state cycles; every pair covers 00/01/10/11, every policy has two pairs per state per family. No redraw."
+  },
+  "hardware": {
+    "allowed": [
+      "NVIDIA A100-SXM4-40GB",
+      "NVIDIA A100-SXM4-80GB"
+    ],
+    "same_exact_gpu_both_parts_required": true,
+    "preferred": "NVIDIA A100-SXM4-80GB",
+    "execution_choice": "Prefer target A100-80; retain already tested A100-40/80 allowlist from serial predecessor; same exact GPU across both parts. No L4/T4 fallback."
+  },
+  "design_id": "spillover_correction_v01",
+  "created_utc": "2026-11-05T14:20:34.766574+00:00",
+  "cohort_role": "prospective_correction_mechanism_feasibility",
+  "independent_validation_design": false,
+  "development_only": true,
+  "statistical_confirmation_claimed": false,
+  "master_seed": 2026110509,
+  "independent_base_worlds": 4,
+  "training_cells": 8,
+  "factorial_cells": 16,
+  "parts": 2,
+  "worlds": [
+    {
+      "world_key": "world_01",
+      "world_id": "spillover_correction_v01_world_01",
+      "base_world": "base_01",
+      "part_id": 1,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 370685983,
+      "training_seed": 2931570292,
+      "arm_order": [
+        "E_P1",
+        "E_complement",
+        "E_block",
+        "E_P3",
+        "E_P0",
+        "C",
+        "E_P2",
+        "E_original",
+        "E_block_complement"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_01"
+    },
+    {
+      "world_key": "world_02",
+      "world_id": "spillover_correction_v01_world_02",
+      "base_world": "base_01",
+      "part_id": 1,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 370685983,
+      "training_seed": 2931570292,
+      "arm_order": [
+        "E_original",
+        "E_block_complement",
+        "E_P1",
+        "E_complement",
+        "E_block",
+        "E_P3",
+        "E_P0",
+        "C",
+        "E_P2"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_02"
+    },
+    {
+      "world_key": "world_03",
+      "world_id": "spillover_correction_v01_world_03",
+      "base_world": "base_02",
+      "part_id": 1,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 3842651779,
+      "training_seed": 2275522031,
+      "arm_order": [
+        "E_P3",
+        "E_P0",
+        "C",
+        "E_P2",
+        "E_original",
+        "E_block_complement",
+        "E_P1",
+        "E_complement",
+        "E_block"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_03"
+    },
+    {
+      "world_key": "world_04",
+      "world_id": "spillover_correction_v01_world_04",
+      "base_world": "base_02",
+      "part_id": 1,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 3842651779,
+      "training_seed": 2275522031,
+      "arm_order": [
+        "E_block",
+        "E_P3",
+        "E_P0",
+        "C",
+        "E_P2",
+        "E_original",
+        "E_block_complement",
+        "E_P1",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_04"
+    },
+    {
+      "world_key": "world_05",
+      "world_id": "spillover_correction_v01_world_05",
+      "base_world": "base_03",
+      "part_id": 2,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 2520037320,
+      "training_seed": 3748746697,
+      "arm_order": [
+        "E_block_complement",
+        "E_P1",
+        "E_complement",
+        "E_block",
+        "E_P3",
+        "E_P0",
+        "C",
+        "E_P2",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_05"
+    },
+    {
+      "world_key": "world_06",
+      "world_id": "spillover_correction_v01_world_06",
+      "base_world": "base_03",
+      "part_id": 2,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 2520037320,
+      "training_seed": 3748746697,
+      "arm_order": [
+        "E_P0",
+        "C",
+        "E_P2",
+        "E_original",
+        "E_block_complement",
+        "E_P1",
+        "E_complement",
+        "E_block",
+        "E_P3"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_06"
+    },
+    {
+      "world_key": "world_07",
+      "world_id": "spillover_correction_v01_world_07",
+      "base_world": "base_04",
+      "part_id": 2,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 2388001600,
+      "training_seed": 979640290,
+      "arm_order": [
+        "E_P2",
+        "E_original",
+        "E_block_complement",
+        "E_P1",
+        "E_complement",
+        "E_block",
+        "E_P3",
+        "E_P0",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_07"
+    },
+    {
+      "world_key": "world_08",
+      "world_id": "spillover_correction_v01_world_08",
+      "base_world": "base_04",
+      "part_id": 2,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 2388001600,
+      "training_seed": 979640290,
+      "arm_order": [
+        "E_complement",
+        "E_block",
+        "E_P3",
+        "E_P0",
+        "C",
+        "E_P2",
+        "E_original",
+        "E_block_complement",
+        "E_P1"
+      ],
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_08"
+    }
+  ],
+  "part_orders": {
+    "1": [
+      "world_02",
+      "world_01",
+      "world_04",
+      "world_03"
+    ],
+    "2": [
+      "world_08",
+      "world_05",
+      "world_07",
+      "world_06"
+    ]
+  },
+  "excluded_prior_seeds": [
+    12484938,
+    20261104,
+    20261105,
+    73190421,
+    96342678,
+    147068000,
+    188443259,
+    225832250,
+    335793119,
+    415625859,
+    502295343,
+    518164608,
+    561722604,
+    683891002,
+    891939777,
+    918229254,
+    952088173,
+    1095710817,
+    1162006756,
+    1324764861,
+    1344917294,
+    1389789174,
+    1393552261,
+    1399021731,
+    1519820387,
+    1677101642,
+    1692946210,
+    1779879707,
+    1901366067,
+    1969112143,
+    2026110501,
+    2026110502,
+    2026110508,
+    2086119665,
+    2131508753,
+    2266297760,
+    2432423151,
+    2441440411,
+    2623008560,
+    2817679341,
+    2951739156,
+    3211028931,
+    3226123742,
+    3348212111,
+    3589826870,
+    3679892936,
+    3773737625,
+    3872872832,
+    3895369059,
+    4088703903,
+    4144592288,
+    4146859930,
+    4186063771,
+    4204891691
+  ],
+  "policies": [
+    "C",
+    "E_original",
+    "E_complement",
+    "E_block",
+    "E_block_complement",
+    "E_P0",
+    "E_P1",
+    "E_P2",
+    "E_P3"
+  ],
+  "selected_plan": {
+    "path": "protocol/spillover_correction_next_experiment_v01.json",
+    "bytes": 2086,
+    "sha256": "f5dc38fc4e42150218cc9eb28cd344ba5a9681aaf6837be6cfa1798701e79655"
+  },
+  "frozen_source_files": {
+    "scripts/prepare_complement_policy_v01.py": {
+      "bytes": 11119,
+      "sha256": "ad42d90577a17055d96962a574579717f1fd3406311a2ecfe3de057faae2b1f5"
+    },
+    "scripts/prepare_confirmation_policy_v01.py": {
+      "bytes": 10113,
+      "sha256": "2c9cae52f23073fc4a582a3bb519ec520610c40a69c70b12f7abac01ae5c800e"
+    },
+    "scripts/prepare_controlled_exposure.py": {
+      "bytes": 11103,
+      "sha256": "222c33296db3dc215da3b1a80cda67580c4f1719421fcae9477bf9ba25c6f3a2"
+    },
+    "scripts/prepare_spillover_correction_v01.py": {
+      "bytes": 9393,
+      "sha256": "f25db4baeb9d9ba46e6ee5d6a6703f820caa087d35f902a5a651265c9f4763b4"
+    },
+    "scripts/prepare_spillover_stress_v01.py": {
+      "bytes": 8441,
+      "sha256": "6c40e828105e6e98cbf8c44331b804454b936617f59a0587e8c73972d117178e"
+    }
+  },
+  "order_design": "Eight distinct cyclic shifts of a seeded permutation of nine policies; per-position frequencies 0 or 1 across eight cells. Incomplete Latin design, no first-order carryover balance claimed. Independent reset to same base weights and training seed each policy.",
+  "analysis": {
+    "independent_unit": "One of four new base worlds; G,T,families,units,policies dependent within base",
+    "finite_target": "delta=mean original-Z/complement own pre loss minus mean C pre loss; unchanged across all candidate comparisons",
+    "main_candidate": "local00=mean original own pre loss minus mean per-unit 00-state pre loss selected from E_P0..E_P3 using known true twins",
+    "baselines": [
+      "original complement DID Qpre-Qpost",
+      "pre-only Qpre"
+    ],
+    "oracle_graph": true,
+    "candidate_prediction_allowlist": [
+      "E_original",
+      "E_complement",
+      "E_P0",
+      "E_P1",
+      "E_P2",
+      "E_P3"
+    ],
+    "candidate_forbidden_predictions": [
+      "C",
+      "F",
+      "E_block",
+      "E_block_complement"
+    ],
+    "candidate_seal": "Separate subprocess loads only allowlisted predictions and generated targets/assignments. Seal all four cell candidates on disk before reference scoring subprocess reads C. C/F earlier integrity hashing and prediction-shape validation is unscored and does not enter the candidate.",
+    "mapping_diagnostic": "For each unit,state,period compare its one P0..P3 loss with its second same-state loss from Z/complement for 01/10 or B/complement for 00/11. RMS across 64 units and four states; by family across 16 units and four states. Pooled over four base worlds, report both G and all periods.",
+    "success_gate": {
+      "high_G_scaled_rmse_reduction_vs_pre_only_at_least": 0.5,
+      "high_G_scaled_rmse_at_most": 0.005,
+      "better_base_worlds_at_least": 3,
+      "total_base_worlds": 4,
+      "raw_mae_direction": "improvement",
+      "any_family_rmse_worsening_above": 0.1,
+      "same_local_state_distant_assignment_rms_defect_above": 0.005
+    },
+    "gate_semantics": {
+      "main": "G=.95, all-unit finite-target bias RMSE over four bases; T is not duplicated",
+      "better_world": "strict smaller absolute bias than pre-only in at least three of four high-G bases",
+      "raw_mae_direction": "strict smaller RMSE of finite-target bias in raw-MAE metric at high G",
+      "family_guard": "Any scaled-MAE family RMSE over four bases, at either G, exceeds 1.10 times its pre-only RMSE => fail",
+      "mapping_guard": "Maximum pooled pre-period scaled-loss same-state RMS across either G and all/all-four-family scopes <=.005 required. Post/repeat are secondary diagnostics, not primary-gate inputs.",
+      "zero_baseline": "If high-G pre-only RMSE is zero, relative reduction is null and the >=50% improvement gate fails; ties never count as improvements. Family zero baseline: any positive corrected RMSE is worsening.",
+      "overall": "Conjunction of all listed gates; a failed mapping guard is a falsification. Passing it is not proof of no global spillover. C-reference residual remains mandatory.",
+      "role": "Development thresholds chosen using prior data; no hypothesis test, confidence interval or power guarantee"
+    },
+    "reference_decomposition": "local00 bias=mean(Cpre-M00); pre-only bias=-mean(Vpre-Cpre); DID bias=-mean(Vpre-Cpre)-Qpost",
+    "final_scoring": "Per-cell scores after all four part completions and candidate seal; final gate only after both parts plus local result and backup verification.",
+    "confidence_intervals": false,
+    "p_values": false,
+    "power_calculated": false,
+    "effect_based_stop": false,
+    "outcome_selection": false,
+    "old_worlds_pooled": 0
+  },
+  "totals": {
+    "trained_models": 72,
+    "optimizer_updates": 6912,
+    "evaluation_models": 80,
+    "evaluation_forwards": 1920,
+    "prediction_shape_per_model": [
+      3,
+      64,
+      16
+    ],
+    "canonical_pre_windows": 8192,
+    "canonical_pre_labels": 131072,
+    "weight_bytes": 34269362496
+  },
+  "limitations": [
+    "Four base worlds is an oracle mechanism feasibility panel, not power-based confirmation.",
+    "Known true twins and multiple newly trained policies required; not a deployable cheap black-box correction.",
+    "Fixed half-saturation cannot identify arbitrary global spillover from same-state diagnostics alone.",
+    "Single Synth base checkpoint and synthetic paired windows; external validity unresolved."
+  ]
+}

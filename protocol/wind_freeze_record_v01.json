@@ -1,0 +1,406 @@
+{
+ "record_id": "wind_freeze_record_v01",
+ "created_utc": "2026-11-08T22:38:10.023371+00:00",
+ "design": {
+  "path": "protocol/wind_design_v01.json",
+  "sha256": "892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2"
+ },
+ "code_files": {
+  "scripts/acquire_wind_v01.py": "cf7ea8aa1956eee15502b238e087f2e8f4f25ba32c1249827d36f0d03e0c9be2",
+  "scripts/prepare_wind_worlds_v01.py": "f85bd7831b8183a13fa2fa5a45cc63b828034049a0c6ebd5163d45faa06c4051",
+  "scripts/wind_freeze_v01.py": "e473f44116d101371a1598970ea98bed9ebf73562d0d4c63850760b10ad1a84a",
+  "scripts/invariance_test_wind_v01.py": "6a57dba4498257b7d7eec08e5d580304f853f42c151b231ede11524cbb2330e8",
+  "scripts/report_a_removed_wind_v01.py": "f8e7351f7a3e7a5d5bef0776d35a929fa94074bf69ab834474a95d1b7b604991",
+  "scripts/test_wind_domain_v01.py": "1eb96a54c7730a99f9e953a90ef7e40c304bc8e3486afadc479ce27ac31c18a3",
+  "scripts/acquire_usgs_v01.py": "60e44226e22264ce657d4de63ec0ca01f83cb7041012be5e34fd2866bce8490a",
+  "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+  "scripts/prepare_real_exposure_v01.py": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a",
+  "scripts/acquire_real_exposure_v01.py": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6"
+ },
+ "records": {
+  "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md": "5a70992327642f7551052fdbf09a81d78d19e9ab6b57f8925af1dd62e67f0667",
+  "protocol/WIND_DESIGN_DRAFT_NOTES_v01.md": "ca9b05cc2600d2405e02a0ea72bac86997df86d2458ed2b288d15772689fc814",
+  "data/domains_feasibility_v01/wind_count_2025/wind_count_report.json": "573bb60d4d6557913255ec8304005770853ad4d99c3318b9d20fd4ef11a50cba",
+  "protocol/TPAMI_WIND_REHEARSAL_2025_REPORT_v01.md": "a0af0dcfce821b32a6dad7763a564382c6ba027f55be27f8cc98535801b05eb9",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/daily.npz": "15975ccc16b821847a39ea27347c47ee818693c2c91c556fd9fac9ad10b96840",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/candidates.json": "5890290cb584e6dbe8c7412d5f949f45956ecb0d0b5ca04bb24a4fd56006a9d2",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/screening_log.json": "76142c41cbaabafea18021507d4269ec0f85d952b94c72af9a4b7d96d2a8e3e1",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/passed_pairs.json": "9a6e8824cc7e1d8ef7a5f78360e45802ece1b58cf687882a9a81987519bcf138",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/a_removed_pairs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/acquisition_report.json": "87ada4ba92a5959eadc52223ce8463f9faeb389555f881280f1939706c79404d",
+  "data/domains_feasibility_v01/wind_recount_2025/acquisition/acquisition_manifest.json": "5434a2d858376839721d7df8aee0ed042c3ce83330cf61b9432967064820a9a6",
+  "data/domains_feasibility_v01/wind_recount_2025/capacity/capacity_report.json": "3c77a4ac286142d356e1046365b7ef479ee08583ecbe8f1ddca673e684c45cff",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/daily.npz": "d02a8dd82f0e1ce054f38bfe64cf2e98e5cea9a63ce46ee0efe15e374226adb9",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/candidates.json": "001a69f2bcb427ac1fcea270fb55d346d4fc13c6e2ad1f115e23167cd6db944f",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/screening_log.json": "be1d09bd3cbcbce97170f5cda9d9a9ceebfb3266230d89839ae896d5ed4e082e",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/passed_pairs.json": "2c9ebde9bf0f35689e9382948c7873519c843d11c301621604eab54a72cab691",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/a_removed_pairs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/acquisition_report.json": "4447619ebb356c812628157a38be5239510ea2f7d81c20559256817bd9919d90",
+  "data/domains_rehearsal_v01/wind_2025/acquisition/acquisition_manifest.json": "277c1abf3fe884e1634edd4507eafed719c41b444aa8cf2628f80a84911d0de9",
+  "data/domains_rehearsal_v01/wind_2025/worlds/manifest.json": "93fdd5622122064511b716922cf13c9e8d976fc9b730ee71a786a4f28b31648c",
+  "data/domains_rehearsal_v01/wind_2025/invariance_report.json": "0ade1682fa24cacb439588a9d31a155771cb92c966ec552d1a695b1d4006764a",
+  "data/domains_rehearsal_v01/wind_2025/a_removed_report.json": "3f310e6cbd329d3b13168564e902bf9026c33308927e2a5f200368984d715d72",
+  "protocol/TPAMI_WIND_REVIEW_v02.json": "bc300476819166d061c07149dbed7b9fd20cc51d28d35839fe67e6a96b73a33c"
+ },
+ "numpy_version": "2.2.6",
+ "tests_log": {
+  "path": "evidence/TPAMI_WIND_TESTS_20261109.txt",
+  "sha256": "080c684acaee3a3c872baa81798f1eefb7b6a2baeafea76c1b31f422c55aab5a"
+ },
+ "snapshot": {
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202512010000.zip": {
+   "file": "a9a1debe3d381206fd7b94ac.bin",
+   "sha256": "133c509191604f142c91a699785b62559d076f1c49406dbc29a437071e536848",
+   "bytes": 350869,
+   "utc": "2026-11-07T06:57:19.267317+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUALLOC%23FILE01%23202512010000.zip": {
+   "file": "eea2bf954d94e5f9633416d3.bin",
+   "sha256": "ea3519128baf5522feaa8c82853342049c04edc6c6e7590ac2c5b67d758416db",
+   "bytes": 25703,
+   "utc": "2026-11-07T06:57:20.619785+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23GENUNITS%23FILE01%23202512010000.zip": {
+   "file": "f40cc359a8eea6faa965ddb0.bin",
+   "sha256": "fb109fd2d96ee9bf2c83d8e302ddd65ca6e6a912a01e6f262c9c47fe5eb103c0",
+   "bytes": 14622,
+   "utc": "2026-11-07T06:57:21.649819+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202108010000.zip": {
+   "file": "3473b784f21daf8a8cf643c2.bin",
+   "sha256": "52d2d2449ca987ce12a2797e363ed2e6fabbafc8cc82672da54dde31bf3c78ca",
+   "bytes": 16856584,
+   "utc": "2026-11-08T09:03:40.281797+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202109010000.zip": {
+   "file": "85d75c01d234c4f129df340a.bin",
+   "sha256": "bf729d6d191104adf4fec989a50123660f5668820d6bcebff668a5075215b0d0",
+   "bytes": 16197600,
+   "utc": "2026-11-08T09:03:43.195646+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202110010000.zip": {
+   "file": "b899d2729bfec481bceaa0b2.bin",
+   "sha256": "7e03a24dbf25149dba96eedd336680252babb94742244822499c0068a351a76f",
+   "bytes": 19337508,
+   "utc": "2026-11-08T09:03:46.032279+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202111010000.zip": {
+   "file": "bec20fea703f9241de635915.bin",
+   "sha256": "9151f9b0ce1b08def9fda5b3ef6d00cb298d7ff3406d327cb58dfdd4b216b6c5",
+   "bytes": 16483212,
+   "utc": "2026-11-08T09:03:48.878811+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202112010000.zip": {
+   "file": "899d3ebe3cbaeb84de28429d.bin",
+   "sha256": "fffc83df6aa69ba5ef46f7da06fd3d143ab3adf66fde552ef00042afd799679e",
+   "bytes": 19723498,
+   "utc": "2026-11-08T09:03:51.822863+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202201010000.zip": {
+   "file": "2a5a1711439ca6491d4d69fc.bin",
+   "sha256": "6d1ee59e021d25096cbf0becdc921e616b364f60cd986da35eb1b1f175f1c816",
+   "bytes": 17545731,
+   "utc": "2026-11-08T09:03:54.673829+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202202010000.zip": {
+   "file": "192b4be4ccf2b26a86246b39.bin",
+   "sha256": "a5c53d5ced31697b96b3f56081d66890c5516b74ebc28b47752ec3350a18191f",
+   "bytes": 18222748,
+   "utc": "2026-11-08T09:03:57.512981+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202203010000.zip": {
+   "file": "306166ef8d47cd74d68ad40e.bin",
+   "sha256": "5a453185fc371a527bd5a6d2a88fe4c0e0c14280d4958124166bced2c0ed51ee",
+   "bytes": 17502436,
+   "utc": "2026-11-08T09:04:00.297425+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202204010000.zip": {
+   "file": "6389d20a85f1fb5ad897df97.bin",
+   "sha256": "1a56f4006eb15c56d63e2998f3069f27515d36b53a78aa6d53878e1cb0d9989c",
+   "bytes": 19464357,
+   "utc": "2026-11-08T09:04:03.151391+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202205010000.zip": {
+   "file": "8e1db59184a1ae42f3875dd0.bin",
+   "sha256": "15c266f36fd249fdc6d545d169013afe8334e185136a9007edfedb3bb5e7e6b5",
+   "bytes": 17675744,
+   "utc": "2026-11-08T09:04:05.926848+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202206010000.zip": {
+   "file": "90a90e7314eb87069276ca9c.bin",
+   "sha256": "d5ce331df3c20992a26722a15d68bed8fdad88f49302807aae23e71084b3f5ca",
+   "bytes": 20514122,
+   "utc": "2026-11-08T09:04:06.921654+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202207010000.zip": {
+   "file": "de064af3ce3f92399b7f65de.bin",
+   "sha256": "64679231bcdd40ffe533274b96aff2acfd7b2941eecdbd1a089948192d89b8d6",
+   "bytes": 18209672,
+   "utc": "2026-11-08T09:04:09.687782+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202208010000.zip": {
+   "file": "35609a23646cbb3fc18d8af7.bin",
+   "sha256": "544d5cdbb10332429146daa01ef82179a2632c76000d3287abd32912844b3307",
+   "bytes": 21201191,
+   "utc": "2026-11-08T09:04:12.526646+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202209010000.zip": {
+   "file": "d2d375a7ca3880e93a27cf41.bin",
+   "sha256": "c86b6e691967f390b7071245beabbb685ad7589e1c228eb93004c0d02a1586de",
+   "bytes": 17938897,
+   "utc": "2026-11-08T09:04:15.482244+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202210010000.zip": {
+   "file": "9b4f46df51632afc61fc4921.bin",
+   "sha256": "f0e012e069bf94456b47b600eee3ad4adea8dfd5b861233c4e8a9d8b27c765f5",
+   "bytes": 23819085,
+   "utc": "2026-11-08T09:04:18.358328+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202211010000.zip": {
+   "file": "5a75377766831cd5c158a2a7.bin",
+   "sha256": "f0ff1ad4c7cc1d9ce4bab475bd09f0f5a54046a1692aeda0f22ff70f7d55ef6e",
+   "bytes": 19625565,
+   "utc": "2026-11-08T09:04:21.270711+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202212010000.zip": {
+   "file": "4a3823cc01d006524da7ffae.bin",
+   "sha256": "fdb94d78a755951795a37e1a853d0ddc583905e073f8bee3beb4109ae7cbc98f",
+   "bytes": 24231724,
+   "utc": "2026-11-08T09:04:24.238983+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202301010000.zip": {
+   "file": "da4f7d26c43686c41bda7732.bin",
+   "sha256": "0cc2037b79527caef5c186df90aa4b7e97c856bfce636a222cadaacac0b252c8",
+   "bytes": 20616110,
+   "utc": "2026-11-08T09:04:27.077491+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202302010000.zip": {
+   "file": "7ae6dc49e85391fc580868ac.bin",
+   "sha256": "c63c675219c07c75887684b4b5830ba7c712edda9d5e6b4f27444b0c9418fa20",
+   "bytes": 18714124,
+   "utc": "2026-11-08T09:04:29.879210+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202303010000.zip": {
+   "file": "5035d47965e63d423da1ff05.bin",
+   "sha256": "2ea0d2a0f2218a24ceb9cdfeac0dc07c3e9340efa725fe0f91cf8e43732d435d",
+   "bytes": 24581001,
+   "utc": "2026-11-08T09:04:32.798388+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202304010000.zip": {
+   "file": "3f64716efd81831cc5798987.bin",
+   "sha256": "f5278f7da21525335d9d575c0af393e725af1fe8987ac46c34f7025071213727",
+   "bytes": 23627942,
+   "utc": "2026-11-08T09:04:35.697821+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202305010000.zip": {
+   "file": "544115e4bd2bb38e2baf038c.bin",
+   "sha256": "527a95b7c00bc51504b9b34b8cafa8316ea0df437088c868ea773a6207a97b19",
+   "bytes": 20865664,
+   "utc": "2026-11-08T09:04:38.651084+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202306010000.zip": {
+   "file": "b260d4c6525bd9c39ec6c534.bin",
+   "sha256": "c5a4de41adc14c5149b33a7a2dec694272c4519cb7731385f4649d77c579a726",
+   "bytes": 24583122,
+   "utc": "2026-11-08T09:04:41.628703+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202307010000.zip": {
+   "file": "24db87518ffc0b4d95b15199.bin",
+   "sha256": "2ba486e8da9f365768fe3956bbc0930e9d0c91ca3995692fa65f12238e8684ce",
+   "bytes": 21811614,
+   "utc": "2026-11-08T09:04:44.554695+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202308010000.zip": {
+   "file": "a07d7dd3be9ac14293bbbae5.bin",
+   "sha256": "ff89f0ff4203f1d977973910876a6e886fceccd6f7b655cde7cb362c356dda38",
+   "bytes": 21563163,
+   "utc": "2026-11-08T09:04:47.594005+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202309010000.zip": {
+   "file": "cc4e3594f1fbb877dc390d06.bin",
+   "sha256": "b43ddc188032102e0e88a5a8c7c6616d2298e28d1a2cf2739da942f67baee3dd",
+   "bytes": 20762557,
+   "utc": "2026-11-08T09:04:50.397842+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202310010000.zip": {
+   "file": "71d83aafe5d5680ae3786549.bin",
+   "sha256": "974851de11d5d7a59cd3b4363d9248b31422353a3b1ef40cb45374b73c84705c",
+   "bytes": 25838907,
+   "utc": "2026-11-08T09:04:53.554493+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202311010000.zip": {
+   "file": "83d6342d3c7aede498718500.bin",
+   "sha256": "34d8c59303e3dee2853fb8e768bb9d27008a76ebbbe9bc50a791179e417b0942",
+   "bytes": 25171530,
+   "utc": "2026-11-08T09:04:54.385415+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202312010000.zip": {
+   "file": "992d066039efd01207671230.bin",
+   "sha256": "fdcdfa6db08d3a6ff76a9d0f84f3f6db649d4c3449860ed091506a45f468d96f",
+   "bytes": 26475819,
+   "utc": "2026-11-08T09:04:57.357001+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202401010000.zip": {
+   "file": "c3b85066a9f918acddd35853.bin",
+   "sha256": "d07beea6bea8692f915590bbc13e05119653d742d6aaf6e24283131d647bb7b5",
+   "bytes": 22576818,
+   "utc": "2026-11-08T09:05:00.234800+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202402010000.zip": {
+   "file": "5f9c144a8a0132e51202e56c.bin",
+   "sha256": "c974eac6aea7a771e484c9ecfc28bc2912427f1319526b0c640e8146cf66c8d9",
+   "bytes": 24959947,
+   "utc": "2026-11-08T09:05:03.137738+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202403010000.zip": {
+   "file": "33e6b5809226401643859021.bin",
+   "sha256": "5f1aa705b72bce47e222abbb38c2bbf20672e1db6c8165b003118d53888a5db2",
+   "bytes": 26555438,
+   "utc": "2026-11-08T09:05:06.155816+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202404010000.zip": {
+   "file": "328ac2d7a4d4f0ca9ab0b7bf.bin",
+   "sha256": "ad1e914684e02e5bfa63faa6dc10cfeb640e1653f3633f2f349a3852e6587c82",
+   "bytes": 21314358,
+   "utc": "2026-11-08T09:05:09.184371+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202405010000.zip": {
+   "file": "9ddf2d8e9c05b1098f01a0fa.bin",
+   "sha256": "741ed97259fcc58a4264fb18540c31926f46a184a170cf401814684411434ff1",
+   "bytes": 26290753,
+   "utc": "2026-11-08T09:05:12.116861+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202406010000.zip": {
+   "file": "120c9610b7b858ffe2d67d03.bin",
+   "sha256": "6815dd2fff1417ac08f3d7e696da6166440c0f06b1e511ebad81d62577217a6f",
+   "bytes": 25791691,
+   "utc": "2026-11-08T09:05:15.021543+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202407010000.zip": {
+   "file": "81ae91734b0d0cefecdc562d.bin",
+   "sha256": "31804ec05289f3f2292191de8aab8c2aaed0d4881baa871478ab3bcdfcc426b2",
+   "bytes": 27095474,
+   "utc": "2026-11-08T09:05:18.165465+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202408010000.zip": {
+   "file": "b12a8c6185ed149b5861507d.bin",
+   "sha256": "5aa2747e0ce5fc9a377550b6367a509a0b94095cea543d2a4816a37cd177a58c",
+   "bytes": 21775934,
+   "utc": "2026-11-08T09:05:21.040851+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202409010000.zip": {
+   "file": "3e4987c5f8e0f42fd7ad0ad6.bin",
+   "sha256": "0beda530d6fb6afef33cf905fc320217898d4975df4a3ea4b8ca6dbafc9e6eaa",
+   "bytes": 21241428,
+   "utc": "2026-11-08T09:05:23.871591+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202410010000.zip": {
+   "file": "e7431c11f6c4b75f2fda8df2.bin",
+   "sha256": "c226ddee21a7ed673d20756d0d5cb0d41814324f1a1a812252e051e861bea3df",
+   "bytes": 21855822,
+   "utc": "2026-11-07T06:57:41.369234+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202411010000.zip": {
+   "file": "f0674ab541f1ad931cbe581b.bin",
+   "sha256": "699dab2f3acd8af9803365927593157bee3b199c214ad17811234ca9493da777",
+   "bytes": 27417569,
+   "utc": "2026-11-07T06:57:50.402161+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202412010000.zip": {
+   "file": "5cebee8a058b7771d71e1502.bin",
+   "sha256": "cdeaa61a4a9a974e6aa75846c11d504dec60f8171fe2de768ea87235a54f114b",
+   "bytes": 30367823,
+   "utc": "2026-11-07T06:58:00.284881+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202501010000.zip": {
+   "file": "c142a0a3644ea0e1a59388ce.bin",
+   "sha256": "b35b37e36d2947c99251bbe789698d9cc1e001295856465aaa31f511e3ba5214",
+   "bytes": 30490625,
+   "utc": "2026-11-07T06:58:10.304633+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202502010000.zip": {
+   "file": "236e2fb32195ebc9f74919de.bin",
+   "sha256": "f9b3467f89c77501d4c65c14494ac7e7d5e532efee2fa0c3a1073b4f1d93aaae",
+   "bytes": 27777265,
+   "utc": "2026-11-07T06:58:20.719796+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202503010000.zip": {
+   "file": "3498aa79881540599fd8920d.bin",
+   "sha256": "4218161a53127788720db3870db2e479cf9927f2f442246ebfa0629d4974f2b5",
+   "bytes": 30602450,
+   "utc": "2026-11-07T06:58:29.855124+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202504010000.zip": {
+   "file": "ad35760393f7f5871db7a5c2.bin",
+   "sha256": "f8ddbf7f38534ac270ee83b2bbc741f975291a181000046cf08b1a961fce9b55",
+   "bytes": 29513171,
+   "utc": "2026-11-07T06:58:39.981912+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202505010000.zip": {
+   "file": "3a9ea3d163004a7032f23b8b.bin",
+   "sha256": "953f124d766eb0af93e9ee229ef61a6dfdf25c40ee34eb5b15b6a64a7dc2dca1",
+   "bytes": 30651298,
+   "utc": "2026-11-07T06:58:50.056072+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202506010000.zip": {
+   "file": "01219cfa27cf5e8c9e7f9cab.bin",
+   "sha256": "4dad36eaf4f5316c66ca78697aba1d4b5c9c4e6939c3ee5b2384518b11edb2df",
+   "bytes": 30231488,
+   "utc": "2026-11-07T06:59:00.819623+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202507010000.zip": {
+   "file": "0f3ada37860817065125356b.bin",
+   "sha256": "6e1eded9f1daadf6b23c244b7ffd773d9e22e23bc5142b4241c356a55b234021",
+   "bytes": 31684847,
+   "utc": "2026-11-07T06:59:10.692684+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202508010000.zip": {
+   "file": "8aaf25a291ed5af8f8ea24a7.bin",
+   "sha256": "7b589395ac6b6e5102a556d91ad636e08b5c9a15c7c5d2a9be4732c86c668100",
+   "bytes": 31578697,
+   "utc": "2026-11-07T06:59:21.739900+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202509010000.zip": {
+   "file": "ebb6d01f10a1080d58fe95ab.bin",
+   "sha256": "b20d17bf415d932f6ac94a2797e7bfcdfba561b42d7978f4be699c4313d8742f",
+   "bytes": 30516525,
+   "utc": "2026-11-07T06:59:31.360028+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202510010000.zip": {
+   "file": "8d8b9f00b3e29649e65b19cf.bin",
+   "sha256": "1e61c2c518bf5371159886a29865d118cea3aeca40ffce12182f7f33cbc65305",
+   "bytes": 31911161,
+   "utc": "2026-11-07T06:59:41.047674+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202511010000.zip": {
+   "file": "a9ce7af72350b6511ec7ce6a.bin",
+   "sha256": "423734d0c7f96bbadaa3bbd8fe9a59dffe87ea5573912abdd8bfc69561cc1142",
+   "bytes": 31342528,
+   "utc": "2026-11-07T06:59:52.272567+00:00"
+  },
+  "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202512010000.zip": {
+   "file": "a17c3bbb18aab29ced87146c.bin",
+   "sha256": "292ad23d294830441a7979283cdc5ba56ff5cfc55def087af9f2c9d67a6df3e4",
+   "bytes": 32744632,
+   "utc": "2026-11-07T07:00:01.493293+00:00"
+  }
+ },
+ "wind_stations": 77,
+ "solar_stations": 108,
+ "recount": {
+  "folder": "data/domains_feasibility_v01/wind_recount_2025",
+  "manifest_sha256": "5434a2d858376839721d7df8aee0ed042c3ce83330cf61b9432967064820a9a6"
+ },
+ "rehearsal": {
+  "folder": "data/domains_rehearsal_v01/wind_2025",
+  "manifest_sha256": "277c1abf3fe884e1634edd4507eafed719c41b444aa8cf2628f80a84911d0de9"
+ },
+ "review": {
+  "path": "protocol/TPAMI_WIND_REVIEW_v02.json",
+  "sha256": "bc300476819166d061c07149dbed7b9fd20cc51d28d35839fe67e6a96b73a33c"
+ },
+ "runs_amendment": "Wind runs amendment (review S6): a wind runs design and a wind analysis plan (protocol/wind_runs_design_v01.json and protocol/wind_analysis_plan_v01.json), written like protocol/tpami_domain_runs_design_v01.json and protocol/tpami_domain_analysis_plan_v01.json of the station domains, are frozen after the formal wind worlds exist and before any wind prediction is generated; no wind training or evaluation job runs before that freeze. Wind results are a non-blind supplementary domain and enter no confirmatory claim of the paper.",
+ "note": "Formal mode refuses unless the design, the code files, numpy and the calendar match this record; it reads the registration snapshot and every pre-cutoff monthly file only from the responses pinned here (equal to the recount), and stops unless its candidates, daily values and selection up to the cutoff equal the pinned recount."
+}

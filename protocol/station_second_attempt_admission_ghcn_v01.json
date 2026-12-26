@@ -1,0 +1,52 @@
+{
+ "record_id": "station_second_attempt_admission_ghcn_v01",
+ "domain": "ghcn",
+ "world_keys": [
+  "world_01",
+  "world_02",
+  "world_03",
+  "world_04",
+  "world_05",
+  "world_06",
+  "world_07",
+  "world_08",
+  "world_09",
+  "world_10",
+  "world_11",
+  "world_12"
+ ],
+ "worlds_left_out": [],
+ "worlds_constructed": 12,
+ "shift_days": 61,
+ "request_records_checked": 0,
+ "build_environment": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "machine": "aarch64",
+  "system": "Linux"
+ },
+ "evidence": {
+  "data/domains_v02/ghcn/static/ACCEPTED.json": "a622c2cee0da05e694b5ea0a0bfa7173c50f6b8cfcce18037db8695ad04fce28",
+  "data/domains_v02/ghcn/invariance_v02.json": "d9d9ed036ce0d396b3990d2b36bf0d5fe6ccfb7462ecafbb9753b3bff12c0f79",
+  "data/domains_v02/ghcn/acquisition/acquisition_report.json": "35b3677dc0b91277bc5f79a72057c4ed07bd977370b5c33fa487ad0cf4e2c2f9",
+  "data/domains_v02/ghcn/acquisition/candidates.json": "6853469b3fb9a2051d7b6eea075fa71f05f47c9629913eb852dba09066c7ceee",
+  "data/domains_v02/ghcn/acquisition/screening_log.json": "b2c8e22c3b42f5ae5dcc885964264c36b4904640c175a83fe96c2045b3b01fcd",
+  "data/domains_v02/ghcn/acquisition/passed_pairs.json": "1fd547fc5a314429801a50f0a40e67ac1b6ef55fc841f539402226d05f058d22",
+  "data/domains_v02/ghcn/acquisition/a_removed_pairs.json": "08d4e1ec8fe25af2925579c87c495bf37d5a29d873e64fecc51df6484db7fe2a",
+  "data/domains_v02/ghcn/worlds/manifest.json": "6e515560ef044f598d3ed57c8550146255f0f00c45da792c279242d073fe65b9",
+  "data/domains_v02/ghcn/world_build_v02.json": "3b4102b62d0e3a731227dbb5171c916929b6495fc62cd881e815b92b98b09396",
+  "data/domains_v02/ghcn/a_removed_v02.json": "8d66d23a192f157a7dfbb0820e9574e19c102736844e24a471de7c4c94024a8f"
+ },
+ "start_record_sha256": "ce1c30a86f2d8c0cb24b405aeb80b61c54edc1daaa29f034049f4423b7cd16c2",
+ "registration_sha256": "1151117b525055d45ffa5acd8f99a0d894dfed543fff3f43722215039f6d3e42",
+ "rules_freeze_record_sha256": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8",
+ "gate_record_sha256": "b5b6eb258a8fe26281a2d0432baf46a222b62a9524491e56e2c10e867dd7c598",
+ "admit_script_sha256": "357258db9084ad0061ea92caff7c9512fb4e1e3803efd55bc588c86946b87578",
+ "environment": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "machine": "aarch64",
+  "system": "Linux"
+ },
+ "created_utc": "2026-11-20T10:01:51.615267+00:00"
+}

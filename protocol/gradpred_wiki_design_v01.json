@@ -1,0 +1,425 @@
+{
+ "design_id": "gradpred_wiki_v01",
+ "status": "frozen_before_any_emulated_forecast",
+ "created_date_perth": "2026-11-10",
+ "role": "Gate G0 of protocol/NMI_UPGRADE_PLAN_v01.md. Development of a predictor on the Wikipedia domain. The main-grid results of this domain (evidence/tpami_main_wiki_v01) were analysed and read before this design was written, so nothing here is confirmatory. The emulation, the analysis and the two criteria below were fixed before any emulated forecast existed.",
+ "question": "Can the near-sibling spillover ratio of a continued-training run be predicted, before the run, from gradients of the released model on the planned training batches?",
+ "main_grid_design_sha256": "4f67dcedf60680675afa2b1909012694bced8fc836929aecb256be3c4d33649f",
+ "families": [
+  "chronos2",
+  "timesfm25",
+  "moirai2",
+  "tirex"
+ ],
+ "learning_rates": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06,
+  "moirai2": 1e-05,
+  "tirex": 1e-05
+ },
+ "base_state_sha256": {
+  "chronos2": "f0bbb6385210732175906dc4b13db750cb061fef068b60f388f43241d0ec762e",
+  "timesfm25": "23fcb01eb45d9bd597a84fb8d5a84f5aa76b8ba8994dc66af6b8c8d0365cbbbc",
+  "moirai2": "efc2b2ca00eba78d40c19f6f240a937dc0d984139a1e87aea6cefce3044792f6",
+  "tirex": "f5b5b32092ec6a50fcefc8f76d871a27b6538a4c6f34b65de6dd57c07c4bd85d"
+ },
+ "worlds": [
+  "world_09",
+  "world_10",
+  "world_11",
+  "world_12",
+  "world_13",
+  "world_14",
+  "world_15",
+  "world_16",
+  "world_01",
+  "world_02",
+  "world_03",
+  "world_04",
+  "world_05",
+  "world_06",
+  "world_07",
+  "world_08"
+ ],
+ "policies": {
+  "control": "C",
+  "treated": [
+   "Z",
+   "Z_complement",
+   "R",
+   "Q",
+   "L",
+   "S",
+   "T"
+  ]
+ },
+ "emulation": {
+  "core": "scripts/gradpred_core_v01.py",
+  "runner": "scripts/run_gradpred_wiki_v01.py",
+  "definition": "Every gradient is taken at the base parameters, in evaluation mode, in FP32; no optimizer step is applied to the model. Per world: the gradient of each of the 96 control batches, and for each unit i the difference delta_i between the gradients of its true pre window and of its sham fragment. The batch gradient of a policy at a step is the control batch gradient plus (1/8) times the sum of delta_i over the probe slots of that batch that the policy exposes. The frozen recipe is replayed on each policy's 96 gradients; the emulated model is the base model plus the resulting displacement.",
+  "recipe": {
+   "steps": 96,
+   "batch_size": 8,
+   "optimizer": "AdamW",
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "eps": 1e-08,
+   "weight_decay": 0.0,
+   "max_grad_norm": 1.0,
+   "learning_rate_schedule": "linear decay without warm-up",
+   "precision": "float32"
+  },
+  "not_modelled": [
+   "the change of the gradients along the training trajectory",
+   "training-mode behaviour such as dropout (Chronos-2 trains with dropout 0.1)"
+  ],
+  "additivity_tolerance": 0.01,
+  "additivity_check": "once per world, the composed gradient of one policy batch against the gradient of the actual batch; the job fails when the relative difference exceeds the tolerance",
+  "delta_cache_bytes": 12884901888,
+  "replay_state_bytes": 15032385536,
+  "memory_note": "the two byte budgets bound memory only; results do not depend on them beyond rounding (scripts/test_gradpred_v01.py)",
+  "step0_gate": {
+   "families": [
+    "timesfm25",
+    "moirai2",
+    "tirex"
+   ],
+   "tolerance": 0.001,
+   "rule": "before the replay, the loss and the gradient norm of the first control batch at the base parameters must equal the values logged at step 0 by the main-grid training job of the same world (relative difference at most the tolerance); these three families train without dropout, so evaluation and training mode give the same loss. Chronos-2 trains with dropout 0.1 and logs only the clipped norm: its loss ratio is recorded, not gated"
+  },
+  "equivalence": {
+   "tolerance": 1e-05,
+   "required_for": [
+    "chronos2"
+   ],
+   "rule": "on the 192 evaluation contexts of the world, the median of the differentiable path against the official forecast, relative to the larger of the forecast's magnitude and the mean absolute value of its context. Required for Chronos-2, whose differentiable path is new in this design (the main grid trained it with the Block-1 trainer); recorded for the three adapter families, which use the main-grid adapters unchanged and are bound to the training runs by the step-0 gate"
+  }
+ },
+ "forecasts": "official forecast API of each family with the main-grid settings (native median, 64 units x 3 periods, context 128, horizon 16), for the base model F and the eight emulated models (C and the seven treated policies)",
+ "sessions": {
+  "fast3": [
+   "moirai2",
+   "timesfm25",
+   "chronos2"
+  ],
+  "tirex": [
+   "tirex"
+  ]
+ },
+ "job_order": "adapter gates; the first world of every family of the session; the remaining worlds family by family",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "integrity": [
+  "base state SHA-256 equal to the main-grid initial state of the family",
+  "world inputs verified against the main-grid pins",
+  "every treated policy equals the control except in its exposed probe slots, which hold the unit's true pre window",
+  "step 0 of the control equal to the main-grid training log (emulation.step0_gate)",
+  "differentiable path against the official forecast on the 192 evaluation contexts (emulation.equivalence)",
+  "base state and evaluation mode unchanged after the emulation",
+  "file and array hashes of the saved forecasts",
+  "export in parts of at most 3.5 MB; local verification of every job record before any score is computed"
+ ],
+ "analysis": {
+  "script": "scripts/analyze_gradpred_wiki_v01.py",
+  "scoring": "the frozen main-grid scorer and pooling (scripts/score_tpami_wiki_v01.py; scripts/analyze_tpami_main_wiki_v01.py functions world_inputs, losses_of, world_records, pooled_group, bootstrap_index) applied to the emulated forecasts exactly as to the trained forecasts: emulated policies against the emulated control, base forecasts F of the emulation job",
+  "primary": {
+   "quantity": "lambda_sib = pooled sigma_sib / pooled tau; metric scaled_mae (frozen lag-7 scale); policies Z, Z_complement and R pooled (group half_pooled); batch set all16; one value per similarity stratum (scope stratum_0..stratum_3) and family",
+   "cells": 16,
+   "measured": "pooled.scaled_mae.half_pooled.stratum_k.all16.quantities.lambda_sib of evidence/tpami_main_wiki_v01/<family>/RESULT.json (point and 95% world-bootstrap interval); recomputed from the verified session exports and required to agree",
+   "predicted": "the same quantity computed from the emulated forecasts (point estimate)",
+   "criterion_rank": "Spearman rank correlation (average ranks for ties) between predicted and measured point estimates over the 16 cells >= 0.6",
+   "criterion_calibration": "among the cells whose measured interval excludes 0 (lower bound > 0 or upper bound < 0), predicted / measured lies in [0.5, 2] for at least two thirds of them; not met when there is no such cell",
+   "pass": "both criteria met; a family whose session did not complete makes the gate undecided, not passed"
+  },
+  "descriptive": [
+   "predicted and measured lambda_sib, lambda_far and recovery_G per policy group, overall scope, with world-bootstrap intervals (same draws) and their difference",
+   "predicted and measured tau and sigma_sib per cell",
+   "unit level: correlation between emulated and measured loss changes (policy minus control, pre period) of exposed units and of sibling units, half-saturation policies",
+   "forecast level: relative error and cosine between emulated and trained forecast changes (policy minus control; control minus base)",
+   "step 0 of the control: emulated loss and gradient norm against the values logged by the training job",
+   "gradient alignment of sibling pairs and of units of different pairs, by stratum"
+  ],
+  "bootstrap": {
+   "unit": "world",
+   "draws": 10000,
+   "seed_sequence": [
+    2420474105,
+    40
+   ],
+   "source": "protocol/tpami_analysis_plan_v01.json (same draws as the main grid)"
+  },
+  "p_values": null
+ },
+ "consequences": {
+  "pass": "core, runner and recipe are used unchanged for the new station domains: their predictions are computed and archived (second OSF addendum) after the domain worlds and the run design are frozen and before any training on those worlds; the comparison with the measured values of those domains is then confirmatory",
+  "fail": "no prediction is archived for the new domains and the manuscript makes no predictive claim; the Wikipedia comparison is reported as an exploratory negative result; a modified predictor would be a new, post hoc design and reported as such"
+ },
+ "limits": "One predictor, tried once. The Wikipedia cells were known when the criteria were set; 16 cells with wide measured intervals (most cells of strata 0 to 2 include 0), so the rank criterion is driven mainly by stratum 3 against the rest.",
+ "main_grid_control_step0": {
+  "chronos2": {
+   "world_09": {
+    "loss": 7.6734514236450195,
+    "grad_norm": null
+   },
+   "world_10": {
+    "loss": 6.807659149169922,
+    "grad_norm": null
+   },
+   "world_11": {
+    "loss": 6.24578857421875,
+    "grad_norm": null
+   },
+   "world_12": {
+    "loss": 5.282966136932373,
+    "grad_norm": null
+   },
+   "world_13": {
+    "loss": 5.071710109710693,
+    "grad_norm": null
+   },
+   "world_14": {
+    "loss": 3.8381361961364746,
+    "grad_norm": null
+   },
+   "world_15": {
+    "loss": 6.377275466918945,
+    "grad_norm": null
+   },
+   "world_16": {
+    "loss": 7.598893642425537,
+    "grad_norm": null
+   },
+   "world_01": {
+    "loss": 5.678548336029053,
+    "grad_norm": null
+   },
+   "world_02": {
+    "loss": 2.1062235832214355,
+    "grad_norm": null
+   },
+   "world_03": {
+    "loss": 8.117998123168945,
+    "grad_norm": null
+   },
+   "world_04": {
+    "loss": 6.685205459594727,
+    "grad_norm": null
+   },
+   "world_05": {
+    "loss": 5.796807289123535,
+    "grad_norm": null
+   },
+   "world_06": {
+    "loss": 3.3693249225616455,
+    "grad_norm": null
+   },
+   "world_07": {
+    "loss": 7.568601608276367,
+    "grad_norm": null
+   },
+   "world_08": {
+    "loss": 3.7238612174987793,
+    "grad_norm": null
+   }
+  },
+  "timesfm25": {
+   "world_09": {
+    "loss": 0.8792752623558044,
+    "grad_norm": 4.751827716827393
+   },
+   "world_10": {
+    "loss": 9.42563533782959,
+    "grad_norm": 23.973127365112305
+   },
+   "world_11": {
+    "loss": 0.9365696907043457,
+    "grad_norm": 4.182409763336182
+   },
+   "world_12": {
+    "loss": 0.801142156124115,
+    "grad_norm": 3.274242877960205
+   },
+   "world_13": {
+    "loss": 0.5578610897064209,
+    "grad_norm": 2.796018600463867
+   },
+   "world_14": {
+    "loss": 0.3015110194683075,
+    "grad_norm": 2.2841620445251465
+   },
+   "world_15": {
+    "loss": 1.0600497722625732,
+    "grad_norm": 3.8395204544067383
+   },
+   "world_16": {
+    "loss": 3.5414624214172363,
+    "grad_norm": 7.267245769500732
+   },
+   "world_01": {
+    "loss": 0.7399633526802063,
+    "grad_norm": 3.6914751529693604
+   },
+   "world_02": {
+    "loss": 0.28666073083877563,
+    "grad_norm": 4.077552795410156
+   },
+   "world_03": {
+    "loss": 2.469511032104492,
+    "grad_norm": 6.291344165802002
+   },
+   "world_04": {
+    "loss": 1.7286263704299927,
+    "grad_norm": 5.330047130584717
+   },
+   "world_05": {
+    "loss": 2.0622878074645996,
+    "grad_norm": 7.038435935974121
+   },
+   "world_06": {
+    "loss": 0.27841636538505554,
+    "grad_norm": 4.292490005493164
+   },
+   "world_07": {
+    "loss": 4.156097888946533,
+    "grad_norm": 10.837251663208008
+   },
+   "world_08": {
+    "loss": 0.3286752998828888,
+    "grad_norm": 3.1166656017303467
+   }
+  },
+  "moirai2": {
+   "world_09": {
+    "loss": 0.2468394786119461,
+    "grad_norm": 0.43539851903915405
+   },
+   "world_10": {
+    "loss": 0.5793129801750183,
+    "grad_norm": 0.7390668392181396
+   },
+   "world_11": {
+    "loss": 0.20799800753593445,
+    "grad_norm": 0.24550192058086395
+   },
+   "world_12": {
+    "loss": 0.17386385798454285,
+    "grad_norm": 0.3528544306755066
+   },
+   "world_13": {
+    "loss": 0.15220947563648224,
+    "grad_norm": 0.21937036514282227
+   },
+   "world_14": {
+    "loss": 0.08642953634262085,
+    "grad_norm": 0.2277258336544037
+   },
+   "world_15": {
+    "loss": 0.17942462861537933,
+    "grad_norm": 0.2377808541059494
+   },
+   "world_16": {
+    "loss": 0.3362869620323181,
+    "grad_norm": 0.3201186954975128
+   },
+   "world_01": {
+    "loss": 0.19722430408000946,
+    "grad_norm": 0.33847007155418396
+   },
+   "world_02": {
+    "loss": 0.07746517658233643,
+    "grad_norm": 0.2933575510978699
+   },
+   "world_03": {
+    "loss": 0.30839142203330994,
+    "grad_norm": 0.3752075731754303
+   },
+   "world_04": {
+    "loss": 0.2699812948703766,
+    "grad_norm": 0.7505470514297485
+   },
+   "world_05": {
+    "loss": 0.21205703914165497,
+    "grad_norm": 0.43584147095680237
+   },
+   "world_06": {
+    "loss": 0.09425640106201172,
+    "grad_norm": 0.5369824171066284
+   },
+   "world_07": {
+    "loss": 0.35586732625961304,
+    "grad_norm": 0.29557135701179504
+   },
+   "world_08": {
+    "loss": 0.11127451807260513,
+    "grad_norm": 0.23561328649520874
+   }
+  },
+  "tirex": {
+   "world_09": {
+    "loss": 0.22605933248996735,
+    "grad_norm": 0.27634960412979126
+   },
+   "world_10": {
+    "loss": 0.515453577041626,
+    "grad_norm": 0.6543532609939575
+   },
+   "world_11": {
+    "loss": 0.20538213849067688,
+    "grad_norm": 0.19619522988796234
+   },
+   "world_12": {
+    "loss": 0.17965787649154663,
+    "grad_norm": 0.25897231698036194
+   },
+   "world_13": {
+    "loss": 0.162277489900589,
+    "grad_norm": 0.23062387108802795
+   },
+   "world_14": {
+    "loss": 0.1148754358291626,
+    "grad_norm": 0.2882339656352997
+   },
+   "world_15": {
+    "loss": 0.19415754079818726,
+    "grad_norm": 0.2938903272151947
+   },
+   "world_16": {
+    "loss": 0.3468615710735321,
+    "grad_norm": 0.22351743280887604
+   },
+   "world_01": {
+    "loss": 0.20010529458522797,
+    "grad_norm": 0.2597578763961792
+   },
+   "world_02": {
+    "loss": 0.07401488721370697,
+    "grad_norm": 0.24305488169193268
+   },
+   "world_03": {
+    "loss": 0.3108799159526825,
+    "grad_norm": 0.30333027243614197
+   },
+   "world_04": {
+    "loss": 0.2744629383087158,
+    "grad_norm": 0.4448390305042267
+   },
+   "world_05": {
+    "loss": 0.21456606686115265,
+    "grad_norm": 0.5144408345222473
+   },
+   "world_06": {
+    "loss": 0.1067412942647934,
+    "grad_norm": 0.5050002932548523
+   },
+   "world_07": {
+    "loss": 0.36706146597862244,
+    "grad_norm": 0.20736925303936005
+   },
+   "world_08": {
+    "loss": 0.10969311743974686,
+    "grad_norm": 0.26009401679039
+   }
+  }
+ }
+}

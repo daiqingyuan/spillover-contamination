@@ -1,0 +1,31 @@
+{
+  "version": "0.1-development-preflight",
+  "status": "data_and_schedule_only_no_training_results",
+  "seed": 683891002,
+  "families": [
+    "ar1",
+    "weekly",
+    "level_shift",
+    "variance_shift"
+  ],
+  "units_per_family": 16,
+  "context_length": 128,
+  "prediction_length": 16,
+  "series_length": 1024,
+  "pre_origin": 384,
+  "post_origin": 896,
+  "drift_time": 640,
+  "batch_size": 8,
+  "schedule_rounds": 4,
+  "gradient_accumulation_steps": 1,
+  "scenario": "balanced_drift",
+  "base_model": "autogluon/chronos-2-synth",
+  "base_revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+  "training_mode": "not_selected_until_startup_audit",
+  "training_executed": false,
+  "independent_confirmation": false,
+  "estimand": "Paired checkpoint loss change under a fixed 50-percent target-window replacement policy; not original-pretraining contamination and not an isolated individual direct effect.",
+  "control_semantics": "All arms see identical probe contexts and common earlier history; control labels are independent conditional futures. Only E target-unit probe labels use the canonical evaluation realization.",
+  "scoring": "Median MAE and MAE divided by each unit's fixed pre-context lag-7 naive scale, reused for pre/post and C/E/F.",
+  "runtime_budget": "Not estimated in GPU hours until an actual instrumented startup measures time and memory."
+}

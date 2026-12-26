@@ -1,0 +1,7 @@
+{
+ "data/controlled/intensity_wiki_v01 (432 files)": "the inputs of the study: fragments and schedules derived from the pinned main-grid files; kept with the project; every file is listed with its SHA-256 in the included manifest",
+ "data/controlled/real_exposure_v01, data/controlled/wiki_batch2_v01": "the world files of the main grid that the inputs are built from; kept with the project; pinned by their manifests in the design (base.input_manifests)",
+ "dist/pretraining_exposure_intensity_wiki_v01.zip": "bundle of the training sessions (contains the inputs); kept with the project; its manifest is included",
+ "dist/pretraining_exposure_intensity_wiki_rehearsal_v01.zip and the rehearsal exports": "engineering rehearsal on a learning-rate-pilot world; not evidence; kept with the project; summary and manifests included when present",
+ "protocol/EXPOSURE_INTENSITY_DESIGN_DRAFT_v01.md": "working draft of the design (in Chinese), named by the design as design_document; the frozen JSON is the registered text"
+}

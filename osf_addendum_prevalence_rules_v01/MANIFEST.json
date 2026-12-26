@@ -1,0 +1,46 @@
+{
+ "zip": {
+  "name": "Prevalence_rules_v01.zip",
+  "sha256": "87b1917f3f036d354651427dcd8ca850d726301f049fe2b0a1b4bf9ee2c8ba29",
+  "bytes": 98429
+ },
+ "readme_sha256": "cfcc241c6c2ec3997cb900ec3177b7617ff88f75bbf3c2d1ad6ea5ac0b0926b8",
+ "osf_folder": "addendum_prevalence_rules_v01",
+ "freeze_record": {
+  "path": "protocol/prevalence_rules_freeze_record_v01.json",
+  "sha256": "3c74961ed699cfdb31d34c74e929707be366f0df20c45cca0f15c65c5ea30f54",
+  "created_utc": "2026-11-23T17:15:54.343113+00:00"
+ },
+ "files": {
+  "evidence/prevalence_v01/rules_v01/AFTER_FREEZE_TESTS_v01.log": "c080331976f1abafe29bc5cceffa7c69d27756a9bbfaa69900020806a18dc86e",
+  "evidence/prevalence_v01/rules_v01/TESTS_FREEZE_v01.log": "84cd6337e51f6ffe6c0ee635c718a7486be13eca458e276180e85dd53bebc626",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_DRAFT_v03.md": "0f09f60c1ae02256b53273e413dd5631f48da0aefd833b538c1ce70d209728d0",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_DRAFT_v03_en.md": "526fed1b9962e4f87be4ebb8c6609283fa25c8ab23333f35193b31c94cdb420b",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01.md": "192c155092a8dcb141241d81e0ce131abcde5b284d2c6a45238ea1b25e45c55d",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01_en.md": "e6a35213e7f4dccfe315dd262b92b5d1556cb8bfd75e042342876898e912f4b0",
+  "protocol/prevalence_rules_freeze_record_v01.json": "3c74961ed699cfdb31d34c74e929707be366f0df20c45cca0f15c65c5ea30f54",
+  "scripts/freeze_prevalence_rules_v01.py": "885aaccba08e5ae479aabe813a0b0dab2b38ef91c5aa33981e20ced8c123e1bc",
+  "scripts/prevalence_engine_v01.py": "7a45c8bd3d2661d41667a0777709d46994d180b15fb5911b130c27817f82b0e8",
+  "scripts/prevalence_inputs_v01.py": "230122c0cc30a63d4a68ccb3f7eeb953ac42120d0ab3bf0ceeeaaa9ebd36bb86",
+  "scripts/prevalence_rules_v01.py": "59097f45ea40c8c213436f1113a2026346836f75d727d89425be5cf41ff5cd53",
+  "scripts/prevalence_run_v01.py": "80133d38ef69f88c784bb154e33178f9d928dda0232da4404e2440cba5c7d928",
+  "scripts/test_freeze_prevalence_rules_v01.py": "e867ee8cc24f1f4cf81cb77e957fb09575c4e1ba05c0f4a6892815f2c52b9378",
+  "scripts/test_prevalence_engine_v01.py": "bfeab3d7b554f9bf0b376b02fc785136ad16be8d0dbc1d06c7999b65584f5ce8",
+  "scripts/test_prevalence_inputs_v01.py": "ab0181c56b1346324cc9ce4b37292b17f31c0cea032802d32b3bd81bcc05d4ce",
+  "scripts/test_prevalence_rules_v01.py": "75a64384b39f3b81bf855f284e4918c451cf75f3cbb0c4727d236fe6e8155099",
+  "scripts/test_prevalence_run_v01.py": "acf0e18c182204e03541162a92bbb44cd314d9ee3f56745420b004c8a78b222d"
+ },
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4"
+ ],
+ "this_addendum": 11
+}

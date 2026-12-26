@@ -1,0 +1,122 @@
+{
+ "record_id": "persistence_wiki_freeze_record_v01",
+ "created_utc": "2026-11-26T05:42:53.099961+00:00",
+ "design": {
+  "path": "protocol/persistence_wiki_design_v01.json",
+  "sha256": "63b1d7a127ee7a3dc228a0076f233b0067d305509dc9cbc84b1c5f226d973885"
+ },
+ "input_builder": {
+  "path": "scripts/prepare_persistence_wiki_v01.py",
+  "sha256": "79e88f62f5d4b2a0872053a7be557e4fbf71a2687af5a0acd1e123cb4b37e357"
+ },
+ "runner": {
+  "path": "scripts/run_persistence_wiki_v01.py",
+  "sha256": "2fd71a946dca9288ed6152e5ff01d059eefab6ab5fa480da79a30e3b5dbcae33"
+ },
+ "bundle_builder": {
+  "path": "scripts/build_persistence_wiki_colab_v01.py",
+  "sha256": "5e25d905de68581fdf6578519e7d82fb797b485f632d9b1e58b426b3e994dc50"
+ },
+ "inputs": {
+  "path": "data/controlled/persistence_wiki_v01",
+  "manifest_sha256": "c677107c61ab971bc26168ca31e7e92bb208518a927db3b2b50b15b04fd93b37",
+  "files": 144,
+  "master_seed": 3053639506,
+  "numpy": "2.2.6"
+ },
+ "base_files": {
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/smoke_real_exposure_cuda_v01.py": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536",
+  "scripts/build_tpami_main_wiki_colab_v01.py": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/prepare_intensity_wiki_v01.py": "813439df0acb4b4df7b8ee19f1df2b62b56dc369aaa807b1f339b769e33f70ee",
+  "scripts/build_intensity_wiki_colab_v01.py": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb"
+ },
+ "files": {
+  "scripts/test_prepare_persistence_wiki_v01.py": "ab4258e8670d596507bff46d48b027d331f88d52ed1fbb86fe4c88867f9f622d",
+  "scripts/test_run_persistence_wiki_v01.py": "d8bbca6790240d2e1896d55378a289d1ea321a59c5fa07a8d30dbb1e1872226f",
+  "scripts/test_build_persistence_wiki_colab_v01.py": "d07133c5828fd958e3ce4f57ffdedd85e8a37fa036e6badda28830ea506ef62c",
+  "scripts/freeze_persistence_wiki_v01.py": "39dfd70b8fda0e6c47151c8066bcf8b3edb28a2ae2bf7d590ac36e2740435025",
+  "scripts/test_freeze_persistence_wiki_v01.py": "3e44b88851f40dd744a1fc496f044ff704b2e02f2372473bc4482416907b3630"
+ },
+ "base": {
+  "main_grid_design": {
+   "path": "protocol/tpami_main_wiki_design_v01.json",
+   "sha256": "4f67dcedf60680675afa2b1909012694bced8fc836929aecb256be3c4d33649f"
+  },
+  "main_grid_freeze_record": {
+   "path": "protocol/tpami_main_wiki_freeze_record_v01.json",
+   "sha256": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1"
+  },
+  "analysis_plan": {
+   "path": "protocol/tpami_analysis_plan_v01.json",
+   "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189"
+  },
+  "input_manifests": {
+   "block1": {
+    "path": "data/controlled/real_exposure_v01/manifest.json",
+    "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3",
+    "worlds": "world_01..world_08"
+   },
+   "batch2": {
+    "path": "data/controlled/wiki_batch2_v01/manifest.json",
+    "sha256": "88925498748c73b9e734ef04bd6dd836285fb2f8c17796af42312fa12d0c1ebd",
+    "worlds": "world_09..world_16"
+   }
+  },
+  "learning_rate_pilot_result": {
+   "path": "evidence/TPAMI_LR_PILOT_RESULT_v01b.json",
+   "sha256": "078fdb49af78b8af6bd0fd5dd2910b48b855a3b8f8cbf03343480338f9103ba8",
+   "note": "its rule states that the selected learning rates apply to the dose study"
+  },
+  "main_grid_results": {
+   "chronos2": {
+    "path": "evidence/tpami_main_wiki_v01/chronos2/RESULT.json",
+    "sha256": "1fe35065f2161ba6bfc684c7f58f835036efdae18ad9c29e308c356c9fb218f1"
+   },
+   "timesfm25": {
+    "path": "evidence/tpami_main_wiki_v01/timesfm25/RESULT.json",
+    "sha256": "6859e41160f1c2523c0576981d308e88ca7431f63a5bca3c3af4a3a3b3336a4c"
+   }
+  },
+  "intensity_design": {
+   "path": "protocol/intensity_wiki_design_v01.json",
+   "sha256": "254d0563b1e9162e20338e25b237d830b0d722f6c0705220bafd0399658f94df"
+  },
+  "intensity_results": {
+   "chronos2": {
+    "path": "evidence/intensity_wiki_v01/analysis/chronos2/RESULT.json",
+    "sha256": "a618a57ae8b1dce7eef15338b62befbc4fb18c152349651b47b64de39f2f361a"
+   },
+   "timesfm25": {
+    "path": "evidence/intensity_wiki_v01/analysis/timesfm25/RESULT.json",
+    "sha256": "655050e7b9ce35de770adcf7bd8b2bc86b54c5f6e2b4b20cb76005611ac05a5b"
+   }
+  }
+ },
+ "learning_rate": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06
+ },
+ "state_at_freeze": {
+  "training_jobs": "none: no model was trained under the background phase of the study other than the control trainings of the rehearsal on a learning-rate-pilot world",
+  "exports": "none",
+  "rehearsal": {
+   "data/controlled/persistence_wiki_rehearsal_v01/manifest.json": "d9314aa472d6542cd67f705b9732098c1f7c1fd45e985a71a53362467941a919",
+   "dist/persistence_wiki_rehearsal_bundle_manifest_v01.json": "7e12a88ab0a7801a4a91a877ab29ae526879eaabc93058bdcd14a092119f6178",
+   "evidence/persistence_wiki_v01/rehearsal/attempt1_v01.json": "45e86e2f58e8f37293a76040ba696d3a895725405738d3895f62aa8a25def023",
+   "dist/persistence_wiki_rehearsal_bundle_manifest_v02.json": "f108be7a6a2481b724a9bc561ca0cd9b3da8462d3f8705d0e2033f6e28f531e7",
+   "evidence/persistence_wiki_v01/rehearsal/attempt2_v02.json": "8f3bff830ed2495f2154f7ecc2e734e2e9de298b41825aa0e9c7396ef4705774",
+   "dist/persistence_wiki_rehearsal_bundle_manifest_v03.json": "a545cc1b3e73821e175c6b48ca76f2afe1b3d8e1e9ed0b3d5c33869b8c5eb1eb",
+   "evidence/persistence_wiki_v01/rehearsal/summary_v03.json": "352d13d80bcc0acbbbe07004e1252f2e932e1cdead6dd270ccfce16509e23c5e"
+  }
+ },
+ "second_record": "the session verifier and the analysis script are frozen with protocol/persistence_wiki_analysis_freeze_record_v01.json before any export of a training session is opened",
+ "note": "Frozen before any training job of the study. The input builder refuses a design other than DESIGN_SHA; the runner refuses real jobs unless the design equals DESIGN_SHA and the manifest of the inputs equals INPUTS_SHA, and checks every input file against that manifest."
+}

@@ -1,0 +1,290 @@
+{
+  "version": "0.1",
+  "status": "frozen_before_matching",
+  "frozen_utc": "2026-11-04T13:51:10.205022+00:00",
+  "purpose": "Audit Shane exact-source-inclusion comparison support; no model predictions or causal certification.",
+  "prior_information": "The n80 features and aggregate diagnostics were viewed before this design. No actual pair graph or matching result has been computed under this plan.",
+  "protocol_path": "protocol/SHANE_MATCHING_PILOT_v0.1.md",
+  "protocol_sha256": "324a3e707b8bb8c8a216fbc02d81fbb41a0bc497e6404ef6854e501e26f80c90",
+  "candidate_path": "data/manifests/boundary_candidates_n80.json",
+  "candidate_sha256": "22e133d21627fc08a67d1a5e50b6bb89b328038b25245550f266fb50d022cdfd",
+  "feature_input_path": "data/manifests/shane_matching_inputs.json",
+  "feature_input_sha256": "7b5066a2536596ee5ae900bb3cd8086c1a91bb8a79a4ff800a728b2699aebcbb",
+  "candidate_filter": {
+    "boundary": "shane_start",
+    "screen": "P: supported_before_start and complete_observed_api_series and zero_observations_returned == 0",
+    "candidate_n": 26,
+    "left_exact_included_side": "upper",
+    "right_exact_excluded_side": "lower",
+    "left_n_before_gates": 14,
+    "right_n_before_gates": 12
+  },
+  "design_period": {
+    "start": "2015-07-01",
+    "end": "2016-06-30",
+    "expected_days": 366,
+    "lag7_pairs": 359,
+    "age_reference_utc": "2015-07-01T00:00:00Z",
+    "age_year_days": 365.25
+  },
+  "identity_gate": {
+    "join_key": "current_pageid",
+    "field": "operational_entity_status",
+    "allowed_normalized_values": [
+      "supported",
+      "pending",
+      "conflict"
+    ],
+    "normalization_aliases": {
+      "unresolved": "pending"
+    },
+    "primary_accept": [
+      "supported"
+    ],
+    "conditional_upper_bound_accept": [
+      "supported",
+      "pending"
+    ],
+    "conditional_upper_bound_schemes": [
+      "strict_thematic",
+      "broad_human"
+    ],
+    "conditional_upper_bound_calipers": "default_only",
+    "unknown_or_absent_status": "pending",
+    "definition": "Frozen current page ID/QID agree, design-era historical text supports the same entity, and no proven entity mixing or incompatible move remains. This does not establish full historical title continuity or checkpoint exposure.",
+    "forbidden_inference": "No move-log hit alone is not historical title stability."
+  },
+  "evidence_freeze": {
+    "identity_path_and_sha256": "Record in a separate run manifest before any edge graph; do not mutate this rules config.",
+    "topic_path_and_sha256": "Record completed row evidence table in the same run manifest; schema is pinned here.",
+    "features_recompute_required": true
+  },
+  "topic": {
+    "path": "data/manifests/shane_topic_coding.json",
+    "schema_sha256": "cd45290343e48f46a0f5335a12f45dba4e41d5b65a317ccadf081497660ccdf5",
+    "schema_hash_encoding": "UTF-8 json.dumps(schema,sort_keys=True,ensure_ascii=False,separators=(comma,colon))",
+    "entity_type_field": "entity_type",
+    "required_entity_type": "human",
+    "historical_labels_field": "design_era_topic_labels",
+    "historical_cutoff_utc": "2016-06-30T23:59:59Z",
+    "allowed_entity_types": [
+      "human",
+      "creative_work",
+      "company_organization",
+      "name",
+      "fictional_character",
+      "geographic_place",
+      "event",
+      "other",
+      "unknown"
+    ],
+    "allowed_human_topic_labels": [
+      "screen_performance",
+      "stage_performance",
+      "screen_creation",
+      "radio_audio_presentation",
+      "literary_writing",
+      "journalism",
+      "music_performance",
+      "music_creation",
+      "visual_art_design",
+      "politics_public_office",
+      "business_management",
+      "academic_research",
+      "law_legal_practice",
+      "religious_ministry",
+      "military_service",
+      "sports_association_football",
+      "sports_american_football",
+      "sports_canadian_football",
+      "sports_australian_rules_football",
+      "sports_rugby_union",
+      "sports_rugby_league",
+      "sports_baseball",
+      "sports_basketball",
+      "sports_cricket",
+      "sports_ice_hockey",
+      "sports_field_hockey",
+      "sports_tennis",
+      "sports_golf",
+      "sports_cycling",
+      "sports_athletics",
+      "sports_swimming",
+      "sports_boxing",
+      "sports_mixed_martial_arts",
+      "sports_amateur_wrestling",
+      "sports_professional_wrestling",
+      "sports_motorsport",
+      "sports_rowing",
+      "sports_sailing",
+      "sports_snooker_pool",
+      "sports_other_explicit",
+      "sports_unspecified"
+    ],
+    "current_only_labels_allowed_for_strict_edges": false,
+    "strict_requires_shared_label": true,
+    "sport_role_field": "sport_role",
+    "sport_role_sets": {
+      "athlete": [
+        "athlete"
+      ],
+      "coach": [
+        "coach"
+      ],
+      "mixed": [
+        "athlete",
+        "coach"
+      ],
+      "unknown": [],
+      "unresolved": [],
+      "pending": []
+    },
+    "sport_role_compatibility": "Same explicit sport plus nonempty role-set intersection; ambiguous role-to-sport correspondence cannot form that strict key.",
+    "strict_ineligible_shared_labels": [
+      "sports_unspecified"
+    ],
+    "special_label": "sports_other_explicit",
+    "special_label_rule": "The fallback label alone never forms an edge; require intersection of evidence-normalized explicit_sport_names and compatible roles.",
+    "explicit_sport_name_normalization": "Unicode casefold, trim leading/trailing whitespace, collapse whitespace; no fuzzy or semantic merging.",
+    "deterministic_strict_keys_optional": true
+  },
+  "theme_schemes": [
+    {
+      "id": "strict_thematic",
+      "role": "primary",
+      "requires_human": true,
+      "requires_shared_historical_topic_key": true
+    },
+    {
+      "id": "broad_human",
+      "role": "sensitivity",
+      "requires_human": true,
+      "requires_shared_historical_topic_key": false
+    }
+  ],
+  "default_calipers": {
+    "mean_ratio": 2.0,
+    "cv_ratio": 2.0,
+    "lag7_difference": 0.2,
+    "age_difference_years": 5.0
+  },
+  "grid_execution": {
+    "operation": "full_cartesian_product",
+    "settings_per_theme": 81,
+    "themes": 2,
+    "total_primary_identity_settings": 162,
+    "report_every_setting_including_zero_pairs": true,
+    "choose_primary_from_results": false
+  },
+  "edge_metrics": {
+    "mean_ratio": "max(mu_i,mu_j)/min(mu_i,mu_j)",
+    "cv_ratio": "max(cv_i,cv_j)/min(cv_i,cv_j)",
+    "lag7_difference": "abs(rho7_i-rho7_j)",
+    "age_difference_years": "abs(age_i-age_j)",
+    "inclusive_limits": true,
+    "caliper_numeric_slack": 0.0,
+    "missing_or_nonfinite": "reject feature eligibility; no imputation",
+    "cv_zero_policy": "both zero -> ratio 1; one zero -> infinite ratio; undefined lag correlation remains ineligible"
+  },
+  "distance": {
+    "kind": "mean_squared_fixed_normalized_differences",
+    "formula": "0.25*((ln(mean_ratio)/ln(2))**2+(ln(cv_ratio)/ln(2))**2+(lag7_difference/0.20)**2+(age_difference_years/5.0)**2)",
+    "fixed_scales": {
+      "mean_ratio": 2.0,
+      "cv_ratio": 2.0,
+      "lag7_difference": 0.2,
+      "age_difference_years": 5.0
+    },
+    "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "rescale_for_sensitivity_setting": false
+  },
+  "matching": {
+    "one_to_one": true,
+    "replacement": false,
+    "cross_side_only": true,
+    "all_candidate_combinations_before_gates": 168,
+    "objectives_in_order": [
+      "maximize pair count",
+      "minimize total fixed distance at maximum cardinality",
+      "lexicographically smallest sorted (included_pageid,excluded_pageid) pair list among numeric ties"
+    ],
+    "algorithm": "exact subset dynamic programming or demonstrably equivalent global optimum",
+    "numeric_cost_tie_absolute_tolerance": 1e-12,
+    "tie_tolerance_scope": "Per dynamic-programming subproblem absolute tolerance; report possible cumulative allowance no greater than number_of_left_vertices * 1e-12.",
+    "integer_or_float_objective_precision_must_be_reported": true,
+    "report_all_maximum_cardinality_assignment_count": true,
+    "report_minimum_cost_assignment_count": true,
+    "greedy_order_permitted": false
+  },
+  "unmatched_primary_reason_order": [
+    "identity_conflict_or_pending",
+    "nonhuman_or_entity_type_unresolved",
+    "no_historical_topic_or_no_shared_topic_partner_for_strict",
+    "feature_unresolved",
+    "all_topic_eligible_edges_violate_numeric_calipers",
+    "unmatched_competition_despite_feasible_edges"
+  ],
+  "edge_outputs": [
+    "all_cross_side_combinations_and_gate_reasons",
+    "all_feasible_edges",
+    "four_metrics_and_caliper_flags",
+    "shared_topic_keys",
+    "fixed_distance",
+    "selected_in_final_matching"
+  ],
+  "balance": {
+    "numeric_variables": [
+      "ln_mean",
+      "ln_cv",
+      "lag7_correlation_pairwise",
+      "visible_history_age_years_at_start"
+    ],
+    "smd_denominator": "sqrt((sample_variance_left+sample_variance_right)/2) in pre-match supported-human candidate pool, fixed for both themes and all grid settings",
+    "sample_variance_ddof": 1,
+    "smd_if_side_n_below_2_or_zero_denominator": "null_with_raw_difference",
+    "descriptive_only_features": [
+      "seasonal_naive_mae_scale_lag7",
+      "log1p_mean_observed",
+      "std_observed",
+      "rank_from_boundary"
+    ],
+    "seasonal_naive_scale_definition": "mean(abs(y[t]-y[t-7])) over 359 within-design-period pairs; no matching use",
+    "significance_tests": false,
+    "automatic_balance_pass_cutoff": null,
+    "minimum_matched_pages_per_side_for_smd": 2
+  },
+  "decision_scope": {
+    "default_strict_zero_pairs": "Report no strict matched support under this rule; no automatic threshold or cohort change.",
+    "few_pairs": "Describe feasibility and limitations; no claim of adequate power.",
+    "broad_or_relaxed_more_pairs": "Tradeoff sensitivity, not substitution for strict comparability.",
+    "model_execution_authorized_by_this_config": false,
+    "independent_validation_claim": false
+  },
+  "grid": {
+    "mean_ratio": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "cv_ratio": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "lag7_difference": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "age_difference_years": [
+      3.0,
+      5.0,
+      8.0
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "protocol/llm_module_pilot_acquisition_design_v01.json": {
+  "sha256": "e2199eac8d3cd6dd621182e7f58830bd8457ac820b0760936b99c5c96b50dc6f",
+  "reason": "acquisition design of the pilot (articles created in 2025); its rules are repeated in the formal acquisition design, which is included; pinned there (base.pilot_acquisition_design_sha256)"
+ },
+ "protocol/llm_module_pilot_acquisition_freeze_record_v01.json": {
+  "sha256": "09f0d8af790c7176c61584737133db7514936fe158ca9b1b430089773aad9467",
+  "reason": "freeze record of the pilot acquisition design; kept with the project"
+ },
+ "protocol/LLM_MODULE_FORMAL_DESIGN_DRAFT_v01.md": {
+  "sha256": "cbcf0d4eae1bb0f03fea4ce5cda7fe11da4764be0ad08044dab27917af5147a6",
+  "reason": "working draft of the formal design (in Chinese), named by the formal design as design_document; the frozen JSON designs are the registered text"
+ },
+ "protocol/LLM_MODULE_DESIGN_DRAFT_v01.md": {
+  "sha256": "123b8e3f4d261f9dd7159b486b5c1761658af58fe77f11ca6a6cfd7b90f2c08a",
+  "reason": "working draft of the module (in Chinese); kept with the project"
+ },
+ "protocol/PUBLIC_RELEASE_POLICY_v01.md": {
+  "sha256": "de1b517e92528deaf14b05165d43d89ffdfcde7eb9f728cdb4e7a1f898fe1cfc",
+  "reason": "release policy of the project (in Chinese), named by the designs under public_release; kept with the project"
+ },
+ "dist/pretraining_exposure_llm_formal_rehearsal_v01.zip": {
+  "sha256": "c12da260456ae1f755a5998a9d1def5f025eeb509c9ada11a8232eb1bcba2358",
+  "reason": "bundle of the engineering rehearsal (contains a pilot world); kept with the project; its manifest is included"
+ }
+}

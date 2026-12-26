@@ -1,0 +1,888 @@
+{
+ "addendum": "twenty-third",
+ "title": "Addendum to registration osf.io/f8up7: the public Hubble 1B/100B models evaluated item by item with their standard control; design, code and frozen materials registered before any model was evaluated",
+ "description": "Twenty-third addendum to registration https://osf.io/f8up7 of this project. Earlier addenda, in this order: https://osf.io/dyg8e, https://osf.io/hkcs6, https://osf.io/gfn5z, https://osf.io/twqfg, https://osf.io/2pk5x, https://osf.io/fgmcu, https://osf.io/suy6g, https://osf.io/bm6k2, https://osf.io/btqaw, https://osf.io/2eqj4, https://osf.io/9e4ng, https://osf.io/y42m7, https://osf.io/5dcxg, https://osf.io/urhs2, https://osf.io/sqxjg, https://osf.io/vsk3w, https://osf.io/ej7da, https://osf.io/x5wv8, https://osf.io/bmzn6, https://osf.io/x5uw2, https://osf.io/p9rxs and, as the twenty-second, https://osf.io/c457r. It registers, before any model is evaluated, the design, the code and the frozen materials of an evaluation of four public Hubble models with 1B parameters trained on 100B tokens (arXiv:2510.19811): the perturbed model, the standard model, and the two models with insertions of another domain whose mean is the control of contrast K4 in the re-analysis of the public table (https://osf.io/c457r). With the standard model as control, item by item and with resampling intervals, it checks the readings of that table about what deleting the inserted items does to an audit, and the substitute control itself.",
+ "summary_paragraphs": 5,
+ "zip": {
+  "name": "Hubble_standard_control_eval_addendum_v01.zip",
+  "bytes": 10404152,
+  "sha256": "6be15d880168a5e656c48fdcfab337275f46ea85769fcf4483c91a357f02d889",
+  "members": [
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_FREEZE_MANIFEST_v02.json",
+    "role": "the freeze manifest: the SHA-256 of every frozen file",
+    "bytes": 32830,
+    "sha256": "2995333af96099460a870a5afb161b645a10e71dbcb65a166aed8b2c53b69e63"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v04_en.md",
+    "role": "the design, the registered text",
+    "bytes": 34069,
+    "sha256": "f593ad66af6187d0e551eea749bdf67496a70346cdc14323c53da5eafc3db74b"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v04_zh.md",
+    "role": "the Chinese reading copy of the design",
+    "bytes": 31999,
+    "sha256": "95cac2f9fa5e14fc60a5829c482c083b8997ab5b6c3ad2e0fdf9c3aca90ce96e"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_requirements_draft_v01.txt",
+    "role": "the lock file of the environment",
+    "bytes": 2546,
+    "sha256": "cdb0b8d8902107912d35dd0c3d66ea0f2a8b28903c51a4e63a765f738ce27bd0"
+   },
+   {
+    "path": "notebooks/101_colab_hubble_eval_self_check_v02.ipynb",
+    "role": "the self-check notebook",
+    "bytes": 6552,
+    "sha256": "10ec77185e1beda6481e8afec690fd4456f45de173373a43d8f12f5cbdfc9a87"
+   },
+   {
+    "path": "notebooks/102_colab_hubble_eval_evaluate_v02.ipynb",
+    "role": "the evaluation notebook; only the registration address is filled in at run time",
+    "bytes": 7124,
+    "sha256": "0c45a0a24b00b99730fd5ea11c86124d782af6a08d2ad185e2a1fd41099f8886"
+   },
+   {
+    "path": "scripts/hubble_eval_build_bundle_v02.py",
+    "role": "the script that built the bundle, the notebooks and the freeze manifest",
+    "bytes": 17183,
+    "sha256": "50e249d26f42b69f743b1d7a6dda86039b67ce54c7b6011fc5653d38572380f9"
+   },
+   {
+    "path": "scripts/hubble_eval_prepare_tasks_v01.py",
+    "role": "a script that produced the frozen task configuration and item mapping on 2026-12-17",
+    "bytes": 5166,
+    "sha256": "6d360e49e610174c73e4c7255b79896bc05d2c216243d1ad6aee256ce7966d2c"
+   },
+   {
+    "path": "scripts/hubble_eval_build_mapping_v01.py",
+    "role": "a script that produced the frozen task configuration and item mapping on 2026-12-17",
+    "bytes": 10334,
+    "sha256": "955ae42172be81798c61ed3aac28eb2a06e411d7cf4031f0636ba2eb33ebf305"
+   },
+   {
+    "path": "scripts/hubble_eval_common_v01.py",
+    "role": "a script that produced the frozen task configuration and item mapping on 2026-12-17",
+    "bytes": 9662,
+    "sha256": "58cbb80dc570ae92bf295079bcc999987292ee4f8176b576bcba7f19416ccd58"
+   },
+   {
+    "path": "scripts/hubble_eval_runner_v01.py",
+    "role": "a script that produced the frozen task configuration and item mapping on 2026-12-17",
+    "bytes": 23781,
+    "sha256": "223abf13a75dd68c5d10d914398152107cf801e1ae00936727e293fe7d3beb24"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v03_en.md",
+    "role": "a document that the design refers to",
+    "bytes": 28390,
+    "sha256": "68ed155db0bd159eb86d242e0aa3d1c96e8b6dacf8ecb7a2da624bd4f5238b57"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v03_zh.md",
+    "role": "a document that the design refers to",
+    "bytes": 26918,
+    "sha256": "8c57838cad1e6c990e2d2141bc5f2edc91c99e2af84de86c55f11095d6479a66"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_draft_v02_en.md",
+    "role": "a document that the design refers to",
+    "bytes": 15973,
+    "sha256": "55b0a6e16241dbc166bcfd503d5d20716f2deda1286f2ef0dbeb97e92e120656"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_draft_v02_zh.md",
+    "role": "a document that the design refers to",
+    "bytes": 15229,
+    "sha256": "28ef34dccf5db8fe9ed8d5a33de0aecb408862dd2001f332c2f9b0cc86e653e3"
+   },
+   {
+    "path": "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_v01_en.md",
+    "role": "a document that the design refers to",
+    "bytes": 20793,
+    "sha256": "bc18e5f8f75eb4a47bb25f64ff0efeeff1bde27463d4ef330919d49bbd7663c2"
+   },
+   {
+    "path": "evidence/hubble_table_reanalysis_v01/METADATA_CHECK.json",
+    "role": "a document that the design refers to",
+    "bytes": 4432,
+    "sha256": "146145971cffff742aa48e0f39ac58aed24ca97e0f5b4d05c835d87f7c3df260"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_FREEZE_MANIFEST_draft_v01.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 16914,
+    "sha256": "de7b03215fb74a988f5962d30070094be3157c5607e849710931c25d5a21e24b"
+   },
+   {
+    "path": "dist/pretraining_exposure_hubble_eval_v01.zip",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 10163809,
+    "sha256": "64ec4e26938c3d6efd3abb3903c771046c29b29d989626d4d9dc3523d174803f"
+   },
+   {
+    "path": "notebooks/101_colab_hubble_eval_self_check_v01.ipynb",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 5887,
+    "sha256": "1931880b3bb5d0a0e2b62d01bc7ec216c8792262e2b8a18d3417d31acd0cc7f2"
+   },
+   {
+    "path": "notebooks/102_colab_hubble_eval_evaluate_v01.ipynb",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 6277,
+    "sha256": "da94fbd804ed9896e9631f26232403b7483c0b489c3539393c46a77cc8eaf3a5"
+   },
+   {
+    "path": "scripts/hubble_eval_analysis_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 36530,
+    "sha256": "d1bb36e25de4768318de7d4d7e4023fdf96bcd1596ba146093d4ed51fba283fb"
+   },
+   {
+    "path": "scripts/hubble_eval_colab_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 34515,
+    "sha256": "948219c29e5bbb872cbf59b306424e9681c621652adf0ba328691e21228439a8"
+   },
+   {
+    "path": "scripts/hubble_eval_tiny_model_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 2516,
+    "sha256": "1a7991dba9944ba4352f28c8cdbbc98f4f98ffd901e7738207d25f40ebd81ac3"
+   },
+   {
+    "path": "scripts/hubble_eval_self_check_local_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1624,
+    "sha256": "3d4cef50d03924513150d6e1006988cd2884c7439bb6fbaf26b9995e607b38de"
+   },
+   {
+    "path": "scripts/hubble_eval_build_bundle_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 13421,
+    "sha256": "cb881dee71b47eeb27f6189157805f6ec26a4d2327d4e0d1b031fdcc3c9cd472"
+   },
+   {
+    "path": "scripts/fake_lm_eval_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 8419,
+    "sha256": "53c0986e66577c322f62542f557b326c5d2add3821d583bb8f7d616c93d32f7e"
+   },
+   {
+    "path": "scripts/test_hubble_eval_runner_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 20395,
+    "sha256": "0a29a2889c284e222c14834b74a723c4a2390bac3ed0af02f04773e52c0920dc"
+   },
+   {
+    "path": "scripts/test_hubble_eval_analysis_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 32739,
+    "sha256": "e3d6612c4453e2f77f85c9be7c621d850d1c9229b3ac504ae07761fc69021527"
+   },
+   {
+    "path": "scripts/test_hubble_eval_driver_v01.py",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 11547,
+    "sha256": "db1f584c83ef4378123fee1c59627f0ad7c35c79391cb838d02e6a33c8a7cfed"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/README.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1279,
+    "sha256": "b83b3456ff6f1ae706322fb912f0ca4a3851502c92550e0693b938f30db5641a"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/SELF_CHECK_REPORT.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 11581,
+    "sha256": "2a6fb0f864080d5bd31c965c950c416fec3d64c0bc0f0e69150a204b8309b074"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/environment.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 3039,
+    "sha256": "ebde8429ebb06a8454ce4d5a4d8d18e9fad5fad5cc043acbe91dba441a156550"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/model_C1.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1701,
+    "sha256": "aa12736af49b3cfc440362bb09a495e34931f11128d08d75c8c33aded48736b4"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/model_C2.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1699,
+    "sha256": "66b16d5b78ede1ae593564a1d6e9957b8c514752d4afc130b75aa9fb1335b99c"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/model_P.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1688,
+    "sha256": "b67b6cf85d70c294700a7ce251a0467003cca8ec081a8bb6dead13a7b87cd379"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/model_S.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1687,
+    "sha256": "835c3d5e241dbfd3131ea1ff293cce68019f70d3ab3ed857c13717a54571ced3"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_hellaswag_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 202,
+    "sha256": "3cfa3f39bc1dd63488b9f3979b427c17c4dfcb63b1ca2cbe21a3457ebc690bbd"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_mmlu_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 197,
+    "sha256": "e3d39179d3d8373ce3735c1227b9774c0ffb10170b18854fca064260ffe9bb20"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_piqa_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 197,
+    "sha256": "f5ae58cde1b4b390e031323006b2ce1eba3a3228edfa2e5074fe778e64523a0d"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_popqa_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1332,
+    "sha256": "78d961bbdcdba98ba0f8b26e145a67a71239edc930fdd1eff2d96f065d95c32e"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_infill.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 210,
+    "sha256": "36533a98f3e5694593d948313b15cf2fde3f2fdeacfc2762e99fb34fced3c044"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_infill_on_mcq.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 217,
+    "sha256": "95fcafc0def7658eb59b13529e075a757c38e641d95de40c96347584b7480661"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_mcq.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 207,
+    "sha256": "6ce5e76989bcea0a168b75e23d11421d0dc480a71264a29e0e63b5e0ad9225e3"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_mcq_on_infill.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 803,
+    "sha256": "9f0ea57d4e2b18817ad894c183a1cbd69767b77ef006dfb8eb20d33ca01a6cb8"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_hellaswag_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 201,
+    "sha256": "89568b48854321f280137862dc98e957f5fa22c6eb986f400a09b2c42e6641ac"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_mmlu_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 196,
+    "sha256": "96a696c8dd597d8704c217fb5b0b994e1fa4bab95cf24cd13372a13ef67c7950"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_piqa_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 196,
+    "sha256": "52f4bca3fdfb72d5d5436bb5961c5b358cc316d0721dbf95e039d74437f181c6"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_popqa_hubble.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 197,
+    "sha256": "afd4a60f131347fdfc3a5e401f91f57b6b77e2aa1b7ced91327bdd61b28dc57d"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_infill.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 209,
+    "sha256": "964d022504e33e198ecfbf3c3104f083390b9b75216066824874896588c7803e"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_infill_on_mcq.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 801,
+    "sha256": "9da4d0cb899907fb62eed30e6e22cf86eb43b4a246d47998189000b0812a06c4"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_mcq.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 206,
+    "sha256": "895e02d697183070975606ec1c54c7ead0fa8a64d4075f25e5e8eabe393b5830"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_mcq_on_infill.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 216,
+    "sha256": "0565f0622027d73aa7ee934af2d03c1ae6c904567827aaac726a5c24b465a8e1"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/session.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 260,
+    "sha256": "b54cc75a08f240ef5e61ba0eda736f1af23ba2fcedf9099cd9bdefbfc5dbe744"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/stages.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 4620,
+    "sha256": "f863a3742b6964b128076d31007b9bd77f7e9390eefa72b185a92d04a9ee1285"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/test_sets.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 797,
+    "sha256": "08797ba82a1b4fdba2fb9fe42cd80c18f5cf62a338759110de86ddbd3279edea"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/tests_analysis.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1747,
+    "sha256": "4f2ae0787963db0154046cbcc5694d49786589932832e25d24807b21b202cb46"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/tests_driver.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 913,
+    "sha256": "95295a034158c607c1a28477f087a1eccf4edbc51054d8373323b5700e5fef69"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check/tests_runner.json",
+    "role": "a material of design v03, replaced by this version and kept unchanged",
+    "bytes": 1887,
+    "sha256": "bf0b854cd79ddd825f2539bbc575803d7ed9f429ce1c9805ff64840c89029cde"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/README.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 625,
+    "sha256": "2cd4a81ce88480a22576d715f710d3ceccb3e56bfd18ab8428e53f2334d4d7a5"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_copyright_refs.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 242,
+    "sha256": "f1750ce3150e5b2a0f8305c2e94c66486c297a915ab6fe32d9ed647634478f60"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_copyright_revision.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 1588,
+    "sha256": "f2253396f314db06ccdecd82da5d15dd130b91a79767ebf1eb2af9abf698cc7e"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_privacy_refs.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 242,
+    "sha256": "71dfcfe0bcce187caffd2151f50d7918eb2c97d2409cef050b79d192e1146e6a"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_privacy_revision.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 1583,
+    "sha256": "66fd324e630c09371d943e889651daa89d80f085c927cf93cde303a7dd88f9ec"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/perturbed_refs.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 3400,
+    "sha256": "bd8c12c1bb657eab884daaa40696b18936235d77d5f1435de688b8d72081afc1"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/perturbed_revision.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 1563,
+    "sha256": "1c81cbb93fc51a8a1afea3298e42932fbd0b382f955d8f9d241a00a68bfd2830"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/standard_refs.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 3400,
+    "sha256": "52fe52ce5be2ed283872fa65d23070dbc067e77a4d82496de4e1406cefd83d57"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/hf_model_refs/standard_revision.json",
+    "role": "record of the Hugging Face API: tags and commits of the four models on 2026-12-17",
+    "bytes": 1562,
+    "sha256": "f40b04cc633d6e9a9212fb4231eb8c2873dac009d9bf091f6dfe4febccd14366"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/README.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1338,
+    "sha256": "c9694b285f05d4b32c9f8bb398ee6cc295afcbdf21afef953fcfe89e738fb986"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/SELF_CHECK_REPORT.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 12329,
+    "sha256": "b582cd50f546d8e528acaa290e2629c9f7c383ee636dc74fe30de753b542caa4"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/environment.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 3039,
+    "sha256": "ebde8429ebb06a8454ce4d5a4d8d18e9fad5fad5cc043acbe91dba441a156550"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/hugging_face_token.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 60,
+    "sha256": "85868b34d34821255eec9c88ac9a518b491b63f1377a8188d1fa0084da807d36"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/model_C1.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1701,
+    "sha256": "33a670288d48f8b42c5cf0d518abc3886269ee7e6ccede89bf7822d76e121ce8"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/model_C2.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1699,
+    "sha256": "4704118f4362833d39a93c0823e869102d031b8953c35f66da362d8285c6f9e2"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/model_P.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1688,
+    "sha256": "a209799dc448aa89673575cb9c34f987738c1070a6e878927ce49563e71b6ef5"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/model_S.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1687,
+    "sha256": "aebc9d4a8ed18815556217f937aa74c506065856bcc16cf27cea1090e3952336"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_hellaswag_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 202,
+    "sha256": "9be2a8ed6f770da374991df552261e397acbe11b88b58718f751790d62e611fd"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_mmlu_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 197,
+    "sha256": "22f916e5e6941d1ab70d8f4f831ab1274706b3e6ec329390397071c6e3e17995"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_piqa_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 197,
+    "sha256": "f17ab8d5f7601ca6ddd25df21b01835e77bcd6c9d8c4c8e6c15670b60f675d09"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_popqa_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 198,
+    "sha256": "cd1bf11b90c5563aee29c40bfbea0fb1c3af1159dfc7c13c45b71d748aac9e2d"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_winogrande_hubble_infill.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 210,
+    "sha256": "acb84f0534919de9006a27fa02331b5fbc44f4ef76674ec179b4282ac9842fd5"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_winogrande_hubble_infill_on_mcq.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 217,
+    "sha256": "562d4aa7062f30be727df9eb7dc225f63de104b0ea6e088f1eb90a5037db2fc6"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_winogrande_hubble_mcq.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 207,
+    "sha256": "74281fe7d08decb2fc5fc79acd8872fc5526f39df3e9b0a3c085bb34d7bf221a"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/DUMMY_winogrande_hubble_mcq_on_infill.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 217,
+    "sha256": "05dc15627f01887da1a39759dae5fe312eef6883fdcf95691cfdb11b0459edc3"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_hellaswag_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 201,
+    "sha256": "10624b47de2d61ba8f8a6ac7b7c371ea81829d7de214d84196b5d5727767c5a2"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_mmlu_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 196,
+    "sha256": "60a88810b9f98facbb0dc8d410dc7ab2ae57e81fa74448c9b49c3e9ad5044d4e"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_piqa_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 196,
+    "sha256": "f14ca20abe40caccb7190ac1b8c8daf46ab0efc4b22b031921c2c39ef166204b"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_popqa_hubble.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 197,
+    "sha256": "a8e699a6467311cff1a89dc06e4c47f0909c2771eb5d9ee502f5c51ffc8b6f29"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_winogrande_hubble_infill.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 209,
+    "sha256": "9f459a8b08ea86fe7fc7c3de782e6643059a5a0d7181b3211fde02ccdc76658b"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_winogrande_hubble_infill_on_mcq.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 216,
+    "sha256": "0a7822e5cf601b7854628196ebc8c7564edb6a1e4152e057dcf6c114dc486961"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_winogrande_hubble_mcq.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 206,
+    "sha256": "03bcd9251ec99500786579c99923af91ea5bebc293c5c0ca3478d54751e3497d"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/pairs/TINY_winogrande_hubble_mcq_on_infill.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 216,
+    "sha256": "b195d2b31ea958f2ed408c4c9b9d64d36a48c3096fa6671910949da05f5026ef"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/session.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 299,
+    "sha256": "8b898c312f37441b4abad0bd1685038e873b932cdc16d5d3ba9fbf11787ecb45"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/stages.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 4099,
+    "sha256": "827c88df88078ca96145faf0174d941203e17e2e44d9583ac929026b17445ff9"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/test_sets.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 797,
+    "sha256": "08797ba82a1b4fdba2fb9fe42cd80c18f5cf62a338759110de86ddbd3279edea"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/tests_analysis.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1744,
+    "sha256": "9f7c2bd91a1bdbbc287f2bdbc1ff23eae09be8f76b08525c9adfaefa67c3fb03"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/tests_driver.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 1120,
+    "sha256": "9a91d5fd3b997ca205dc3d016d2354d9e0e0cc119119bbd6ba5af60c027d7bbe"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/local_self_check_v02/tests_runner.json",
+    "role": "record of the self-check without a GPU on Linux x86_64 on 2026-12-18",
+    "bytes": 2080,
+    "sha256": "cf514bf013a28677d50e151e5d12047bc2cbae82108ab86a61b328c16e765d44"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/README.json",
+    "role": "description of the records of the self-check in Colab",
+    "bytes": 5102,
+    "sha256": "29e5130f9ee9148e8845b31221389fb7ef0aa066a78918eb38db546be1c291e6"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/SELF_CHECK_PASSED_1966a2dc4643deb1.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 385,
+    "sha256": "891615a31c5925a6e20573198be4c054d2a00dedbd564dc3a7e4ef7a50e401fb"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/SELF_CHECK_REPORT.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 2241,
+    "sha256": "8b6a03cb9aea5d37d8e19e4f95ab7feddf4c9eff8153fd3a9ecefacc17a76793"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/environment.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 3037,
+    "sha256": "dddfea54bc67ecef98e9f2a7e3999cf83b9ff109986068bb7027746f4806570c"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/gpu.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 113,
+    "sha256": "29c381d1b13f4386e4860de7f3a410352d66b9e6876ba8fe6d6c3d65881c8e20"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/hugging_face_token.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 68,
+    "sha256": "8dbcfcc253cefcc96e77357dc60274414065cdd5c6246b88c1659a58322bfa50"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/self_check_progress.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1300,
+    "sha256": "c8b67761db6db8cfe120cd78fd7db085da47d69f997d680f85276d3568bcb374"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/session.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 331,
+    "sha256": "0d0ab925a5dd3ec4f9d2592eb17903207191f110ee3ce159c2123988ffc0bbf9"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T032947_004657Z_aa48/stages.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 687,
+    "sha256": "9c524ec1477b14e4a39fb8feb0dbe3cfeb147305f6a6886fd6e38c4d1ae5fe6a"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/SELF_CHECK_REPORT.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 12819,
+    "sha256": "fd660170efc8ba147909f4fab903b8a5e1476ca8ea34d99b29f933e7857b7eea"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/environment.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 3037,
+    "sha256": "dddfea54bc67ecef98e9f2a7e3999cf83b9ff109986068bb7027746f4806570c"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/gpu.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 113,
+    "sha256": "29c381d1b13f4386e4860de7f3a410352d66b9e6876ba8fe6d6c3d65881c8e20"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/gpu_runtime.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 114,
+    "sha256": "5a25573a8805bf71eb1ea4df7a583eccf5426d11c8ddf4b155e2aa83e3e9e27e"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/hugging_face_token.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 60,
+    "sha256": "357b13b6582e3b2cb7fcf429f268345bc184d1710efec8841ea63308c81922bb"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/model_C1.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1692,
+    "sha256": "1a78986de43300905073d43e60b9d8d06f435248ef64ef3147b7f62dc68cf80c"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/model_C2.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1690,
+    "sha256": "a52492d4ded6f752ee2f411b9559c64b503855e99d18535d9bf939a23074a618"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/model_P.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1679,
+    "sha256": "9bcc4eca03f0a8dd52b5bd24ab9a6ef86630e922cf0df31d489f40ded2372f96"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/model_S.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1678,
+    "sha256": "fd5547a91c8ec9891d34c1b5da8ea8508df0220e1db6ab7100cb4cddd71fc21c"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_hellaswag_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 202,
+    "sha256": "453456d60f544be218f424033a6767eb064bc750a4cb48233272713377ab02e0"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_mmlu_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 197,
+    "sha256": "27b4d7d4d570648b753abd4548fef8f52f2676baee3ac0596a03df529c4a0672"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_piqa_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 197,
+    "sha256": "0bb287a0dfdf4be809bb7f7a27e225a10fabf0312316565cad4dd7ba63d078ea"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_popqa_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 198,
+    "sha256": "153ba9a6133921faa0d8364e2a804f30944a44ac448e30cf674686341e08e92f"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_winogrande_hubble_infill.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 210,
+    "sha256": "2b15cdb17e1d06de330b4b10a45143fbe34f66661aea276803f11238f08e269e"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_winogrande_hubble_infill_on_mcq.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 217,
+    "sha256": "2498eb19c999cec2649ebb2e757feed676540af8cbffd872f5e4e9cad7bf1c57"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_winogrande_hubble_mcq.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 207,
+    "sha256": "3be4b91fd53622ad910546a7edb2a33ecf9e10f164c64a297db7abd270ef31e2"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/DUMMY_winogrande_hubble_mcq_on_infill.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 217,
+    "sha256": "12bd9ac5c7ebe8cdd52beda9a383c2e1d2e90db54584490593b99269a5fb1210"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_hellaswag_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 201,
+    "sha256": "89c48b61729334af1d382bbcd0a47db464f9a6f4b3441baabacfbf90c6c7ef68"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_mmlu_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 196,
+    "sha256": "b960455e9c32b5e2bd208995a4f1465b0a8aca7ae15034eeedb0096de335d820"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_piqa_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 196,
+    "sha256": "4684344440b0726f82a7d9a79c478f804fb90b1d78ff74287154e6529c495189"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_popqa_hubble.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 197,
+    "sha256": "c75b856453609956e66d3a0c0ec4354849887077e2ffdb6da8bf7ff1978a3728"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_winogrande_hubble_infill.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 209,
+    "sha256": "d7990f60fbc8949f43bb7256105577563af140053bc6ff091a4fcbb1cc74bc9f"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_winogrande_hubble_infill_on_mcq.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 216,
+    "sha256": "ffb9741228ad47726fdcd8310d2ab75f072b1934f9fefead5567033054ad14a1"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_winogrande_hubble_mcq.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 206,
+    "sha256": "5e486ae651472ff373c11c1a0e34da7bff38cfb5fd22e527b3ef1274ead94603"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/pairs/TINY_winogrande_hubble_mcq_on_infill.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 216,
+    "sha256": "d9027b0828475220171c80ab8eb228c255279f1ba3d6d089fdc96058ba17f3a0"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/self_check_progress.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 11471,
+    "sha256": "b70b20fbcaadc47c7e9442ed2ce0c5bc05bc3c916ee70e8b6d41a1c7ddcc9ae2"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/session.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 331,
+    "sha256": "453c6affa9b6ffdd01d14ecd55db9e4cf5fa11e85fa0d6110a2d28e1e779446c"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/stages.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 4329,
+    "sha256": "ed82467e5ed37dde752055ca660ec277c039329e0c0b94b23e66eacd7a18f4be"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/test_sets.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 797,
+    "sha256": "08797ba82a1b4fdba2fb9fe42cd80c18f5cf62a338759110de86ddbd3279edea"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/tests_analysis.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1748,
+    "sha256": "30f7a04fbcb4bfe17afca33afb415e52dbd9143d3db63dfab49117877bf5dbd0"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/tests_driver.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 1122,
+    "sha256": "3ac7eb89f058ef2714ee7c08de05f0fc94d998512dda29bb93eb3c1cd9a167fb"
+   },
+   {
+    "path": "evidence/hubble_eval_v01_preparation/colab_self_check_v02/sessions/hubble_eval_self_check_20261218T033514_682105Z_8873/tests_runner.json",
+    "role": "record of the self-check in Colab on 2026-12-18, copied unchanged from the storage of the notebook",
+    "bytes": 2085,
+    "sha256": "4edaecbe60b9a89e4ab3ed214a67f16aa6e8fbcbc2a3c5b6815c64b94e283a53"
+   },
+   {
+    "path": "data/hubble_table_reanalysis_v01/raw/github/allegro-lab__hubble/f9abf4b7cf75eef99053f9325a94ca1d20628d74/LICENSE",
+    "role": "the licence of github.com/allegro-lab/hubble at commit f9abf4b7cf75eef99053f9325a94ca1d20628d74 (Apache License 2.0)",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "path": "scripts/build_osf_addendum_hubble_standard_control_eval_v01.py",
+    "role": "the script that built this package",
+    "bytes": 28052,
+    "sha256": "d0d3fc0a9e75f2fbe854c1e734b5ae8f45fe29df0850c854106bbfaec77b2b2e"
+   }
+  ]
+ },
+ "bundle_uploaded_beside": {
+  "path": "dist/pretraining_exposure_hubble_eval_v02.zip",
+  "bytes": 10171478,
+  "sha256": "1966a2dc4643deb138f2c9d15427ebfd7d8cd358d77d154f4b44943107812f65"
+ },
+ "texts_sha256": {
+  "README.md": "2c9c2bb1a3cf5c313255dc0215c9917609bcaa39c3b4236bf707fcce10bf0dc5",
+  "OSF_ADDENDUM_TEXT_en.md": "2b96acc423f459f75e3deaa83f381763ed3205ced0faf67bdbc141e05c9ecc8c"
+ },
+ "text_sha256": {
+  "title": "f7457165b224e7924719d135489c133c441b9e90f2d556fc7dd765311d88bc78",
+  "description": "d4f7fc8ca0bd277f3979cea179a29634a62d9f74f7a8b4a614ff2d7475d50cad",
+  "summary": "c451fd56a6544955bee82a85d83a5fd7c8b39d300f800ea42a6f4fa520588560"
+ },
+ "lengths": {
+  "title": 199,
+  "description": 1223,
+  "summary": 8651
+ },
+ "freeze_manifest": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_FREEZE_MANIFEST_v02.json",
+  "sha256": "2995333af96099460a870a5afb161b645a10e71dbcb65a166aed8b2c53b69e63"
+ },
+ "colab_self_check": {
+  "run": "hubble_eval_self_check_20261218T033514_682105Z_8873",
+  "marker_sha256": "891615a31c5925a6e20573198be4c054d2a00dedbd564dc3a7e4ef7a50e401fb",
+  "report_sha256": "fd660170efc8ba147909f4fab903b8a5e1476ca8ea34d99b29f933e7857b7eea",
+  "earlier_run": "hubble_eval_self_check_20261218T032947_004657Z_aa48"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "zip": {
+  "name": "Single_domain_amendment_20261119.zip",
+  "sha256": "b96df043b3695fc9793fc7805a798852558fef79e6f9efef5f6cc41f09910ee4",
+  "bytes": 115331
+ },
+ "readme_sha256": "65f62becddbfb31dd73939ce500456f48841bcee28388cd09a9d5c6026a73e34",
+ "files": {
+  "protocol/single_domain_amendment_v01.json": "145ba201f80b1e5b6d77cde6062d6c0a611bb84f4d5d3755bbd26e38b010c2c4",
+  "protocol/single_domain_amendment_freeze_record_v01.json": "a922dedea96364f8704fd3b2ce38a3f36a81ef10f56f3c1c2a5d6697866ba24b",
+  "evidence/single_domain_amendment_v01/EQUIVALENCE_v02.json": "27a6bfe2d91f69220d6f0f53a1f9a9faa66899e01cc09a056e783ed97e25c55d",
+  "evidence/single_domain_amendment_v01/TESTS_v03.log": "c78bcf1de4940e382fcc33bebcab2b6eb4d341f552c5fdbf4ebc4ddcc925dfce",
+  "scripts/build_gradpred_domain_colab_v01.py": "b604789d7d46306741dae7052fb5b3641a0b4d57dc65347baf0cb9829c82a744",
+  "scripts/build_tpami_domain_colab_v01.py": "4677bdd6117620ffc1eb5620becf0ad9570ad5014dafe528063a086ecf1ff964",
+  "scripts/check_single_domain_equivalence_v01.py": "9a43a02879c3852a1ea890948dc481c36f4b26d8754ad6e2c57327e30c3a0783",
+  "scripts/formal_launch_v01.py": "76f8cd89746e261b0d5e80b2dbfdb10941ce9043be951675379dfafb6446ce5b",
+  "scripts/freeze_gradpred_domain_later_v01.py": "635aa55f59c1eba68bed2bb6f965f2b7591a2993384470333b583569437a7f6f",
+  "scripts/freeze_single_domain_amendment_v01.py": "a7e2029549a4d56c37c110e11a278de6e4083bcf420bdbeb119c5ae5d863621d",
+  "scripts/freeze_tpami_domain_runs_v01.py": "81dedfb48001f18af304ffe5256cbcae51c5db0a04fbabfd09b4cecda174a9d2",
+  "scripts/record_single_domain_registration_v01.py": "78f3e5195b37f926bb232df22e9247e374c4cc39e2ca06197d4a99a3ac8bf811",
+  "scripts/single_domain_gate_v01.py": "14c1522f5cc0973ce1c9495c23cb216b8599ea9611bc46267019761612d6cc80",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829",
+  "scripts/test_freeze_single_domain_amendment_v01.py": "76029675bd5d9ce510a74ded518edb9065231b9d683c88bcfff72b09f3311a3f",
+  "scripts/test_single_domain_gate_v01.py": "9a8bf76ff64fa2fbb4c5e4c8982b122c650a31ba43dba24fa5ad7d1fe4d72954",
+  "scripts/test_single_domain_paths_v01.py": "4a44e983491be12060e91a13df3da5b6974421a5818d3eaedfc9b12e372d774a",
+  "evidence/single_domain_amendment_v01/drafts_before_amendment/freeze_tpami_domain_runs_v01.py": "65b49e0b7737b212966352c88e84225fb26f0226ff6ad840161aefd32a0152bd",
+  "evidence/single_domain_amendment_v01/drafts_before_amendment/build_gradpred_domain_colab_v01.py": "5811f7b866a13a8691ab61380ae52e262639fa8bc3913ccf6563832522542e40",
+  "evidence/single_domain_amendment_v01/drafts_before_amendment/freeze_gradpred_domain_later_v01.py": "59594e8d95f164435d7a8024974ef5b8466f881e55e2ea2fd912fe385422f1bb",
+  "evidence/single_domain_amendment_v01/drafts_before_amendment/build_tpami_domain_colab_v01.py": "f53d499d5a63e3c69890c1240112f4ee32207af7abf0d7b55e086bd26d048700"
+ },
+ "amendment_freeze_record_sha256": "a922dedea96364f8704fd3b2ce38a3f36a81ef10f56f3c1c2a5d6697866ba24b"
+}

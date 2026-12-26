@@ -1,0 +1,71 @@
+{
+ "addendum": "twentieth addendum to osf.io/f8up7: control pretrained from scratch in the streamflow domain (E8), before any training on a GPU",
+ "this_addendum": 20,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2",
+  "sqxjg",
+  "vsk3w",
+  "ej7da",
+  "x5wv8",
+  "bmzn6"
+ ],
+ "osf_folder": "addendum_pretrain_scratch_usgs_v01",
+ "zip": {
+  "name": "Pretrain_scratch_usgs_addendum_v01.zip",
+  "sha256": "b6e3325b43a88452ed558d61605dff612bffdac0531b5a967be20d9b87039993",
+  "bytes": 123655,
+  "members": 26
+ },
+ "design_sha256": "c9dc3f9c0a90dde1b05bf61232b55365dfdb7ecbeebe763f938235a34951f553",
+ "freeze_record_sha256": "5343664e574be38d405c1637cc05932428a5f331a7b91e142c4dfb01ddbd07e6",
+ "frozen_utc": "2026-11-27T04:32:04.971834+00:00",
+ "world_pack": {
+  "worlds_sha256": "19de8da0e884ae995630c3421d0155fd0807b21079a3e16404aa215a998fd419",
+  "manifest_sha256": "f7c2ffd7340cd6cdddb51591ffa11c85e2c9a334aae0911041cfb974c7d05b58"
+ },
+ "texts_sha256": {
+  "README.md": "dfc420d78bf20d8e9c707e96f37d9be6386fb7152fbc206709735e3542e3d081",
+  "OSF_ADDENDUM_TEXT_en.md": "7dd99d5fcbd43c01f47d9b04d628ceff0be1279f916bf76d8dd4e3e6e79a7200"
+ },
+ "files": {
+  "data/controlled/pretrain_scratch_usgs_v01/manifest.json": "f7c2ffd7340cd6cdddb51591ffa11c85e2c9a334aae0911041cfb974c7d05b58",
+  "evidence/pretrain_scratch_usgs_v01/TESTS_AFTER_FREEZE_v01.txt": "9218499031eb380c42b988e402e4b8d8c09d5bd87eec4c8d108a7456bc50c4a9",
+  "evidence/pretrain_scratch_usgs_v01/TESTS_BEFORE_FREEZE_v01.txt": "6564f1653bf76d2bbe5520971b771954044ec9971cbc21653ea4639320b15849",
+  "evidence/pretrain_scratch_usgs_v01/feasibility/FEASIBILITY_v01.json": "a0c825451a0bec8404219204cb094af29516e7fbc0ffe1533fdcf7bcc906786d",
+  "evidence/pretrain_scratch_usgs_v01/rehearsal_cpu_v01/RESULT.json": "64c035cc22656c2165991b5f1eb8c101e55ea7d1fefa8bd00f79eece78ac1244",
+  "protocol/PRETRAIN_SCRATCH_USGS_DESIGN_DRAFT_v02.md": "c01c7851be3e34a370b4b9e442c3efea5c7e98da6f0c7d41a617399c57294055",
+  "protocol/pretrain_scratch_usgs_design_v01.json": "c9dc3f9c0a90dde1b05bf61232b55365dfdb7ecbeebe763f938235a34951f553",
+  "protocol/pretrain_scratch_usgs_freeze_record_v01.json": "5343664e574be38d405c1637cc05932428a5f331a7b91e142c4dfb01ddbd07e6",
+  "scripts/analyze_pretrain_scratch_usgs_v01.py": "d603a98781aca20348218739a514b135f81f26b93a1e35eef82c1afd956214dd",
+  "scripts/build_osf_addendum_pretrain_scratch_usgs_v01.py": "94b6319d980dea3d928562c508e4dc2d0556c56574c5a6b46a476ef6236d5762",
+  "scripts/build_pretrain_scratch_usgs_colab_v01.py": "d1b4c66d938f25f467dacb5347d830890130fda6d07ed807a408f6aa14fc0bdd",
+  "scripts/freeze_pretrain_scratch_usgs_v01.py": "9a4e1335c9ac226d7f125d36db6ab52ec1287b55142673afa72a2ed7253df7ef",
+  "scripts/prepare_pretrain_scratch_usgs_v01.py": "5117ed37197423306e81a25c6472328ffa35442a3a22f23bf73d11f0bf431964",
+  "scripts/pretrain_scratch_usgs_design_v01.py": "9a96c608d31ba9ecb9eb0cd632c48c5afac8edbed79056a23e53d12909670548",
+  "scripts/pretrain_scratch_usgs_feasibility_v01.py": "9b5bfd9bbfafeb3f96df162c79a980a53cef9fa969a810df71268baaf420b732",
+  "scripts/pretrain_scratch_usgs_standin_v01.py": "e2d3dd97058aff9a1103563bff3a6fa69836c635e2a719112ae30007a0e9238f",
+  "scripts/pretrain_scratch_usgs_v01.py": "b3400aa30f011054ecdd15415c3e25f23f5e5ff038a245e49d866f2190333c25",
+  "scripts/rehearse_pretrain_scratch_usgs_v01.py": "e9f66d5c8188bb701c273d2fabf138e872dd8243f61fef5ca48b6c9fc1b87e97",
+  "scripts/run_pretrain_scratch_usgs_v01.py": "048e912b821a0716ddf39d682658a31a23f6f8553aa83b276c04f968955945a8",
+  "scripts/test_analyze_pretrain_scratch_usgs_v01.py": "ea45cc8a326a1dba9b583f99a176b3410c1169bdc87768f7d27daf9be1392239",
+  "scripts/test_build_pretrain_scratch_usgs_colab_v01.py": "34db517f5804a0add5fa1c2336fbf5e3da419e29392aca6d408be95e97aedb78",
+  "scripts/test_freeze_pretrain_scratch_usgs_v01.py": "7ed204f4555dccb2d9e7a099753a0f7b914d393b3c85f2ef9a24d3259f839de1",
+  "scripts/test_pretrain_scratch_usgs_v01.py": "8c112c1bc1d697ecdb56546a26e60d17e80ac171d0f6cde690cc0418116ae710",
+  "scripts/test_run_pretrain_scratch_usgs_v01.py": "6954ec02eb7ee6491beb55362b7fc346b1794c4d90ea93d4c8ab1fa21ac77e65",
+  "scripts/test_verify_pretrain_scratch_usgs_session_v01.py": "437affe9f019025664a1e0ede11e16fd72da0898faa2127a21780a968ac500ef",
+  "scripts/verify_pretrain_scratch_usgs_session_v01.py": "597dc3f602a36282e0b85b11343405931202b229da2103ce0d1a1be6e71de46f"
+ }
+}

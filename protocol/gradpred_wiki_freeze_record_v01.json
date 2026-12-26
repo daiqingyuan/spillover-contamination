@@ -1,0 +1,74 @@
+{
+ "record_id": "gradpred_wiki_freeze_record_v01",
+ "created_utc": "2026-11-10T10:13:57.106301+00:00",
+ "design": {
+  "path": "protocol/gradpred_wiki_design_v01.json",
+  "sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136"
+ },
+ "design_sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136",
+ "statement": "Frozen before any emulated forecast of a released model existed. The Wikipedia main-grid results were already analysed and read (role in the design). The emulation code, the runner, the analysis script and the two criteria are fixed here; a change after this record is an amendment with its own record.",
+ "files": {
+  "protocol/gradpred_wiki_design_v01.json": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136",
+  "protocol/NMI_UPGRADE_PLAN_v01.md": "c07ae40b6682ac8f3386f1fa985b0036f9b90eaa9742bec6360462a2a71f34f3",
+  "scripts/gradpred_core_v01.py": "caff6450d15f050577748fddcaa2669878ed3a9f0c36ffcbe00311bfa514886e",
+  "scripts/run_gradpred_wiki_v01.py": "52e4163531bcf49df6c91ea9e283a4db7e97176d7132bc25fc2078ff0b65b3e4",
+  "scripts/analyze_gradpred_wiki_v01.py": "fa76d2dacdd2717654893c7d71acca8db2289a2059c9596aec896427edde3ad6",
+  "scripts/build_gradpred_wiki_colab_v01.py": "ff92c5a5557f545c00f6f0b3e05f5bd94fae854f50e079d3ce3137ecd075a317",
+  "protocol/tpami_main_wiki_design_v01.json": "4f67dcedf60680675afa2b1909012694bced8fc836929aecb256be3c4d33649f",
+  "protocol/tpami_analysis_plan_v01.json": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/smoke_real_exposure_cuda_v01.py": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a"
+ },
+ "tests": {
+  "files": {
+   "scripts/test_gradpred_v01.py": "282865f41f37d7610c196fda13120b8b798d599dd5da872971681c9c7336566b",
+   "scripts/test_gradpred_analysis_v01.py": "09ae4de1ba20ac5bdb2abc5a1f09f1f346afc985bd2f4f1a4f8276e3330f1596"
+  },
+  "command": "cd scripts && python3 -m pytest -q test_gradpred_v01.py test_gradpred_analysis_v01.py",
+  "result": "10 passed",
+  "environment": {
+   "python": "3.10.12",
+   "numpy": "2.2.6",
+   "torch": "2.5.1",
+   "platform": "Linux-6.8.0-138-generic-aarch64-with-glibc2.35",
+   "device": "cpu"
+  },
+  "covers": [
+   "the replay against torch.optim.AdamW with clipping and linear decay on fixed gradients",
+   "emulation against the project training loop on a small network: the error of the exposure effects vanishes with the learning rate, with and without clipping",
+   "memory bounds (unit-difference cache, policies per pass) do not change the result",
+   "the runner input checks on all 16 frozen worlds and an emulation of world_09 with the small network",
+   "the analysis on synthetic exports: copies of the trained forecasts reproduce every measured cell and RESULT.json; forecasts without an exposure effect fail; changed records are refused"
+  ]
+ },
+ "local_checks_outside_the_test_suite": [
+  "Chronos2GradAdapter on a small randomly initialised Chronos-2 (chronos-forecasting 2.3.2, transformers 4.57.6, torch 2.5.1, CPU): differentiable path bit-identical to the pipeline forecast on 192 contexts; loss equal to the loss of the Block-1 trainer batch; additivity 8e-08",
+  "run_gradpred_wiki_v01.main end to end on CPU with stand-in models and stand-ins for the CUDA calls (adapter branch and Chronos-2 branch); its outputs pass analyze_gradpred_wiki_v01.check_job; the step-0 gate stops a job with a differing reference"
+ ],
+ "not_tested_before_the_colab_sessions": [
+  "the four released models on GPU (TimesFM 2.5, Moirai-2, TiRex adapters were not run locally; Chronos-2 only with random small weights)",
+  "GPU memory and run time (estimated from the main-grid job records)",
+  "transformers 5.22.1 and torch 2.15.0+cu132 as pinned in the notebooks (local checks used older versions)"
+ ],
+ "independent_review": "none before this freeze",
+ "gate": {
+  "name": "G0",
+  "plan": "protocol/NMI_UPGRADE_PLAN_v01.md",
+  "criteria": "design analysis.primary",
+  "decided_by": "scripts/analyze_gradpred_wiki_v01.py, run once"
+ },
+ "history": [
+  {
+   "created_utc": "2026-11-10T10:06:54.224439+00:00",
+   "note": "first build of the same day, replaced before anything was uploaded or run: the equivalence check became required for Chronos-2 only (recorded for the adapter families, which the step-0 gate binds to the training runs); its files are kept in _to_delete/gradpred_wiki_prebuild_20261110/"
+  }
+ ]
+}

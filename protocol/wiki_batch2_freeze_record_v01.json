@@ -1,0 +1,60 @@
+{
+ "record_id": "wiki_batch2_freeze_record_v01",
+ "created_utc": "2026-11-07T02:34:45.032298+00:00",
+ "design": {
+  "path": "protocol/wiki_batch2_design_v01.json",
+  "sha256": "b3c1b8c42a00711abf4fa9d0d0f85419f5be8492e6e3125d35cd9c64c28511ff"
+ },
+ "files": {
+  "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md": "fc87b90b5e3d868df9bbfeb1e42410c916a94e75c1a95e181e673379841056ea",
+  "protocol/tpami_analysis_plan_v01.json": "d285ea97a520a2f40868bd77885d03a0907d8814deb4c51c3ecde50d8fd6e770",
+  "scripts/acquire_wiki_batch2_v01.py": "4d4e4a7f26c2cf8c642dfdf722ec20604863c1eaf338068d6882c22830be2900",
+  "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/prepare_wiki_batch2_v01.py": "5d52236dca2a15376ee00ba9865cc0deaa5fef3e4a77290ae2745001c3c8242f",
+  "scripts/prepare_wiki_block1_extension_v01.py": "c28070edfcb6e098907fa3881594945c1f3346eecbd258625ad0e6b051b583bf",
+  "scripts/test_acquire_wiki_batch2_v01.py": "eb5d1cb39853d8cd43d44305c4d4ce62d91945d06d8ba46c7338e96a214a9cdd",
+  "scripts/test_tpami_wiki_worlds_v01.py": "d80ba8cbd385aecde242a33c5eec6e21d72df38752ccdba8e633370937469fdd",
+  "scripts/test_tpami_policies_v01.py": "21cb1ab47643845e1e9e2948da1f564040672487db1308460c2d91e398d4ec37",
+  "scripts/freeze_wiki_batch2_v01.py": "ad0851f85f715f67cc9598e166ca4018e48d033989352d4b0f2d232f31dbfb4e"
+ },
+ "block1_pins": {
+  "design": {
+   "path": "protocol/real_exposure_design_v01.json",
+   "sha256": "415442d72b1fe651e0b6aaec57c76dc3d97f93f3fe51857a66c654800c23fd0e"
+  },
+  "amendment_a": {
+   "path": "protocol/real_exposure_design_v01_amendment_a.json",
+   "sha256": "6ce89929ddc9b9b3ca3783438f5a735febedd239056fbc80ba18ca73d031a338"
+  },
+  "acquisition_manifest": {
+   "path": "data/real_exposure_v01/acquisition_manifest.json",
+   "sha256": "ea6fb7cf72ecafd59f319ca9483718417aa5614720dfb4d2d63b3fcc5b3608fe"
+  },
+  "screening_log": {
+   "path": "data/real_exposure_v01/screening_log.json",
+   "sha256": "69e6488b312bdd139fe4ac3f8ba31ea02dc810d33edeb00ebd4a6eb04d9f11ab"
+  },
+  "candidate_pairs": {
+   "path": "data/real_exposure_v01/candidate_pairs.json",
+   "sha256": "56f21ffba1b636e438e1eb8ff3007c37aee80e75e97786adf8c51e185536e848"
+  },
+  "block1_controlled_manifest": {
+   "path": "data/controlled/real_exposure_v01/manifest.json",
+   "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3"
+  },
+  "acquisition_script": {
+   "path": "scripts/acquire_real_exposure_v01.py",
+   "sha256": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6"
+  },
+  "amendment_acquisition_script": {
+   "path": "scripts/acquire_real_exposure_v01a.py",
+   "sha256": "a851de02673db333a71cbccf303169677819cab4c9dac413482ad18102261b73"
+  },
+  "world_builder": {
+   "path": "scripts/prepare_real_exposure_v01.py",
+   "sha256": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a"
+  }
+ },
+ "note": "Frozen before any batch-2 request. The analysis plan is recorded here as a draft; it and the scorer are frozen separately before any batch-2 or extension prediction is generated. Later changes to any file above are deviations."
+}

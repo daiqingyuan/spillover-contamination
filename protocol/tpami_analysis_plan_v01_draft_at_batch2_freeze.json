@@ -1,0 +1,75 @@
+{
+ "plan_id": "tpami_analysis_plan_v01",
+ "status": "draft_not_frozen",
+ "created_date_perth": "2026-11-07",
+ "freeze_rule": "frozen, with the scorer's SHA-256, before any batch-2 or Block-1-extension prediction is generated; any later change is a deviation reported with both versions",
+ "scope": "Wikipedia main grid (Block-1 worlds world_01..08 retrained in the TPAMI session, batch-2 worlds world_09..16). The USGS, GHCN and wind designs reference this plan and add only their domain-specific items (distance covariate, spatial clusters, scale window).",
+ "metrics": {
+  "unit_loss": "Y_it = mean over the 16 horizon steps of |native median - target| divided by the unit's scale",
+  "primary_scale": "lag-7 seasonal-naive MAE of the unit's 128-day pre context (scale_lag7_fixed_pre_context, strictly positive by construction)",
+  "secondary": "raw MAE (no scaling)",
+  "sensitivity_scale": "lag-1 scale: mean absolute first difference over the same pre context"
+ },
+ "per_world_estimands": {
+  "means": "m_g^t[v]: within each stratum the mean of v over its units with exposure g in period t, then the strata weighted equally (strata that contain no such unit are left out; for T only its two exposed strata are in scope)",
+  "tau_sigma_DE_I": "as Block 1 (scripts/real_exposure_scoring_v01.py) with these means; I is the stratum-weighted mean of Y(z) - Y(0) over all units in scope",
+  "sigma_sib_sigma_far": "sigma_sib: mean change of unexposed units whose sibling is exposed; sigma_far: of unexposed units whose sibling is unexposed; within-stratum means, strata weighted equally; Z, Z_complement and R have sigma_sib only",
+  "composition_identity": "within each stratum sigma_X = w * sigma_sib + (1 - w) * sigma_far with w the stratum's share of unexposed units whose sibling is exposed; checked per world, residuals reported",
+  "lambda": "sigma / tau; undefined only when tau is exactly 0"
+ },
+ "T_policy": {
+  "scope": "a world's two exposed strata t_strata(w) (32 units, 2 exposed; pi = 1/16; sibling share 1/15 as for S)",
+  "pooled_ratio": "numerator and denominator are each averaged within a stratum across the worlds that use it, the four strata are weighted equally, then the ratio is taken",
+  "unexposed_strata_quantity": "mean change of all units in a world's two unexposed strata; per stratum averaged over the worlds in which that stratum is unexposed, strata weighted equally; reported with its ratio to tau(T); not part of sigma_far",
+  "saturation_axis": "T is plotted at its global saturation 1/32 and labelled as differing from S only in global saturation"
+ },
+ "pooling": {
+  "ratio_of_means": "pooled ratios are mean over worlds of the numerator divided by mean over worlds of the denominator",
+  "batches": "Block-1 and batch-2 worlds pooled by each batch's own stratum numbers (no restratification over 512 pairs)",
+  "confirmatory_worlds": "sigma_sib, sigma_far, the composition identity and the saturation dependence are confirmed on batch-2 worlds only; 16-world pools are secondary",
+  "nonfinite": "a quantity that needs a nonfinite job is undefined for that family and world; pools use the worlds where it is defined and report the number excluded"
+ },
+ "bootstrap": {
+  "generator": "rng = numpy.random.default_rng(numpy.random.SeedSequence([2420474105, 40]))",
+  "draws": "draws_old = rng.integers(0, 8, size=(10000, 8)) then draws_new = rng.integers(0, 8, size=(10000, 8)); index j refers to the j-th world of its batch in key order (world_01..08, world_09..16)",
+  "use": "16-world quantities resample both batches (draw b uses row b of each matrix); batch-only quantities use their own matrix; all families, policies, periods and quantities share the same draws",
+  "statistics": "for each draw the pooled quantity is recomputed exactly as for the point estimate; interval = numpy.quantile(values, [0.025, 0.975]) (default linear method)",
+  "undefined_draws": "any draw in which a quantity is undefined under the point-estimate rules is dropped for that quantity and the number dropped is reported: a denominator exactly 0; a T stratum with no world in the draw; no world with a defined value after nonfinite jobs are excluded; a bin without exposed units",
+  "quantities": "every ratio of means, every difference sigma_sib - sigma_far, and the means of tau and of each sigma",
+  "cross_domain_ratio": "for 'tau in a new domain / tau on Wikipedia' the two domains are resampled independently with their own generators (key [domain master seed, 40]); draw b of one is paired with draw b of the other",
+  "descriptive": "intervals describe resampling variability over worlds conditional on the calendar; no p-values"
+ },
+ "similarity_bins": {
+  "measure": "per pair: (1) log1p of the series (Wikipedia, streamflow; raw values for temperature and wind), (2) subtract, within the 128-day pre context, the mean of each day of the week, (3) first differences (127 values), (4) Pearson correlation between the two members, 0 if either variance is 0",
+  "bins": "r < 0.3, 0.3 <= r < 0.6, r >= 0.6",
+  "aggregation": "unit level, pooled over all worlds of the batch set, no stratum weights: tau_b over exposed units whose pair is in bin b, sigma_sib_b and sigma_far_b over the corresponding unexposed units; lambda_b = sigma_b / tau_b; counts reported; undefined when the bin has no exposed unit"
+ },
+ "exposure_mapping_covariate": {
+  "definition": "for each unexposed unit whose sibling is unexposed: the largest signed correlation (measure above, between the two series) with any exposed non-sibling unit of the same world",
+  "bins": "same three bins",
+  "report": "sigma_far_b divided by the pooled tau of that policy, with counts"
+ },
+ "control_bridge": {
+  "comparisons": "Z vs Z_py and Q vs Q_py (C and C_py are their controls) on world_09..12",
+  "quantities": "tau, sigma_sib, sigma_far (Q only), sigma_sib - sigma_far (Q only), DE, sigma_T near and far; difference = same-date minus previous-year control",
+  "metrics": "scaled MAE (primary) and raw MAE",
+  "report": "per world and the mean over the four worlds; no intervals"
+ },
+ "cross_session_reproduction": {
+  "models": "Chronos-2 C, Z, Z_complement, R, L on world_01..08: TPAMI session versus the Block-1 first session",
+  "report": "per world, policy and period: maximum absolute difference and RMS of the native median predictions; per world: differences of tau, sigma_X, DE and I"
+ },
+ "diagnostics": {
+  "reserve_probe_correlation": "per world, the maximum absolute first-difference correlation between the 64 reserve probe labels of C and the 64 evaluation pre targets (and for C_py on world_09..12)",
+  "similarity_measures": "both the log1p correlation (strata) and the first-difference correlation for every pair of both batches"
+ },
+ "scorer": {
+  "file": "scripts/score_tpami_wiki_v01.py (to be written; its SHA-256 is recorded when this plan is frozen)",
+  "validation": [
+   "masks: C none; Z, Z_complement, R one member of every pair; Q four pairs per stratum; L two; S one; T exactly one exposed unit in each stratum of t_strata(w) and none elsewhere; bridge policies use the masks of C, Z and Q",
+   "identity I = pi * tau + (1 - pi) * sigma_X checked within each policy's scope (pi = 1/16 for T within its two strata)",
+   "every prediction file verified against its job record hash before use"
+  ]
+ },
+ "freeze_note": "at freezing, the differences from the draft recorded in protocol/wiki_batch2_freeze_record_v01.json are listed here"
+}

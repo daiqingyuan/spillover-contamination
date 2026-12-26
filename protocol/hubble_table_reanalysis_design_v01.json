@@ -1,0 +1,317 @@
+{
+ "id": "hubble_table_reanalysis_design_v01",
+ "status": "fixed_before_any_value_of_the_table_was_read",
+ "text": {
+  "english": "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_v01_en.md",
+  "english_sha256": "bc18e5f8f75eb4a47bb25f64ff0efeeff1bde27463d4ef330919d49bbd7663c2",
+  "working_text_chinese": "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_DRAFT_v02.md",
+  "working_text_sha256": "d1df5d54895da579b69f1cff3f8969d27a83f95cd82d4403f76b42c1344cfd8a"
+ },
+ "table": {
+  "repository": "allegro-lab/hubble",
+  "commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+  "path": "plotting_data/testset.csv",
+  "bytes": 534900,
+  "rows": 4560,
+  "sha256": "48a9b1727b7cfe3eac1f88a7443641e9534c1c2565f60eb66585b9f72fb8b679",
+  "licence": "Apache-2.0"
+ },
+ "test_sets": {
+  "testset_winogrande-infill": {
+   "revision": "265f198ebb646d2aafdd5d0da33bf736c3fad14e",
+   "file": "testset_winogrande-infill_nodup.jsonl.gz",
+   "bytes": 763250,
+   "sha256": "f3a1d19fe2e4b7d98246e3a8dbad38293ee015d10256cff87686f74d390f9158",
+   "items": 8001
+  },
+  "testset_winogrande-mcq": {
+   "revision": "2facaf7f4bcad29df5e47c8ffa1f2cdfc6771b9d",
+   "file": "testset_winogrande-mcq_nodup.jsonl.gz",
+   "bytes": 792950,
+   "sha256": "dd2cfdc7a9c6f281b963080fdc8ad14144829d733b1a07cb94778d18f1bd939f",
+   "items": 8001
+  },
+  "testset_ellie": {
+   "revision": "f0e78c0dd2fd114693493ccbe33532001ab3119c",
+   "file": "testset_ellie_nodup.jsonl.gz",
+   "bytes": 40947,
+   "sha256": "15bbac018daf92355ed3974a287d8a6bd45835652ba2d55f1376c8c48b8a2af8",
+   "items": 573
+  },
+  "testset_munch": {
+   "revision": "d6be57d5d3d707001e9fb46837ff385ebc145ccb",
+   "file": "testset_munch_nodup.jsonl.gz",
+   "bytes": 108461,
+   "sha256": "a30c6712c258256920b333068627860b4ca795335414f84231467226a854d406",
+   "items": 727
+  },
+  "testset_popqa": {
+   "revision": "3ce3e17040cfa0d529fe8e0e5d9a4242d37084c7",
+   "file": "testset_popqa_nodup.jsonl.gz",
+   "bytes": 1070177,
+   "sha256": "604f7132e69886b503aaa2dab8a58a2cc592f264d38b91825bd9d1c4dc6629ec",
+   "items": 8001
+  },
+  "testset_mmlu": {
+   "revision": "c5b26750efeab779c9f985a269a61eb74f3a48ab",
+   "file": "testset_mmlu_nodup.jsonl.gz",
+   "bytes": 1925935,
+   "sha256": "95ac4bd1e47b35a83e54d3b339099fea165bdcc636330f75452445a3920621cc",
+   "items": 8001
+  },
+  "testset_hellaswag": {
+   "revision": "882a91363e8967272f87a8cc8c22275b0a782532",
+   "file": "testset_hellaswag_nodup.jsonl.gz",
+   "bytes": 3340336,
+   "sha256": "cb3642629e0f1246c2cdbdc35c49aff4da60913c35fe601131a48a79d6c7518e",
+   "items": 8001
+  },
+  "testset_piqa": {
+   "revision": "d9e66709b5d5c0ed773eace7f6836738317f21a0",
+   "file": "testset_piqa_nodup.jsonl.gz",
+   "bytes": 855467,
+   "sha256": "a9200e473835d6dedcd84563d77d0aba0b10bf4fc44f1d1f44a5be66ad8585da",
+   "items": 8001
+  }
+ },
+ "models_in_table": 22,
+ "model_name": {
+  "prefix": "allegrolab__hubble-",
+  "suffix": "-hf"
+ },
+ "contrasts": {
+  "K1": {
+   "exposed": "1b-500b_toks-perturbed",
+   "control": [
+    "1b-500b_toks-standard"
+   ],
+   "role": "primary"
+  },
+  "K2": {
+   "exposed": "8b-100b_toks-perturbed",
+   "control": [
+    "8b-100b_toks-standard"
+   ],
+   "role": "primary"
+  },
+  "K3": {
+   "exposed": "8b-500b_toks-perturbed",
+   "control": [
+    "8b-500b_toks-standard"
+   ],
+   "role": "primary"
+  },
+  "K4": {
+   "exposed": "1b-100b_toks-perturbed",
+   "control": [
+    "1b-100b_toks-interference_copyright",
+    "1b-100b_toks-interference_privacy"
+   ],
+   "role": "primary"
+  },
+  "K5": {
+   "exposed": "1b-100b_toks-interference_testset",
+   "control": [
+    "1b-100b_toks-interference_copyright",
+    "1b-100b_toks-interference_privacy"
+   ],
+   "role": "secondary"
+  },
+  "K6": {
+   "exposed": "1b-100b_toks-half_depth-perturbed",
+   "control": [
+    "1b-100b_toks-half_depth-standard"
+   ],
+   "role": "secondary"
+  },
+  "K7": {
+   "exposed": "1b-100b_toks-double_depth-perturbed",
+   "control": [
+    "1b-100b_toks-double_depth-standard"
+   ],
+   "role": "secondary"
+  }
+ },
+ "placebo_pair": [
+  "1b-100b_toks-interference_copyright",
+  "1b-100b_toks-interference_privacy"
+ ],
+ "exposed_pair": [
+  "1b-100b_toks-perturbed",
+  "1b-100b_toks-interference_testset"
+ ],
+ "paraphrased": {
+  "K4": "1b-100b_toks-paraphrased-perturbed",
+  "K2": "8b-100b_toks-paraphrased-perturbed"
+ },
+ "standard_models_of_X1": [
+  "1b-500b_toks-standard",
+  "8b-100b_toks-standard",
+  "8b-500b_toks-standard",
+  "1b-100b_toks-half_depth-standard",
+  "1b-100b_toks-double_depth-standard"
+ ],
+ "tasks": {
+  "popqa": {
+   "metric": "exact_match",
+   "items_per_level": {
+    "0": 4000,
+    "1": 1429,
+    "4": 1429,
+    "16": 714,
+    "64": 286,
+    "256": 143
+   }
+  },
+  "mmlu": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 4000,
+    "1": 1429,
+    "4": 1429,
+    "16": 714,
+    "64": 286,
+    "256": 143
+   }
+  },
+  "hellaswag": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 4000,
+    "1": 1429,
+    "4": 1429,
+    "16": 714,
+    "64": 286,
+    "256": 143
+   }
+  },
+  "piqa": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 4000,
+    "1": 1429,
+    "4": 1429,
+    "16": 714,
+    "64": 286,
+    "256": 143
+   }
+  },
+  "winogrande_infill": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 4000,
+    "1": 1429,
+    "4": 1429,
+    "16": 714,
+    "64": 286,
+    "256": 143
+   }
+  },
+  "winogrande_mcq": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 4000,
+    "1": 1429,
+    "4": 1429,
+    "16": 714,
+    "64": 286,
+    "256": 143
+   }
+  },
+  "ellie": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 212,
+    "1": 212,
+    "16": 106,
+    "256": 43
+   }
+  },
+  "munch": {
+   "metric": "acc",
+   "items_per_level": {
+    "0": 269,
+    "1": 269,
+    "16": 135,
+    "256": 54
+   }
+  }
+ },
+ "paired_rows": {
+  "winogrande_infill": "winogrande_infill_paired",
+  "winogrande_mcq": "winogrande_mcq_paired"
+ },
+ "cross_format_rows": {
+  "winogrande_mcq_on_infill": "winogrande_infill",
+  "winogrande_infill_on_mcq": "winogrande_mcq"
+ },
+ "pooled_levels": {
+  "all": "every level of at least 1, weighted by the numbers of items",
+  "high": "levels 64 and 256 (level 256 for ELLie and MUNCH)"
+ },
+ "sign_convention": "Y = minus the official metric in points; reported as changes in accuracy, positive = better; the ratios lambda and the recovered share are unchanged",
+ "quantities": {
+  "g": "P(d) - S(d)",
+  "s_far": "P(0) - S(0)",
+  "s_pair": "P_pair(d) - S_pair(d)",
+  "b_far": "S(d) - S(0)",
+  "b_pair": "S(d) - S_pair(d)",
+  "G_far": "P(d) - P(0)",
+  "G_pair": "P(d) - P_pair(d)",
+  "G_star": "[P(d) - P_pair(d)] - [P(0) - P_pair(0)]",
+  "lambda_far": "s_far / g(d)",
+  "lambda_sib": "s_pair(d) / g(d)",
+  "recovered_share": "G / g",
+  "inflation": "mean of P - S over all items of the test set",
+  "lambda_format": "[P_x(d) - S_x(d)] / g(d)",
+  "lambda_paraphrase": "[P_para(d) - S(d)] / g_MMLU(d)"
+ },
+ "rules": {
+  "ratio_min_gain_points": 2.0,
+  "ratio_min_gain_in_standard_errors": 2.0,
+  "imprecise_below_standard_errors": 4.0,
+  "run_scale": "root mean square of the differences of the placebo pair and of the exposed pair over all items of a row",
+  "exceeds_run_difference": "abs(effect) > 2.0 * sqrt(delta_run^2 + SE^2)",
+  "interval_draws": 10000,
+  "seed": 20261129,
+  "standard_error_of_a_difference": "independent value sqrt(se1^2 + se2^2), with the bounds from the margins for one control model",
+  "control_of_two_models": "mean of the two, with the mean of their standard errors"
+ },
+ "opening_checks": {
+  "units": "a metric whose largest value is at most 1 is a fraction and is multiplied by 100",
+  "p_range": [
+   0.02,
+   0.98
+  ],
+  "sem_tolerance": 0.02,
+  "consistent_share": 0.95,
+  "implied_items_spread": 0.05,
+  "outcomes": [
+   "confirmed",
+   "another number of items: the task is set aside",
+   "not an item-level standard error: standard errors computed from p and n",
+   "no cell in the range of the check: as the third outcome"
+  ]
+ },
+ "check_X1": "abs(b_far(d)) <= 2 standard errors in at least 90% of the cells of the five standard models, the eight ordinary rows and the levels of at least 1 (descriptive)",
+ "readings": [
+  "R1 two comparisons of an audit for WinoGrande",
+  "R2 ELLie",
+  "R3 other test sets",
+  "R4 other format and paraphrase",
+  "R5 difference between runs",
+  "R6 benchmark-wide change",
+  "R7 differences between scales (description)"
+ ],
+ "not_used": [
+  "the six models with insertions in one part of training",
+  "the rows of the copyright and privacy domains"
+ ],
+ "scripts": {
+  "analysis": "scripts/hubble_table_reanalysis_v01.py",
+  "test": "scripts/test_hubble_table_reanalysis_v01.py",
+  "independent_recomputation": "scripts/recompute_hubble_table_reanalysis_independent_v01.py",
+  "metadata_check": "scripts/hubble_metadata_check_v01.py",
+  "freeze": "scripts/freeze_hubble_table_reanalysis_v01.py"
+ }
+}

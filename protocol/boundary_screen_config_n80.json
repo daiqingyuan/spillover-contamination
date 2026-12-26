@@ -1,0 +1,117 @@
+{
+  "version": "0.3-n80",
+  "audit_date_local": "2026-11-04",
+  "purpose": "result-blind current-title neighborhood and historical observation diagnostic, not a causal exposure test",
+  "pages_per_side": 80,
+  "boundaries": [
+    {
+      "id": "altynai_end",
+      "anchor": "Altynai_Asylmuratova",
+      "included_side": "lower"
+    },
+    {
+      "id": "shane_start",
+      "anchor": "Shane_Boyd",
+      "included_side": "upper"
+    },
+    {
+      "id": "surbahar_end",
+      "anchor": "Surbahar",
+      "included_side": "lower"
+    }
+  ],
+  "namespace": 0,
+  "current_redirect_filter": "nonredirects",
+  "maximum_pagination_batches_per_side": 30,
+  "historical_start": "2015-07-01",
+  "historical_end": "2022-12-31",
+  "feature_start": "2015-07-01",
+  "feature_end": "2016-06-30",
+  "pageviews": {
+    "project": "en.wikipedia",
+    "access": "all-access",
+    "agent": "user",
+    "granularity": "daily"
+  },
+  "history_queries": "one page per earliest-visible-revision query; current-title move log is a limited diagnostic only",
+  "pageview_acquisition_rule": "only pages with earliest visible revision no later than historical_start; unknown or later dates retained with reason",
+  "gaps": "preserve missing observations; do not assume omitted API dates are zero or original-dump ineligibility",
+  "checkpoint_exposure_status": "unresolved for all candidates until independently supported",
+  "models": "no model predictions or model-based sample selection",
+  "parent_snapshot_sha256": "5081c71ab2ce20218fb4bb7b9b4204e0934f938b9edecc6f07dfada60cfa78ac",
+  "parent_snapshot_path": "data/manifests/boundary_candidates_n40.json",
+  "expansion_rule": "All six sides extend in order from 20 to 40. If any side has fewer than 10 old-history complete-API candidates, extend all six sides to 80. Never select width using model effects or balance.",
+  "new_annulus_predeclared_hypothesis": "Same frozen P direction hypothesis as n40; new ranks 40-79 reported separately. No changes to eligibility proxy, title labels, feature period or model outcomes.",
+  "strict_positive_status": "Exploratory original-eligibility proxy motivated by initial 20 and official Wikimedia generator code; not confirmed Chronos eligibility; missing dates never imputed.",
+  "expansion_trigger_observed": {
+    "n40_C_counts": [
+      {
+        "boundary": "altynai_end",
+        "side": "lower",
+        "C": {
+          "n": 4,
+          "exact_included_n": 4,
+          "exact_excluded_n": 0,
+          "exact_membership_unknown_n": 0,
+          "exact_included_fraction": 1.0
+        }
+      },
+      {
+        "boundary": "altynai_end",
+        "side": "upper",
+        "C": {
+          "n": 3,
+          "exact_included_n": 0,
+          "exact_excluded_n": 3,
+          "exact_membership_unknown_n": 0,
+          "exact_included_fraction": 0.0
+        }
+      },
+      {
+        "boundary": "shane_start",
+        "side": "lower",
+        "C": {
+          "n": 5,
+          "exact_included_n": 0,
+          "exact_excluded_n": 5,
+          "exact_membership_unknown_n": 0,
+          "exact_included_fraction": 0.0
+        }
+      },
+      {
+        "boundary": "shane_start",
+        "side": "upper",
+        "C": {
+          "n": 12,
+          "exact_included_n": 7,
+          "exact_excluded_n": 5,
+          "exact_membership_unknown_n": 0,
+          "exact_included_fraction": 0.5833333333333334
+        }
+      },
+      {
+        "boundary": "surbahar_end",
+        "side": "lower",
+        "C": {
+          "n": 4,
+          "exact_included_n": 2,
+          "exact_excluded_n": 2,
+          "exact_membership_unknown_n": 0,
+          "exact_included_fraction": 0.5
+        }
+      },
+      {
+        "boundary": "surbahar_end",
+        "side": "upper",
+        "C": {
+          "n": 6,
+          "exact_included_n": 0,
+          "exact_excluded_n": 6,
+          "exact_membership_unknown_n": 0,
+          "exact_included_fraction": 0.0
+        }
+      }
+    ],
+    "rule": "At least one of six sides has C<10. All sides expand to 80, then stop this plan."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "amendment_id": "real_exposure_v01_amendment_a",
+  "amends": "protocol/real_exposure_design_v01.json",
+  "amends_sha256": "415442d72b1fe651e0b6aaec57c76dc3d97f93f3fe51857a66c654800c23fd0e",
+  "date_perth": "2026-11-06",
+  "reason": "Prospective feasibility failure of the frozen candidate pool before any target window was used: the 3,000-title sample from the 100k public list resolved to 1,424 en-de pairs (1,574 without a de article), and 5 of the first 41 screened pairs passed (main failures: de page S1 zero days 32/41, S2 mean<30 36/41). 512 passing pairs are unattainable under the frozen stop rule. Only screening data (traffic up to 2026-04-30) was inspected.",
+  "changed": {
+    "candidate_pool": "union of de.wikipedia monthly top-1000 article lists (pageviews/top, all-access, all-days) for 2025-01 through 2026-04 (16 lists; no month at or after the pre target)",
+    "title_resolution": "de.wikipedia API action=query&redirects=1&prop=langlinks|info&lllang=en, 50 titles per request in sorted order; keep namespace 0 pages that have an en langlink; deduplicate by resolved de title and by en title (first in sorted order)",
+    "candidate_order": "sorted unique (de, en) pairs permuted with np.random.default_rng(np.random.SeedSequence([master_seed, 5]))",
+    "user_agent": "frozen base string plus run-time contact details as requested by the Wikimedia User-Agent policy; the contact is never written to project files",
+    "request_spacing": "sequential requests; en/de action API 1.0 s; wikimedia.org REST 0.25 s; Retry-After honored"
+  },
+  "unchanged": [
+    "windows",
+    "screening_rules",
+    "screening_only_uses_data_through",
+    "fetch_and_stop_rule (512 passing pairs, stop and report if exhausted)",
+    "split",
+    "similarity",
+    "worlds",
+    "policies",
+    "fragments",
+    "training",
+    "evaluation",
+    "workers",
+    "budget",
+    "analysis_preregistered",
+    "leak_checks"
+  ],
+  "retained_not_used": "data/raw/real_exposure_v01/resolve and the 41 pageview pairs fetched from the original pool stay in the raw cache; they do not enter the amended candidate list unless the same pair reappears there",
+  "scope_note": "The amended pool consists of pages that were popular on German Wikipedia during 2025-01..2026-04; results generalise to such pages, not to a random sample of Wikipedia."
+}

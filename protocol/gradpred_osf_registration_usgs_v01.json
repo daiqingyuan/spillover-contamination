@@ -1,0 +1,17 @@
+{
+ "url": "https://osf.io/btqaw",
+ "registered_utc": "2026-11-20T17:11:18.607248+00:00",
+ "domains": {
+  "usgs": {
+   "files": {
+    "ARCHIVE_MANIFEST.json": "312f1b798258fc664d1bdbd7dc81fc3d991da87d7a1b6336fff312e7c2b9a33e",
+    "PREDICTIONS.json": "587f52b4f0f3105fec2d954a1664c99f60229cced4eb94427bcf2515a04c1999",
+    "REFERENCES.json": "1ac4974a5693371709b068b5477e50fea02c4d179ad909eb2c94ac31e3a71d0c"
+   }
+  }
+ },
+ "second_attempt_admission_record": {
+  "path": "protocol/station_second_attempt_admission_usgs_v01.json",
+  "sha256": "85ba548269da5a4be2c4d1687ee3610f6030b90516f7e82179940f85bd95a610"
+ }
+}

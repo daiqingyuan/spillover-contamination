@@ -1,0 +1,15 @@
+{
+ "record_id": "llm_module_formal_acquisition_pin_v01",
+ "created_utc": "2026-11-13T16:06:42.386854+00:00",
+ "acquisition_design_sha256": "0f93deb19186d224ef9b679199175a09c0407583e6de697e97a639af5315fb7f",
+ "worlds_design_sha256": "253d16de0b7c44f45b35631897137d3c0065b2321bd2f57786bdc60afcf7f5a4",
+ "manifest_sha256": "7bda9ffc010b7966624ccbb3264a9bb3661681128e89736a1dff5b3e0672dfc6",
+ "report_sha256": "0fc9d1335281563583d42d4929e38f74ed7a3b58e60b65f74249a7bba15056db",
+ "accepted_pairs": 1024,
+ "background_pages": {
+  "en": 1536,
+  "de": 1536
+ },
+ "worlds": 16,
+ "script_sha256": "7223bf2f86051a2227772cdda1d3888ab4d53642e4a9595fb150ae512add1079"
+}

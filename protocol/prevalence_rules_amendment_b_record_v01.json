@@ -1,0 +1,68 @@
+{
+ "record_id": "prevalence_rules_amendment_b_record_v01",
+ "created_utc": "2026-11-23T22:58:15.957434+00:00",
+ "amends": {
+  "amendment_a_record": {
+   "path": "protocol/prevalence_rules_amendment_a_record_v01.json",
+   "sha256": "1c77664a29bcd1b2042e541e4434fe7deab4bfdcf4f1909b0d2337068ead5525"
+  },
+  "amendment_a_registration": {
+   "path": "protocol/prevalence_rules_amendment_a_registration_record_v01.json",
+   "sha256": "2ae7efd897778031a5ed5ae0bffccb667c8e0f7151473bcac9df827fac18fdc1",
+   "url": "https://osf.io/y42m7"
+  },
+  "rules_registration": {
+   "path": "protocol/prevalence_rules_registration_record_v01.json",
+   "sha256": "381c8ae3b383fa01a5ac13facd310beb6e0dcfd24487b7f28bf1e90f5654b620"
+  }
+ },
+ "texts": {
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_B_v01.md": "29459279e700de9d6e059de0deceee60b5824d9a9071dd56231ac4ccb71e2dc8",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_B_v01_en.md": "9fa3903de6ad052d532f432e656870c847d2bdd4086ec8b6b742aca6b33e8155"
+ },
+ "scripts": {
+  "scripts/prevalence_engine_v01.py": {
+   "amended_a": "dd1410d140e5b09036885943b14b2fa05a8ce0436088c02f81d1df4011330b72",
+   "amended_b": "2648b92a0763b7fcb50c080d50dea8310357438d8b1c7a194c8b0a908bbb444c"
+  },
+  "scripts/prevalence_run_v01.py": {
+   "amended_a": "07f8d5d91f9d7d8da8abda4e58dd1d35d685a79359fd552ce548a3828a4037fa",
+   "amended_b": "7e4a67494df7c1eca12d202939511a907cdaec513a5fdbb2b9b5f13166dcf5c5"
+  }
+ },
+ "tests": {
+  "scripts/test_prevalence_engine_v01.py": {
+   "amended_a": "6968f4104540e64446d041aa13425ba252a328031f492f2de32559e06d12b8d4",
+   "amended_b": "e0d7b49e18b8c75970bebac15aec4463260834998b2e0f34f0ebc5b0219b0f95"
+  }
+ },
+ "as_amended_a": {
+  "evidence/prevalence_v01/rules_v01/as_amended_a/prevalence_engine_v01.py": "dd1410d140e5b09036885943b14b2fa05a8ce0436088c02f81d1df4011330b72",
+  "evidence/prevalence_v01/rules_v01/as_amended_a/prevalence_run_v01.py": "07f8d5d91f9d7d8da8abda4e58dd1d35d685a79359fd552ce548a3828a4037fa",
+  "evidence/prevalence_v01/rules_v01/as_amended_a/test_prevalence_engine_v01.py": "6968f4104540e64446d041aa13425ba252a328031f492f2de32559e06d12b8d4"
+ },
+ "unchanged": {
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01.md": "192c155092a8dcb141241d81e0ce131abcde5b284d2c6a45238ea1b25e45c55d",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01_en.md": "e6a35213e7f4dccfe315dd262b92b5d1556cb8bfd75e042342876898e912f4b0",
+  "scripts/prevalence_rules_v01.py": "59097f45ea40c8c213436f1113a2026346836f75d727d89425be5cf41ff5cd53",
+  "scripts/prevalence_inputs_v01.py": "230122c0cc30a63d4a68ccb3f7eeb953ac42120d0ab3bf0ceeeaaa9ebd36bb86",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_A_v01.md": "160eb7592e6a993bd8d1df1b86e3ff8528b3494c95ea287a831339ecff89d02b",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_A_v01_en.md": "177c9a8cb7eba1fd627deb898d7e87d94bbe0a0aef5612e70cfa2aa023e3f90f",
+  "scripts/test_prevalence_run_v01.py": "068fe2014796d4294f403aaf6250709f8bbae606ded96409cd054a8e96f4498d"
+ },
+ "recorded": {
+  "scripts/test_prevalence_amendment_b_v01.py": "78054ba2332399ffabae8d2ce7ef2f1388aeafc1d843a379362b2b4ad9e04249",
+  "scripts/test_record_prevalence_rules_amendment_a_registration_v01.py": "770bb9136e11600c2966e95f53c9cb43ef00f7374d97e136eb4c79e36dcf86dc",
+  "scripts/record_prevalence_rules_amendment_a_registration_v01.py": "6b6c83cfbd912b71d0af1fd4db8abfe9b7bc9eef8520a418a6248e440a23cdcd",
+  "scripts/amend_prevalence_rules_b_v01.py": "d536efaf03a2832178469e967027c9a5fa5ac04481059ea485f82464d1cb3582",
+  "scripts/test_amend_prevalence_rules_b_v01.py": "9f59808c142ee927b52cb215fd65c1bc500ebab6afc1be375a5954f5dc626b16",
+  "evidence/prevalence_v01/rules_v01/RECOMPUTE_AMENDMENT_B_v01.json": "eea790b0b8538f7f80810825616e984c99e6a229cda0eee9c46b0a99c3a98e3f",
+  "evidence/prevalence_v01/rules_v01/TESTS_AMENDMENT_B_v01.log": "32f4b895f3a652408f56d253888a0a6c3a7450113fd342fd651872e02780f236"
+ },
+ "decision": "2026-11-24: for a pair compared by position the 50% flag is 0, as section 2.4 and the frozen identity() give it, and members() and _find_diverging() of the run are computed with array operations (amendment B); checked against amendment A and against the frozen classify() on fictitious data and on records of the first run; registered on OSF as the thirteenth addendum, submitted by the author, before amendment B is installed.",
+ "before_the_run": [
+  "register amendment B on OSF (thirteenth addendum) and write its registration record protocol/prevalence_rules_amendment_b_registration_record_v01.json",
+  "install amendment B; move the records computed with amendment A for the sources with pairs compared by position (M4_COMP, BOM_WEATHER, CIF2016, M3_COMP) out of the run, compute these sources again from the start, and continue the first run with amendment B; the records of the other sources are kept"
+ ],
+ "note": "Amendment of the implementation during the first run, before any aggregation of its records; the records of the sources with pairs compared by position are computed again. Both versions of the amended scripts are kept. verify_amended_b() checks the frozen texts, the scripts not amended, the texts and tests of amendment A, the amended scripts, the texts of amendment B and the as-amended-A copies."
+}

@@ -1,0 +1,123 @@
+{
+ "record_id": "llm_variants_precheck_freeze_record_v01",
+ "created_utc": "2026-11-27T00:27:46.882551+00:00",
+ "design": {
+  "path": "protocol/llm_variants_precheck_design_v01.json",
+  "sha256": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76"
+ },
+ "files": {
+  "data/llm_variants_v01/gsm8k/test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "data/llm_variants_v01/gsm8k/train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "protocol/LLM_VARIANTS_PRECHECK_DESIGN_DRAFT_v03.md": "6091a76c08e5755afcbe1a437d9a084a67cd3a8a007a0cbf4081c30e113ec9b6",
+  "protocol/LLM_VARIANTS_TEMPLATES_REVIEW_v02.md": "dcfc98e3d85a4d5d04f11414dca3fa7a7c8db6a8fb81b563fff326f949205e8e",
+  "protocol/llm_module_formal_design_v01.json": "7c630ca4569ffa6496afd274d98af6ce1d5ca89b35572d31f676516859e93ab8",
+  "scripts/acquire_llm_variants_mgsm_v01.py": "84760ab8ca78e66b483f01c1b49bff1131ad4f36f013b0a2decfe0f9ed224870",
+  "scripts/analyze_llm_variants_precheck_v01.py": "f5e9f7f5a497e1c2eb4f41300c04ec5d5e54ea7853d70bbea25677ca03375b59",
+  "scripts/build_llm_module_pilot_colab_v01.py": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "scripts/build_llm_variants_precheck_colab_v01.py": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/check_llm_variants_templates_v01.py": "d7cd10f240fe5691169732ecc7f100782c95d6aeda8ce29fa59b177deb21008a",
+  "scripts/freeze_llm_variants_precheck_v01.py": "4960ef9a1060bbf36b83378c8f104c614b45d2b9be6aa9d9a20c4d5011872327",
+  "scripts/llm_module_emulation_v01.py": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "scripts/llm_module_text_v01.py": "7ce8959515b30262c8c04010f3a560a20a9bac774628378b752895e12c3c5348",
+  "scripts/llm_variants_templates_v01.py": "6cca7c2def1e2ef392e3aef24731d7d3bd739e09fc8acc49f0a028b74575421a",
+  "scripts/prepare_llm_module_worlds_v01.py": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "scripts/prepare_llm_variants_worlds_v01.py": "87b99e071f7f6a8d5fec59cd11d34a7ab1a0b4063a253cbe33930eca19b83e39",
+  "scripts/run_llm_module_pilot_v01.py": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "scripts/run_llm_variants_precheck_v01.py": "670e41cabe206d11ff85649cb234b636a4dd8f9da28800fa4c209109a30673af",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/test_llm_variants_precheck_v01.py": "b3dd7b47d0e22dd7e81a142de676e474b8539034e0aa014ebf05d1f0ca31caf5",
+  "scripts/test_llm_variants_templates_v01.py": "7344eeafb770eb26f9d924055af9efd61a350494af396b743c92c722ed60e47a",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/verify_llm_module_pilot_session_v01.py": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "scripts/verify_llm_variants_precheck_session_v01.py": "db761420351c4340edbc5e4d5e9564e6c601d8e8af5a35f133bfc23685bbcfff"
+ },
+ "base": {
+  "formal_design": "protocol/llm_module_formal_design_v01.json",
+  "formal_design_sha256": "7c630ca4569ffa6496afd274d98af6ce1d5ca89b35572d31f676516859e93ab8",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "emulation": "scripts/llm_module_emulation_v01.py",
+  "emulation_sha256": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "scorer": "scripts/score_tpami_wiki_v01.py",
+  "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "policies": "scripts/tpami_policies_v01.py",
+  "policies_sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "module_worlds": "scripts/prepare_llm_module_worlds_v01.py",
+  "module_worlds_sha256": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "module_text": "scripts/llm_module_text_v01.py",
+  "module_text_sha256": "7ce8959515b30262c8c04010f3a560a20a9bac774628378b752895e12c3c5348",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "pilot_bundle_builder": "scripts/build_llm_module_pilot_colab_v01.py",
+  "pilot_bundle_builder_sha256": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "first_bundle_builder": "scripts/build_tpami_lr_pilot_colab_v01.py",
+  "first_bundle_builder_sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "reviewed_bootstrap": "scripts/build_scientific_colab_bundle_v01.py",
+  "reviewed_bootstrap_sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "note": "the frozen files of the language-model module that this calculation calls unchanged; families, revisions, weight pins and learning rates are those of the formal design of the module"
+ },
+ "templates": {
+  "sha256": "6cca7c2def1e2ef392e3aef24731d7d3bd739e09fc8acc49f0a028b74575421a",
+  "count": 100,
+  "review_list": "protocol/LLM_VARIANTS_TEMPLATES_REVIEW_v02.md",
+  "review": "2026-11-27: every template read; 24 wordings and one number range revised; the revised templates read again"
+ },
+ "gsm8k_comparison": {
+  "path": "evidence/llm_variants_v01/templates_gsm8k_comparison_v01.json",
+  "sha256": "3596010f8223176fa4f7816ae38057f5149497305702373fd4aa08d13c247601",
+  "questions": 8792,
+  "wordings": 200,
+  "largest_share": 0.2222,
+  "longest_run": 8,
+  "all_passed": true
+ },
+ "mgsm": {
+  "repo": "juletxara/mgsm",
+  "revision": "b2f13d426afe3be8d69a7e739b36724db8b66bbc",
+  "files": {
+   "en": "en/test-00000-of-00001.parquet",
+   "de": "de/test-00000-of-00001.parquet"
+  },
+  "bytes": {
+   "en": 39072,
+   "de": 43336
+  },
+  "sha256": {
+   "en": "3d0e84285dfb00d40e73d264628b0b0c65ca42e7112ff115b65787b20e1214dd",
+   "de": "8a18ae04bd783a0fe1ed7148a36d5eade77dca1c94c2143216892963f9c95201"
+  },
+  "license": "CC BY-SA 4.0",
+  "fields": [
+   "question",
+   "answer_number"
+  ],
+  "acquisition": "scripts/acquire_llm_variants_mgsm_v01.py",
+  "note": "250 GSM8K test problems translated by annotators; the problems predate the three families. Bytes and SHA-256 are those of the file listing of the repository at the revision, read on 2026-11-27; the files are downloaded after the freeze and must equal them"
+ },
+ "decision_rule": {
+  "read_at_scale": 1,
+  "lambda_X_half_min_abs": 0.2,
+  "sibling_contrast_min_abs": 0.15,
+  "families_min": 2,
+  "text": "a family supports a cell when tau < 0 in every record of the cell (three worlds; Z, Z_complement, Q), |lambda_X| at half saturation >= 0.20 and |(sigma_sib - sigma_far)/tau| at Q >= 0.15; a cell is worth a formal experiment when at least two of the three families support it. A negative lambda_X counts: exposure that worsens the sibling makes a between-group comparison overstate tau. A family with a job of the cell without finite losses does not support the cell.",
+  "if_no_cell": "E9 is not run; the numbers are reported as an exploratory calculation",
+  "if_a_cell": "a design of a formal experiment is drafted for that cell (inference, registered reading rules, predictions registered before training, a stronger exposure condition, a reading of answer accuracy, larger models, a repetition on a public benchmark)"
+ },
+ "tests": {
+  "command": "python3 -m pytest -q -p no:cacheprovider --basetemp=<temporary folder> scripts/test_llm_variants_templates_v01.py scripts/test_llm_variants_precheck_v01.py",
+  "summary": "21 passed in 13.38s",
+  "started_utc": "2026-11-27T00:27:32.698048+00:00",
+  "finished_utc": "2026-11-27T00:27:46.203777+00:00"
+ },
+ "state_at_freeze": {
+  "mgsm": "not downloaded",
+  "worlds": "none",
+  "worlds_pin": "none",
+  "bundle": "none",
+  "sessions": "none",
+  "registration": "none (the calculation is not registered)"
+ },
+ "note": "Frozen before MGSM is downloaded and before any model is run. The builder and the runner refuse real runs unless the design equals DESIGN_SHA; the runner also requires the pinned pilot runner, emulation module and worlds; the verifier requires the runner and itself to equal the values here."
+}

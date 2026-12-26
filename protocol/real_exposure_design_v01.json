@@ -1,0 +1,269 @@
+{
+  "design_id": "real_exposure_v01",
+  "status": "frozen_before_any_pageview_acquisition",
+  "created_date_perth": "2026-11-06",
+  "purpose": "Block 1: controlled target-window exposure on real Wikipedia en/de page pairs with full Chronos-2; measures total effect, spillover ratios and audit attenuation (paper/FORMAL_FRAMEWORK_v01.md).",
+  "master_seed_string": "real_exposure_v01|wikipedia_en_de|chronos-2-full|2026-11-06",
+  "master_seed": 2277197805,
+  "numpy_version": "2.2.6",
+  "base_model": {
+    "repo": "autogluon/chronos-2",
+    "revision": "60088152a34e242427b44c3100014473a0157d53",
+    "prediction": "native 0.5 quantile",
+    "cross_learning": false
+  },
+  "candidate_pool": {
+    "path": "data/manifests/wiki_public_membership.csv",
+    "sha256": "23a4a14afd048ef414f2baca98c242fa6518ade5bf6ab4ea270a469d5f3ca6f1",
+    "rows": 100000,
+    "sample_size": 3000,
+    "sampling": "rows = np.random.default_rng(np.random.SeedSequence([master_seed, 1])).permutation(100000)[:3000], kept in that order"
+  },
+  "title_resolution": {
+    "api": "https://en.wikipedia.org/w/api.php",
+    "params": "action=query&redirects=1&prop=langlinks|info&lllang=de&format=json",
+    "batch": 50,
+    "rule": "resolve redirects; drop missing pages and pages without a de langlink; deduplicate resolved en titles keeping first occurrence"
+  },
+  "pageviews": {
+    "api": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/all-access/user/{title}/daily/20240101/20261031",
+    "projects": [
+      "en.wikipedia",
+      "de.wikipedia"
+    ],
+    "agent": "user",
+    "missing_days": "treated as 0 views and counted in the audit",
+    "max_requests_per_second": 5,
+    "user_agent": "PretrainingExposureAudit/0.1 (academic research client)"
+  },
+  "fetch_and_stop_rule": "fetch candidate pairs in candidate order; screen each pair immediately using only data up to 2026-04-30; stop when 512 pairs pass or candidates are exhausted (fewer than 512 passing = stop and report, no rule change)",
+  "screening_only_uses_data_through": "2026-04-30",
+  "screening_rules": {
+    "S1": "both pages: no zero or missing daily views from 2024-01-01 through 2026-04-30",
+    "S2": "both pages: mean daily views over pre_context >= 30",
+    "S3": "both pages: lag-7 seasonal naive MAE over pre_context > 0"
+  },
+  "split": {
+    "rule": "first 512 passing pairs in fetch order; permute with default_rng(SeedSequence([master_seed,2])); first 256 = evaluation pairs, last 256 = reserve pairs"
+  },
+  "similarity": {
+    "definition": "Pearson correlation of log1p(views) between en and de pages over pre_context (128 days); target windows never used",
+    "strata": "quartiles over the 256 evaluation pairs (ties broken by fetch order); stratum 0 = lowest similarity"
+  },
+  "worlds": {
+    "count": 8,
+    "pairs_per_world": 32,
+    "pairs_per_stratum_per_world": 8,
+    "rule": "within each stratum permute its 64 pairs with default_rng(SeedSequence([master_seed,3,stratum])); world w (0-7) gets positions 8w..8w+7",
+    "reserve_rule": "permute 256 reserve pairs with default_rng(SeedSequence([master_seed,4])); world w gets pairs 32w..32w+31; reserve page for slot i = member (i%2) of reserve pair i//2",
+    "unit_layout": "unit 16*s + 2*k = en page, 16*s + 2*k + 1 = de page of the k-th pair of stratum s; pair_id = 8*s + k",
+    "training_seed": "int(SeedSequence([master_seed, 10, world]).generate_state(1)[0])",
+    "schedule_seed": "SeedSequence([master_seed, 11, world, round])"
+  },
+  "policies": {
+    "C": {
+      "saturation": 0.0,
+      "rule": "no evaluation unit exposed; all 64 probe slots use reserve fragments"
+    },
+    "Z": {
+      "saturation": 0.5,
+      "rule": "per pair expose en if bit==0 else de; bits = default_rng(SeedSequence([master_seed,20,world])).integers(0,2,32)"
+    },
+    "Z_complement": {
+      "saturation": 0.5,
+      "rule": "1 - Z"
+    },
+    "R": {
+      "saturation": 0.5,
+      "rule": "independent per-pair bits from default_rng(SeedSequence([master_seed,21,world]))"
+    },
+    "L": {
+      "saturation": 0.125,
+      "rule": "per stratum choose 2 of 8 pairs (default_rng(SeedSequence([master_seed,22,world,stratum])).permutation(8)[:2]); expose the member given by a bit from SeedSequence([master_seed,23,world])"
+    }
+  },
+  "fragments": {
+    "length": 144,
+    "context": 128,
+    "label": 16,
+    "count": 256,
+    "blocks": [
+      {
+        "ids": [
+          0,
+          64
+        ],
+        "kind": "background",
+        "source": "reserve page for slot i",
+        "window": "train_background_reserve"
+      },
+      {
+        "ids": [
+          64,
+          128
+        ],
+        "kind": "early_history",
+        "source": "evaluation unit i",
+        "window": "train_early_history_eval"
+      },
+      {
+        "ids": [
+          128,
+          192
+        ],
+        "kind": "internal_pre_context",
+        "source": "evaluation unit i",
+        "window": "train_internal_pre_context_eval"
+      },
+      {
+        "ids": [
+          192,
+          256
+        ],
+        "kind": "probe_slot",
+        "source": "exposed: evaluation unit i (true pre target); not exposed: reserve page for slot i, same dates",
+        "window": "train_probe_slot"
+      }
+    ],
+    "counterfactual": "R1: target window replaced by an equal-size coherent real fragment from an unrelated reserve page"
+  },
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "rounds": 3,
+    "presentations_per_fragment": 3,
+    "precision": "fp32",
+    "optimizer": "AdamW non-fused",
+    "learning_rate": 1e-06,
+    "same_schedule_for_all_policies_in_a_world": true,
+    "fresh_model_per_policy": true
+  },
+  "evaluation": {
+    "models": [
+      "F",
+      "C",
+      "Z",
+      "Z_complement",
+      "R",
+      "L"
+    ],
+    "periods": [
+      "pre",
+      "post_near",
+      "post_far"
+    ],
+    "units": 64,
+    "horizon": 16,
+    "context": 128,
+    "forwards_per_model": 24,
+    "metric_primary": "scaled MAE (divide by lag-7 seasonal naive MAE on pre_context)",
+    "metric_secondary": "raw MAE"
+  },
+  "workers": {
+    "count": 2,
+    "worker1_worlds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "worker2_worlds": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "pairing_handshake": false,
+    "gpu": "NVIDIA A100 (40GB or 80GB accepted); one GPU per worker session; GPU and driver recorded; all models of a world trained in the same session"
+  },
+  "budget": {
+    "trained_models": 40,
+    "evaluations": 48,
+    "optimizer_updates": 3840,
+    "evaluation_forwards": 1152,
+    "weights_saved": "all",
+    "estimated_weights_gb": 19.1
+  },
+  "analysis_preregistered": [
+    "tau, sigma_X, sigma_T (near and far separately), sigma_XT, DE, I per world and policy",
+    "lambda_X by similarity stratum; lambda_T for post_near vs post_far",
+    "lambda at saturation 1/8 (L) vs 1/2 (Z, Z_complement, R)",
+    "captured share of group, temporal and combined contrasts for single policies and for complement vs random pairs",
+    "worlds are the independent units (n=8); descriptive only, no p-values"
+  ],
+  "leak_checks": [
+    "no training fragment contains a 16-day window byte-identical to any post_near or post_far target",
+    "pre targets of non-exposed units never appear in that policy training set",
+    "C contains no evaluation pre target"
+  ],
+  "windows": {
+    "data_range": [
+      "2024-01-01",
+      "2026-10-31"
+    ],
+    "pre_context": [
+      "2025-12-24",
+      "2026-04-30"
+    ],
+    "pre_target": [
+      "2026-05-01",
+      "2026-05-16"
+    ],
+    "post_near_context": [
+      "2026-01-09",
+      "2026-05-16"
+    ],
+    "post_near_target": [
+      "2026-05-17",
+      "2026-06-01"
+    ],
+    "post_far_context": [
+      "2026-05-26",
+      "2026-09-30"
+    ],
+    "post_far_target": [
+      "2026-10-01",
+      "2026-10-16"
+    ],
+    "train_background_reserve": {
+      "context": [
+        "2024-02-24",
+        "2024-06-30"
+      ],
+      "label": [
+        "2024-07-01",
+        "2024-07-16"
+      ]
+    },
+    "train_early_history_eval": {
+      "context": [
+        "2025-02-23",
+        "2025-06-30"
+      ],
+      "label": [
+        "2025-07-01",
+        "2025-07-16"
+      ]
+    },
+    "train_internal_pre_context_eval": {
+      "context": [
+        "2025-12-08",
+        "2026-04-14"
+      ],
+      "label": [
+        "2026-04-15",
+        "2026-04-30"
+      ]
+    },
+    "train_probe_slot": {
+      "context": [
+        "2025-12-24",
+        "2026-04-30"
+      ],
+      "label": [
+        "2026-05-01",
+        "2026-05-16"
+      ]
+    }
+  }
+}

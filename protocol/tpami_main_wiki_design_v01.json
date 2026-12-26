@@ -1,0 +1,63 @@
+{
+ "design_id": "tpami_main_wiki_v01",
+ "status": "frozen_before_main_grid_execution",
+ "created_date_perth": "2026-11-07",
+ "purpose": "Main grid of the TPAMI expansion on the Wikipedia domain: four model families trained on 16 worlds (Block-1 world_01..08 with their Q/S/T extension, batch-2 world_09..16) under the eight TPAMI policies, plus the control bridge on world_09..12. Every session retrains all policies of its worlds, so saturation comparisons never cross sessions.",
+ "inputs": {
+  "worlds_old": "data/controlled/real_exposure_v01 (C, Z, Z_complement, R, L) and data/controlled/wiki_block1_extension_v01 (Q, S, T); world_01..world_08",
+  "worlds_new": "data/controlled/wiki_batch2_v01; world_09..world_16 (C_py, Z_py and Q_py on world_09..world_12)",
+  "designs": {
+   "block1": "protocol/real_exposure_design_v01.json (+ amendment A)",
+   "batch2": "protocol/wiki_batch2_design_v01.json, frozen sha256 b3c1b8c42a00711abf4fa9d0d0f85419f5be8492e6e3125d35cd9c64c28511ff (freeze record protocol/wiki_batch2_freeze_record_v01.json)"
+  }
+ },
+ "input_manifests": {
+  "block1": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3",
+  "block1_extension": "30770e3dbaf3dd3264fb40a378cb6abea87ac44788032ff9e0ede7dfa705a222",
+  "batch2": "88925498748c73b9e734ef04bd6dd836285fb2f8c17796af42312fa12d0c1ebd"
+ },
+ "families": [
+  "chronos2",
+  "timesfm25",
+  "moirai2",
+  "tirex"
+ ],
+ "learning_rates": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06,
+  "moirai2": 1e-05,
+  "tirex": 1e-05
+ },
+ "learning_rate_source": "protocol/tpami_lr_pilot_design_v01.json with amendments A and B; values copied from evidence/TPAMI_LR_PILOT_RESULT_v01b.json at freeze; a family flagged no_admissible_learning_rate is not run until a new design is frozen",
+ "training": "identical recipe to Block 1 (96 optimizer steps, batch 8, three presentations of each of the 256 fragments, AdamW without fusion, weight decay 0, betas (0.9, 0.999), eps 1e-8, gradient clipping 1.0, linear decay without warmup, FP32); world training seed and schedule from the frozen world inputs; every family's native training loss as in the pilot",
+ "evaluation": "base model F and every trained model on the 64 units x 3 periods (pre, post_near, post_far), context 128, horizon 16, native median of each family (Chronos-2 native median with cross_learning off; TimesFM 2.5 decode index 5 of the frozen configuration; Moirai-2 quantile 0.5; TiRex quantile 0.5)",
+ "sessions": {
+  "definition": "one session per family and world group: <family>_old (world_01..08) and <family>_new (world_09..16); eight sessions",
+  "order": "the adapter gate of the session's family (new families) and the Chronos-2 two-update gate (every session), then F for every world of the group, then for each world in ascending order the policies C, Z, Z_complement, R, Q, L, S, T (then C_py, Z_py, Q_py on world_09..12), then one repeat of the session's first training job",
+  "jobs_per_session": {
+   "old": "73 (+1 adapter gate for the three new families)",
+   "new": "85 (+1 adapter gate for the three new families)"
+  },
+  "runner": "scripts/run_tpami_main_wiki_v01.py, which reuses the pilot execution code (scripts/run_tpami_lr_pilot_v01b.py) unchanged and only adds the world and policy loaders"
+ },
+ "gpu": "NVIDIA A100-SXM4-40GB for every session; driver recorded (Block 1: 580.82.07); a different driver is reported, not a stopping condition",
+ "failure_policy": {
+  "nonfinite": "as pilot amendment A: a non-finite loss, gradient norm or prediction in a new-family training job ends that job with status nonfinite and the session continues; estimands that need the job are undefined for that family and world; pooled ratios of means use the worlds where every needed model is finite and report how many worlds were excluded",
+  "other_failures": "the first failed job stops the session; completed jobs are kept; the session is not rerun, reseeded or reordered without a written amendment that states whether any scientific output existed"
+ },
+ "weights_saved": false,
+ "integrity": "per job: intended batch hashes, initial and final state SHA-256, predictions file and array hashes, environment; Drive mirroring with read-back after every job; export in parts of at most 3.5 MB for local verification; local independent re-check of every job record and an independent arithmetic audit of the analysis",
+ "analysis": "protocol/wiki_batch2_design_v01.json analysis_preregistered (per family), computed once by a frozen analysis script after all sessions of a family are verified",
+ "interpretation": "Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia.",
+ "frozen_utc": "2026-11-07T04:41:50.991083+00:00",
+ "learning_rate_flags": {
+  "timesfm25": null,
+  "moirai2": null,
+  "tirex": null
+ },
+ "learning_rate_pilot_result": {
+  "path": "evidence/TPAMI_LR_PILOT_RESULT_v01b.json",
+  "sha256": "078fdb49af78b8af6bd0fd5dd2910b48b855a3b8f8cbf03343480338f9103ba8"
+ },
+ "families_not_run": []
+}

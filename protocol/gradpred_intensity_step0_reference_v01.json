@@ -1,0 +1,1546 @@
+{
+ "reference_id": "gradpred_intensity_step0_reference_v01",
+ "created_utc": "2026-11-25T01:52:00.364543+00:00",
+ "script_sha256": "42843a2700faf9780183bfb2b63cafc824178f34e862441969f08714cf89a7c6",
+ "source": "verified run copies of the exposure-intensity sessions",
+ "norm_logged": {
+  "chronos2": "grad_norms_after_native_clipping",
+  "timesfm25": "grad_norms_before_clipping"
+ },
+ "sessions": {
+  "chronos2_int_a": {
+   "run_id": "intensity_wiki_chronos2_int_a_20261114T160326_734930Z",
+   "verification_record_sha256": "344767e16f8de8d7c6a6cb76b1fd557cfb6ef2e898dd928908a6fa087c2a9e69"
+  },
+  "chronos2_int_b": {
+   "run_id": "intensity_wiki_chronos2_int_b_20261114T160308_816540Z",
+   "verification_record_sha256": "b099ef95f9bc40e2b4f335f0fdaf4b49d658d93cfbd9d220aafc27deb35e1bfa"
+  },
+  "chronos2_int_c": {
+   "run_id": "intensity_wiki_chronos2_int_c_20261114T160659_892493Z",
+   "verification_record_sha256": "acc9b721e55a3f230d12df3b8c4dbc4369587fdaea94108255a2c20a11e31069"
+  },
+  "chronos2_int_d": {
+   "run_id": "intensity_wiki_chronos2_int_d_20261115T031009_840342Z",
+   "verification_record_sha256": "7645b7f4fcd76d40ae8b3927f2c95730c72772831a36cef95590a17de2eddc34"
+  },
+  "timesfm25_int_a": {
+   "run_id": "intensity_wiki_timesfm25_int_a_20261114T160711_641737Z",
+   "verification_record_sha256": "f26f02e44e22f6e778f70dded12128d7a2132d6a2aa23cb7efc79c6be9fa1045"
+  },
+  "timesfm25_int_b": {
+   "run_id": "intensity_wiki_timesfm25_int_b_20261114T191004_950744Z",
+   "verification_record_sha256": "2ad7d9753d7b5f35175707c08bfd5d3466dbe78ee20fa778e5a2e4e8fabce023"
+  }
+ },
+ "values": {
+  "chronos2": {
+   "world_01": {
+    "A9": {
+     "job": "train_chronos2_world_01_A9_C",
+     "session": "chronos2_int_a",
+     "loss": 6.0689697265625,
+     "grad_norm": 0.9999998805600449,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "942c4c1e34505b7df557a4b65a4f0c2420c123ceabe424d4ec39058239d7785e"
+    },
+    "B": {
+     "job": "train_chronos2_world_01_B_C",
+     "session": "chronos2_int_a",
+     "loss": 5.678548336029053,
+     "grad_norm": 0.999999993305231,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "fb74a1bf680985c574ec2e612f4a4c7fffd6918a8254208fd9c66a1ad4a1f6bf"
+    },
+    "D": {
+     "job": "train_chronos2_world_01_D_C",
+     "session": "chronos2_int_a",
+     "loss": 5.469618797302246,
+     "grad_norm": 1.0000000103003734,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "a1df696ab7fc7132e71f9103d5f0f599b53ff0a1fbc39d530f011e515e835d2f"
+    },
+    "LM": {
+     "job": "train_chronos2_world_01_LM_C",
+     "session": "chronos2_int_a",
+     "loss": 5.678548336029053,
+     "grad_norm": 0.999999993305231,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "dfb078233c99af98f9d04c24ab9d70199780ef2f1558849eef56c66705a81249"
+    },
+    "LP": {
+     "job": "train_chronos2_world_01_LP_C",
+     "session": "chronos2_int_a",
+     "loss": 5.678548336029053,
+     "grad_norm": 0.999999993305231,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "292c9bbb075999cddc25bc30b8df0b51ee88768e6ac9f606ca857855e675cf9d"
+    }
+   },
+   "world_02": {
+    "A9": {
+     "job": "train_chronos2_world_02_A9_C",
+     "session": "chronos2_int_a",
+     "loss": 6.9115705490112305,
+     "grad_norm": 0.9999999736271916,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "420541c869947dae42ff13c991a510a5f1a37da945c67325f75563050c65329f"
+    },
+    "B": {
+     "job": "train_chronos2_world_02_B_C",
+     "session": "chronos2_int_a",
+     "loss": 2.1062235832214355,
+     "grad_norm": 1.0000000162896046,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "6c0b2c5d6e159b00e29a28d520a81aae8695686adf17ff496e7642d50ce64485"
+    },
+    "D": {
+     "job": "train_chronos2_world_02_D_C",
+     "session": "chronos2_int_a",
+     "loss": 6.936829090118408,
+     "grad_norm": 0.9999999385186666,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "adb00e58614e45caab0207aec920885bbb453f4b0c19c0ce973b1349bcff5734"
+    },
+    "LM": {
+     "job": "train_chronos2_world_02_LM_C",
+     "session": "chronos2_int_a",
+     "loss": 2.1062235832214355,
+     "grad_norm": 1.0000000162896046,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "5a4dcc78d09b95396759e8988d15f55972e79a30307075563a50862d22ad9ae1"
+    },
+    "LP": {
+     "job": "train_chronos2_world_02_LP_C",
+     "session": "chronos2_int_a",
+     "loss": 2.1062235832214355,
+     "grad_norm": 1.0000000162896046,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "077141827f57f27ae2e6e2168d207e22260a92a28b565eb17cba5771d8da7b32"
+    }
+   },
+   "world_03": {
+    "A9": {
+     "job": "train_chronos2_world_03_A9_C",
+     "session": "chronos2_int_a",
+     "loss": 5.872194766998291,
+     "grad_norm": 1.00000002267561,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "54aca4f0a9704571b541ea94a6d297f83e32b44c0fb149a980aef3a0985f151c"
+    },
+    "B": {
+     "job": "train_chronos2_world_03_B_C",
+     "session": "chronos2_int_a",
+     "loss": 8.117998123168945,
+     "grad_norm": 0.9999999785234611,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "5cad7d47ccae20d45fb81ca8f67a08ce3396e10d2efc6fd75d0fa64a80868cce"
+    },
+    "D": {
+     "job": "train_chronos2_world_03_D_C",
+     "session": "chronos2_int_a",
+     "loss": 6.131954669952393,
+     "grad_norm": 0.9999999327668347,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "d78e120441bd090c9d1bc71e7794aa6120054c73861b9b5b7d9e09e18ac3563d"
+    },
+    "LM": {
+     "job": "train_chronos2_world_03_LM_C",
+     "session": "chronos2_int_a",
+     "loss": 8.117998123168945,
+     "grad_norm": 0.9999999785234611,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "43894ec863ee5149d41478d126ebca2b2ee97b5afb2d38a4b0552ecac4ecc5a1"
+    },
+    "LP": {
+     "job": "train_chronos2_world_03_LP_C",
+     "session": "chronos2_int_a",
+     "loss": 8.117998123168945,
+     "grad_norm": 0.9999999785234611,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "6b59cc959673160da348d2847fc4258c18ab60c01a815acd54927de8f93f22a5"
+    }
+   },
+   "world_04": {
+    "A9": {
+     "job": "train_chronos2_world_04_A9_C",
+     "session": "chronos2_int_a",
+     "loss": 1.9794139862060547,
+     "grad_norm": 0.9999999306849054,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "2ec1d84de9b2af7ad4fca5cf09df4d94d3b06ef7bbf0663eb9468fc6b9ef029f"
+    },
+    "B": {
+     "job": "train_chronos2_world_04_B_C",
+     "session": "chronos2_int_a",
+     "loss": 6.685205459594727,
+     "grad_norm": 1.0000000074662072,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "ccf9d8e161e5f89e66ac80c7950ac49bce538ea6e15fef88d4a7f6d97236bdfc"
+    },
+    "D": {
+     "job": "train_chronos2_world_04_D_C",
+     "session": "chronos2_int_a",
+     "loss": 7.84375,
+     "grad_norm": 1.0000000297897134,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "846f5ba60ff2de7eae554d9d15e538d3960daf230c46a3a2368b00117eb1f8cd"
+    },
+    "LM": {
+     "job": "train_chronos2_world_04_LM_C",
+     "session": "chronos2_int_a",
+     "loss": 6.685205459594727,
+     "grad_norm": 1.0000000074662072,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "5dd182ea70106a7c520dfa843a052b4d79f32b6eaa870809bb9fcfc087817313"
+    },
+    "LP": {
+     "job": "train_chronos2_world_04_LP_C",
+     "session": "chronos2_int_a",
+     "loss": 6.685205459594727,
+     "grad_norm": 1.0000000074662072,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "243b5025fe5508ba30eb1002e8eb158c03def5724a839cfb975355ac778054b6"
+    }
+   },
+   "world_05": {
+    "A9": {
+     "job": "train_chronos2_world_05_A9_C",
+     "session": "chronos2_int_b",
+     "loss": 5.974400520324707,
+     "grad_norm": 1.000000013008312,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "dfd5cc89e7ee5dae6f7f2cac59a0648ccc0f77055bb7f0fc1f32f751ef2f979d"
+    },
+    "B": {
+     "job": "train_chronos2_world_05_B_C",
+     "session": "chronos2_int_b",
+     "loss": 5.796807289123535,
+     "grad_norm": 1.000000000060937,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "9f8d9cec12d7544f58151652585ba1447fc594cec79901671788f7ea6be043c4"
+    },
+    "D": {
+     "job": "train_chronos2_world_05_D_C",
+     "session": "chronos2_int_b",
+     "loss": 7.505805015563965,
+     "grad_norm": 1.0000000764208816,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "0c5528254389f79961d07e7ce809346861229725380996e26e5a6903ffb9a853"
+    },
+    "LM": {
+     "job": "train_chronos2_world_05_LM_C",
+     "session": "chronos2_int_b",
+     "loss": 5.796807289123535,
+     "grad_norm": 1.000000000060937,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "65fffcc29f6a888b4d830fd34f9b29ff31b0612e2b70451295d7c137aa01dfa4"
+    },
+    "LP": {
+     "job": "train_chronos2_world_05_LP_C",
+     "session": "chronos2_int_b",
+     "loss": 5.796807289123535,
+     "grad_norm": 1.000000000060937,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "f8fd92ed13741f4404f9f45a9b126d7b440dcae04b2f3f88867a7720266e3764"
+    }
+   },
+   "world_06": {
+    "A9": {
+     "job": "train_chronos2_world_06_A9_C",
+     "session": "chronos2_int_b",
+     "loss": 4.984889984130859,
+     "grad_norm": 1.0000000249436802,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "109fed43ae00110c54937f878194f11e3679278300a53f99b23d8302d7327db9"
+    },
+    "B": {
+     "job": "train_chronos2_world_06_B_C",
+     "session": "chronos2_int_b",
+     "loss": 3.3693249225616455,
+     "grad_norm": 1.0000000427209135,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "0fd3e162480c844f72e9190a27a20677724e2ad3ccc0a0f488dbd161dd3d4f7c"
+    },
+    "D": {
+     "job": "train_chronos2_world_06_D_C",
+     "session": "chronos2_int_b",
+     "loss": 3.0704920291900635,
+     "grad_norm": 0.9999999679932573,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "ddefb8d771e81b0800cbd6c5a7295b7beeb5a4954d7305c431a75b6969da411a"
+    },
+    "LM": {
+     "job": "train_chronos2_world_06_LM_C",
+     "session": "chronos2_int_b",
+     "loss": 3.3693249225616455,
+     "grad_norm": 1.0000000427209135,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "27715b0465b01914d6f9764f187097de2d7cfaa6f5bb8443a1f9fe24675870a6"
+    },
+    "LP": {
+     "job": "train_chronos2_world_06_LP_C",
+     "session": "chronos2_int_b",
+     "loss": 3.3693249225616455,
+     "grad_norm": 1.0000000427209135,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "e4f82c0fcf4a557df8c5d9ddb50a267708c0804a429636057bda59eb91e82a9d"
+    }
+   },
+   "world_07": {
+    "A9": {
+     "job": "train_chronos2_world_07_A9_C",
+     "session": "chronos2_int_b",
+     "loss": 5.018891334533691,
+     "grad_norm": 0.9999999825015419,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "77b6ad08e4399d68cf81b4e1410425a3fa54414466b509500ea35826db682561"
+    },
+    "B": {
+     "job": "train_chronos2_world_07_B_C",
+     "session": "chronos2_int_b",
+     "loss": 7.568601608276367,
+     "grad_norm": 1.0000000327583816,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "b1c2d19d51fbd100ef1ea3c9e909dccab3d93a3eb0f634b786cf075087f6ff7e"
+    },
+    "D": {
+     "job": "train_chronos2_world_07_D_C",
+     "session": "chronos2_int_b",
+     "loss": 7.700409889221191,
+     "grad_norm": 1.0000000296344904,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "ca6a1fb0f1e8f7a34a041458b062b3c42ab5616f4bf24251f5855d891d401216"
+    },
+    "LM": {
+     "job": "train_chronos2_world_07_LM_C",
+     "session": "chronos2_int_b",
+     "loss": 7.568601608276367,
+     "grad_norm": 1.0000000327583816,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "711674155ec113ada4c8c6a83a2ef7e0cb4f24dd634a4915257c8d9860033efc"
+    },
+    "LP": {
+     "job": "train_chronos2_world_07_LP_C",
+     "session": "chronos2_int_b",
+     "loss": 7.568601608276367,
+     "grad_norm": 1.0000000327583816,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "255e82af4ea2b0149753d1e7947beeec83feddf758cb4edbdb0f9fafc3c44060"
+    }
+   },
+   "world_08": {
+    "A9": {
+     "job": "train_chronos2_world_08_A9_C",
+     "session": "chronos2_int_b",
+     "loss": 5.397099494934082,
+     "grad_norm": 1.0000000111451628,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "3d118ced127b6aa2316f6cc092bb24aef5b76e48fc908cb30d44e3c24eb72fa9"
+    },
+    "B": {
+     "job": "train_chronos2_world_08_B_C",
+     "session": "chronos2_int_b",
+     "loss": 3.7238612174987793,
+     "grad_norm": 0.9999999856833833,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "acd5fa8d707592e9424be4ece156c1da45c28e0d21add59b2b4efed18a134ddb"
+    },
+    "D": {
+     "job": "train_chronos2_world_08_D_C",
+     "session": "chronos2_int_b",
+     "loss": 2.6149466037750244,
+     "grad_norm": 1.0000000517810237,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "835525822826bedfd18f46b2bcd2fa1ae3b3f32c2133a13eada9a7f1adc77112"
+    },
+    "LM": {
+     "job": "train_chronos2_world_08_LM_C",
+     "session": "chronos2_int_b",
+     "loss": 3.7238612174987793,
+     "grad_norm": 0.9999999856833833,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "171cbcfad2e716e48b1fb2d8e09f59242d0d1d24d302a7761af19125fe634ecf"
+    },
+    "LP": {
+     "job": "train_chronos2_world_08_LP_C",
+     "session": "chronos2_int_b",
+     "loss": 3.7238612174987793,
+     "grad_norm": 0.9999999856833833,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "f1947d8be2f914c2c74f0f07e51a69e8fa262dd336607e1070e25dbb66ddf18f"
+    }
+   },
+   "world_09": {
+    "A9": {
+     "job": "train_chronos2_world_09_A9_C",
+     "session": "chronos2_int_c",
+     "loss": 4.864563941955566,
+     "grad_norm": 0.9999999728724117,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "556ad3ca6acdc3e9068cbd332e497cb5ba661257a5edcb6975ffd4fdc9e967d6"
+    },
+    "B": {
+     "job": "train_chronos2_world_09_B_C",
+     "session": "chronos2_int_c",
+     "loss": 7.6734514236450195,
+     "grad_norm": 1.0000000526046393,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "06c6f08107d72f48119c69c547065c42e9ddba16a05b4ef36e4ee5c15ff94cce"
+    },
+    "D": {
+     "job": "train_chronos2_world_09_D_C",
+     "session": "chronos2_int_c",
+     "loss": 6.878996849060059,
+     "grad_norm": 0.999999944592185,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "4ecdca76dac41d995d584c53ad7b44b068250f267cd63651083ad6637b4f4297"
+    },
+    "LM": {
+     "job": "train_chronos2_world_09_LM_C",
+     "session": "chronos2_int_c",
+     "loss": 7.6734514236450195,
+     "grad_norm": 1.0000000526046393,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "67dbe8af8c66eaea5a8e3df02845f84379b078a5f79cc2cd760b07b78e9203ad"
+    },
+    "LP": {
+     "job": "train_chronos2_world_09_LP_C",
+     "session": "chronos2_int_c",
+     "loss": 7.6734514236450195,
+     "grad_norm": 1.0000000526046393,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "d87cd49e46ad720eb046b562e1900538ee92e0a72b6a36108280f2922c5a6c9e"
+    }
+   },
+   "world_10": {
+    "A9": {
+     "job": "train_chronos2_world_10_A9_C",
+     "session": "chronos2_int_c",
+     "loss": 11.592090606689453,
+     "grad_norm": 1.0000000383312049,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "e76fbde4b2dc1b5ada84cbaeac9592ce5c3ae1b564f154680ac78132115a88e4"
+    },
+    "B": {
+     "job": "train_chronos2_world_10_B_C",
+     "session": "chronos2_int_c",
+     "loss": 6.807659149169922,
+     "grad_norm": 0.9999999931731568,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "5570c161f4a5bad0fe513f5fbe446f3e6ea9319c85792d7d597ca85be5446371"
+    },
+    "D": {
+     "job": "train_chronos2_world_10_D_C",
+     "session": "chronos2_int_c",
+     "loss": 5.331912040710449,
+     "grad_norm": 0.9999999843485757,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "84471842be9af18117cab3bf2fd32722fbb528296efe95e96a86cdc6c9d7c336"
+    },
+    "LM": {
+     "job": "train_chronos2_world_10_LM_C",
+     "session": "chronos2_int_c",
+     "loss": 6.807659149169922,
+     "grad_norm": 0.9999999931731568,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "0c5d7a0bfa62cb814fdc3233650ef9ce6c58e7469e9fb62baef85cf31a579024"
+    },
+    "LP": {
+     "job": "train_chronos2_world_10_LP_C",
+     "session": "chronos2_int_c",
+     "loss": 6.807659149169922,
+     "grad_norm": 0.9999999931731568,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "5abe70a16e909abe1716346012cf814d657b24493cf3bdf9a3b10ca0c4d678b7"
+    }
+   },
+   "world_11": {
+    "A9": {
+     "job": "train_chronos2_world_11_A9_C",
+     "session": "chronos2_int_c",
+     "loss": 4.550907611846924,
+     "grad_norm": 1.000000019910622,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "da177af5901c8847e995db91d168acb0e287c72daa1ac7b4e0cd559b1643a269"
+    },
+    "B": {
+     "job": "train_chronos2_world_11_B_C",
+     "session": "chronos2_int_c",
+     "loss": 6.24578857421875,
+     "grad_norm": 1.0000000699745017,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "9d5b396d9651d886cce7513499fe18a9d0ec48a7e565edfcc0ad72b444ce97cb"
+    },
+    "D": {
+     "job": "train_chronos2_world_11_D_C",
+     "session": "chronos2_int_c",
+     "loss": 6.392264366149902,
+     "grad_norm": 0.9999999800298831,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "7301755e3ac382a759f6fdafe0e817135998e03453e234268badf86b299dbbc0"
+    },
+    "LM": {
+     "job": "train_chronos2_world_11_LM_C",
+     "session": "chronos2_int_c",
+     "loss": 6.24578857421875,
+     "grad_norm": 1.0000000699745017,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "6c1a1b41c08c345b733b3fdfa8aec7bb6f984b3950c8cb9e3053318b3c3e96fb"
+    },
+    "LP": {
+     "job": "train_chronos2_world_11_LP_C",
+     "session": "chronos2_int_c",
+     "loss": 6.24578857421875,
+     "grad_norm": 1.0000000699745017,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "7e4ce9c1426561111235db24b8c359c5897d432a12afae8951b6a06e771f19a7"
+    }
+   },
+   "world_12": {
+    "A9": {
+     "job": "train_chronos2_world_12_A9_C",
+     "session": "chronos2_int_c",
+     "loss": 3.070446014404297,
+     "grad_norm": 1.0000000235084996,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "bf9616845d94f44c14646a1ec7918c93c792b745197cf8719d188f48133b6de1"
+    },
+    "B": {
+     "job": "train_chronos2_world_12_B_C",
+     "session": "chronos2_int_c",
+     "loss": 5.282966136932373,
+     "grad_norm": 1.0000000632628998,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "fbc5a3b08de7993ad182e9f8239c9139bbed34e7fe6a839a583be4e977a5bf99"
+    },
+    "D": {
+     "job": "train_chronos2_world_12_D_C",
+     "session": "chronos2_int_c",
+     "loss": 8.867507934570312,
+     "grad_norm": 1.0000000629841068,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "da84efc79e421f45dca51cf060394836c8e3195a79553aaab9b6cfa412137071"
+    },
+    "LM": {
+     "job": "train_chronos2_world_12_LM_C",
+     "session": "chronos2_int_c",
+     "loss": 5.282966136932373,
+     "grad_norm": 1.0000000632628998,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "a71a946337ec5eb24f911448687bc117f8c2e2838351477f95d670c9fa1770bc"
+    },
+    "LP": {
+     "job": "train_chronos2_world_12_LP_C",
+     "session": "chronos2_int_c",
+     "loss": 5.282966136932373,
+     "grad_norm": 1.0000000632628998,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "0a078c6388b0d001d461cad98f1d2fbf5b6c41ed3c36af73cfac321913df7c72"
+    }
+   },
+   "world_13": {
+    "A9": {
+     "job": "train_chronos2_world_13_A9_C",
+     "session": "chronos2_int_d",
+     "loss": 3.9506001472473145,
+     "grad_norm": 1.000000009110031,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "04d4a09bd8daa6d8baf68f9b370910bb6d8563eb9cf7ae17200cb76ca08ee495"
+    },
+    "B": {
+     "job": "train_chronos2_world_13_B_C",
+     "session": "chronos2_int_d",
+     "loss": 5.071710109710693,
+     "grad_norm": 0.9999999393446556,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "777907e6a13c402b75bff9d6d700f5df692578318af396453fed85da3c2a24d4"
+    },
+    "D": {
+     "job": "train_chronos2_world_13_D_C",
+     "session": "chronos2_int_d",
+     "loss": 3.90303635597229,
+     "grad_norm": 1.0000000223150556,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "1006b91adefa381239432eed886147692214b54af3fa0b7b56490dffcde26a7b"
+    },
+    "LM": {
+     "job": "train_chronos2_world_13_LM_C",
+     "session": "chronos2_int_d",
+     "loss": 5.071710109710693,
+     "grad_norm": 0.9999999393446556,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "7fe2b288f67fe68b6cda2d6e034878be462e28806f39e51b34737a507d8d057e"
+    },
+    "LP": {
+     "job": "train_chronos2_world_13_LP_C",
+     "session": "chronos2_int_d",
+     "loss": 5.071710109710693,
+     "grad_norm": 0.9999999393446556,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "e1273e725b908d0e30f08779c8a691c9b30b9341b238888a75e549d9a02447cc"
+    }
+   },
+   "world_14": {
+    "A9": {
+     "job": "train_chronos2_world_14_A9_C",
+     "session": "chronos2_int_d",
+     "loss": 5.312914848327637,
+     "grad_norm": 0.999999903918218,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "2d5f0ab5da02f533c12ec18aac59d459b65a83a495dd0a6890a12f456e7e8445"
+    },
+    "B": {
+     "job": "train_chronos2_world_14_B_C",
+     "session": "chronos2_int_d",
+     "loss": 3.8381361961364746,
+     "grad_norm": 0.999999966346033,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "9969c7fd50afb1745854b9a5a1ff63ad8966c2d3a3ae15b9b8cb7cdba24bfefb"
+    },
+    "D": {
+     "job": "train_chronos2_world_14_D_C",
+     "session": "chronos2_int_d",
+     "loss": 10.412216186523438,
+     "grad_norm": 1.0000000701385505,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "b9184e1a18935c9974eb4314dba9a7016bbb02115a10d106d1992ce13ec929f2"
+    },
+    "LM": {
+     "job": "train_chronos2_world_14_LM_C",
+     "session": "chronos2_int_d",
+     "loss": 3.8381361961364746,
+     "grad_norm": 0.999999966346033,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "0d5f704c3b616d2f0bcf7a96139613dad1fc0b82317f2fe83816e56b2aaa739c"
+    },
+    "LP": {
+     "job": "train_chronos2_world_14_LP_C",
+     "session": "chronos2_int_d",
+     "loss": 3.8381361961364746,
+     "grad_norm": 0.999999966346033,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "4ebae6d76cadd3ee053dc8d0ac5d8412d4d212694523c2e67a865b0df9f52c6d"
+    }
+   },
+   "world_15": {
+    "A9": {
+     "job": "train_chronos2_world_15_A9_C",
+     "session": "chronos2_int_d",
+     "loss": 8.956931114196777,
+     "grad_norm": 0.9999999880466768,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "e6734b6df3629d9c4544b797f20a7d0ff66e62cd03e714c0963d1b72c4699b60"
+    },
+    "B": {
+     "job": "train_chronos2_world_15_B_C",
+     "session": "chronos2_int_d",
+     "loss": 6.377275466918945,
+     "grad_norm": 1.000000089046867,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "2c8b38ecafcda4d2b4c61b5f5305ec9818b775b5e10369209bc4b5dcfcec60e3"
+    },
+    "D": {
+     "job": "train_chronos2_world_15_D_C",
+     "session": "chronos2_int_d",
+     "loss": 5.819303512573242,
+     "grad_norm": 1.0000000469515737,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "ccf6296736ddc5e62b21495276590c5bebe3970961564eada57ae85039257f99"
+    },
+    "LM": {
+     "job": "train_chronos2_world_15_LM_C",
+     "session": "chronos2_int_d",
+     "loss": 6.377275466918945,
+     "grad_norm": 1.000000089046867,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "f71a54c610a2903c8968d0d3d7f854c29100929325e4004b4dd643c37f49d64f"
+    },
+    "LP": {
+     "job": "train_chronos2_world_15_LP_C",
+     "session": "chronos2_int_d",
+     "loss": 6.377275466918945,
+     "grad_norm": 1.000000089046867,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "b08ecbaf9f9c954f6fcd50c73c0a406fdb578443b595c3c0602afacf3eee4ca3"
+    }
+   },
+   "world_16": {
+    "A9": {
+     "job": "train_chronos2_world_16_A9_C",
+     "session": "chronos2_int_d",
+     "loss": 8.294965744018555,
+     "grad_norm": 1.000000090132296,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "3931a10f40ed8a1816bce616c0eebbb384deddbdfad4b9afaa84b14b7bba0a75"
+    },
+    "B": {
+     "job": "train_chronos2_world_16_B_C",
+     "session": "chronos2_int_d",
+     "loss": 7.598893642425537,
+     "grad_norm": 1.0000000030861569,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "077bb0d3e40a45dcadb96e20de0f2f20ae102c99f4bd98123d0146ff594afc6d"
+    },
+    "D": {
+     "job": "train_chronos2_world_16_D_C",
+     "session": "chronos2_int_d",
+     "loss": 7.017573833465576,
+     "grad_norm": 1.0000000382310414,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "1088c7fb4626765a6a4a43b210d17877b46564d326648ae5e59862d643ebc36c"
+    },
+    "LM": {
+     "job": "train_chronos2_world_16_LM_C",
+     "session": "chronos2_int_d",
+     "loss": 7.598893642425537,
+     "grad_norm": 1.0000000030861569,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "37086184cb3b59fbb7e0663b4ff16df3f66d135628fb11ab3658bb3c197a99fe"
+    },
+    "LP": {
+     "job": "train_chronos2_world_16_LP_C",
+     "session": "chronos2_int_d",
+     "loss": 7.598893642425537,
+     "grad_norm": 1.0000000030861569,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "9cdcea99864d67293e6cf24d00b726755a83b9679a26a3950863c643914fbd06"
+    }
+   }
+  },
+  "timesfm25": {
+   "world_01": {
+    "A9": {
+     "job": "train_timesfm25_world_01_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 1.6195775270462036,
+     "grad_norm": 5.000478744506836,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "228f7f5a6f462bee9e46bb486e50c74e37328e73b24e12e2594c8f68bd1cec7a"
+    },
+    "B": {
+     "job": "train_timesfm25_world_01_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.7399633526802063,
+     "grad_norm": 3.6914751529693604,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "4410fb1a8798e5bd7eb78177f39ae96fd953ef2dc8b3621357afd9e05e17fcf6"
+    },
+    "D": {
+     "job": "train_timesfm25_world_01_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.082796812057495,
+     "grad_norm": 4.947244167327881,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "50fa14a145bfea40f68eadb7411fdfc6d9cb4e76cd976695142afe41383957f2"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_01_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.7399633526802063,
+     "grad_norm": 3.6914751529693604,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "33b231e8200e574b7b73ff690f7586ddfa32a3e5fb2e93081f2c1bf04acd0745"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_01_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.7399633526802063,
+     "grad_norm": 3.6914751529693604,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "788a699d96e53aac7c646ca41e4569b37693bb58a9d5a119ccadc36e4987c29e"
+    }
+   },
+   "world_02": {
+    "A9": {
+     "job": "train_timesfm25_world_02_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 7.580415725708008,
+     "grad_norm": 15.062902450561523,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "87cf349e5952715123f30862ba119a66f39fd63fab124440fe54cc208d722984"
+    },
+    "B": {
+     "job": "train_timesfm25_world_02_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.28666073083877563,
+     "grad_norm": 4.077552795410156,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "08fdfcb4de163b92533bc69e14f90bd1e1c151795d1cf49766abb8b0654a8717"
+    },
+    "D": {
+     "job": "train_timesfm25_world_02_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 4.418027877807617,
+     "grad_norm": 7.551850318908691,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "01b2dddd5ba6a5f3da5638488b99fae0ef786532fb26e68847220ac9cd4f11fd"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_02_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.28666073083877563,
+     "grad_norm": 4.077552795410156,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "324a40b2afb2630ba18097d4bc69d53f4b7605551ec0235a0c558f09c35d4a9d"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_02_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.28666073083877563,
+     "grad_norm": 4.077552795410156,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "ebf3c16c7c01243acd616827ce8016a5fc44f8408d911fb4a1515c4a89b6d9e8"
+    }
+   },
+   "world_03": {
+    "A9": {
+     "job": "train_timesfm25_world_03_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 4.870608806610107,
+     "grad_norm": 14.556995391845703,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "11d1a357b5dd82ec16b620620c5af1144488f1ae01279d88253b20bd7267dcca"
+    },
+    "B": {
+     "job": "train_timesfm25_world_03_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.469511032104492,
+     "grad_norm": 6.291344165802002,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "e53d1f9ddd94e52bfd6419d818445ebe25ff5fc407fe3f90fc270290b86a20fd"
+    },
+    "D": {
+     "job": "train_timesfm25_world_03_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 3.8543124198913574,
+     "grad_norm": 9.483896255493164,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "bf4970c0b0022bb0de7adfc46f0ef7a31a7cfb63dc7f7a2da4636f7dc4aa282d"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_03_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.469511032104492,
+     "grad_norm": 6.291344165802002,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "8a58da37cce749cdf68504ce5df0a63a201989ca9dc8a040e1a7a89a5edea90e"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_03_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.469511032104492,
+     "grad_norm": 6.291344165802002,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "6855c6c2e57b2284f5d1b3c9cb91e5b9520478f9713598a47af70cb00a08822d"
+    }
+   },
+   "world_04": {
+    "A9": {
+     "job": "train_timesfm25_world_04_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.1327722668647766,
+     "grad_norm": 2.6431233882904053,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "35198457241b93f6b31ec29f05c8f541b7af1d1e1c64496a2c8e0732964aa685"
+    },
+    "B": {
+     "job": "train_timesfm25_world_04_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 1.7286263704299927,
+     "grad_norm": 5.330047130584717,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "2a441ebf839c17bfdb7f17dfe06ffd94f5a4a633e3f483a48fec59f38b2410bc"
+    },
+    "D": {
+     "job": "train_timesfm25_world_04_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 14.911931037902832,
+     "grad_norm": 22.061357498168945,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "d0af027ed60577aa847aabfd1a65713927a36d35063e9c59f646a43a84db1151"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_04_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 1.7286263704299927,
+     "grad_norm": 5.330047130584717,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "5bc3677330ea49b482e142570b9bc120591af8f33757616472f5ece63b4db240"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_04_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 1.7286263704299927,
+     "grad_norm": 5.330047130584717,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "339d1695e74a5e5d7bc27fa74784152a2606f79ae77c6e3b3b03e8982ffdcd9b"
+    }
+   },
+   "world_05": {
+    "A9": {
+     "job": "train_timesfm25_world_05_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 1.9456510543823242,
+     "grad_norm": 6.497982501983643,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "254f820b226923c0f89fd0632a80eb49d2d7d892d999fd3d7b69784638e95f97"
+    },
+    "B": {
+     "job": "train_timesfm25_world_05_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.0622878074645996,
+     "grad_norm": 7.038435935974121,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "319e82e1882be98a3f9ced865871828c1367bee18bfbe161ffd32a5154ade56b"
+    },
+    "D": {
+     "job": "train_timesfm25_world_05_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 1.105912208557129,
+     "grad_norm": 5.133392333984375,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "6e55d24c5e31c2cc7d5235c8e6e9e8fe54368baa3786fa104deb1bd3581b0da1"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_05_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.0622878074645996,
+     "grad_norm": 7.038435935974121,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "cd253b77617f599f58aaf6e50d2526a7f2836086031e9c17fc74183666d4d498"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_05_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 2.0622878074645996,
+     "grad_norm": 7.038435935974121,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "1b2bb5ed1b1f1f0e1d71fbb26b3b96c670e9271ad43a17682b3495eea61401b4"
+    }
+   },
+   "world_06": {
+    "A9": {
+     "job": "train_timesfm25_world_06_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.7355719804763794,
+     "grad_norm": 3.097059488296509,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "bd96d36050a1d63807d5aed9b256fb2cce4dda4b079df1c30d20d4a24d1b0c31"
+    },
+    "B": {
+     "job": "train_timesfm25_world_06_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.27841636538505554,
+     "grad_norm": 4.292490005493164,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "f4d384c9dc671161f92b96241f9336f74343ae01cb7da4272bf26e9b44d54aa6"
+    },
+    "D": {
+     "job": "train_timesfm25_world_06_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.41217488050460815,
+     "grad_norm": 1.705070972442627,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "d752925bbd98c59766bc7da242352deacc9b357dbdd20b1dd84ec094bc40600b"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_06_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.27841636538505554,
+     "grad_norm": 4.292490005493164,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "ee34bef1b7aa3e60c95d3daeaad881b5fe728093581b08b787ccc74e7f18f709"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_06_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.27841636538505554,
+     "grad_norm": 4.292490005493164,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "a68865a6c7e5a26dc6b5cc37fbb895c7eea04f0c4ca82fe4c942d3e66ee76d9e"
+    }
+   },
+   "world_07": {
+    "A9": {
+     "job": "train_timesfm25_world_07_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.6755431890487671,
+     "grad_norm": 3.866814613342285,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "d23a530d91b31415df082695a8743defffd6edacdd66c639caf0ae583d7bea4e"
+    },
+    "B": {
+     "job": "train_timesfm25_world_07_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 4.156097888946533,
+     "grad_norm": 10.837251663208008,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "5bab822d6befc967e22283fa39406eafc5d472fda3d8dacb4da7846ecc8bff6a"
+    },
+    "D": {
+     "job": "train_timesfm25_world_07_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 8.194538116455078,
+     "grad_norm": 28.09305191040039,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "6e9eb5c5797ce9711ae04ced75916d11b3366c16c127302d7c60134c05f2c858"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_07_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 4.156097888946533,
+     "grad_norm": 10.837251663208008,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "b747cb7fe0b653e6c632389263bc65b4f29cb2b51c7598a783eaddfd5e2f0484"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_07_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 4.156097888946533,
+     "grad_norm": 10.837251663208008,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "d66d719058c36d00e3613f80f5bd8bc5a36c311011fb3744004f37d407da0232"
+    }
+   },
+   "world_08": {
+    "A9": {
+     "job": "train_timesfm25_world_08_A9_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.6139476299285889,
+     "grad_norm": 2.5231168270111084,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "5150137c13590df589bfc9a3a1bc78830100add63c3821b050898285c20a0d41"
+    },
+    "B": {
+     "job": "train_timesfm25_world_08_B_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.3286752998828888,
+     "grad_norm": 3.1166656017303467,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "98efc1f3c40474176b43eec38b44f91b3482c181f130961b18e9c750176f3c34"
+    },
+    "D": {
+     "job": "train_timesfm25_world_08_D_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.19502882659435272,
+     "grad_norm": 1.0700920820236206,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "eed1685c2332ec820da75beb8380a662f3b183b7bed89b12419d6dbadca5006a"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_08_LM_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.3286752998828888,
+     "grad_norm": 3.1166656017303467,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "3661b999cbd530945ff9b99e08cdf51844eb5a695b8f79dfd4eb40ec0dd06baa"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_08_LP_C",
+     "session": "timesfm25_int_a",
+     "loss": 0.3286752998828888,
+     "grad_norm": 3.1166656017303467,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "8f85ebd93844156b4324ba0c939021a67bd9ff6c7f6edd5b931207db19574810"
+    }
+   },
+   "world_09": {
+    "A9": {
+     "job": "train_timesfm25_world_09_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 1.6171979904174805,
+     "grad_norm": 4.475834846496582,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "6621fa0c1fbc0b62ec5f656f1bfa00d40547dc3c8ee64f2c81790cc7452e5c60"
+    },
+    "B": {
+     "job": "train_timesfm25_world_09_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.8792752623558044,
+     "grad_norm": 4.751827716827393,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "d208cca3e7bf17046f794a9924fb9a51ce5c47c02b6dbe5d7ea5b8620eecf054"
+    },
+    "D": {
+     "job": "train_timesfm25_world_09_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 1.8379770517349243,
+     "grad_norm": 7.202432155609131,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "1617d289611b38abdbb06f66e3eb7b2016b5bac7490bccd6c513ded8ce0eafd6"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_09_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.8792752623558044,
+     "grad_norm": 4.751827716827393,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "0ed560e4ee0e36bdfc7f6f459ea813e523d7e990f4e617fdc9b4824a8216d45f"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_09_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.8792752623558044,
+     "grad_norm": 4.751827716827393,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "7bea825af9b1630a29163183272c07203a44506e82f77c1f83657d01c14124dc"
+    }
+   },
+   "world_10": {
+    "A9": {
+     "job": "train_timesfm25_world_10_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 91.18303680419922,
+     "grad_norm": 48.35218048095703,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "2860963e11e391d3c03b8adb5d8a807bf41286f8b11e044f62ac418d51d56859"
+    },
+    "B": {
+     "job": "train_timesfm25_world_10_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 9.42563533782959,
+     "grad_norm": 23.973127365112305,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "c2d3ccdf3e14f9d0da8e28ba0b0d41fc0aeeeef809a154aee1de9c9ff5502522"
+    },
+    "D": {
+     "job": "train_timesfm25_world_10_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 2.862338066101074,
+     "grad_norm": 5.907172203063965,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "7af8f7e2ba2deaddd5d9de3242ceed0637739151dcad16a5f907b09bb535e78d"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_10_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 9.42563533782959,
+     "grad_norm": 23.973127365112305,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "2e64d83d4bdc61f880ce1dc0d74f1fde5d5e34855bce29938cb53bf34c5cb53c"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_10_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 9.42563533782959,
+     "grad_norm": 23.973127365112305,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "ba1ea5727a394c8cee4f5835989efd10d7df9e2d4f8e97c6e8e7ca1bd0de968d"
+    }
+   },
+   "world_11": {
+    "A9": {
+     "job": "train_timesfm25_world_11_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.5620414614677429,
+     "grad_norm": 3.037153959274292,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "2a2fa72c147bdd643e4b8968377e0a052f68acc90912c0cbd9d4130f2a6e992d"
+    },
+    "B": {
+     "job": "train_timesfm25_world_11_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.9365696907043457,
+     "grad_norm": 4.182409763336182,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "fe3d849610f21412d4181cce47bfed8f3e0abded70fbdf1efd373a8850137755"
+    },
+    "D": {
+     "job": "train_timesfm25_world_11_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.9692914485931396,
+     "grad_norm": 3.637342929840088,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "833d8c506cf85c99d66c854334b822f6d8c41c73b3f24cecbc092f2151230ea2"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_11_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.9365696907043457,
+     "grad_norm": 4.182409763336182,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "e9842a22ba449874409b0ac3b080d235f26748a12e00b4ffbc314104e4260621"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_11_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.9365696907043457,
+     "grad_norm": 4.182409763336182,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "0b50e37164ab69ef47130d6dc7ae69968ba0238776deeba7929087b11c7e00ba"
+    }
+   },
+   "world_12": {
+    "A9": {
+     "job": "train_timesfm25_world_12_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.3062880337238312,
+     "grad_norm": 2.384075403213501,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "52158f4545bff98d4ee4039e112a7a05a67eebafbf9af7132ed6790b9d3176f0"
+    },
+    "B": {
+     "job": "train_timesfm25_world_12_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.801142156124115,
+     "grad_norm": 3.274242877960205,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "809a5d4fea97f05865dcb4307040aeb7f646f2f04769bcddf4e56db174eb21a1"
+    },
+    "D": {
+     "job": "train_timesfm25_world_12_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 5520.44873046875,
+     "grad_norm": 143.63885498046875,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "a275b12154167f9b2101455e71da949dd8436cf4f24ab0ace0a77c67322d6070"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_12_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.801142156124115,
+     "grad_norm": 3.274242877960205,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "5f6818b5168beeeab0786af1e717c350004bc5b1aca53384fca424ee9339acd7"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_12_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.801142156124115,
+     "grad_norm": 3.274242877960205,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "2e69bfe2d0d0a68e027c841cf34b71efde1ed1ceda2809194c23c809e6cb989d"
+    }
+   },
+   "world_13": {
+    "A9": {
+     "job": "train_timesfm25_world_13_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.8225415945053101,
+     "grad_norm": 3.8873770236968994,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "4f930aac65c51757959c73168b8fc0bd2cf4a4595acbf067109f57adceaa82e1"
+    },
+    "B": {
+     "job": "train_timesfm25_world_13_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.5578610897064209,
+     "grad_norm": 2.796018600463867,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "01f7229f1facf1a76ed9231b3b0b0df5cac927dbf673cbeae620b743697ffa5f"
+    },
+    "D": {
+     "job": "train_timesfm25_world_13_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.6294040679931641,
+     "grad_norm": 3.20550274848938,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "a123316f2cddba01ffd47629f92fd70606b1ffb63fe9d0aadc3f64f9dfb576e9"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_13_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.5578610897064209,
+     "grad_norm": 2.796018600463867,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "b948b3fb34a86a7a625888712a4d69cf4292c28ef14f99b88bb7e2a5a92e136e"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_13_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.5578610897064209,
+     "grad_norm": 2.796018600463867,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "a2bb5127a60ed43733b52f3e768ce7fa992e37a0677f9b43e53ad241f79e4007"
+    }
+   },
+   "world_14": {
+    "A9": {
+     "job": "train_timesfm25_world_14_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.5523709058761597,
+     "grad_norm": 3.344568967819214,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "3a4b6b04263a8d19c175869f01418134f9b7660710e04978d3600f1d1a0005a0"
+    },
+    "B": {
+     "job": "train_timesfm25_world_14_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.3015110194683075,
+     "grad_norm": 2.2841620445251465,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "2a312b062a2ff15049b36de057939c380973055e2fb24b1baa1e191f3efc7f0d"
+    },
+    "D": {
+     "job": "train_timesfm25_world_14_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 5.506035804748535,
+     "grad_norm": 15.70781135559082,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "250398331878b16ab97453734f2fd722059bba447d2fafa8179aa2e0ef7cf7f8"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_14_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.3015110194683075,
+     "grad_norm": 2.2841620445251465,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "38323e0f99866929e0a5d332a8e2ba47e8d722bc736c3c9db19870071366b1dd"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_14_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 0.3015110194683075,
+     "grad_norm": 2.2841620445251465,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "9f5d042e9760e0e8b9f5c0f7690a19cddd3ce7a93c93ea65c3a8d0ddd260e27b"
+    }
+   },
+   "world_15": {
+    "A9": {
+     "job": "train_timesfm25_world_15_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 7.212367534637451,
+     "grad_norm": 18.94697380065918,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "5d1503a877865f314251ec2c23027f73c9ee6253c6ff2491bd46c7ed15c490e3"
+    },
+    "B": {
+     "job": "train_timesfm25_world_15_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 1.0600497722625732,
+     "grad_norm": 3.8395204544067383,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "dd462fb11427a855f10e80bc219051d65ddb311247921f108ffdf5663a16603e"
+    },
+    "D": {
+     "job": "train_timesfm25_world_15_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 1.393907070159912,
+     "grad_norm": 5.269439697265625,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "45ab033be12c312a74766bfc57a8060029ee669adef9e7039fc6eb6abbe6f191"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_15_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 1.0600497722625732,
+     "grad_norm": 3.8395204544067383,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "bd1567c10543310cfb6a181284fdc7d187707340d64d6e9da790bd78566d41ea"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_15_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 1.0600497722625732,
+     "grad_norm": 3.8395204544067383,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "d7230dee10d6606d976212cf677df699b647cfde106fb8a29dfa7ff26057343a"
+    }
+   },
+   "world_16": {
+    "A9": {
+     "job": "train_timesfm25_world_16_A9_C",
+     "session": "timesfm25_int_b",
+     "loss": 156.31289672851562,
+     "grad_norm": 21.90308952331543,
+     "learning_rate": 1e-06,
+     "steps": 144,
+     "result_sha256": "496e74f78bdf5b971739df5b87992ee7d50626c10304c44b3bef540254e4a57b"
+    },
+    "B": {
+     "job": "train_timesfm25_world_16_B_C",
+     "session": "timesfm25_int_b",
+     "loss": 3.5414624214172363,
+     "grad_norm": 7.267245769500732,
+     "learning_rate": 1e-06,
+     "steps": 96,
+     "result_sha256": "49f73b780eed7ef75c06aa7e149dc5beb55121750d70c5367a2234f21f6c9f1e"
+    },
+    "D": {
+     "job": "train_timesfm25_world_16_D_C",
+     "session": "timesfm25_int_b",
+     "loss": 29.70065689086914,
+     "grad_norm": 8.685453414916992,
+     "learning_rate": 1e-06,
+     "steps": 384,
+     "result_sha256": "9b3d9aeb688fd1fd52b75666e01ad8bf1d85b463cf6c7c655170fcc4f89f8d75"
+    },
+    "LM": {
+     "job": "train_timesfm25_world_16_LM_C",
+     "session": "timesfm25_int_b",
+     "loss": 3.5414624214172363,
+     "grad_norm": 7.267245769500732,
+     "learning_rate": 1e-07,
+     "steps": 96,
+     "result_sha256": "816b08cfb5741705017ae1086bd273647613a09674f8a9c76da3c8a5afbf90ef"
+    },
+    "LP": {
+     "job": "train_timesfm25_world_16_LP_C",
+     "session": "timesfm25_int_b",
+     "loss": 3.5414624214172363,
+     "grad_norm": 7.267245769500732,
+     "learning_rate": 1e-05,
+     "steps": 96,
+     "result_sha256": "773bbe93bd24ee4e86b90c87473746ed5377d9fed501f1fa74165c0991347e62"
+    }
+   }
+  }
+ }
+}

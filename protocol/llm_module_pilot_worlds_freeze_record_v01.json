@@ -1,0 +1,34 @@
+{
+ "record_id": "llm_module_pilot_worlds_freeze_record_v01",
+ "created_utc": "2026-11-11T13:53:40.040007+00:00",
+ "design": {
+  "path": "protocol/llm_module_pilot_worlds_design_v01.json",
+  "sha256": "955999806f7391346c36198abe3f4ab55b014675f745e620242e3c975308aced"
+ },
+ "scripts_sha256": {
+  "scripts/compute_llm_module_similarity_v01.py": "adb3ccbb4f6e4d9853216769c7e5d1c65189ecaa4c87df15486b7d1953e98897",
+  "scripts/prepare_llm_module_worlds_v01.py": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f"
+ },
+ "acquisition": {
+  "manifest_sha256": "4f6e1d766cb39b0324873c5390ad01546915dffe1295e78cd51a0e1b0949f59f",
+  "accepted": {
+   "pairs": 512,
+   "background": {
+    "en": 768,
+    "de": 768
+   }
+  }
+ },
+ "files": {
+  "scripts/llm_module_text_v01.py": "7ce8959515b30262c8c04010f3a560a20a9bac774628378b752895e12c3c5348",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+  "scripts/test_compute_llm_module_similarity_v01.py": "9fc9b7803867f92737ccdd73d8ad904b69003fc0af2973f0015fb0fd241d7dbe",
+  "scripts/test_prepare_llm_module_worlds_v01.py": "4d3c61f38996402bf7e4b7385825821ad6a30b8d397755f208a8db15942998f0",
+  "scripts/freeze_llm_module_pilot_worlds_v01.py": "ead194160649c9042ef49c75818cbbc0f11359f1764eaa0015e45c0194da3a66",
+  "scripts/test_freeze_llm_module_pilot_worlds_v01.py": "f3aa9fdffb1ff5cdad72b50d22927c05343d7df3396e4b64fd8e04111c77acda",
+  "protocol/llm_module_pilot_acquisition_design_v01.json": "e2199eac8d3cd6dd621182e7f58830bd8457ac820b0760936b99c5c96b50dc6f",
+  "protocol/llm_module_pilot_acquisition_freeze_record_v01.json": "09f0d8af790c7176c61584737133db7514936fe158ca9b1b430089773aad9467"
+ },
+ "note": "Frozen after the pilot acquisition and before the similarity file and the worlds were written. The two scripts refuse to run outside their test mode unless the design SHA-256 equals DESIGN_SHA and the acquisition manifest equals the pin."
+}

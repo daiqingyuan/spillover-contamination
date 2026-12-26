@@ -1,0 +1,56 @@
+{
+ "record_id": "station_second_attempt_admission_usgs_v01",
+ "domain": "usgs",
+ "world_keys": [
+  "world_01",
+  "world_02",
+  "world_03",
+  "world_04",
+  "world_05",
+  "world_07",
+  "world_08",
+  "world_09",
+  "world_10",
+  "world_11",
+  "world_12",
+  "world_13",
+  "world_14",
+  "world_15",
+  "world_16"
+ ],
+ "worlds_left_out": [
+  "world_06"
+ ],
+ "worlds_constructed": 16,
+ "shift_days": 0,
+ "request_records_checked": 501,
+ "build_environment": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "machine": "aarch64",
+  "system": "Linux"
+ },
+ "evidence": {
+  "data/domains_v01/usgs/acquisition/acquisition_report.json": "6895afd8bb693f451aa55855252d0ae4031d7d860d2c0137797f247b0a20f350",
+  "data/domains_v01/usgs/acquisition/candidates.json": "375fce2615ab32d54fe977694532c5ad70a27c982c6284276efdf91528ea8ff0",
+  "data/domains_v01/usgs/acquisition/screening_log.json": "42c5bb8ba4e54af437fa54d23393a5a14e6055b2820383171e8d476a72d3649d",
+  "data/domains_v01/usgs/acquisition/passed_pairs.json": "e7397843e4e2c0dff3fea046779d23621aaed6c11bc6147bf99c48f587dc0f01",
+  "data/domains_v01/usgs/acquisition/a_removed_pairs.json": "c5c551384b7e5bd1bd52bff93ecf8c30eb7ad7c21f14f37c86115f8f25c250c1",
+  "data/domains_v01/usgs/acquisition/raw/requests.jsonl": "e783bc5eee2995acf2d4cebdf39498a577916be03cc467c9c07eb7b7075bcb01",
+  "data/domains_v02/usgs/worlds/manifest.json": "fbbe510cfec598ff6b24b74317cf1ed123e71206f92008e5329c84c9ac7ce035",
+  "data/domains_v02/usgs/world_build_v02.json": "00319747c66c75c8b62e10b5131b41d4d0e644da64165421ea6c575ed1f2ecae",
+  "data/domains_v02/usgs/a_removed_v02.json": "d9b8cd3e82ffe637582cc46a6a43ecf263192b07f722b91571238a38f7fe9bc4"
+ },
+ "start_record_sha256": "ce1c30a86f2d8c0cb24b405aeb80b61c54edc1daaa29f034049f4423b7cd16c2",
+ "registration_sha256": "1151117b525055d45ffa5acd8f99a0d894dfed543fff3f43722215039f6d3e42",
+ "rules_freeze_record_sha256": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8",
+ "gate_record_sha256": "b5b6eb258a8fe26281a2d0432baf46a222b62a9524491e56e2c10e867dd7c598",
+ "admit_script_sha256": "357258db9084ad0061ea92caff7c9512fb4e1e3803efd55bc588c86946b87578",
+ "environment": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "machine": "aarch64",
+  "system": "Linux"
+ },
+ "created_utc": "2026-11-20T09:28:38.510074+00:00"
+}

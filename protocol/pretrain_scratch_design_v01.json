@@ -1,0 +1,307 @@
+{
+ "name": "pretrain_scratch_v01",
+ "status": "frozen_before_any_formal_session",
+ "question": "Exposure during pretraining from scratch: effect on the exposed units, on their unexposed siblings and on far units",
+ "model": {
+  "model_class": "chronos.chronos_bolt.ChronosBoltModelForForecasting",
+  "package": "chronos-forecasting==2.3.2",
+  "initialisation": "random, seeded",
+  "context": 128,
+  "horizon": 16,
+  "quantiles": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "sizes": {
+   "tiny": {
+    "d_model": 256,
+    "d_ff": 1024,
+    "d_kv": 64,
+    "num_layers": 4,
+    "num_decoder_layers": 4,
+    "num_heads": 4,
+    "dropout_rate": 0.1,
+    "initializer_factor": 0.05,
+    "feed_forward_proj": "relu",
+    "is_encoder_decoder": true,
+    "layer_norm_epsilon": 1e-06,
+    "relative_attention_num_buckets": 32,
+    "relative_attention_max_distance": 128,
+    "vocab_size": 2,
+    "pad_token_id": 0,
+    "eos_token_id": 1,
+    "decoder_start_token_id": 0,
+    "n_positions": 512
+   }
+  },
+  "fallback": "mini: architecture of autogluon/chronos-bolt-mini, pinned in an addendum before any mini session"
+ },
+ "training": {
+  "optimizer": "AdamW, betas (0.9, 0.999), eps 1e-8",
+  "learning_rate": 0.001,
+  "schedule": "linear warm-up, then linear decay to zero",
+  "warmup_steps": 1000,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "batch": 256,
+  "precision": "FP32",
+  "deterministic": true,
+  "per_step_checks": "finite loss, finite gradient norm before clipping, finite parameters after the update; SHA-256 of the input batch",
+  "steps": 72000,
+  "steps_basis": "the steps rule applied to the speed tests of the two rehearsals before the freeze (alone on the GPU: 49.9 and 48.9 s per 1,000 steps, giving 72,000 and 73,000 steps); the smaller number; there is no speed session",
+  "steps_rule": {
+   "max_steps": 200000,
+   "seconds": 3600,
+   "multiple": 1000,
+   "min_steps": 50000,
+   "speed_test_steps": 2000,
+   "timed_from_step": 500
+  }
+ },
+ "corpus": {
+  "repository": "autogluon/chronos_datasets",
+  "revision": "eeecad0b82a8c237e212ce6f8d1abecb513e2cec",
+  "plan": "protocol/PRETRAIN_SCRATCH_CORPUS_PLAN_DRAFT_v01.json",
+  "plan_sha256": "21990671470d75ff7dca2f837349f78151458e3606be957a6d7da16180b68a02",
+  "allowed_licences": [
+   "CC BY 4.0",
+   "CC0",
+   "MIT",
+   "Apache 2.0"
+  ],
+  "max_bytes": 1000000000,
+  "shares": {
+   "real": 0.9,
+   "synthetic": 0.1
+  },
+  "usable_series": "at least 144 values, all finite as float32",
+  "window_rule": "the context (first 128 values) of a base window is not constant; such draws are drawn again",
+  "sampling": "a series uniformly within its kind (real, synthetic), then a window uniformly within the series",
+  "digest": "2da002a78745bf9f1728ed859df9eeb5f6cf247d15ce8b486d29969e15301b85",
+  "real": 10933,
+  "synthetic": 100000,
+  "values": 222629904
+ },
+ "worlds": {
+  "pilot": [
+   "world_01",
+   "world_02"
+  ],
+  "confirmatory": [
+   "world_09",
+   "world_10",
+   "world_11",
+   "world_12",
+   "world_13",
+   "world_14",
+   "world_15",
+   "world_16"
+  ],
+  "partner": {
+   "world_01": "world_02",
+   "world_02": "world_01",
+   "world_09": "world_10",
+   "world_10": "world_11",
+   "world_11": "world_12",
+   "world_12": "world_13",
+   "world_13": "world_14",
+   "world_14": "world_15",
+   "world_15": "world_16",
+   "world_16": "world_09"
+  },
+  "pack": "data/controlled/pretrain_scratch_v01",
+  "pack_sha256": "f884256c0586bba306fa2cdc148bb92f044630b3abac48933d1dbc8946cb1db5",
+  "items": 64,
+  "policy": "Q of the main grid (16 exposed units, four per similarity stratum, one member of a pair)",
+  "exposure_window": "the own pre window of the unit (context and target)",
+  "sham": "probe-slot window of the control policy C of the world",
+  "second_sham": "first sham windows of the partner world"
+ },
+ "arms": {
+  "C": "first sham window at every item",
+  "Q": "own window at the items of exposed units",
+  "C2": "second sham window at the items of exposed units"
+ },
+ "seeds": "plan, initial weights and dropout stream derived from the training seed of the world (pretrain_scratch_job_v01.seeds); shared by the arms",
+ "pilot": {
+  "repeats": [
+   10,
+   100,
+   1000
+  ],
+  "order": "ascending; the first number of repeats that passes is chosen",
+  "strength_factor": 10.0,
+  "bootstrap": {
+   "key": [
+    20261121,
+    4
+   ],
+   "draws": 10000,
+   "unit": "exposed units within each pilot world"
+  },
+  "launch": "the bundle of a number of repeats is built, and its session lists its jobs, only when every smaller number has a decision that says not passed",
+  "conditions": {
+   "competent": "mean scaled MAE of C (pre period, 64 units): over the two pilot worlds together below seasonal naive, and in each pilot world at most competence_margin above it",
+   "exposure": "95% interval of the pooled loss(Q) - loss(C) on exposed units entirely below 0",
+   "consistent": "loss(Q) - loss(C) on exposed units below 0 in each pilot world",
+   "placebo": "absolute pooled exposure effect larger than the absolute pooled loss(C2) - loss(C)",
+   "strength": "absolute pooled exposure effect at least strength_factor times the half-width of the interval of the placebo effect"
+  },
+  "looks_at": "exposed units and the control model only; no sibling or far unit"
+ },
+ "readings": {
+  "scorer": "scripts/score_tpami_wiki_v01.record with F = C",
+  "loss": "scaled MAE (lag-7 scale), pre period, overall scope",
+  "bootstrap": {
+   "key": [
+    20261118,
+    7
+   ],
+   "draws": 10000,
+   "unit": "worlds"
+  },
+  "far_margin": 0.1,
+  "season": 7,
+  "competence_min_worlds": 6,
+  "competence_margin": 0.1,
+  "competence": "mean scaled MAE of C over the worlds together below seasonal naive, and in at least competence_min_worlds worlds at most competence_margin (as a share) above it",
+  "rules": "R1, R2, R3 of pretrain_scratch_v01.readings; R2 and R3 are read only when R1 is established",
+  "sensitivity": "exact sign-flip test over worlds for tau, tau - tau(placebo) and sigma_sib - sigma_far; descriptive",
+  "wording": "summarised as exposure improving the exposed units with siblings favoured over far units only when the competence check passes and R1 and R2 are established; an improvement of the siblings themselves is stated only with the pooled sigma_sib and its interval entirely below 0"
+ },
+ "selftest": {
+  "selftest_steps": 30,
+  "selftest_batch": 32,
+  "selftest_repeats": 3,
+  "arm": "Q",
+  "world": "world_01",
+  "records": "hashes of the weights and whether the two runs and the reference training are identical; no loss or forecast is kept"
+ },
+ "execution": {
+  "parallel": 4,
+  "job_timeout_seconds": 10800,
+  "process": "one process per job; the numbers of a job do not depend on what runs beside it",
+  "rounds": "jobs of one round run side by side on the GPU of the session: arm by arm (C, Q, C2), the worlds of the session in groups of at most `parallel`; the repeated control joins the last group of arm Q when that group has room and otherwise runs last, alone",
+  "per_step_arrays": "the per-step batch digests and losses of every training job are copied to the run folder on Drive (big/) after each round; they are not in the export",
+  "failed_round": "when a job of a round fails, the other jobs of the round are stopped and the session ends"
+ },
+ "failures": {
+  "before_jobs": "a session that stops before its jobs start (environment, download, GPU model, gates) is run again from the same bundle; every attempt is reported",
+  "after_jobs": "a session that stops after its jobs started is not run again under its name; its forecasts are not read; the whole session is rerun under a new name from the same frozen design and code, by an addendum registered before the rerun",
+  "nonfinite": {
+   "gate": "the study stops and is reported",
+   "pilot": "that number of repeats counts as not satisfied",
+   "confirmatory": "the three arms of that world leave the readings; with at most 2 such worlds the readings and the competence check (at least three quarters of the remaining worlds, rounded up) are computed on the remaining worlds; with more, R1 to R3 are undetermined",
+   "code": "the frozen analysis handles complete sessions only; the code for these cases is registered by addendum before any forecast of that stage is read"
+  },
+  "budget": "a stage that reaches its budget without completing stops there and is reported"
+ },
+ "registration": {
+  "record": "protocol/pretrain_scratch_osf_registration_v01.json",
+  "rule": "formal bundles are built only when this record exists and names the freeze record"
+ },
+ "sessions": {
+  "pilot_r10": {
+   "kind": "pilot",
+   "worlds": [
+    "world_01",
+    "world_02"
+   ],
+   "repeats": 10,
+   "size": "tiny"
+  },
+  "pilot_r100": {
+   "kind": "pilot",
+   "worlds": [
+    "world_01",
+    "world_02"
+   ],
+   "repeats": 100,
+   "size": "tiny"
+  },
+  "pilot_r1000": {
+   "kind": "pilot",
+   "worlds": [
+    "world_01",
+    "world_02"
+   ],
+   "repeats": 1000,
+   "size": "tiny"
+  },
+  "confirm_a": {
+   "kind": "confirmatory",
+   "worlds": [
+    "world_09",
+    "world_10",
+    "world_11"
+   ]
+  },
+  "confirm_b": {
+   "kind": "confirmatory",
+   "worlds": [
+    "world_12",
+    "world_13",
+    "world_14"
+   ]
+  },
+  "confirm_c": {
+   "kind": "confirmatory",
+   "worlds": [
+    "world_15",
+    "world_16"
+   ]
+  },
+  "rehearsal": {
+   "kind": "rehearsal",
+   "world": "world_01",
+   "repeats": 10,
+   "size": "tiny",
+   "steps": 3000,
+   "note": "before the freeze; the speed test and one short control with its repeat; not evidence"
+  },
+  "rehearsal2": {
+   "kind": "rehearsal_parallel",
+   "worlds": [
+    "world_01",
+    "world_02"
+   ],
+   "levels": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "repeats": 10,
+   "size": "tiny",
+   "note": "before the freeze; the speed test with one to four jobs side by side on one GPU; control arm only; not evidence"
+  },
+  "rehearsal3": {
+   "kind": "rehearsal_full",
+   "worlds": [
+    "world_01",
+    "world_02"
+   ],
+   "repeats": 10,
+   "size": "tiny",
+   "steps": 72000,
+   "note": "before the freeze; the control arm of the two pilot worlds at the full number of steps, side by side; not evidence"
+  }
+ },
+ "gpus": [
+  "NVIDIA A100-SXM4-40GB",
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "budget_a100_hours": {
+  "pilot": 20,
+  "pilot_with_fallback_size": 20,
+  "confirmatory": 30
+ },
+ "frozen_utc": "2026-11-22T03:01:12.128213+00:00"
+}

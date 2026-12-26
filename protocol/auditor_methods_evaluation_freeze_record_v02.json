@@ -1,0 +1,39 @@
+{
+ "record_id": "auditor_methods_evaluation_freeze_record_v02",
+ "created_utc": "2026-11-18T13:49:14.977118+00:00",
+ "protocol": {
+  "path": "protocol/auditor_methods_evaluation_v02.json",
+  "sha256": "a6da893346bd725972a311f9602223d7808e775cacc26e2e5b30f7cf8a8ead69"
+ },
+ "script": {
+  "path": "scripts/evaluate_auditor_methods_v02.py",
+  "sha256": "b280cf5fd4535b622ef77e877fd497dc9823841cc21443cba927fdd79fedfacf"
+ },
+ "dependencies": {
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/analyze_tpami_domain_v01.py": "32038c0c9db54c79e61af84effb49d48e12afbdafbfa30b6004b75acb7ee205c",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829"
+ },
+ "station_run_freeze_at_this_freeze": null,
+ "recorded": {
+  "scripts/test_evaluate_auditor_methods_v02.py": "8583e791c9d489cdb107b9d132897fd2dcb711cf7624c3389d51fcdf8fd7a895",
+  "scripts/test_freeze_auditor_methods_evaluation_v02.py": "4af12fb9f105fe5b8774fd7af3381d6e490ad70f9e36a53bfbaf103cb0930d54",
+  "scripts/freeze_auditor_methods_evaluation_v02.py": "533b17f8533b8fdc5397144b26ce49d1d456b2e49c0ef4cd2d27b19ff2478e26",
+  "evidence/auditor_methods_v02_prefreeze/TESTS_v03.log": "d5164ecd5803c42c97c21e6422c24bebb02536aa4e00b9bdd41a2de2dd86bb49",
+  "evidence/auditor_methods_v02_prefreeze/BOUNDARY_CASES_v03.json": "13612510fa9504146640e5aef5cf49831bac42c76fb0df6833c2f28b39c20a86",
+  "protocol/AUDITOR_METHODS_EVALUATION_DRAFT_v05.md": "eed8d9c3cd662948119fea39a558291a4e5fb4ad9f40ddd796cd666e293ee295"
+ },
+ "absent_at_freeze": [
+  "data/domains_v01/formal_launch_v01.json",
+  "data/domains_v01/usgs",
+  "data/domains_v01/ghcn",
+  "evidence/gradpred_domain_v01",
+  "evidence/tpami_domain_v01/usgs",
+  "evidence/tpami_domain_v01/ghcn",
+  "data/auditor_units_v02",
+  "evidence/auditor_methods_v02"
+ ],
+ "note": "Frozen before any station-domain GradPred value, station acquisition, unit table or evaluation output existed. The evaluation script checks protocol, script and dependencies at every extraction and evaluation; recorded holds the SHA-256 at the freeze of the tests, the freeze script, the test log, the boundary-case outputs and the Chinese draft, and a later change of one of them is reported as a deviation with both versions. The OSF registration states its own time."
+}

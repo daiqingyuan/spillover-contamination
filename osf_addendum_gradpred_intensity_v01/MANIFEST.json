@@ -1,0 +1,59 @@
+{
+ "addendum": "fourteenth addendum to osf.io/f8up7: frozen-gradient emulation under the conditions of the exposure-intensity study (post hoc)",
+ "this_addendum": 14,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg"
+ ],
+ "osf_folder": "osf_addendum_gradpred_intensity_v01",
+ "zip": {
+  "name": "Gradpred_intensity_addendum_v01.zip",
+  "sha256": "d053bfbbb39ca9fdaee23bfe0cadc1bb5db98a740b3874d7d018449ee75bd13f",
+  "bytes": 86306,
+  "members": 13
+ },
+ "design_sha256": "3b61e5d99447111c705ee826632e71b835cfa9f443f2b2239d5df3590b294da5",
+ "freeze_record_sha256": "97e9603fd49c530f820296700bc8371093f5c752711b7a9baa7364ddc359175a",
+ "frozen_utc": "2026-11-25T02:00:57.267837+00:00",
+ "bundle": {
+  "zip": "pretraining_exposure_gradpred_intensity_v01.zip",
+  "sha256": "66ca3aa67d0e4ff5ba5bdba0bcba1a555900d85d7a05cf6e1b6bdc52b14cf3eb",
+  "manifest_sha256": "5ac3e4207a882398f44cf84d79b85341449158556ffd80a990b4a0069f230697",
+  "notebooks": {
+   "120_colab_gradpred_intensity_chronos2_a_v01.ipynb": "03de8f8862f730754d6d9b559aed88ce768285139695348899a7de7949f0e83c",
+   "121_colab_gradpred_intensity_chronos2_b_v01.ipynb": "9189d560651c3161921706eb517e0f7de5ec7ee85896d558fb3493702e463605",
+   "122_colab_gradpred_intensity_timesfm25_a_v01.ipynb": "1a39fa1f428d98b786c7ca098ab5cc764119862218cf5fd1b05780c39c90e36b",
+   "123_colab_gradpred_intensity_timesfm25_b_v01.ipynb": "8cfdfc6dc181608733fb7cc92a75d7db66d9fdcaa3574f570d321350348a0018"
+  }
+ },
+ "texts_sha256": {
+  "README.md": "1221ac8323a9dc4af875e044931759e711f6fdddd6755b8699d22fa9523ba252",
+  "OSF_ADDENDUM_TEXT_en.md": "5a644236e403038f1a8d4bfc1e2b0d8750d79567533098b4f3cb33cc0e3c712f"
+ },
+ "files": {
+  "dist/START_HERE_GRADPRED_INTENSITY_v01.txt": "9b364aa51ce1a9068dba0da7c632eabf13ce607076e2794042dd841facb9b692",
+  "dist/gradpred_intensity_bundle_manifest_v01.json": "5ac3e4207a882398f44cf84d79b85341449158556ffd80a990b4a0069f230697",
+  "protocol/EMULATION_STRENGTH_DESIGN_DRAFT_v01.md": "8c1c198b7dd3a3ab7d30dfd184831c098d0f736e8429841cc365d65259d277cb",
+  "protocol/gradpred_intensity_design_v01.json": "3b61e5d99447111c705ee826632e71b835cfa9f443f2b2239d5df3590b294da5",
+  "protocol/gradpred_intensity_freeze_record_v01.json": "97e9603fd49c530f820296700bc8371093f5c752711b7a9baa7364ddc359175a",
+  "protocol/gradpred_intensity_step0_reference_v01.json": "e1bab92dd1c48d2ee00e5860607ce16d1291dcb61bd1f5552c9f36ca29be5471",
+  "scripts/analyze_gradpred_intensity_v01.py": "9052db44effbb91ca9ffa2d093709baa73e06568e55c5b4bf24228c4fe3a873d",
+  "scripts/build_gradpred_intensity_colab_v01.py": "3702b8c425e744c29aa04364c46458541c18085459d97679c1b93a0d32eac9e5",
+  "scripts/extract_intensity_step0_v01.py": "42843a2700faf9780183bfb2b63cafc824178f34e862441969f08714cf89a7c6",
+  "scripts/freeze_gradpred_intensity_v01.py": "aff13789b950904b2b9822dd458711ad2d834ed7e496b4dd73f58459b91caac7",
+  "scripts/gradpred_intensity_inputs_v01.py": "bbc6bc1e6160875f34dad28c3dd6ed6fc175dfceddb89b02446c85ca324dc576",
+  "scripts/run_gradpred_intensity_v01.py": "b14bdd231b73378f9abc8a06a0d34c8243094b217eddf2e9ecf689cdac86effd",
+  "scripts/test_gradpred_intensity_v01.py": "698744f53bb8e1cef678a5e0794796f4d1805f0117f6158f39a44852f2fc389c"
+ }
+}

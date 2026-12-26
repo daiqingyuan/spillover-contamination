@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "model": {
+    "id": "autogluon/chronos-2-synth",
+    "revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "expected_initial_state_sha256": "8ef35054319c8002c037b7f4bcdc93f7f3d08b998a6714ab8a61867e22d548a8",
+    "artifacts": {
+      "config.json": {
+        "sha256": "01fd2b164b1ea49588624d369c37fcd67acfc12735c1082d79f5ec14a4d7cf37",
+        "bytes": 971
+      },
+      "model.safetensors": {
+        "sha256": "920a3344726a8026c9335d38ae1a2bfa9b7d659c1b8fe0b0af8d5f775863422e",
+        "bytes": 475963368
+      }
+    }
+  },
+  "source_design": {
+    "path": "protocol/spillover_correction_design_v01.json",
+    "bytes": 14987,
+    "sha256": "420b19251d27b2b3371630be05406268f0c862c4af5acef6d916382675520643"
+  },
+  "source_data_manifest": {
+    "path": "data/controlled/spillover_correction_v01/manifest.json",
+    "bytes": 473078,
+    "sha256": "003409c2898844f8744e9aeec620dfdfb15552e2372523ae581b9c8ab5d059a5"
+  },
+  "reference": {
+    "path": "data/a1_reference_v01/manifest.json",
+    "bytes": 25582,
+    "sha256": "9fba751648931bb22e6c9cd9dd05ea167d8711130b0166f0f608dc657f3a820d"
+  },
+  "selected_proposal": {
+    "path": "protocol/correction_diagnostic_next_design_v01.json",
+    "bytes": 6642,
+    "sha256": "ab323a6f54d2dc5cd8cd7c73ac21cf719ecbe12d37cfc2bab7fa164f883464eb"
+  },
+  "design_id": "correction_a2_v01",
+  "created_utc": "2026-11-06T04:08:49.723629+00:00",
+  "status_at_freeze": "before_new_seed_training_execution",
+  "role": "targeted_fixed_input_paired_training_seed_sensitivity",
+  "development_only": true,
+  "independent_validation_design": false,
+  "statistical_confirmation_claimed": false,
+  "new_worlds_generated": false,
+  "old_worlds_reused_intentionally": true,
+  "existing_independent_base_worlds": 1,
+  "new_independent_base_worlds": 0,
+  "seed_values_total_after_completion": 2,
+  "worlds": [
+    {
+      "world_key": "seed2_G0",
+      "world_id": "correction_a2_v01_seed2_G0",
+      "source_world_key": "world_03",
+      "source_world_id": "spillover_correction_v01_world_03",
+      "source_dataset_dir": "data/controlled/spillover_correction_v01/world_03",
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_03",
+      "repeat_id": "seed2",
+      "base_world": "base_02",
+      "group_level": 0,
+      "part_id": 1,
+      "data_seed": 3842651779,
+      "training_seed": 3102646579,
+      "arm_order": [
+        "E_P0",
+        "C",
+        "E_original",
+        "E_block_complement",
+        "E_complement",
+        "E_block"
+      ],
+      "new_generated_world": false,
+      "source_training_seed": 2275522031
+    },
+    {
+      "world_key": "seed2_G1",
+      "world_id": "correction_a2_v01_seed2_G1",
+      "source_world_key": "world_04",
+      "source_world_id": "spillover_correction_v01_world_04",
+      "source_dataset_dir": "data/controlled/spillover_correction_v01/world_04",
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_04",
+      "repeat_id": "seed2",
+      "base_world": "base_02",
+      "group_level": 1,
+      "part_id": 1,
+      "data_seed": 3842651779,
+      "training_seed": 3102646579,
+      "arm_order": [
+        "E_block",
+        "E_P0",
+        "C",
+        "E_original",
+        "E_block_complement",
+        "E_complement"
+      ],
+      "new_generated_world": false,
+      "source_training_seed": 2275522031
+    }
+  ],
+  "world_order": [
+    "seed2_G0",
+    "seed2_G1"
+  ],
+  "policies": [
+    "C",
+    "E_original",
+    "E_complement",
+    "E_P0",
+    "E_block",
+    "E_block_complement"
+  ],
+  "models": [
+    "F",
+    "C",
+    "E_original",
+    "E_complement",
+    "E_P0",
+    "E_block",
+    "E_block_complement"
+  ],
+  "A1_admission": {
+    "path": "data/a2_admission_v01/manifest.json",
+    "bytes": 1633,
+    "sha256": "66bd73ae08d08c338268e4c6be417feef62aba3be41be1c1f6745e3aab7d701f"
+  },
+  "seed_selection": {
+    "literal": "Pretraining_Exposure_Audit/correction_a2_v01/training_rng/seed2",
+    "method": "First4bytes SHA256 big-endian uint32, frozen before A2; no seed search",
+    "sha256": "b8eea13330b597dfb9313be6ae94e15b68e4fa459a16f36034a9cd2ec962b2dd",
+    "new_training_seed": 3102646579
+  },
+  "reporting": {
+    "seed_labels": [
+      "original",
+      "seed2"
+    ],
+    "original_training_seed": 2275522031,
+    "new_training_seed": 3102646579,
+    "data_sampler_seed": 2275522031,
+    "data_generation_seed": 3842651779,
+    "periods": [
+      "pre",
+      "post",
+      "repeat"
+    ],
+    "metrics": [
+      "scaled_mae",
+      "mae"
+    ],
+    "scopes": [
+      "all",
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "cross_seed_model_rows": 420,
+    "pre_scaled_trained_focus_rows": 60,
+    "within_seed_policy_vs_C_rows": 600,
+    "paired_policy_seed_change_rows": 300,
+    "p0_observed_state_slice_rows": 480,
+    "p0_state_seed_change_rows": 240,
+    "p0_slice_only": true,
+    "full_four_policy_P_panel_available": false,
+    "local_state_order": "own_exposure_then_twin_exposure",
+    "p0_comparator": "unique exact-state E_original/E_complement for01/10; E_block/E_block_complement for00/11",
+    "p0_contrast_direction": "matched_comparator_minus_E_P0",
+    "seed_change_direction": "seed2_minus_original",
+    "no_efficacy_pass_gate": true,
+    "no_seed_difference_threshold": true,
+    "no_variance_subtraction": true,
+    "no_CI": true,
+    "no_p_values": true,
+    "no_seed_distribution_estimation": true,
+    "original_efficacy_gate_unchanged": true,
+    "all_two_new_cells_deep_verified_before_scoring": true,
+    "A3_auto_start": false
+  },
+  "totals": {
+    "training_cells": 2,
+    "new_training_models": 12,
+    "optimizer_updates": 1152,
+    "evaluation_models": 14,
+    "evaluation_forwards": 336,
+    "canonical_pre_windows": 1280,
+    "canonical_pre_labels": 20480,
+    "fragment_presentations": 9216,
+    "weight_bytes": 5711560416
+  },
+  "runtime_environment": {
+    "gpu_required_exact": "NVIDIA A100-SXM4-80GB",
+    "driver_required_exact": "580.82.07",
+    "host_python_not_training_python": true,
+    "compiled_cuda": "13.2",
+    "training_python": "3.12.11",
+    "device_count": 1,
+    "physical_card_identity_not_controlled": true
+  },
+  "limitations": [
+    "Selected existing base02 and sixpolicies only; no new independent worlds",
+    "One new paired sharedtraining RNG seed; two seedvalues total do not estimate seeddistribution",
+    "Original inputs, assignments,96 ordered batches, samplerseed and baseweights stayfixed",
+    "P0 observedstate slice cannot stand in for missing P1-P3 under newseed",
+    "Same-state crosspolicy contrasts still change overallcomposition and identify no unique remoteidentity effect",
+    "PhysicalGPU identity uncontrolled; exactmodel/driver/build gate retained",
+    "All outcomes retained; no correctionfit or efficacygate changed; stageB awaits separatefreeze"
+  ]
+}

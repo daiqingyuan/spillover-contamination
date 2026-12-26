@@ -1,0 +1,61 @@
+{
+ "id": "hubble_table_reanalysis_freeze_record_v01",
+ "frozen_utc": "2026-11-29T02:20:58.817872+00:00",
+ "status": "fixed_before_any_value_of_the_table_was_read",
+ "statement": "At this time no value of the columns mean and sem of the table had been read for this study, the figures of the appendix of the paper had not been read, and no model had been run. Read before: the text of the paper, the lists and licences of models and datasets, the metadata of the items, the evaluation tasks, the code cells of the plotting notebook, and the column names of the table with its tasks, models, levels and metrics. The table is opened after the registration of this design.",
+ "design": "protocol/hubble_table_reanalysis_design_v01.json",
+ "design_sha256": "7419b562d17b95f392bfd77f95ccb9e62bdcad367fb9c057eef510fbca0cf87e",
+ "table": {
+  "repository": "allegro-lab/hubble",
+  "commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+  "path": "plotting_data/testset.csv",
+  "bytes": 534900,
+  "rows": 4560,
+  "sha256": "48a9b1727b7cfe3eac1f88a7443641e9534c1c2565f60eb66585b9f72fb8b679",
+  "licence": "Apache-2.0"
+ },
+ "files": {
+  "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_v01_en.md": "bc18e5f8f75eb4a47bb25f64ff0efeeff1bde27463d4ef330919d49bbd7663c2",
+  "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_DRAFT_v02.md": "d1df5d54895da579b69f1cff3f8969d27a83f95cd82d4403f76b42c1344cfd8a",
+  "scripts/hubble_table_reanalysis_v01.py": "88eeac34e7350c8689076e38366436ebf67b7df86b213025dfd82c66a698b5d6",
+  "scripts/test_hubble_table_reanalysis_v01.py": "d6127f27e424008812425bed7729a6ca747cd1d0b657ed9de60a5723eaf8e043",
+  "scripts/recompute_hubble_table_reanalysis_independent_v01.py": "0bb4bd22babb799fc2e36b6ca3c10b0200380379a31316e75af5af3756e5a699",
+  "scripts/hubble_metadata_check_v01.py": "07aabfe3cf5c6bdba23925aab5a300d384f046931b7f6f53183760c8cca6b852",
+  "evidence/hubble_table_reanalysis_v01/METADATA_CHECK.json": "146145971cffff742aa48e0f39ac58aed24ca97e0f5b4d05c835d87f7c3df260",
+  "protocol/HUBBLE_FEASIBILITY_v01.md": "49096a5de11716b08ad75a000bf1961bfa5dcabb8807b0da1d2f3d990feac40f",
+  "scripts/freeze_hubble_table_reanalysis_v01.py": "b4ca073af5c5a19483067f0341cb42309573f2fd26090caa71d6c214d360a92d"
+ },
+ "tests": {
+  "synthetic_tables": [
+   "case 1 (fractions): row checks confirmed, identities to 1e-9, planted effects found",
+   "case 2 (points): the same values",
+   "case 3 (a row with other items): the task is set aside, the others are unchanged",
+   "case 4 (standard errors not of items): means kept, standard errors computed from the numbers of items",
+   "case 5: a table with another hash is refused; an existing result is not overwritten",
+   "all tests passed"
+  ],
+  "independent_recomputation_of_the_synthetic_results": {
+   "fraction": {
+    "values_compared": 4928,
+    "largest_difference": 0.0,
+    "ratios": 939
+   },
+   "percent": {
+    "values_compared": 4928,
+    "largest_difference": 0.0,
+    "ratios": 939
+   },
+   "double": {
+    "values_compared": 3879,
+    "largest_difference": 0.0,
+    "ratios": 709
+   },
+   "scramble": {
+    "values_compared": 4928,
+    "largest_difference": 0.0,
+    "ratios": 939
+   }
+  },
+  "python": "3.10.12"
+ }
+}

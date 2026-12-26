@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "design_id": "correction_a1_v01",
+  "created_utc": "2026-11-06T01:06:17.066245+00:00",
+  "status_at_freeze": "before_new_repeat_model_execution",
+  "role": "targeted_same_configuration_seed_reproducibility_not_independent_confirmation",
+  "development_only": true,
+  "independent_validation_design": false,
+  "statistical_confirmation_claimed": false,
+  "new_worlds_generated": false,
+  "old_worlds_reused_intentionally": true,
+  "existing_independent_base_worlds": 1,
+  "new_independent_base_worlds": 0,
+  "repeat_ids": [
+    "A",
+    "B"
+  ],
+  "worlds": [
+    {
+      "world_key": "repeat_A_G0",
+      "world_id": "correction_a1_v01_repeat_A_G0",
+      "source_world_key": "world_03",
+      "source_world_id": "spillover_correction_v01_world_03",
+      "source_dataset_dir": "data/controlled/spillover_correction_v01/world_03",
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_03",
+      "repeat_id": "A",
+      "base_world": "base_02",
+      "group_level": 0,
+      "part_id": 1,
+      "data_seed": 3842651779,
+      "training_seed": 2275522031,
+      "arm_order": [
+        "E_P0",
+        "C",
+        "E_original",
+        "E_block_complement",
+        "E_complement",
+        "E_block"
+      ],
+      "new_generated_world": false
+    },
+    {
+      "world_key": "repeat_A_G1",
+      "world_id": "correction_a1_v01_repeat_A_G1",
+      "source_world_key": "world_04",
+      "source_world_id": "spillover_correction_v01_world_04",
+      "source_dataset_dir": "data/controlled/spillover_correction_v01/world_04",
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_04",
+      "repeat_id": "A",
+      "base_world": "base_02",
+      "group_level": 1,
+      "part_id": 1,
+      "data_seed": 3842651779,
+      "training_seed": 2275522031,
+      "arm_order": [
+        "E_block",
+        "E_P0",
+        "C",
+        "E_original",
+        "E_block_complement",
+        "E_complement"
+      ],
+      "new_generated_world": false
+    },
+    {
+      "world_key": "repeat_B_G0",
+      "world_id": "correction_a1_v01_repeat_B_G0",
+      "source_world_key": "world_03",
+      "source_world_id": "spillover_correction_v01_world_03",
+      "source_dataset_dir": "data/controlled/spillover_correction_v01/world_03",
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_03",
+      "repeat_id": "B",
+      "base_world": "base_02",
+      "group_level": 0,
+      "part_id": 1,
+      "data_seed": 3842651779,
+      "training_seed": 2275522031,
+      "arm_order": [
+        "E_P0",
+        "C",
+        "E_original",
+        "E_block_complement",
+        "E_complement",
+        "E_block"
+      ],
+      "new_generated_world": false
+    },
+    {
+      "world_key": "repeat_B_G1",
+      "world_id": "correction_a1_v01_repeat_B_G1",
+      "source_world_key": "world_04",
+      "source_world_id": "spillover_correction_v01_world_04",
+      "source_dataset_dir": "data/controlled/spillover_correction_v01/world_04",
+      "dataset_dir": "data/controlled/spillover_correction_v01/world_04",
+      "repeat_id": "B",
+      "base_world": "base_02",
+      "group_level": 1,
+      "part_id": 1,
+      "data_seed": 3842651779,
+      "training_seed": 2275522031,
+      "arm_order": [
+        "E_block",
+        "E_P0",
+        "C",
+        "E_original",
+        "E_block_complement",
+        "E_complement"
+      ],
+      "new_generated_world": false
+    }
+  ],
+  "world_order": [
+    "repeat_A_G0",
+    "repeat_A_G1",
+    "repeat_B_G0",
+    "repeat_B_G1"
+  ],
+  "policies": [
+    "C",
+    "E_original",
+    "E_complement",
+    "E_P0",
+    "E_block",
+    "E_block_complement"
+  ],
+  "models": [
+    "F",
+    "C",
+    "E_original",
+    "E_complement",
+    "E_P0",
+    "E_block",
+    "E_block_complement"
+  ],
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "model": {
+    "id": "autogluon/chronos-2-synth",
+    "revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "expected_initial_state_sha256": "8ef35054319c8002c037b7f4bcdc93f7f3d08b998a6714ab8a61867e22d548a8",
+    "artifacts": {
+      "config.json": {
+        "sha256": "01fd2b164b1ea49588624d369c37fcd67acfc12735c1082d79f5ec14a4d7cf37",
+        "bytes": 971
+      },
+      "model.safetensors": {
+        "sha256": "920a3344726a8026c9335d38ae1a2bfa9b7d659c1b8fe0b0af8d5f775863422e",
+        "bytes": 475963368
+      }
+    }
+  },
+  "source_design": {
+    "path": "protocol/spillover_correction_design_v01.json",
+    "bytes": 14987,
+    "sha256": "420b19251d27b2b3371630be05406268f0c862c4af5acef6d916382675520643"
+  },
+  "source_data_manifest": {
+    "path": "data/controlled/spillover_correction_v01/manifest.json",
+    "bytes": 473078,
+    "sha256": "003409c2898844f8744e9aeec620dfdfb15552e2372523ae581b9c8ab5d059a5"
+  },
+  "reference": {
+    "path": "data/a1_reference_v01/manifest.json",
+    "bytes": 25582,
+    "sha256": "9fba751648931bb22e6c9cd9dd05ea167d8711130b0166f0f608dc657f3a820d"
+  },
+  "selected_proposal": {
+    "path": "protocol/correction_diagnostic_next_design_v01.json",
+    "bytes": 6642,
+    "sha256": "ab323a6f54d2dc5cd8cd7c73ac21cf719ecbe12d37cfc2bab7fa164f883464eb"
+  },
+  "comparison_gate": {
+    "metric": "pre scaled_mae per-unit loss difference RMS",
+    "threshold": 0.001,
+    "inequality": "<=",
+    "pairs": [
+      [
+        "original",
+        "A"
+      ],
+      [
+        "original",
+        "B"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "policy_ids": [
+      "C",
+      "E_original",
+      "E_complement",
+      "E_P0",
+      "E_block",
+      "E_block_complement"
+    ],
+    "scope_ids": [
+      "all",
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "G_levels": [
+      0,
+      1
+    ],
+    "gate_rows": 180,
+    "gate_conjunction": "Every policy/G/pair/overall-and-family row must pass; no averaging pairs or excluding failures",
+    "F_is_descriptive_only": true,
+    "scope": "One selected base02, six selected policies only; no universal runtime/physical-card/bitwise equivalence claim",
+    "gate_failure_is_not_execution_failure": true,
+    "apply_only_after_all_four_new_cells_validated": true,
+    "A2_autostart": false,
+    "noise_variance_subtraction": false,
+    "CI": false,
+    "p_values": false
+  },
+  "totals": {
+    "training_cells": 4,
+    "new_training_models": 24,
+    "optimizer_updates": 2304,
+    "evaluation_models": 28,
+    "evaluation_forwards": 672,
+    "canonical_pre_windows": 2560,
+    "canonical_pre_labels": 40960,
+    "fragment_presentations": 18432,
+    "weight_bytes": 11423120832
+  },
+  "runtime_environment": {
+    "gpu_required_exact": "NVIDIA A100-SXM4-80GB",
+    "driver_required_exact": "580.82.07",
+    "host_python_not_training_python": true,
+    "compiled_cuda": "13.2",
+    "training_python": "3.12.11",
+    "device_count": 1,
+    "physical_card_identity_not_controlled": true
+  },
+  "reporting": [
+    "all3periods\u00d72metrics\u00d7all-and-fourfamilies",
+    "perunit-loss mean/RMS/max",
+    "native and scaled prediction RMS/max",
+    "saved-trained-state and prediction bitwise equality",
+    "fresh F state and prediction comparison descriptive",
+    "historical vs new runtime source/GPU/driver/build/precision fingerprints",
+    "all three original/A/B pairs; no effect-based early stopping"
+  ],
+  "limitations": [
+    "base02 intentionally chosen from prior failures; no new base-world replication",
+    "C and baseline predictions read for engineering comparison, not new fitted correction",
+    "sameGPUmodel does not mean same physicalGPU; driver gate prevents mixed driver comparison",
+    "new optimizer-seed A2 not included",
+    "different arm execution positions do not change per-policy seeded reset; retain filtered original order for bothrepeats"
+  ]
+}

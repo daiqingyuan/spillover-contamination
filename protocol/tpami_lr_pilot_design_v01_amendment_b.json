@@ -1,0 +1,31 @@
+{
+ "amendment_id": "tpami_lr_pilot_v01_amendment_b",
+ "status": "frozen_before_any_pilot_training",
+ "created_date_perth": "2026-11-07",
+ "amends": [
+  {
+   "path": "protocol/tpami_lr_pilot_design_v01.json",
+   "sha256": "c23c978994e9c87eaebc97bf8c107dbf5484468e42754ab41d3dd015181fe798"
+  },
+  {
+   "path": "protocol/tpami_lr_pilot_design_v01_amendment_a.json",
+   "sha256": "423a926ae2a84f2efff1d52270d601131a2d554128570a8974c1aba18db489b0"
+  }
+ ],
+ "incident": {
+  "run_id": "tpami_lr_pilot_v01a_20261107T014412_250707Z",
+  "bundle_sha256": "97156bfcc62d77823eb03307fdbee4220599f2f695502d8f1c68c280ae785354",
+  "gpu": "NVIDIA A100-SXM4-40GB, driver 580.82.07",
+  "what_happened": "All engineering gates passed (TimesFM 2.5, Moirai-2 and TiRex GPU selftests and the Chronos-2 two-update gate). The first scientific job, block1_repro_chronos2_world_01_C, failed after 6.9 s in the runner's model-path check, before any weight was loaded: run_tpami_lr_pilot_v01a.py resolved the Hugging Face cache symlinks of config.json and model.safetensors and compared the parent directories of the resolved files, which differ, and raised 'Chronos-2 files from different snapshots'. Even if they had matched, the resolved directory would not have been a loadable model directory. The Chronos-2 job path has no CPU test mode, so the error was not caught before the run.",
+  "science_produced": "none: no optimizer update, no prediction and no score exist; the SCIENCE_STARTED marker had been written at the start of the job stage",
+  "evidence": "Drive runs/tpami_lr_pilot_v01a_20261107T014412_250707Z, kept unchanged"
+ },
+ "changes": {
+  "runner": "scripts/run_tpami_lr_pilot_v01b.py: chronos_snapshot uses the path returned by hf_hub_download without resolving symlinks and checks the cache structure exactly as Block-1 run_real_exposure_v01.cached_base does; before Chronos-2 prediction the runner re-seeds, loads the model, sets eval mode, freezes the parameters and checks the loaded state against the trained state (or the base state for F) before and after prediction, as Block-1 do_evaluate does; nothing else changes",
+  "rerun": "the pilot is run once more from the start in a new session with notebook 18; the v01a run above is the only earlier run that started its jobs, and the notebook guard accepts it by its run ID because it produced no scientific output; any other earlier run that started its jobs still blocks a new run",
+  "analysis": "scripts/analyze_tpami_lr_pilot_v01b.py: identical to the v01a analysis except that it imports the v01b runner and requires amendment B in every job record",
+  "tests_added": "a CPU test of chronos_snapshot on a symlinked Hugging Face cache layout, and CPU test-mode runs of every new-family job kind (F evaluation including the TimesFM README-configuration branch, training, repeat) from the extracted bundle"
+ },
+ "unchanged": "everything else in the v01 design and amendment A, including the 56 jobs, their order, the learning-rate grid, the selection rule, the nonfinite rule and the GPU rule",
+ "pilot_executed_before_this_amendment": "only the failed v01a run described above"
+}

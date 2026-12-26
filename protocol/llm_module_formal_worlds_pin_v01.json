@@ -1,0 +1,34 @@
+{
+ "record_id": "llm_module_formal_worlds_pin_v01",
+ "created_utc": "2026-11-13T16:11:30.276171+00:00",
+ "worlds_design_sha256": "253d16de0b7c44f45b35631897137d3c0065b2321bd2f57786bdc60afcf7f5a4",
+ "acquisition_pin_sha256": "b8e61692a988882f9c31873c3102f7ada420d423770657f6faf86a42146bc50b",
+ "acquisition_manifest_sha256": "7bda9ffc010b7966624ccbb3264a9bb3661681128e89736a1dff5b3e0672dfc6",
+ "similarity_sha256": "c29330f617abbd02226eaad395a6e6933a77111302eaccb22410aab202ca8e2a",
+ "worlds_manifest_sha256": "d8710a98c9dd71b235ff6ffad4d416c1fa94ad165ce1ec0f66c1580138e1ebd6",
+ "worlds": 16,
+ "world_keys": [
+  "world_01",
+  "world_02",
+  "world_03",
+  "world_04",
+  "world_05",
+  "world_06",
+  "world_07",
+  "world_08",
+  "world_09",
+  "world_10",
+  "world_11",
+  "world_12",
+  "world_13",
+  "world_14",
+  "world_15",
+  "world_16"
+ ],
+ "strata_cut": [
+  0.5132062665797734,
+  0.6063812490540482,
+  0.721493189717632
+ ],
+ "script_sha256": "7223bf2f86051a2227772cdda1d3888ab4d53642e4a9595fb150ae512add1079"
+}

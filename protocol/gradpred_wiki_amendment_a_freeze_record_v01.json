@@ -1,0 +1,82 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-11-16). The original is not part of this release; its SHA-256 is original_sha256. One internal remark in the field state_at_freeze is reworded; no rule, number or conclusion is changed.",
+  "original_sha256": "3c162455f9d757c59682cae9c927a6d5a701b6d8ad8f6b25e7dfaacc2e8b58af",
+  "fields": [
+   "state_at_freeze"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "gradpred_wiki_amendment_a_freeze_record_v01",
+ "created_utc": "2026-11-10T12:29:26.534357+00:00",
+ "amendment": {
+  "path": "protocol/gradpred_wiki_design_v01_amendment_a.json",
+  "sha256": "3da85dd5a17654c107c747940fe0149deb328225f682a6fe4c801bbd679a824a"
+ },
+ "amendment_sha256": "3da85dd5a17654c107c747940fe0149deb328225f682a6fe4c801bbd679a824a",
+ "design": {
+  "path": "protocol/gradpred_wiki_design_v01.json",
+  "sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136"
+ },
+ "design_sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136",
+ "base_freeze_record": {
+  "path": "protocol/gradpred_wiki_freeze_record_v01.json",
+  "sha256": "154aeb93df69daf62a163f350c12ac92d4ce754c53400d93a09f309ca1054925",
+  "its_18_files_unchanged_at_this_freeze": true
+ },
+ "statement": "Frozen before any job of the amended sessions (tirex_a1, tirex_a2) was started and before any emulated forecast was scored. The amendment, the amended core and runner, the amended analysis script and the bundle builder are fixed here; a change after this record is a further amendment with its own record.",
+ "state_at_freeze": "No saved forecast (emulation.npz) and no emulation_info.json of any session had been downloaded, decoded or scored, and no analysis had been run. What had been read is listed in the amendment (what_was_known_when_this_was_written). The amendment text says that session fast3 was still running; shortly before this record was written it was reported that it had finished. No file of that session was opened between the writing of the amendment text and this record.",
+ "files": {
+  "protocol/gradpred_wiki_design_v01_amendment_a.json": "3da85dd5a17654c107c747940fe0149deb328225f682a6fe4c801bbd679a824a",
+  "scripts/gradpred_core_v01a.py": "299d659a41ebf084609ec043af7ab926a264b81923470f54953a6a0875ea3c9f",
+  "scripts/run_gradpred_wiki_v01a.py": "45ec4972e65706848b4ab5088ef191e175376c6048079cde00664bc80af8612c",
+  "scripts/analyze_gradpred_wiki_v01a.py": "04a508f317aaa2d064cf4757f3e1fdc03f1280bc59051d14c3338e75e545abb9",
+  "scripts/build_gradpred_wiki_colab_v01a.py": "ed5411d7b9c3066067e98adec2dbec981126e554459c2f157aa82a59012dfd1f"
+ },
+ "tests": {
+  "files": {
+   "scripts/test_gradpred_v01a.py": "9a0d5209e3442b5b3fa0bfd46a98f58180875870e6cd24f8d5ec28bf96339010",
+   "scripts/test_gradpred_v01.py": "282865f41f37d7610c196fda13120b8b798d599dd5da872971681c9c7336566b",
+   "scripts/test_gradpred_analysis_v01.py": "09ae4de1ba20ac5bdb2abc5a1f09f1f346afc985bd2f4f1a4f8276e3330f1596"
+  },
+  "command": "cd scripts && python3 -m pytest -q test_gradpred_v01a.py test_gradpred_v01.py test_gradpred_analysis_v01.py",
+  "result": "17 passed (7 + 6 + 4), run on the files as frozen here",
+  "environment": {
+   "python": "3.10.12",
+   "numpy": "2.2.6",
+   "torch": "2.5.1",
+   "platform": "Linux-6.8.0-138-generic-aarch64-with-glibc2.35",
+   "device": "cpu"
+  },
+  "covers_added_by_test_gradpred_v01a": [
+   "direct and composed emulation give the same forecasts when the loss is additive over series (both clipping regimes, several replay passes)",
+   "on a model whose loss couples the series of a batch, the direct emulation converges to the project training loop as the learning rate decreases; the composed emulation does not",
+   "on a model with two parameters that receive one shared gradient tensor, the direct emulation stays exact and counts the shared tensor; the composition of the frozen core is off by more than its tolerance",
+   "job lists of the amended sessions",
+   "the amended analysis on synthetic exports: copies of the trained forecasts reproduce every measured cell; a recorded composition difference of 0.02 is accepted; the base forecasts are bound to the main grid; two swapped worlds are refused",
+   "the session verification refuses another amendment, another mode and another runner"
+  ]
+ },
+ "local_checks_outside_the_test_suite": [
+  "run_gradpred_wiki_v01a.main end to end on CPU with a stand-in model and stand-ins for the CUDA calls, with the amendment as pinned here: the job passed (292 batch gradients, 130 one-series gradients) and its outputs pass analyze_gradpred_wiki_v01a.check_job_a"
+ ],
+ "not_tested_before_the_colab_sessions": [
+  "TiRex on GPU in direct mode (on the A100 the adapter was run only by the frozen runner: gate and three worlds)",
+  "the row-independence record on the released TiRex model (forward passes of batch sizes 1 and 8 without gradients)",
+  "run time (estimated from the three jobs of the superseded session)",
+  "transformers 5.22.1 and torch 2.15.0+cu132 as pinned in the notebooks (local checks used older versions)"
+ ],
+ "independent_review": {
+  "record": "protocol/GRADPRED_WIKI_REVIEW_v01.md",
+  "sha256_at_freeze": "cd829c2c319d706950ea4926c4b9d473b32b0442b9359ed96410bf38909c73b5",
+  "scope": "the frozen v01 package, and a draft of scripts/gradpred_core_v01a.py. After the review that core was changed in one respect (finding S1): differences of gradient lists are formed out of place and shared gradient tensors are counted; the change is covered by the third test above. The amended runner, analysis wrapper and builder were read by the reviewer, not run."
+ },
+ "correction_to_the_v01_freeze_record": "tests.covers of protocol/gradpred_wiki_freeze_record_v01.json lists \"the runner input checks on all 16 frozen worlds\"; the test calls the input checks for world_09 only. All 16 worlds were checked outside the test suite, before that freeze and again by the independent review (finding N1). That record is part of the distributed bundle and is left as it is.",
+ "bundle": "built after this record by scripts/build_gradpred_wiki_colab_v01a.py; this record is one of its files, so the bundle hash is recorded in dist/gradpred_wiki_bundle_manifest_v01a.json",
+ "gate": {
+  "name": "G0",
+  "criteria": "design analysis.primary, unchanged",
+  "decided_by": "scripts/analyze_gradpred_wiki_v01a.py, run once",
+  "output": "evidence/gradpred_wiki_v01/analysis_v01a"
+ }
+}

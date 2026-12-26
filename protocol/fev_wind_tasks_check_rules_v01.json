@@ -1,0 +1,347 @@
+{
+ "id": "fev_wind_tasks_check_rules_v01",
+ "created_utc": "2026-11-29T01:18:14.729911+00:00",
+ "role": "Post hoc and descriptive; not registered. It changes no registered classification and no number of the prevalence study or of the data check E5. It asks how far the aggregate scores of the fev-bench leaderboard depend on the two wind-power tasks whose test values are aggregates of 10-minute records (data check E5), and where the models that were trained on the 10-minute records stand on these two tasks. It measures no gain from exposure: there is no control model, and a difference in standing can have other causes.",
+ "state_of_knowledge": "Written before any error value of a task was read for this check. Known at this time: the header, the task names and the flags trained_on_this_dataset of the four result files that the prevalence study pinned (TiRex, Chronos-2, TimesFM-2.5, Moirai-2.0; the prevalence study used these flags); the names, sizes and git blob SHAs of the 52 result files at the pinned commit (listing below); the code and the configuration of the leaderboard at that commit; published aggregate values of the leaderboard (for TiRex, an average win rate of 83.3% and a skill score of 42.6% under SQL with the models of the benchmark paper, and a training-corpus overlap of 1%).",
+ "background": {
+  "tasks": [
+   "kdd_cup_2022_30T",
+   "kdd_cup_2022_1D"
+  ],
+  "context_task": "kdd_cup_2022_10T",
+  "e5": "evidence/e5_data_check_v01/RESULT.json: the 268 series of the two tasks (134 turbines each) equal the means of the 10-minute corpus records of the same turbines in every test value (128,628 and 18,760 values).",
+  "flags_in_the_pinned_files": "The result files of TiRex, TimesFM-2.5 and Moirai-2.0 flag kdd_cup_2022_10T as trained on and the two tasks as not trained on; the file of Chronos-2 flags none of the three.",
+  "prevalence_classification": "evidence/prevalence_v01/aggregate_v01/AGGREGATE_v01.json, fev_consistency: for the two tasks TiRex outside_only (own series not in the documented corpus, siblings in it), TimesFM 2.5 and Moirai-2 possible_contradiction, Chronos-2 unexposed."
+ },
+ "inputs": {
+  "repository": "autogluon/fev",
+  "commit": "844509e5211292620fbd9d5f24695f1d27da767a",
+  "note": "The commit is the one pinned in section 8 of the registered prevalence rules. The 52 result files are downloaded after these rules are written, into data/fev_wind_tasks_check_v01/raw/github/autogluon__fev/<commit>/, and each is compared with the size and the git blob SHA listed here; the four files that the prevalence study holds are also compared with those copies by SHA-256. The code and the metadata below were read before these rules were written; they hold no result.",
+  "results_dir": "benchmarks/fev_bench/results",
+  "result_files": [
+   {
+    "name": "TimeRSI.csv",
+    "bytes": 60176,
+    "git_blob_sha": "7be864a1b725c8def7e721b14589aef6313b75b4"
+   },
+   {
+    "name": "autoarima.csv",
+    "bytes": 60321,
+    "git_blob_sha": "c8a4c25c8f0f714036e97a2ca32d402daba36e56"
+   },
+   {
+    "name": "autoets.csv",
+    "bytes": 59777,
+    "git_blob_sha": "962c0e66b28df533b6efc8c0a1c49e67431c075b"
+   },
+   {
+    "name": "autotheta.csv",
+    "bytes": 62101,
+    "git_blob_sha": "b974410d7af82600d47bd6dbd7f44f1fa3d71dc2"
+   },
+   {
+    "name": "catboost.csv",
+    "bytes": 66894,
+    "git_blob_sha": "6a73609b29b4540817eab2f2b2a30596f229844b"
+   },
+   {
+    "name": "chakrats_api.csv",
+    "bytes": 60782,
+    "git_blob_sha": "d8a46d4fd4be51684e82eba43bd9184f540ab91c"
+   },
+   {
+    "name": "chronos-2.csv",
+    "bytes": 60444,
+    "git_blob_sha": "2e8a6df354a82384d5bb238624ed988959a5ee68"
+   },
+   {
+    "name": "chronos-bolt.csv",
+    "bytes": 60599,
+    "git_blob_sha": "268e81d98e3a85915b97b17a82064a3591fb4d37"
+   },
+   {
+    "name": "ci-proto.csv",
+    "bytes": 64574,
+    "git_blob_sha": "bef45009672b7354c90075fb5b24a5422480f34d"
+   },
+   {
+    "name": "citras-fm.csv",
+    "bytes": 70641,
+    "git_blob_sha": "4c8315261b23e3db5dc3084e7d0a4d6a8fe75262"
+   },
+   {
+    "name": "deepar.csv",
+    "bytes": 86454,
+    "git_blob_sha": "eb2ee1dea41882bae481ca24b6c2029a12465ffc"
+   },
+   {
+    "name": "drift.csv",
+    "bytes": 58310,
+    "git_blob_sha": "b33df7a0fef3c822e1c5a901afb4e03d8b5a3ce1"
+   },
+   {
+    "name": "flowstate.csv",
+    "bytes": 56186,
+    "git_blob_sha": "f8412f9df962df83bfbe957866a7184dbb2a7fcc"
+   },
+   {
+    "name": "iamtime.csv",
+    "bytes": 79923,
+    "git_blob_sha": "c506962565e5872f5743c26e12d8ecc7f965a033"
+   },
+   {
+    "name": "lightgbm.csv",
+    "bytes": 66763,
+    "git_blob_sha": "cd460cbda46e806b8ba3fffeebf2f47382815262"
+   },
+   {
+    "name": "lingjiang2_api.csv",
+    "bytes": 60302,
+    "git_blob_sha": "8b3367a986a10c2bf2b4e8576b84e49d88160e31"
+   },
+   {
+    "name": "moirai-2_0.csv",
+    "bytes": 65657,
+    "git_blob_sha": "0c804160fbc36ca2b3a619b0970014c6e8dd66bf"
+   },
+   {
+    "name": "naive.csv",
+    "bytes": 58262,
+    "git_blob_sha": "c4591073e5a57561595b76efdcc97abb7edeb879"
+   },
+   {
+    "name": "patchtst.csv",
+    "bytes": 91727,
+    "git_blob_sha": "ea847ddc8c25b590c6f7b8d240544ac5d39c9dab"
+   },
+   {
+    "name": "pdm-femto.csv",
+    "bytes": 73680,
+    "git_blob_sha": "065b15d7c1964b0d298d4c2d25a08393ea1c0f8c"
+   },
+   {
+    "name": "pdm-nano.csv",
+    "bytes": 73489,
+    "git_blob_sha": "3479bd597177920bbb739af09f55783b53ff5323"
+   },
+   {
+    "name": "pdm-pico.csv",
+    "bytes": 73470,
+    "git_blob_sha": "3673007a545f8b7461b72472b0934cf2d9e342c0"
+   },
+   {
+    "name": "seasonal_naive.csv",
+    "bytes": 60139,
+    "git_blob_sha": "6c9c5715dc5f160c655e7aa5ea930e5619b8b44c"
+   },
+   {
+    "name": "simons-178m.csv",
+    "bytes": 65278,
+    "git_blob_sha": "2c90c0e2e9b134e090d3e5302ddad15c04281e02"
+   },
+   {
+    "name": "simons-25m.csv",
+    "bytes": 62940,
+    "git_blob_sha": "fbe3b63b25e57b7d048ad9cf2c4e97ea0e3665c7"
+   },
+   {
+    "name": "simons-297m.csv",
+    "bytes": 65244,
+    "git_blob_sha": "75f767c1790182d3b258921effaa494899aabebc"
+   },
+   {
+    "name": "simons-60m.csv",
+    "bytes": 62967,
+    "git_blob_sha": "ee8cb9229f72059aac6211429186d22cbbe58835"
+   },
+   {
+    "name": "stat_ensemble.csv",
+    "bytes": 61148,
+    "git_blob_sha": "68f7966825fdae9476c5c19f861bf330081034f1"
+   },
+   {
+    "name": "sundial-base.csv",
+    "bytes": 56359,
+    "git_blob_sha": "454b517014e0d9fffc436605ddcb4fe22cd26eac"
+   },
+   {
+    "name": "t0-beta.csv",
+    "bytes": 59034,
+    "git_blob_sha": "5a5f1caebeda6fc8f7656cd0a0b647a43395d570"
+   },
+   {
+    "name": "t0-gamma.csv",
+    "bytes": 68466,
+    "git_blob_sha": "229ad9bc83eb7e78bcc3e54795bf3593f7ae6385"
+   },
+   {
+    "name": "tabpfn-ts-3.csv",
+    "bytes": 72342,
+    "git_blob_sha": "ecd4982ea57c58a8bf4eba2205c5c57a742c6b89"
+   },
+   {
+    "name": "tabpfn-ts.csv",
+    "bytes": 55814,
+    "git_blob_sha": "1bcf39b957b464620e7b00b02a8000c849356ff0"
+   },
+   {
+    "name": "tft.csv",
+    "bytes": 90392,
+    "git_blob_sha": "01ab75371c9b07b2b54be9050bc33be1c40e73aa"
+   },
+   {
+    "name": "timeh2o-v1-tiny.csv",
+    "bytes": 60769,
+    "git_blob_sha": "bd588a4b863aa4642da5ffb2c30baa881598253f"
+   },
+   {
+    "name": "timeh2o-v1.csv",
+    "bytes": 59745,
+    "git_blob_sha": "cdef21d0ef08c303be32d51133ec1d9740ebf3ab"
+   },
+   {
+    "name": "timersi-1_5.csv",
+    "bytes": 61053,
+    "git_blob_sha": "a27fef7a388d1611195ae6cdabe1d8cfd6caf25c"
+   },
+   {
+    "name": "timesfm-2_5.csv",
+    "bytes": 58709,
+    "git_blob_sha": "9953053667b28274fb64b70ddd4edfe567d3414f"
+   },
+   {
+    "name": "timesfm-3.csv",
+    "bytes": 58820,
+    "git_blob_sha": "47091a7f2deac7c49a1832c63429280b6f5e7174"
+   },
+   {
+    "name": "timestral-123m.csv",
+    "bytes": 64698,
+    "git_blob_sha": "03b7cd612c6f34338d8e9323b7cfe5ffc5dc235e"
+   },
+   {
+    "name": "timestral-209m.csv",
+    "bytes": 64689,
+    "git_blob_sha": "fa191c21d21c58fef9857e131621d32cf7a444d6"
+   },
+   {
+    "name": "timestral-28m.csv",
+    "bytes": 64513,
+    "git_blob_sha": "26d0eb0ab89279ff0244deb939d5f9bc87770f02"
+   },
+   {
+    "name": "timestral-5m.csv",
+    "bytes": 64337,
+    "git_blob_sha": "b18e9b7017b8f6efc74cf2e678d1378fc5f889a1"
+   },
+   {
+    "name": "tirex-2.csv",
+    "bytes": 57253,
+    "git_blob_sha": "4eb373f96608f354a1d97e14ba8c858c37307699"
+   },
+   {
+    "name": "tirex.csv",
+    "bytes": 57641,
+    "git_blob_sha": "03a8b32a82ac5a726c71929b7288741866bf06a2"
+   },
+   {
+    "name": "toto-1_0.csv",
+    "bytes": 70617,
+    "git_blob_sha": "51e47dd61c2e6e5099214d6c40648dfc137139ea"
+   },
+   {
+    "name": "toto-2_0-1b.csv",
+    "bytes": 62174,
+    "git_blob_sha": "b404e28d710bab86f55163b109e11fefd0bdbd42"
+   },
+   {
+    "name": "toto-2_0-22m.csv",
+    "bytes": 62436,
+    "git_blob_sha": "c35dee7e40ebd3a78241438036eba0e67d08b009"
+   },
+   {
+    "name": "toto-2_0-2_5b.csv",
+    "bytes": 62593,
+    "git_blob_sha": "43d9da2e195fef8db190477c06c37aeeccd8a30f"
+   },
+   {
+    "name": "toto-2_0-313m.csv",
+    "bytes": 62635,
+    "git_blob_sha": "0a3ccacad9f3e510ab574c55322245ac41379be0"
+   },
+   {
+    "name": "toto-2_0-4m.csv",
+    "bytes": 62312,
+    "git_blob_sha": "961866b83787e939a490566e24776c29932528b2"
+   },
+   {
+    "name": "ts-icl.csv",
+    "bytes": 57975,
+    "git_blob_sha": "1ffc89371f482b3150c20577761eee0268164f4f"
+   }
+  ],
+  "code_and_metadata": {
+   "src/fev/analysis.py": {
+    "bytes": 28075,
+    "git_blob_sha": "b58f1525853423300df5f4f570eede6571885f67",
+    "sha256": "8e132045cf6fac373db15b72408794c61156cf3c7db049dcf1e7653208de2693"
+   },
+   "src/fev/constants.py": {
+    "bytes": 345,
+    "git_blob_sha": "3772f881c5e2e54d9e58db40858af143c1806318",
+    "sha256": "981b841703873ffa1ab0749731dc31ad41efa1f32b90868bcdd8f610e9878878"
+   },
+   "scripts/generate_fev_bench_figures.py": {
+    "bytes": 14474,
+    "git_blob_sha": "efafc1f30708ae0c5e922a7dec6265fc0a4a5798",
+    "sha256": "8e338d9292c1dbddf57b40ddbe3bf2a0122516904a0ec455291c8bf4823f3ecf"
+   },
+   "scripts/fev_bench_metadata.py": {
+    "bytes": 5276,
+    "git_blob_sha": "54398a5b93f8100fd471b09a4efbc7a7b1ee8527",
+    "sha256": "3e27f352e86328f2a6717dcb225d849acc2903d840d68956b57dc93fc8fa7823"
+   },
+   "benchmarks/fev_bench/models.yaml": {
+    "bytes": 9607,
+    "git_blob_sha": "17dbc33ebee4e0092a434afbf63a0b15c59f50c0",
+    "sha256": "479d121e38a1051691cc152be25e486c8df7dc89743c02e955ca91764393d3ce"
+   }
+  }
+ },
+ "computation": {
+  "official": "The computation of the leaderboard at the pinned commit, scripts/generate_fev_bench_figures.py: models flagged hidden in benchmarks/fev_bench/models.yaml are dropped before anything is computed; fev.analysis.leaderboard with missing_strategy impute, baseline model Seasonal Naive and leakage imputation model Chronos-Bolt; fev.analysis.pairwise_comparison with the same settings. In words: the error of a model on a task flagged as trained on is replaced by that of Chronos-Bolt; for the leaderboard, errors are divided by those of Seasonal Naive, clipped to [0.01, 100], and a missing value is set to 1; the average win rate of a model is the mean over the other models of the share of tasks it wins, a tie counting one half; the skill score is 1 minus the geometric mean of the relative errors. For a pair of models, a missing error is replaced by that of Seasonal Naive, the win rate is the share of tasks won with a tie counting one half, and the skill score is 1 minus the geometric mean of the ratios of the errors clipped to [0.01, 100]. Point values only; no bootstrap interval is computed.",
+  "metrics": {
+   "reported_in_text": [
+    "SQL",
+    "MASE"
+   ],
+   "in_the_result_file_only": [
+    "WQL",
+    "WAPE"
+   ],
+   "note": "SQL is the evaluation metric of every task of the benchmark and the first metric of the leaderboard; MASE is its point-forecast metric."
+  },
+  "implementation": "scripts/fev_wind_tasks_check_v01.py, standard library only, written and tested on synthetic files before the download. Tasks are matched by task_name."
+ },
+ "model_sets": {
+  "L": "models of the leaderboard: every result file whose entry in models.yaml is not flagged hidden",
+  "F": "models of L whose result file flags kdd_cup_2022_10T as trained on (read from the files; TiRex, TimesFM-2.5 and Moirai-2.0 are known members)",
+  "U": "models of L with model_type pretrained and zero_shot true whose result file does not flag kdd_cup_2022_10T, Chronos-Bolt included",
+  "S": "models of L with model_type statistical or task-specific: fitted or trained on each task, without a pretraining corpus",
+  "not_used_in_F_U_S": "models of L with model_type closed-api or system"
+ },
+ "variants": {
+  "V0": "as published: all 100 tasks, flags as in the files",
+  "VB": "removal: the 98 tasks without kdd_cup_2022_30T and kdd_cup_2022_1D, flags as in the files",
+  "VC": "flag: all 100 tasks; the two tasks are flagged as trained on for every model of F, so that the benchmark treats them as it treats the 10-minute task of the same turbines",
+  "VC_tirex": "flag for TiRex alone: all 100 tasks; the two tasks are flagged as trained on for TiRex only (result file only)"
+ },
+ "readings": {
+  "R1_leaderboard": "For every model of L, each metric and each variant: average win rate, skill score, training-corpus overlap, rank by win rate and rank by skill score; the differences VB minus V0 and VC minus V0 in percentage points; the models whose rank changes. The text quotes the values of TiRex and the largest absolute change among the models of F and among all models of L.",
+  "R2_pairwise": "For every model of F against every other model of L, each metric: pairwise win rate and pairwise skill score under V0, VB and VC, and the largest absolute change over the opponents.",
+  "R3_task_level": "On the errors as reported (no imputation for flags, no clipping), for each of the two tasks and for the context task, each metric and every model m of F and U with a value: (a) the rank of m among the models of L with a value on the task (1 = smallest error; ties share the mean rank); (b) a(m, t) = ln(error of m on t / median error of the models of S with a value on t); (c) q(m, t), the share of the tasks of m on which a(m, .) is smaller than or equal to a(m, t), so that a small q marks a task among the best of the model relative to S. Summaries: the median of q over F and over U for each of the two tasks, and the values of TiRex. A task enters only with a value of m and of at least one model of S; the numbers of tasks and models are reported.",
+  "R4_context": "The flags of the three kdd_cup_2022 tasks in every result file of L, and the members of F and U."
+ },
+ "validation": "The values of V0, VB and VC from the script are compared with those of the functions leaderboard and pairwise_comparison of src/fev/analysis.py at the pinned commit, run unchanged with the configuration above (agreement within 1e-9 on every value); the variants are given to those functions as edited copies of the result tables (rows removed, flags set). The training-corpus overlap of TiRex is expected to be 1% under V0 and 3% under VC.",
+ "reporting": "Every reading is reported whatever its direction, including no visible change and no difference in standing. No threshold and no test is applied. In the manuscript the result may appear as one clause of the Discussion or of the Supplementary Information, marked post hoc. The reading that the two tasks should carry the flag of the 10-minute task rests on data check E5, not on this calculation."
+}

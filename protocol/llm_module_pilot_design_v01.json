@@ -1,0 +1,211 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. One internal remark is removed. No rule, number or conclusion is changed.",
+  "original_sha256": "e2c59d5e6546bd80c8589abd940ad319b6b5813b74481089143e751bff80bcc3",
+  "fields": [
+   "sessions"
+  ],
+  "reason": "internal process record"
+ },
+ "design_id": "llm_module_pilot_v01",
+ "status": "frozen_before_pilot_training",
+ "created_date_perth": "2026-11-11",
+ "purpose": "Pilot of the language-model module (decision gate G1 of protocol/NMI_UPGRADE_PLAN_v01.md, section 2.2): on English-German article pairs created in the second half of 2025, (A) choose one learning rate per model family by the rule of the time-series learning-rate pilot, (B) test whether near-neighbour spillover is detectable at saturation 1/4. The pilot also rehearses the whole chain (acquisition, text extraction, worlds, sessions, verification, analysis). It is exploratory: the articles of 2026 that the formal run will use are not touched, and no result of the pilot enters a confirmatory claim.",
+ "design_document": "protocol/LLM_MODULE_DESIGN_DRAFT_v01.md",
+ "master_seed_string": "llm_module_pilot_v01|wikipedia_en_de_text|pairs_created_2025H2|2026-11-11",
+ "master_seed": 2113789538,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16), as in Block 1",
+ "numpy_version": "2.2.6",
+ "acquisition": {
+  "design": "protocol/llm_module_pilot_acquisition_design_v01.json",
+  "summary": "English-German article pairs with both versions created 2025-07-01..2025-12-31 (German creation log; English first revision in the window), and single-language articles created in the same window as background; text by action=parse with the revision recorded; the chunk is the opening passage of at most 512 characters: a context of about 256 characters and a target of about 256 characters, cut at spaces; screening L1-L4; up to 512 pairs and 768 background pages per language. Pools, candidate order, extraction, chunk and screening are defined in that design and frozen with it before the acquisition",
+  "outputs": "data/llm_module_v01/pilot/acquisition (pairs.json, background.json, chunks.jsonl, report.json, manifest.json)",
+  "why_this_window": "newer than the release of Qwen3-1.7B-Base and EuroLLM-1.7B; disjoint from the 2026 pool of the formal run. Granite-4.0-1B-Base was released on 2025-10-28, so pilot articles of July to October 2025 may be in its training data; this does not affect the randomized comparison and is stated with the pilot result"
+ },
+ "worlds": {
+  "design": "protocol/llm_module_pilot_worlds_design_v01.json",
+  "summary": "W = min(8, accepted pairs // 64) worlds of 32 evaluation pairs (four strata of target coverage, a text similarity of the two language versions) and 32 reserve pairs; 256 fragments per policy (192 background, 64 probe slots holding the chunk of the unit when it is exposed and the chunk of a reserve page of the same language otherwise); the eight policies of scripts/tpami_policies_v01.py; schedule and training seed as Block 1; the token ids of every fragment for every family are in the world files. Defined in that design and frozen with it before the worlds are built; the worlds manifest is pinned when this design is frozen",
+  "folder": "data/llm_module_v01/pilot/worlds",
+  "fixed_bins": "defined from the distribution of the pilot evaluation pairs (inputs only) before the formal design is frozen; not used in the pilot decision"
+ },
+ "policies": {
+  "trained_in_the_pilot": "C and Z (stage A), C and Q (stage B); the world files hold all eight policies"
+ },
+ "families": {
+  "qwen3_17b": {
+   "repo": "Qwen/Qwen3-1.7B-Base",
+   "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+   "license": "Apache-2.0",
+   "released": "2025-04-28",
+   "weights": {
+    "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,441,185,608 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     727,
+     "1bb33a92c3548fbc68b889b490e810440435253598835bd71dff0396060c12db"
+    ],
+    "generation_config.json": [
+     138,
+     "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+    ],
+    "model.safetensors": [
+     3441185608,
+     "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: Qwen3ForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration"
+  },
+  "eurollm_17b": {
+   "repo": "utter-project/EuroLLM-1.7B",
+   "revision": "c730cd9b616799ace3c65e927d63191446f59374",
+   "license": "Apache-2.0",
+   "released": "2024-09-24",
+   "weights": {
+    "pytorch_model.bin": "bfe9be53d19031a71d013ded9939747ae8e0c5dd7f07b9173cfa25521d7a9bc8"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,313,771,830 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     637,
+     "dd8454cff5627edbbae0fb010a876ee9e61af0093d1aa3fd076908ecbbedd006"
+    ],
+    "generation_config.json": [
+     111,
+     "596b24533e30077af73e4115712ef57ecbbbe2c80c1f4af91a6692ddff67c52a"
+    ],
+    "pytorch_model.bin": [
+     3313771830,
+     "bfe9be53d19031a71d013ded9939747ae8e0c5dd7f07b9173cfa25521d7a9bc8"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: LlamaForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration"
+  },
+  "granite4_1b": {
+   "repo": "ibm-granite/granite-4.0-1b-base",
+   "revision": "649d9472fd3bcf45920f13e6e1dcf7bab32ec40e",
+   "license": "Apache-2.0",
+   "released": "2025-10-28",
+   "note": "the repository has two commits of 2026-06-12 that change the signature file only; the weights are those uploaded on 2025-10-14, and the revision of 2025-10-23 is pinned",
+   "weights": {
+    "model.safetensors": "ab0dfd9681e67f40fb5ae0641fdfa4545a9191b9d765ca54b887db1de9c45ca8"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,263,538,464 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     1969,
+     "5313872f81102e62617e638f8be541ee68f14ded1ae484a892645b5c5a10aea9"
+    ],
+    "generation_config.json": [
+     147,
+     "7c04cb9d2ba771f7528fba5a7104999cdaf7566d02b5fbd58472829f62716177"
+    ],
+    "model.safetensors": [
+     3263538464,
+     "ab0dfd9681e67f40fb5ae0641fdfa4545a9191b9d765ca54b887db1de9c45ca8"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: GraniteMoeHybridForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration"
+  }
+ },
+ "families_rule": "base (not instruction-tuned) causal language models below 2B parameters, released before 2026-01-01, with German among their languages, from three different sources, downloadable without an access request; the published weights are stored in 16-bit floats and are loaded in FP32; SHA-256 of the weight files recorded at the freeze",
+ "training": {
+  "steps": 96,
+  "batch_size": 8,
+  "rounds": 3,
+  "precision": "fp32",
+  "optimizer": "AdamW non-fused, foreach=False",
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "max_grad_norm": 1.0,
+  "schedule": "linear decay to 0 over 96 steps, no warm-up",
+  "loss": "causal language-model loss: cross-entropy of every token of the fragment given the tokens before it, averaged over the predicted tokens of the batch",
+  "micro_batches": "the 8 fragments of a step are processed as 4 forward and backward passes of 2 fragments in schedule order; each pass back-propagates its summed token loss divided by the number of predicted tokens of the whole batch; one clipping and one optimizer update per step. This limits memory on a 40 GB GPU and leaves the loss definition unchanged",
+  "fresh_model_per_training": true,
+  "seed": "torch.manual_seed(training_seed) immediately before each training",
+  "mode": "the families' dropout probabilities are 0 (checked from the configurations at the freeze); the model is in training mode during training and in evaluation mode during evaluation",
+  "weights_saved": false,
+  "padding": "within a pass the shorter fragment is padded on the right with token id 0 under an attention mask; padded positions enter no loss"
+ },
+ "evaluation": {
+  "models": "F (released weights) per family and world, and every trained model",
+  "units": 64,
+  "periods": [
+   "pre"
+  ],
+  "loss_primary": "mean negative log-likelihood (nats per token) of the target tokens given the tokens before them",
+  "loss_sensitivity": [
+   "mean negative log-likelihood of all predicted tokens of the chunk",
+   "summed negative log-likelihood of the target tokens divided by the number of target characters"
+  ],
+  "saved": "per unit the token-level negative log-likelihoods of the chunk and the index of the first target token",
+  "batches": "the 64 units in order in batches of 8, padded on the right in the same way"
+ },
+ "learning_rate_rule": {
+  "source": "protocol/tpami_lr_pilot_design_v01.json selection_rule with amendment A (same statistic, admissibility and choice)",
+  "grid": [
+   1e-07,
+   3e-07,
+   1e-06,
+   3e-06,
+   1e-05
+  ],
+  "statistic": "tau_rel(f, lr) = sum over the stage-A worlds and over the units exposed under Z of [s_Z - s_C] divided by the sum over the same units of s_C, where s is the primary loss",
+  "reference": "tau_ref = -0.008997826139463025, the reference value of the time-series learning-rate pilot (evidence/TPAMI_LR_PILOT_RESULT_v01b.json, Chronos-2 at 1e-6)",
+  "admissible": "every training of (f, lr) completed with finite losses and gradients, and the mean of s_C over all units of the stage-A worlds is at most 1.10 times the mean of s_F",
+  "choice": "among admissible lr with tau_rel < 0 the one minimising |ln(tau_rel / tau_ref)|, ties to the smaller lr; if no admissible lr has tau_rel < 0, the largest admissible lr with the flag no_detectable_effect; if no lr is admissible, the family is flagged and does not enter stage B",
+  "consequence": "the size of each family's tau follows from this rule and is not a finding; comparisons use the spillover ratios and the recovery fraction",
+  "tau_ref": -0.008997826139463025,
+  "control_ratio_max": 1.1
+ },
+ "sessions": {
+  "definition": "one Colab session per family: <family>_pilot",
+  "order": [
+   "engineering gates of the family",
+   "F for the eight worlds",
+   "stage A: pilot_01 then pilot_02; within a world the learning rates ascending; within a learning rate C then Z (20 trainings)",
+   "selection: the frozen rule applied to the stage-A results inside the session, written to the run evidence",
+   "stage B: for each world in order, C then Q at the selected learning rate (2W trainings)"
+  ],
+  "repeat_check": "stage B retrains C of pilot_01 and pilot_02 at the selected learning rate; each must reproduce the stage-A model of the same world and learning rate bit for bit (final state SHA-256 and losses)",
+  "gates": "gate job, on fragments of policy C of pilot_01 (background and reserve pages; no evaluation unit is read): the downloaded weight file has the pinned SHA-256; the loss of one batch computed in passes of 2 equals the loss computed in one pass of 8 (relative difference at most 1e-5), and the token losses of 8 fragments do not depend on the batch they are padded in (absolute difference at most 1e-3 nats); three training steps at 1e-6 run twice from the released weights give the same final state SHA-256, losses, gradient norms and token losses bit for bit and change the parameters; reloading the stored state restores the released weights; the token losses are finite",
+  "gpu": "NVIDIA A100-SXM4-40GB or NVIDIA A100-SXM4-80GB, one model per session, recorded in every job record",
+  "failure_policy": "a non-finite loss or gradient in a stage-A training ends that job with status nonfinite and the session continues (that learning rate is not admissible); any other failure stops the session; no rerun, reseeding or reordering without a written amendment",
+  "jobs": "one process per job, each loading the released weights again: gate_<family>; f_eval_<family>_<world>; train_<family>_<world>_<policy>_lr<i> (stage A); select_<family>; train_<family>_<world>_<policy>_sel (stage B)",
+  "environment": "the Colab environment of the earlier sessions of the project: CPython 3.12.11, torch 2.15.0+cu132 (the reviewed wheel), transformers 5.22.1, accelerate 1.15.0, numpy 2.5.4, huggingface-hub 2.4.0, safetensors 0.8.0; the weights are loaded with dtype float32",
+  "rehearsal": "before this design was frozen, the gate jobs of the three families were run once on Colab (LLM_PILOT_REHEARSAL=1; not evidence; run llm_pilot_rehearsal_v01_20261111T145750_104052Z): they read background and reserve fragments only. The three gates passed on an NVIDIA A100-SXM4-40GB; peak GPU memory 27 to 29 GiB; about 1.1 seconds per training step (evidence/llm_module_v01/pilot_rehearsal_summary_v01.json). No change of the runner followed",
+  "preflight": "engineering checks made on 2026-11-11 on CPU and on background fragments of pilot_01 only (not evidence): the runner's test mode under the Colab package versions; the three model classes resolve; Granite-4.0-1B-Base loaded (16-bit floats, weight file SHA-256 equal to the pin), mean token loss about 2.8 (English) and 2.2 (German) nats; with Qwen3-0.6B-Base in FP32 (a smaller model of one family, used for this check only) the token losses differed by at most 2.9e-5 nats between batch compositions and the batch loss in passes of 2 differed from one pass by 2.5e-8 relative. The gate tolerances were set from these numbers"
+ },
+ "g1": {
+  "quantity": "lambda_sib = sigma_sib / tau at policy Q, pooled over the pilot worlds as a ratio of means (within-stratum means, strata weighted equally), primary loss",
+  "interval": "world bootstrap: default_rng(SeedSequence([master_seed, 40])).integers(0, W, size=(10000, W)); numpy.quantile [0.025, 0.975]",
+  "criterion": "G1 passes when the interval lies above 0 for at least two of the three families; a family without an admissible learning rate, or flagged no_detectable_effect, does not count",
+  "reported_not_decisive": [
+   "sigma_far and lambda_far",
+   "(sigma_sib - sigma_far) / tau",
+   "lambda_sib by stratum",
+   "tau_rel per learning rate",
+   "seconds and peak memory per job"
+  ],
+  "consequence": "pass: the formal design is frozen and registered before any text of a 2026 article is requested; fail: the module is not run"
+ },
+ "analysis": {
+  "scripts": "scripts/verify_llm_module_pilot_session_v01.py for every session; scripts/analyze_llm_module_pilot_v01.py once per family, and with --g1 after the three families",
+  "scorer": "the quantities of a world are those of the first period of the frozen scorer scripts/score_tpami_wiki_v01.py (record); the pilot has one evaluation period, which is passed in the place of the three periods of the scorer, and only first-period quantities are read",
+  "pooling": "the mean over the worlds of every quantity; lambda_sib, lambda_far and (sigma_sib - sigma_far) / tau are ratios of the pooled means; an interval uses the draws in which the ratio is defined",
+  "losses": "the primary loss decides G1; the two sensitivity losses are reported in the same tables",
+  "outputs": "evidence/llm_module_v01/pilot/run_copies/<run id>; evidence/llm_module_v01/pilot/sessions/<session>_verification.json; evidence/llm_module_v01/pilot/analysis/<family>/RESULT.json and RECORDS.csv; evidence/llm_module_v01/pilot/analysis/G1_RESULT.json"
+ },
+ "integrity": "as the main grid: per job intended batch hashes, initial and final state SHA-256, the saved evaluation arrays and their hashes, environment; Drive mirroring with read-back after every job; export in parts; local verification of every session; the analysis runs once per family; the selection made inside the session is recomputed locally",
+ "freeze": "in three steps: the acquisition design before the acquisition (done 2026-11-11); the worlds design with the similarity and world-construction scripts before the worlds are built; this design with the runner, bundle builder, verifier and analysis scripts and their tests, with the worlds manifest pinned, before any pilot training",
+ "public_release": "Wikipedia text is CC BY-SA 4.0; the project keeps page ids, revision ids and the cached responses; what is published with the paper follows protocol/PUBLIC_RELEASE_POLICY_v01.md",
+ "input_pins": {
+  "worlds_manifest_sha256": "8d3f1c2bf631865508589b50f7b5bc7402ac0559c714402d4dcd386fefd5df95"
+ },
+ "frozen_utc": "2026-11-12T09:12:33.881074+00:00"
+}

@@ -1,0 +1,8 @@
+{
+ "record_id": "pretrain_scratch_pilot_choice_v01",
+ "design_sha256": "ee37059763fc34fb06ef42e1e760977b4feb98ec53739489bec0ca07bb50a3a4",
+ "repeats": 1000,
+ "size": "tiny",
+ "pilot_result_sha256": "ad749153f99cc42f85d72c66b697b4ddacc6cf32a06608c67bd06e8cd089c84f",
+ "created_utc": "2026-11-22T16:31:52.647024+00:00"
+}

@@ -1,0 +1,171 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. Decisions are given by their content and date only. Internal remarks are removed. No rule, number or conclusion is changed.",
+  "original_sha256": "700b0a78c5ea2d67c93b07b7157e71c74b25cd1050559574951e117ce85cf9e2",
+  "fields": [
+   "state_at_freeze"
+  ],
+  "reason": "wording of decisions; internal remark"
+ },
+ "record_id": "gradpred_domain_prediction_freeze_record_v01",
+ "created_utc": "2026-11-11T07:20:09.550435+00:00",
+ "design": {
+  "path": "protocol/gradpred_domain_prediction_design_v01.json",
+  "sha256": "74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c"
+ },
+ "design_sha256": "74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c",
+ "amendment": {
+  "path": "protocol/tpami_domains_gpu_amendment_v01.json",
+  "sha256": "10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc",
+  "applies_to": {
+   "usgs": "2850c294af3a2b7521cf864cd8eab7f8365bed678ea2c248653517e46f280884",
+   "ghcn": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+   "wind": "892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2"
+  }
+ },
+ "statement": "Frozen before any formal data of the station domains (USGS, GHCN) existed, and before any emulated forecast, model forecast or training job on a formal world of any of the three additional domains. The prediction design, the emulation runner, the decision functions and the GPU amendment are fixed here; a change after this record is an amendment with its own record.",
+ "state_at_freeze": {
+  "station_domains": "no formal data, no formal world; formal acquisition from 2026-11-20",
+  "wind": "the formal wind acquisition was run on 2026-11-11, after the drafts of the design and of the amendment were written and before this record; none of its files was read for the design, the amendment or this record; no wind runs design was in the project folder when this record was written",
+  "wikipedia": "the main-grid results and the G0 comparison were known (exploratory); the Wikipedia figures of the design come from the exploration listed below",
+  "rehearsal_forecasts": "the emulated forecasts of the two rehearsal sessions were not downloaded, decoded or scored",
+  "decisions": {
+   "first": "2026-11-11 (Perth): (1) the two-level statement with the three reference predictions reported beside the emulation, (2) wind predictions before any wind training as a supplementary item, (3) the compute (about 15 A100 hours in six sessions for the two station domains) and one engineering rehearsal session per station domain on the 2020 rehearsal worlds.",
+   "after_review": "2026-11-11 (Perth): the three changes that followed the independent review: (1) the completed rules of the statement (complete families, at least three informative cells, the outcomes 'not informative' and 'not evaluable', the stability of the measured ranking); (2) the separate comparison with the reference predictions (comparison.beyond_references); (3) the registration of the archive manifests on OSF before the first training session."
+  }
+ },
+ "files": {
+  "protocol/gradpred_domain_prediction_design_v01.json": "74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c",
+  "protocol/tpami_domains_gpu_amendment_v01.json": "10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc",
+  "scripts/run_gradpred_domain_v01.py": "bd6171e08636411010c480beda7ed13149492be7daa542a7217b9d989fa77bba",
+  "scripts/gradpred_domain_criteria_v01.py": "58c98d4974105b746141e671426fd01e2aa4ba8784c305b5494d292298ff8cc3",
+  "scripts/explore_gradpred_domain_criteria_v01.py": "edee2a391251a4f15974d033a6ae42f9102f1cbe36b1ffcf0b9a7c817d04ddcc",
+  "evidence/gradpred_wiki_v01/criteria_exploration_v01/RESULT.json": "7b744ba8c642b637c21f2c5e9d4e80bfac41923546327cbccb137ef5e5a71778",
+  "evidence/gradpred_wiki_v01/criteria_exploration_v01/RUN_LOG.txt": "1730aa592939da9b0738c4f9f4d7956a188afb35f7bc50ffa69b6eccd58205f4"
+ },
+ "tests": {
+  "files": {
+   "scripts/test_gradpred_domain_v01.py": "f1851422666797db7cca6bbd08a25515803ebe59f54c018467015cf56fbfa335",
+   "scripts/test_gradpred_domain_criteria_v01.py": "fd91100c877d70c0234749d49f2ef35eb2cce4e3bc7c8d42a205a3cb4ade4f97"
+  },
+  "command": "cd scripts && python3 -m pytest -q test_gradpred_domain_v01.py test_gradpred_domain_criteria_v01.py",
+  "result": "40 passed, 1 skipped, run on the files as frozen here (13 + 27; the skipped test compares the rehearsal bundle on disk with the builder output and skips because the sources changed after that bundle was built)",
+  "environment": {
+   "python": "3.10.12",
+   "numpy": "2.2.6",
+   "torch": "2.5.1",
+   "chronos_forecasting": "2.3.2",
+   "transformers": "4.57.6",
+   "platform": "Linux-6.8.0-138-generic-aarch64-with-glibc2.35",
+   "device": "cpu"
+  },
+  "covers": [
+   "world_inputs of the runner is the frozen Wikipedia function with the domain loaders (source comparison); the input checks pass on all 32 rehearsal worlds",
+   "job lists of the sessions, with 16 worlds and with fewer worlds; check sessions and rehearsal worlds only in the test mode; no job outside the test mode before both designs are frozen",
+   "an emulation job from main() to its record with a stand-in model (adapter branch) and with a small randomly initialised Chronos-2 (Chronos-2 branch, required equivalence of the differentiable path)",
+   "the batch digests equal the SHA-256 of intended_batches as a training record stores it; --check-inputs covers the worlds of a session",
+   "a non-finite diagnostic is written as null and counted; a non-finite forecast fails the job; another GPU model than the two allowed is refused",
+   "outside the test mode the gate sets the GPU constant of the execution code to the checked GPU of the session; a changed design is refused once pinned",
+   "the decision table against the table of the design written out independently, for every combination of rho, n, m and stability; the thresholds with integers",
+   "complete families, evaluability, stability of the measured ranking, the comparison with the references (fixed references and R4 recomputed per draw, against direct loops), paired rho, family assignments",
+   "the Wikipedia cells of G0 under the rules of the design: close agreement, rho equal to the stored G0 value, n = m = 6, S = 0.912"
+  ]
+ },
+ "local_checks_outside_the_test_suite": [
+  "run_gradpred_domain_v01.main end to end on CPU with stand-in models and stand-ins for the CUDA calls, on rehearsal worlds, with the runner as frozen here: the adapter branch and the Chronos-2 branch pass; a third GPU model is refused; jobs outside the test mode are refused",
+  "binding on real training records: for the 65 training records (8 worlds x 8 policies and one repeat) of the rehearsal training session tpami_domain_rehearsal_moirai2_ghcn_a_20261108T222554_146981Z, the digest of intended_batches equals batch_digests of the runner (record fields only; no forecast was opened)",
+  "the exploration was run twice; the second result equals the stored one except created_utc"
+ ],
+ "exploration": {
+  "script": "scripts/explore_gradpred_domain_criteria_v01.py",
+  "result": "evidence/gradpred_wiki_v01/criteria_exploration_v01/RESULT.json",
+  "result_sha256": "7b744ba8c642b637c21f2c5e9d4e80bfac41923546327cbccb137ef5e5a71778",
+  "created_utc": "2026-11-11T03:57:58.786434+00:00",
+  "status": "exploratory_wikipedia_only",
+  "note": "Wikipedia only; exploratory; the source of the Wikipedia figures quoted in the design"
+ },
+ "rehearsal_on_gpu": {
+  "date": "2026-11-11",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "runs": [
+   "gradpred_domain_rehearsal_check_ghcn_20261111T013920_026328Z",
+   "gradpred_domain_rehearsal_check_usgs_20261111T014136_197918Z"
+  ],
+  "result": "eight emulation jobs (first 2020 rehearsal world of each station domain, four families) passed; job records read, forecasts not opened",
+  "runner_sha256_at_rehearsal": "dbeaa7ea23e826aa7cdac1283b78e11d7afd42beaf62035472e1d6b14ec2c4af",
+  "changes_of_the_runner_since": [
+   "batch_digests and the record field intended_batches_sha256 (file reads on CPU)",
+   "check_inputs and the option --check-inputs",
+   "finite_json: non-finite numbers of diagnostics and records written as null and counted",
+   "the requirement that loss and gradient of the first control batch are finite",
+   "the GPU name in gate records",
+   "DESIGN_SHA pinned"
+  ],
+  "files": {
+   "scripts/build_gradpred_domain_colab_rehearsal_v01.py": "0c627e07f00aad4fc3990a111ee10f0d570973189d21647a882c9ed5df22508a",
+   "dist_rehearsal/gradpred_domain_rehearsal_bundle_manifest_v01.json": "1c08f7146b069b605d6ccd0f843cca5a19336c5e75d7e9b728bb1b83306506b0",
+   "dist_rehearsal/pretraining_exposure_gradpred_domain_rehearsal_v01.zip": "5257427bdcee4fabfb78ddcdbc399927e522c6afd1078684b4a6ce0fa076aa3d"
+  }
+ },
+ "not_tested_before_the_formal_sessions": [
+  "the runner as frozen here on a GPU (the rehearsal ran the earlier version; the changes are listed above and do not touch the emulation)",
+  "the NVIDIA A100-SXM4-80GB: no session of the project has run on it",
+  "formal worlds (none exists); a worlds manifest with fewer than 16 worlds only through a stand-in",
+  "transformers and torch as pinned in the notebooks (local checks used the versions listed under tests.environment)"
+ ],
+ "frozen_earlier_and_used_unchanged": {
+  "files": {
+   "scripts/gradpred_core_v01a.py": "299d659a41ebf084609ec043af7ab926a264b81923470f54953a6a0875ea3c9f",
+   "scripts/gradpred_core_v01.py": "caff6450d15f050577748fddcaa2669878ed3a9f0c36ffcbe00311bfa514886e",
+   "scripts/run_gradpred_wiki_v01.py": "52e4163531bcf49df6c91ea9e283a4db7e97176d7132bc25fc2078ff0b65b3e4",
+   "scripts/run_gradpred_wiki_v01a.py": "45ec4972e65706848b4ab5088ef191e175376c6048079cde00664bc80af8612c",
+   "protocol/gradpred_wiki_design_v01.json": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136",
+   "protocol/gradpred_wiki_design_v01_amendment_a.json": "3da85dd5a17654c107c747940fe0149deb328225f682a6fe4c801bbd679a824a",
+   "scripts/analyze_gradpred_wiki_v01.py": "fa76d2dacdd2717654893c7d71acca8db2289a2059c9596aec896427edde3ad6",
+   "scripts/analyze_gradpred_wiki_v01a.py": "04a508f317aaa2d064cf4757f3e1fdc03f1280bc59051d14c3338e75e545abb9",
+   "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+   "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+   "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+   "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+   "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+   "scripts/test_gradpred_v01.py": "282865f41f37d7610c196fda13120b8b798d599dd5da872971681c9c7336566b",
+   "evidence/gradpred_wiki_v01/analysis_v01a/RESULT.json": "ebdc2b1faca8c6b76b10a1f803c44e712fbf3dfcd0bb1f5257cd6e21429aca0a",
+   "evidence/gradpred_wiki_v01/analysis_v01a/CELLS.csv": "fd4573d55e886086f0ec3c22bea302c46a8ed29d9cd75dd5899f9c986f6daed0",
+   "protocol/usgs_design_v01.json": "2850c294af3a2b7521cf864cd8eab7f8365bed678ea2c248653517e46f280884",
+   "protocol/ghcn_design_v01.json": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+   "protocol/wind_design_v01.json": "892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2"
+  },
+  "earlier_freeze_records": {
+   "protocol/gradpred_wiki_freeze_record_v01.json": {
+    "sha256": "154aeb93df69daf62a163f350c12ac92d4ce754c53400d93a09f309ca1054925",
+    "files_and_tests": 20,
+    "unchanged_at_this_freeze": true
+   },
+   "protocol/gradpred_wiki_amendment_a_freeze_record_v01.json": {
+    "sha256": "3c162455f9d757c59682cae9c927a6d5a701b6d8ad8f6b25e7dfaacc2e8b58af",
+    "files_and_tests": 8,
+    "unchanged_at_this_freeze": true
+   }
+  },
+  "note": "hashes repeated here; the files are pinned by the freeze records of the Wikipedia emulation (G0), of its amendment A, of the Wikipedia main grid and of the three domains"
+ },
+ "not_frozen_here": {
+  "files": {
+   "scripts/run_tpami_domain_v01.py": "4e756dbb5462dbadf03b8e30b416b6197d131045e3505689b689bba9eb22c55b",
+   "protocol/tpami_domain_runs_design_v01.json": "c057678e343308c0435154c854da5eb10270069ae1e1017072ad1e042fdae16c",
+   "protocol/tpami_domain_analysis_plan_v01.json": "35ab9d55c36a74a5b764bfbeafccbb2defea799c50cbb408444c159815484246",
+   "scripts/analyze_tpami_domain_v01.py": "10ccce104838f3a50876401644f609a500bcbc77e0c731bbeeac8142a033eac6",
+   "scripts/build_tpami_domain_colab_v01.py": "69c49294bb74dbded9abef80016daa3acbf74315ddb9895a81f022268a1b98d4",
+   "scripts/verify_tpami_domain_session_v01.py": "adf5777cb08c253f1887d054255cb9d19fc62c0e61dc1b4cef08b973cd936927",
+   "protocol/TPAMI_DOMAIN_FORMAL_RUNBOOK_v01.md": "ff6ddf079ab43d67235f8eae37f901cf0d3ddfba79491a6bef0781f0701955d8"
+  },
+  "note": "drafts of the station-domain runs at this freeze; the emulation runner imports the loaders of scripts/run_tpami_domain_v01.py and runs outside the test mode only after the domain run design is frozen. Before that freeze the GPU range of the amendment, the archive manifests among the files of the training bundle and the order of the bundle step are written into these drafts (design: freeze.training_bundle)"
+ },
+ "later_scripts": "written after this freeze, each frozen with its own record before it is used: the bundle builder of the formal emulation sessions; the prediction scoring script (before any emulated forecast is scored); the comparison script (before the archive manifests are registered). The rules they implement are the rules of this design",
+ "independent_review": {
+  "record": "protocol/GRADPRED_DOMAIN_REVIEW_v01.md",
+  "sha256_at_freeze": "d73792e0104f4859e3cf5a97fdbc4ab99577a01ba7f5ba552c345cd3cf2c834a",
+  "scope": "one review before this freeze (2026-11-11) of the draft of the design, of the runner as it was at the rehearsal, of its tests, of the rehearsal builder and of the draft of the GPU amendment: three blocking and eight further findings, handled before this freeze as listed in the record. The files changed or added after the review (design, runner, both test files, decision functions, exploration script, amendment) were not reviewed again"
+ },
+ "registration": "second OSF addendum to registration osf.io/f8up7, submitted by the author before the formal acquisition of the station domains (2026-11-20)"
+}

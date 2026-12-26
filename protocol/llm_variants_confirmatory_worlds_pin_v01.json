@@ -1,0 +1,9 @@
+{
+ "pin_id": "llm_variants_confirmatory_worlds_pin_v01",
+ "created_utc": "2026-11-28T06:44:58.009774+00:00",
+ "materials_sha256": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546",
+ "worlds_folder": "data/llm_variants_v01/confirmatory/worlds",
+ "worlds_manifest_sha256": "616741a42b3dfb53556dff19c402a36dcef1cdcc67135fbb253e64354ea20e7f",
+ "worlds": 16,
+ "builder_sha256": "3534a29a78d65e2394a5f2ad609c19cca666c55111ee350f1ced7ec267b50acd"
+}

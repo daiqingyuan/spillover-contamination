@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "audit_date_local": "2026-11-04",
+  "purpose": "result-blind current-title neighborhood and historical observation diagnostic, not a causal exposure test",
+  "pages_per_side": 20,
+  "boundaries": [
+    {"id": "altynai_end", "anchor": "Altynai_Asylmuratova", "included_side": "lower"},
+    {"id": "shane_start", "anchor": "Shane_Boyd", "included_side": "upper"},
+    {"id": "surbahar_end", "anchor": "Surbahar", "included_side": "lower"}
+  ],
+  "namespace": 0,
+  "current_redirect_filter": "nonredirects",
+  "maximum_pagination_batches_per_side": 30,
+  "historical_start": "2015-07-01",
+  "historical_end": "2022-12-31",
+  "feature_start": "2015-07-01",
+  "feature_end": "2016-06-30",
+  "pageviews": {"project": "en.wikipedia", "access": "all-access", "agent": "user", "granularity": "daily"},
+  "history_queries": "one page per earliest-visible-revision query; current-title move log is a limited diagnostic only",
+  "pageview_acquisition_rule": "only pages with earliest visible revision no later than historical_start; unknown or later dates retained with reason",
+  "gaps": "preserve missing observations; do not assume omitted API dates are zero or original-dump ineligibility",
+  "checkpoint_exposure_status": "unresolved for all candidates until independently supported",
+  "models": "no model predictions or model-based sample selection"
+}

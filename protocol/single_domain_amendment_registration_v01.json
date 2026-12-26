@@ -1,0 +1,23 @@
+{
+ "record_id": "single_domain_amendment_registration_v01",
+ "url": "https://osf.io/fgmcu",
+ "registered_utc": "2026-11-18T09:58:40.965503+00:00",
+ "effective_utc": "2026-11-18T10:05:13.451000+00:00",
+ "files": {
+  "protocol/single_domain_amendment_v01.json": "145ba201f80b1e5b6d77cde6062d6c0a611bb84f4d5d3755bbd26e38b010c2c4",
+  "protocol/single_domain_amendment_freeze_record_v01.json": "a922dedea96364f8704fd3b2ce38a3f36a81ef10f56f3c1c2a5d6697866ba24b",
+  "osf_addendum_20261119/Single_domain_amendment_20261119.zip": "b96df043b3695fc9793fc7805a798852558fef79e6f9efef5f6cc41f09910ee4",
+  "osf_addendum_20261119/README.md": "65f62becddbfb31dd73939ce500456f48841bcee28388cd09a9d5c6026a73e34"
+ },
+ "remote_check": {
+  "verified_utc": "2026-11-18T10:28:34.776847+00:00",
+  "files": {
+   "osf_addendum_20261119/Single_domain_amendment_20261119.zip": "b96df043b3695fc9793fc7805a798852558fef79e6f9efef5f6cc41f09910ee4",
+   "osf_addendum_20261119/README.md": "65f62becddbfb31dd73939ce500456f48841bcee28388cd09a9d5c6026a73e34",
+   "protocol/single_domain_amendment_v01.json": "145ba201f80b1e5b6d77cde6062d6c0a611bb84f4d5d3755bbd26e38b010c2c4",
+   "protocol/single_domain_amendment_freeze_record_v01.json": "a922dedea96364f8704fd3b2ce38a3f36a81ef10f56f3c1c2a5d6697866ba24b"
+  },
+  "source": "Single_domain_amendment_20261119.zip and README.md downloaded from the archive of the OSF registration; the amendment and its freeze record read from that zip"
+ },
+ "note": "effective_utc is the time at which the registration was read back from OSF as approved, with no approval pending. The launch record of the formal acquisitions names this record; scripts/station_domain_set_v01.py checks it at every use."
+}

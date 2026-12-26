@@ -1,0 +1,31 @@
+{
+ "record_id": "llm_module_strength_amendment_a_v01",
+ "created_utc": "2026-11-25T13:32:41.411938+00:00",
+ "date_perth": "2026-11-25",
+ "amends": {
+  "design": "protocol/llm_module_strength_design_v01.json",
+  "section": "sessions.bundles",
+  "registration": "https://osf.io/sqxjg",
+  "registration_record": "protocol/llm_module_strength_registration_record_v01.json",
+  "registration_record_sha256": "79cc7022b4777b6d3115197501f0eef35b18b465b1841d355b44d186095d7a66"
+ },
+ "decision": "2026-11-25: the notebooks of the training sessions of E4, and every continuation notebook built after this record, release the Colab runtime when the session ends: after the export is written, and after any cell that fails, once the records are mirrored to Drive",
+ "change": "the notebooks are built by scripts/build_llm_module_strength_colab_release_v01.py, which calls the frozen builder of E4 unchanged and then, in every notebook, appends the release code of the notebooks of the exposure-intensity study (RELEASE of scripts/build_intensity_wiki_colab_v01.py) to the first code cell, inserts after the last code cell a heading and a code cell with FINAL of the same script, adds one paragraph to the introduction and renumbers the cell ids; the instructions get one more line",
+ "unchanged": "the bundle (its zip is the zip of the frozen builder, byte for byte), the runner, the job lists, the jobs, every other cell of the notebooks, the export, the verification, the analysis and the prediction comparison",
+ "applies_to": "the training bundle and notebooks 130 to 135, and continuation notebooks built after this record; the emulation notebooks 124 to 129 and the continuation notebook 125 (qwen3_17b_emu_b, part 1) were built and run before it, without the release",
+ "registration_plan": "registered on OSF with the prediction archive of E4, before any training session",
+ "tests": {
+  "command": "python3 -m pytest -q -p no:cacheprovider --basetemp=<temporary folder> scripts/test_build_llm_module_strength_colab_release_v01.py",
+  "summary": "3 passed in 4.19s"
+ },
+ "files": {
+  "scripts/build_llm_module_strength_colab_release_v01.py": "13f1a74804c7ba731490b0537862b8d16c2a783b7f25e1d53b262f814e670ece",
+  "scripts/test_build_llm_module_strength_colab_release_v01.py": "78963d9154db798891242b5f203f7ac74db5700aaabab3b2cf1f677e6e47b659",
+  "scripts/build_intensity_wiki_colab_v01.py": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "scripts/build_llm_module_strength_colab_v01.py": "6c2d445e024a711c1e34999e78b10998e3cb2139a2e4b7546531b5ea3424f535",
+  "scripts/test_build_llm_module_strength_colab_v01.py": "b0af881b8f77552cfd346dd3a45f8b1e7d4987d5ca11024cf62306678f03c66b",
+  "scripts/record_llm_module_strength_amendment_a_v01.py": "622d6c1073279e8692a463238f2ab5f972b70709366220a2110e68217d5732b6",
+  "protocol/llm_module_strength_freeze_record_v01.json": "75377ae98ea68cd369822855a20f8ff180faa6f90f638589d1e9c90e4415dc2e",
+  "protocol/llm_module_strength_registration_record_v01.json": "79cc7022b4777b6d3115197501f0eef35b18b465b1841d355b44d186095d7a66"
+ }
+}

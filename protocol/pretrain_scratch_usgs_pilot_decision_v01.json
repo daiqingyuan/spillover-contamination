@@ -1,0 +1,16 @@
+{
+ "record_id": "pretrain_scratch_usgs_pilot_decision_v01",
+ "design_sha256": "c9dc3f9c0a90dde1b05bf61232b55365dfdb7ecbeebe763f938235a34951f553",
+ "repeats": 1000,
+ "passes": true,
+ "conditions": {
+  "competent_simple": true,
+  "competent_public": true,
+  "exposure": true,
+  "consistent": true,
+  "placebo": true
+ },
+ "pilot_result_sha256": "692f07f38041a1bd2ef28f1739c81c680d65c3579de7a5ccd3efb8c671873987",
+ "next": "the confirmatory sessions",
+ "created_utc": "2026-11-27T13:20:15.223408+00:00"
+}

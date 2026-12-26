@@ -1,0 +1,350 @@
+{
+ "record_id": "llm_variants_confirmatory_freeze_record_v01",
+ "created_utc": "2026-11-28T07:32:40.443016+00:00",
+ "design": {
+  "path": "protocol/llm_variants_confirmatory_design_v01.json",
+  "sha256": "0de73f0ba250948ad6c4f95cbb0c62341b9743ca2dc58b22a1331c1b69966ff7"
+ },
+ "files": {
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/a_21/arrays.npz": "d44e5fb44e422ed4f280b05f49a173300e4dfc8b5747d1fbf71bc1d5e1eb352b",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/a_21/texts.json": "7512ce110d0afec7425620014b5cd930392a8cc9a2b70c574e4bd967b782991a",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/a_21/world_metadata.json": "4ae5f752b6aa3910ddc052d1b4947e6d55344e2a05ea4123f35418e6e090bde4",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/a_22/arrays.npz": "4358e827d7cb4d01e084414cd0ba1444b1eec6e7daef715837cd9fc4443b7ed2",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/a_22/texts.json": "702f727cfe2b06dc4d0e469a22173901594bd1443f8a657ceeeb1d50321fb311",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/a_22/world_metadata.json": "b396a45bd424c80ad75bdff4809508da9c0f6920873491b0c7348803d8775638",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/b_21/arrays.npz": "9548821bfc3d358760fbc22144eab1df560c7e4280e5ce454dc273319006f62b",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/b_21/texts.json": "0da054f48a56811afd43aba0a5e71cdb8b0d78ccf024c908173a00a98f822b41",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/b_21/world_metadata.json": "925c7d1c0faf0b330782047e312aad96de91cd81e62559b1bdb3488e1b1e5369",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/b_22/arrays.npz": "b48f1ebc2fb20ee4e618f0ce1d32caf393e35c5f15cb76830c99826865b9d33e",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/b_22/texts.json": "0d996f10ff5a6eae4b9ace16601efe272104b1e7ab76fb037411ed17d3d0d375",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/b_22/world_metadata.json": "b7d86d70098e361ac9bc2d2afbcfe272f52994493fa010e7acd8d23987a3a06f",
+  "data/llm_variants_v01/confirmatory/symbolic_worlds_v02/manifest.json": "94cfbf4b4a795696a5c1acbd36bca02968fb2b134c112b2f55c70b47649ac4b4",
+  "data/llm_variants_v01/confirmatory/worlds/a_11/arrays.npz": "985ecc42cdb03eaea9f7a66317cde57bab384038f55579894d9ba01d4f27d9f4",
+  "data/llm_variants_v01/confirmatory/worlds/a_11/texts.json": "d763c98ff39e11f4c42a54278efab682d4e587597cb3d8c67d2e3462d1ab0b4f",
+  "data/llm_variants_v01/confirmatory/worlds/a_11/world_metadata.json": "e3e4c7201c8fa03569613b73a8a27b0b248993e7cdc9403e5933208573524bf1",
+  "data/llm_variants_v01/confirmatory/worlds/a_12/arrays.npz": "08abec725949600b380050ae2c4682d97cc2e8de26dfc80232305fe1560f804a",
+  "data/llm_variants_v01/confirmatory/worlds/a_12/texts.json": "2ab30beeaf0de92c0ec04cb2b9dc8b74553cbe7b687945645bbdff3b442ee92b",
+  "data/llm_variants_v01/confirmatory/worlds/a_12/world_metadata.json": "31fd676d5e5bba96b53572e1351b6af2b74fd6895f54c289f8a985a2151c3750",
+  "data/llm_variants_v01/confirmatory/worlds/a_13/arrays.npz": "85fc45ab62b1eece70ddb7c81697d9c6cf0e696750383a4c7db3210c7161755e",
+  "data/llm_variants_v01/confirmatory/worlds/a_13/texts.json": "2e815675b1972a39df79b53a5103446dd08b67586c1a3591e67dc8989a5ef679",
+  "data/llm_variants_v01/confirmatory/worlds/a_13/world_metadata.json": "857104763e9ababf0ba6c537f612d1f8e193c07c8872741af53dcea137e5933c",
+  "data/llm_variants_v01/confirmatory/worlds/a_14/arrays.npz": "1aee630449dd3f66a2c536e180c60daa5929f15932f989e12eab2c03aabdfda2",
+  "data/llm_variants_v01/confirmatory/worlds/a_14/texts.json": "2d5cf0fa26f096ec4834c139903e0b2a477d9411f5295d1a5d46eb95e037d2a9",
+  "data/llm_variants_v01/confirmatory/worlds/a_14/world_metadata.json": "f502936bef5a6a79e90dc3ade5e515ea52eb0b3d4a890f2571dfa6e8ba41f718",
+  "data/llm_variants_v01/confirmatory/worlds/a_15/arrays.npz": "85026e1756db05eb6e6a883ffaf095517fb3e6c181c82b17c2803fd95967b31a",
+  "data/llm_variants_v01/confirmatory/worlds/a_15/texts.json": "55ff85fac0ab6e275ea7ea2088ba9958a861fd42527cdb366056b345344804df",
+  "data/llm_variants_v01/confirmatory/worlds/a_15/world_metadata.json": "4eed0f9d4de8def3124377490226b56dbfce7fb3e8010fd83ca5d201f46d5934",
+  "data/llm_variants_v01/confirmatory/worlds/a_16/arrays.npz": "54e31b8bf6420404f469e9e58ef77db5541d4c9f36046502d2c4a561a6a1ee9d",
+  "data/llm_variants_v01/confirmatory/worlds/a_16/texts.json": "8a62b0c2de398f93b50416e8e13c36db006730ec976bc249860faa46f445af31",
+  "data/llm_variants_v01/confirmatory/worlds/a_16/world_metadata.json": "785498bee7efaeeb5e19f5ec48f0c120464016827c35a14630ffe1c514c6f1f3",
+  "data/llm_variants_v01/confirmatory/worlds/a_17/arrays.npz": "bc4cfbec7055530c7ac2a84385213097aa633c84bf13b5b7b530382c0758f6a3",
+  "data/llm_variants_v01/confirmatory/worlds/a_17/texts.json": "ee99f330f93eb57fff95592c21b1a64ce2481d4602d680c12308895dc610908e",
+  "data/llm_variants_v01/confirmatory/worlds/a_17/world_metadata.json": "f1a02271f9591bfd017629c9a394b2431bcd820e6440c11b5728e7e5f6b11311",
+  "data/llm_variants_v01/confirmatory/worlds/a_18/arrays.npz": "e2f88541b243e49326168224ff41882684d3274cd99e8c2461d68951ecb56dbe",
+  "data/llm_variants_v01/confirmatory/worlds/a_18/texts.json": "53390175ab2697f8f2faf4d29cef9043fd59f7ab408d720be17061097fd9ebe5",
+  "data/llm_variants_v01/confirmatory/worlds/a_18/world_metadata.json": "1da7f76088658d52b9c10bd268f0558580a733d5c00cdfbde8b6643c39f4557c",
+  "data/llm_variants_v01/confirmatory/worlds/b_11/arrays.npz": "3ee798aa21479404baff961563124aaf3d29b7f2f3e3ae2a6b5c3e0fc4ca942b",
+  "data/llm_variants_v01/confirmatory/worlds/b_11/texts.json": "6b19930b03f4daf695bd25bb2256d064118fd683c8b952f3a3e00178a60416ba",
+  "data/llm_variants_v01/confirmatory/worlds/b_11/world_metadata.json": "8d8595b437f52d4d85961c92f28a59b88892021de586e81d5c936d3ea6554914",
+  "data/llm_variants_v01/confirmatory/worlds/b_12/arrays.npz": "a72696bfc6cefc247863e18fa6228bd0ba0929255a64ce5c74ac085d00c2aeaf",
+  "data/llm_variants_v01/confirmatory/worlds/b_12/texts.json": "8deba8a8132fff36ca90f3d27974390e47645e98a316dc735df5e244baac314a",
+  "data/llm_variants_v01/confirmatory/worlds/b_12/world_metadata.json": "eadd221881d5ffb51f0b6774aca9c5d7e7d33174d7a4c320d9223fa6d8dd4308",
+  "data/llm_variants_v01/confirmatory/worlds/b_13/arrays.npz": "01543d89683a45b18197c1826e4cbe4614ce96bbbdbc2f0dac484e9147879736",
+  "data/llm_variants_v01/confirmatory/worlds/b_13/texts.json": "8a9e31cfec02d26bfd9138e5e3910bba28422b94bf350bf15040e45c9c4af09f",
+  "data/llm_variants_v01/confirmatory/worlds/b_13/world_metadata.json": "2c72396892c6a55ebb617ca2a34e0546ca58872e622a1bd380f1a9b6d847231f",
+  "data/llm_variants_v01/confirmatory/worlds/b_14/arrays.npz": "82a81501459c3dd8c5b890d1f61adf3fa6d6323d91a5be341093e4391989a279",
+  "data/llm_variants_v01/confirmatory/worlds/b_14/texts.json": "3bda68a61a5036993fca44199af23b1dba9e80c5fee5bdc83b1ad8da39cec6b2",
+  "data/llm_variants_v01/confirmatory/worlds/b_14/world_metadata.json": "a4b6f58b09f1a763de890ec6de14b175ae09c378c4b1076ad86184d4605102c9",
+  "data/llm_variants_v01/confirmatory/worlds/b_15/arrays.npz": "cae0fcf2266d6364c820b544c24df8d68db9c5e6ae2ba53471686fb4c33a949e",
+  "data/llm_variants_v01/confirmatory/worlds/b_15/texts.json": "7cae0e0e08429b751f76f6a816786d960800f42ce5f80615a64fc5a9124607f8",
+  "data/llm_variants_v01/confirmatory/worlds/b_15/world_metadata.json": "f2f687c5f42868d1f278647a9010dfa79424f9546e5462932611038bc6b494b8",
+  "data/llm_variants_v01/confirmatory/worlds/b_16/arrays.npz": "f306368d86d8196b9a0774681faab08eb119b404d981081d9356e2dbe44b637e",
+  "data/llm_variants_v01/confirmatory/worlds/b_16/texts.json": "f8b874a8fbbb1f11249cf4877043c97651ce36c0cebfda24c8a1dc8debb68201",
+  "data/llm_variants_v01/confirmatory/worlds/b_16/world_metadata.json": "d9e3799e36bfb6c312e4f92a24b2d2f9b0dcb5100bb28ddb3ef6a94083a73e53",
+  "data/llm_variants_v01/confirmatory/worlds/b_17/arrays.npz": "3bab8e6694e326c7654163f0e7cd0aa066ddd7a5236d582840ca838aa8f3bbb1",
+  "data/llm_variants_v01/confirmatory/worlds/b_17/texts.json": "2332d818bfd5c33533f47011dd3a7e6efed051a5fc08a1beb50ab71993c3b8f6",
+  "data/llm_variants_v01/confirmatory/worlds/b_17/world_metadata.json": "e1d951b129199f0c29804eeb3cd31a369c40f0e0a2f6aa3a6112b7f877eeb78a",
+  "data/llm_variants_v01/confirmatory/worlds/b_18/arrays.npz": "e2046c627edd081a6e2a368a54135d61b51fe8b55e02062b924fe595c8155315",
+  "data/llm_variants_v01/confirmatory/worlds/b_18/texts.json": "fc17d347276f5b0e6c61c4ce12b9ad37144399b58417df9cb797733d75b0aaa5",
+  "data/llm_variants_v01/confirmatory/worlds/b_18/world_metadata.json": "709fd0f093996cc5613b337120ea80dc1bac611e717bf2bde059bae1cd5d7b2c",
+  "data/llm_variants_v01/confirmatory/worlds/manifest.json": "616741a42b3dfb53556dff19c402a36dcef1cdcc67135fbb253e64354ea20e7f",
+  "data/llm_variants_v01/pilot/token_pieces/eurollm_17b.json": "872669c5b3a42177b822c439468e0a984a7685cf8bcc0c708df100f0a6e2fd93",
+  "data/llm_variants_v01/pilot/token_pieces/granite4_1b.json": "395b8f6d1eee22e19ef877638e21eae8fbfbd32ef61c934b760c7e33a361acba",
+  "data/llm_variants_v01/pilot/token_pieces/manifest.json": "0acf937c245117c7865dc6d3f263f2c9c61c886ad2b4945527959650cb531cd6",
+  "data/llm_variants_v01/pilot/token_pieces/qwen3_17b.json": "25c3bc22b2b4537778f1e5d77f038ea5df9fa032c43e8e0ea693aa8672910393",
+  "evidence/llm_variants_v01/pilot/analysis/RESULT.json": "96f75150a0e0f4d6b04861b717e7b6e5223cfe3bd0fc14cbfaef748f591ab178",
+  "protocol/LLM_VARIANTS_CONFIRMATORY_DESIGN_DRAFT_v03.md": "e3f82b942d9ccb753c915bc3d827752fb692f13d2f7a383bdb95ced838bf0b8f",
+  "protocol/llm_variants_confirmatory_materials_amendment_a_v01.json": "68b26ccad8a283be52a173116e8d0e2ab9353ca89b8defc0b6cbd19c4b6b79b0",
+  "protocol/llm_variants_confirmatory_materials_freeze_record_v01.json": "9f9c583d9f5d1c3b041ca0cd4e4f8f136452e58e7be20656cee18b8a298ff755",
+  "protocol/llm_variants_confirmatory_materials_v01.json": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546",
+  "protocol/llm_variants_confirmatory_worlds_pin_v01.json": "f7285d414e7d696c09d478b33fe2ebc60928778bfc7115fc04d206f7cb23d92b",
+  "protocol/llm_variants_pilot_design_v01.json": "6656597d057157c69c8dd216d0473a9ff5967e63a4b78bae6953e66ff59a23a0",
+  "protocol/llm_variants_pilot_freeze_record_v01.json": "899eeb45e728a402b31b46be2ad3a750a0ea8c6348d32206ba4a5cdde4546b09",
+  "protocol/llm_variants_precheck_design_v01.json": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+  "protocol/llm_variants_precheck_freeze_record_v01.json": "87456139b02cd8421fa4a5c6bc52a96ba8c397cb4dd593a68338903061d71d30",
+  "protocol/llm_variants_precheck_worlds_pin_v01.json": "70902db327157c96137174234adc39f09d966d139fc0732bb89b8dd26fd6e071",
+  "protocol/llm_variants_symbolic_worlds_pin_v02.json": "2c7d3d9371d333a894802bdbd60ce4d4c99c3931696a0bf6488fe03ae6541623",
+  "scripts/amend_llm_variants_confirmatory_materials_a_v01.py": "c3ec59b5871c55dda8ef3db492f05603e237166290bc894846ecf0952080ec97",
+  "scripts/analyze_llm_variants_confirmatory_v01.py": "38e8fde3bc18c67ef74989f0f01ef8f29be1a993735813d5227142cf42727bab",
+  "scripts/analyze_llm_variants_pilot_v01.py": "c038b6a69043979f46ab811c858d6ca76d87a102f1cd3a4832c33a89cfb218b9",
+  "scripts/analyze_llm_variants_precheck_v01.py": "f5e9f7f5a497e1c2eb4f41300c04ec5d5e54ea7853d70bbea25677ca03375b59",
+  "scripts/build_intensity_wiki_colab_v01.py": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "scripts/build_llm_module_pilot_colab_v01.py": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "scripts/build_llm_variants_confirmatory_colab_v01.py": "43c0e1234d7d7d14aae5bf61fcc4e1777e062602deb2285ca89e7f5914cf0ce5",
+  "scripts/build_llm_variants_pilot_colab_v01.py": "b0567f636e320be5497d7ad02be77f0d4a6725b365614c6e240ae42c7050a358",
+  "scripts/build_llm_variants_precheck_colab_release_v01.py": "3a523ca7183231b976be2ec68749958aa621df28cc6bbc5bf386e7b8960174a3",
+  "scripts/build_llm_variants_precheck_colab_v01.py": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882",
+  "scripts/build_llm_variants_token_pieces_v01.py": "4a70248c33548ab7c0cd9be07feec94741090a39c7979fba6813c21a3c951b3d",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/freeze_llm_variants_confirmatory_v01.py": "e3202cf62e2ad6bfd5e92e72ed1a68234f71c8ba6d74afdbb8670cb2ee4bfc2b",
+  "scripts/freeze_llm_variants_precheck_v01.py": "4960ef9a1060bbf36b83378c8f104c614b45d2b9be6aa9d9a20c4d5011872327",
+  "scripts/llm_module_emulation_v01.py": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "scripts/llm_variants_answers_v01.py": "a9ae9f40e8866af0e87b3f1d25c6dcd6985c8ee2cf1efe5c812c867d4d9baf75",
+  "scripts/predict_llm_variants_confirmatory_v01.py": "56baed2280cc768ce92ae6b5b159aa754166462d1040bc67c66a4549d49bab8e",
+  "scripts/prepare_llm_module_worlds_v01.py": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "scripts/prepare_llm_variants_symbolic_worlds_v02.py": "d8d22cfcb22a34070a7e2172de5625d100303f2f025b59110000bbd8ddde0dec",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/run_llm_module_pilot_v01.py": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "scripts/run_llm_variants_confirmatory_v01.py": "28e0315d372d5af2d7eba0ebe10a30d43d57b4717ece478478c8d39fdfab5ff1",
+  "scripts/run_llm_variants_emulation_v01.py": "7ec2000fe41855fe29c315d27427b3e1b6e51392e31170c2425a6cadc37ac0ec",
+  "scripts/run_llm_variants_pilot_v01.py": "f0e6736b4d851f78946e54976c7cd2569dcfb3da349c8e16f045f09c075cbfec",
+  "scripts/run_llm_variants_precheck_v01.py": "670e41cabe206d11ff85649cb234b636a4dd8f9da28800fa4c209109a30673af",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/test_llm_variants_confirmatory_v01.py": "9a12867d7cbccfead7a353153b13a0807c8a8484a9a11ea051b0d57aa49a68a1",
+  "scripts/test_llm_variants_precheck_v01.py": "b3dd7b47d0e22dd7e81a142de676e474b8539034e0aa014ebf05d1f0ca31caf5",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/verify_llm_module_pilot_session_v01.py": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "scripts/verify_llm_variants_confirmatory_session_v01.py": "0de216fe8b6711625c355c170ce67fd60ef11179a4c163275075bfb8417fa0c7",
+  "scripts/verify_llm_variants_emulation_session_v01.py": "6f60db056e4ad595cd1e5b06a5273a9e65a08afa13656e1ba24ff0ad52d48e6c",
+  "scripts/verify_llm_variants_pilot_session_v01.py": "a69f4d33f4aa929323bba7d6fd375aebf476f82e97d6f3e055f75491af751c8c",
+  "scripts/verify_llm_variants_precheck_session_v01.py": "db761420351c4340edbc5e4d5e9564e6c601d8e8af5a35f133bfc23685bbcfff"
+ },
+ "base": {
+  "precheck_design": "protocol/llm_variants_precheck_design_v01.json",
+  "precheck_design_sha256": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+  "precheck_freeze_record": "protocol/llm_variants_precheck_freeze_record_v01.json",
+  "precheck_freeze_record_sha256": "87456139b02cd8421fa4a5c6bc52a96ba8c397cb4dd593a68338903061d71d30",
+  "worlds_pin": "protocol/llm_variants_precheck_worlds_pin_v01.json",
+  "worlds_pin_sha256": "70902db327157c96137174234adc39f09d966d139fc0732bb89b8dd26fd6e071",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "answers": "scripts/llm_variants_answers_v01.py",
+  "answers_sha256": "a9ae9f40e8866af0e87b3f1d25c6dcd6985c8ee2cf1efe5c812c867d4d9baf75",
+  "scorer": "scripts/score_tpami_wiki_v01.py",
+  "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "block1_scorer": "scripts/real_exposure_scoring_v01.py",
+  "block1_scorer_sha256": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "policies": "scripts/tpami_policies_v01.py",
+  "policies_sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "module_worlds": "scripts/prepare_llm_module_worlds_v01.py",
+  "module_worlds_sha256": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "emulation": "scripts/llm_module_emulation_v01.py",
+  "emulation_sha256": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "precheck_runner": "scripts/run_llm_variants_precheck_v01.py",
+  "precheck_runner_sha256": "670e41cabe206d11ff85649cb234b636a4dd8f9da28800fa4c209109a30673af",
+  "precheck_verifier": "scripts/verify_llm_variants_precheck_session_v01.py",
+  "precheck_verifier_sha256": "db761420351c4340edbc5e4d5e9564e6c601d8e8af5a35f133bfc23685bbcfff",
+  "precheck_analysis": "scripts/analyze_llm_variants_precheck_v01.py",
+  "precheck_analysis_sha256": "f5e9f7f5a497e1c2eb4f41300c04ec5d5e54ea7853d70bbea25677ca03375b59",
+  "precheck_freeze": "scripts/freeze_llm_variants_precheck_v01.py",
+  "precheck_freeze_sha256": "4960ef9a1060bbf36b83378c8f104c614b45d2b9be6aa9d9a20c4d5011872327",
+  "precheck_tests": "scripts/test_llm_variants_precheck_v01.py",
+  "precheck_tests_sha256": "b3dd7b47d0e22dd7e81a142de676e474b8539034e0aa014ebf05d1f0ca31caf5",
+  "pilot_bundle_builder": "scripts/build_llm_module_pilot_colab_v01.py",
+  "pilot_bundle_builder_sha256": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "first_bundle_builder": "scripts/build_tpami_lr_pilot_colab_v01.py",
+  "first_bundle_builder_sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "reviewed_bootstrap": "scripts/build_scientific_colab_bundle_v01.py",
+  "reviewed_bootstrap_sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "precheck_bundle_builder": "scripts/build_llm_variants_precheck_colab_v01.py",
+  "precheck_bundle_builder_sha256": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882",
+  "precheck_release_builder": "scripts/build_llm_variants_precheck_colab_release_v01.py",
+  "precheck_release_builder_sha256": "3a523ca7183231b976be2ec68749958aa621df28cc6bbc5bf386e7b8960174a3",
+  "release_code": "scripts/build_intensity_wiki_colab_v01.py",
+  "release_code_sha256": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "note": "the frozen files that the pilot calls unchanged, and the answers module of the pilot; families, revisions, weight pins and the training recipe are those of the calculation without training, which took them from the formal design of the language-model module",
+  "pilot_design": "protocol/llm_variants_pilot_design_v01.json",
+  "pilot_design_sha256": "6656597d057157c69c8dd216d0473a9ff5967e63a4b78bae6953e66ff59a23a0",
+  "pilot_freeze_record": "protocol/llm_variants_pilot_freeze_record_v01.json",
+  "pilot_freeze_record_sha256": "899eeb45e728a402b31b46be2ad3a750a0ea8c6348d32206ba4a5cdde4546b09",
+  "pilot_result": "evidence/llm_variants_v01/pilot/analysis/RESULT.json",
+  "pilot_result_sha256": "96f75150a0e0f4d6b04861b717e7b6e5223cfe3bd0fc14cbfaef748f591ab178",
+  "materials": "protocol/llm_variants_confirmatory_materials_v01.json",
+  "materials_sha256": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546",
+  "materials_freeze_record": "protocol/llm_variants_confirmatory_materials_freeze_record_v01.json",
+  "materials_freeze_record_sha256": "9f9c583d9f5d1c3b041ca0cd4e4f8f136452e58e7be20656cee18b8a298ff755",
+  "materials_amendment_a": "protocol/llm_variants_confirmatory_materials_amendment_a_v01.json",
+  "materials_amendment_a_sha256": "68b26ccad8a283be52a173116e8d0e2ab9353ca89b8defc0b6cbd19c4b6b79b0",
+  "variants_pilot_runner": "scripts/run_llm_variants_pilot_v01.py",
+  "variants_pilot_runner_sha256": "f0e6736b4d851f78946e54976c7cd2569dcfb3da349c8e16f045f09c075cbfec"
+ },
+ "learning_rates": {
+  "qwen3_17b": {
+   "r0": 1e-07,
+   "H": {
+    "a": 1e-06,
+    "b": 1e-06
+   }
+  },
+  "eurollm_17b": {
+   "r0": 1e-07,
+   "H": {
+    "a": 1e-06,
+    "b": 1e-05
+   }
+  },
+  "granite4_1b": {
+   "r0": 3e-08,
+   "H": {
+    "a": 3e-07,
+    "b": 3e-07
+   }
+  }
+ },
+ "worlds": {
+  "folder": "data/llm_variants_v01/confirmatory/worlds",
+  "pin": "protocol/llm_variants_confirmatory_worlds_pin_v01.json",
+  "pin_sha256": "f7285d414e7d696c09d478b33fe2ebc60928778bfc7115fc04d206f7cb23d92b",
+  "manifest_sha256": "616741a42b3dfb53556dff19c402a36dcef1cdcc67135fbb253e64354ea20e7f",
+  "cells": {
+   "a": [
+    "a_11",
+    "a_12",
+    "a_13",
+    "a_14",
+    "a_15",
+    "a_16",
+    "a_17",
+    "a_18"
+   ],
+   "b": [
+    "b_11",
+    "b_12",
+    "b_13",
+    "b_14",
+    "b_15",
+    "b_16",
+    "b_17",
+    "b_18"
+   ]
+  }
+ },
+ "symbolic": {
+  "folder": "data/llm_variants_v01/confirmatory/symbolic_worlds_v02",
+  "pin": "protocol/llm_variants_symbolic_worlds_pin_v02.json",
+  "pin_sha256": "2c7d3d9371d333a894802bdbd60ce4d4c99c3931696a0bf6488fe03ae6541623",
+  "manifest_sha256": "94cfbf4b4a795696a5c1acbd36bca02968fb2b134c112b2f55c70b47649ac4b4",
+  "cells": {
+   "a": [
+    "a_21",
+    "a_22"
+   ],
+   "b": [
+    "b_21",
+    "b_22"
+   ]
+  },
+  "build": "second build, under amendment A of the materials: a template is usable only when the token-piece tables of the three families give the fragments of its instances 0 and 1 back exactly; 68 of 100 templates are usable (81 under the rule of the first build); the first build is kept unchanged and no session reads it"
+ },
+ "sessions": {
+  "confirm_a1": 32,
+  "confirm_a2": 32,
+  "confirm_b": 64,
+  "symbolic": 16,
+  "per_family": 144,
+  "total": 432
+ },
+ "emulation": {
+  "sessions": "<family>_variants_emulation",
+  "count": 3,
+  "emulations": {
+   "per_family": 34,
+   "total": 102
+  },
+  "displacement_scales": [
+   1,
+   10
+  ],
+  "prediction_record": {
+   "script": "scripts/predict_llm_variants_confirmatory_v01.py",
+   "path": "protocol/llm_variants_confirmatory_predictions_v01.json"
+  }
+ },
+ "rules": {
+  "level": 0.05,
+  "worlds": 8,
+  "min_worlds": 6,
+  "families_min": 2,
+  "intervals": {
+   "key": [
+    20261128,
+    9
+   ],
+   "draws": 10000
+  },
+  "predictions": {
+   "cell": "a",
+   "scales": {
+    "r0": 1,
+    "H": 10
+   },
+   "ratio_min": 0.5,
+   "ratio_max": 2.0,
+   "same_sign": true
+  }
+ },
+ "token_pieces_check": {
+  "worlds": {
+   "qwen3_17b": {
+    "fragments": 5120,
+    "targets": 1024,
+    "sequence_start_space": false
+   },
+   "eurollm_17b": {
+    "fragments": 5120,
+    "targets": 1024,
+    "sequence_start_space": true
+   },
+   "granite4_1b": {
+    "fragments": 5120,
+    "targets": 1024,
+    "sequence_start_space": false
+   }
+  },
+  "symbolic": {
+   "qwen3_17b": {
+    "fragments": 1280,
+    "targets": 256,
+    "sequence_start_space": false
+   },
+   "eurollm_17b": {
+    "fragments": 1280,
+    "targets": 256,
+    "sequence_start_space": true
+   },
+   "granite4_1b": {
+    "fragments": 1280,
+    "targets": 256,
+    "sequence_start_space": false
+   }
+  }
+ },
+ "tests": {
+  "command": "python3 -m pytest -q -p no:cacheprovider --basetemp=<temporary folder> scripts/test_llm_variants_confirmatory_v01.py",
+  "summary": "19 passed in 44.79s",
+  "started_utc": "2026-11-28T07:31:55.192713+00:00",
+  "finished_utc": "2026-11-28T07:32:40.403279+00:00"
+ },
+ "state_at_freeze": {
+  "bundles": "none",
+  "notebooks": "none",
+  "sessions": "none",
+  "models_run_on_the_worlds": "none",
+  "prediction_record": "none",
+  "registration": "none: the design, the materials and the prediction record are registered together before any training"
+ },
+ "note": "Frozen before any model is run on the worlds of the experiment. The two runners refuse real runs unless the design equals DESIGN_SHA of the runner of the experiment and the files that they call are the pinned ones; the verifiers require the runners and themselves to equal the values here; the builder of the training bundle and the analysis require the registration record."
+}

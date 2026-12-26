@@ -1,0 +1,103 @@
+{
+ "addendum": "twenty-second",
+ "osf_folder": "addendum_hubble_table_reanalysis_v01",
+ "title": "Addendum to registration osf.io/f8up7: audit comparisons in language models pretrained with inserted test items, a re-analysis of the public Hubble evaluation table; design and code registered before any value of the table was read",
+ "description": "Twenty-second addendum to registration https://osf.io/f8up7 of this project. Earlier addenda, in this order: https://osf.io/dyg8e, https://osf.io/hkcs6, https://osf.io/gfn5z, https://osf.io/twqfg, https://osf.io/2pk5x, https://osf.io/fgmcu, https://osf.io/suy6g, https://osf.io/bm6k2, https://osf.io/btqaw, https://osf.io/2eqj4, https://osf.io/9e4ng, https://osf.io/y42m7, https://osf.io/5dcxg, https://osf.io/urhs2, https://osf.io/sqxjg, https://osf.io/vsk3w, https://osf.io/ej7da, https://osf.io/x5wv8, https://osf.io/bmzn6, https://osf.io/x5uw2 and, as the twenty-first, https://osf.io/p9rxs. It registers, before any value of the table was read for this study, the design and the code of a re-analysis of the evaluation table that the Hubble project (arXiv:2510.19811) publishes for its language models pretrained from scratch with randomly inserted test items: the gain on inserted items, the spillover to never-inserted items and to minimal pairs with the opposite answer, and the error of the comparisons an auditor would make, at every number of duplicates, against the difference between two training runs. No model is run.",
+ "summary_paragraphs": 5,
+ "zip": {
+  "name": "Hubble_table_reanalysis_addendum_v01.zip",
+  "bytes": 55535,
+  "sha256": "e2724949bd4e93252d09e08128f2e06564c79353287cf52ec2f3a5495d629eb7",
+  "members": [
+   {
+    "path": "protocol/hubble_table_reanalysis_design_v01.json",
+    "role": "the design, machine-readable",
+    "bytes": 8763,
+    "sha256": "7419b562d17b95f392bfd77f95ccb9e62bdcad367fb9c057eef510fbca0cf87e"
+   },
+   {
+    "path": "protocol/hubble_table_reanalysis_freeze_record_v01.json",
+    "role": "the freeze record: time, SHA-256 of every file, what had and had not been read, the tests run at the freeze",
+    "bytes": 3171,
+    "sha256": "ad3d8cb52ffcf8b52e93e400438699ee4d9f9db8551a8439fb7202cf19ec5647"
+   },
+   {
+    "path": "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_v01_en.md",
+    "role": "the design, English text",
+    "bytes": 20793,
+    "sha256": "bc18e5f8f75eb4a47bb25f64ff0efeeff1bde27463d4ef330919d49bbd7663c2"
+   },
+   {
+    "path": "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_DRAFT_v02.md",
+    "role": "the working text of the design, in Chinese",
+    "bytes": 20618,
+    "sha256": "d1df5d54895da579b69f1cff3f8969d27a83f95cd82d4403f76b42c1344cfd8a"
+   },
+   {
+    "path": "protocol/HUBBLE_FEASIBILITY_v01.md",
+    "role": "the note on what was read of the public material before the design",
+    "bytes": 6708,
+    "sha256": "49096a5de11716b08ad75a000bf1961bfa5dcabb8807b0da1d2f3d990feac40f"
+   },
+   {
+    "path": "evidence/hubble_table_reanalysis_v01/METADATA_CHECK.json",
+    "role": "the check of the public test-set files: items per duplication level, structure of the minimal pairs, closeness of the ELLie items",
+    "bytes": 4432,
+    "sha256": "146145971cffff742aa48e0f39ac58aed24ca97e0f5b4d05c835d87f7c3df260"
+   },
+   {
+    "path": "scripts/hubble_metadata_check_v01.py",
+    "role": "the script of that check",
+    "bytes": 7602,
+    "sha256": "07aabfe3cf5c6bdba23925aab5a300d384f046931b7f6f53183760c8cca6b852"
+   },
+   {
+    "path": "scripts/hubble_table_reanalysis_v01.py",
+    "role": "the analysis script, to be run once after the registration",
+    "bytes": 18965,
+    "sha256": "88eeac34e7350c8689076e38366436ebf67b7df86b213025dfd82c66a698b5d6"
+   },
+   {
+    "path": "scripts/test_hubble_table_reanalysis_v01.py",
+    "role": "its tests on synthetic tables",
+    "bytes": 9706,
+    "sha256": "d6127f27e424008812425bed7729a6ca747cd1d0b657ed9de60a5723eaf8e043"
+   },
+   {
+    "path": "scripts/recompute_hubble_table_reanalysis_independent_v01.py",
+    "role": "the independent recomputation",
+    "bytes": 11745,
+    "sha256": "0bb4bd22babb799fc2e36b6ca3c10b0200380379a31316e75af5af3756e5a699"
+   },
+   {
+    "path": "scripts/freeze_hubble_table_reanalysis_v01.py",
+    "role": "the freeze script",
+    "bytes": 10104,
+    "sha256": "b4ca073af5c5a19483067f0341cb42309573f2fd26090caa71d6c214d360a92d"
+   },
+   {
+    "path": "scripts/build_osf_addendum_hubble_table_reanalysis_v01.py",
+    "role": "the script that built this package",
+    "bytes": 17695,
+    "sha256": "ac65bbfd545ec75c46589bef6f7bb53a7f02eae6d8fc7c7b85e4b0a575637caf"
+   }
+  ]
+ },
+ "texts_sha256": {
+  "README.md": "93489fb4a858376c4b405f7fdb16456bb1b4dcc5a094ec4e8cb7b6676fd2e8f4",
+  "OSF_ADDENDUM_TEXT_en.md": "950f530cf643c3d5f52b9cce8f2cf4b1877102b54c08a7dd882785dffefdf7ef",
+  "OSF_ADDENDUM_STEPS_zh.md": "9e25c5f409f390af67f9011d6b7d1fd3825dce5a2b313b228c6e556d854057ec"
+ },
+ "text_sha256": {
+  "title": "5d27ff10a085316c84a11c5c900f9732885eba06f08d5cf99ed111eced01c2a7",
+  "description": "afa6b03eef109ee2ad16df48f21abd00b377a8008025dbe7b002dcdf3d40415a",
+  "summary": "85171d3f4d0da11a80367784f697df1695b2305b3508f7a3a1fb5737bd270794"
+ },
+ "lengths": {
+  "title": 231,
+  "description": 1132,
+  "summary": 7029
+ },
+ "freeze_record_sha256": "ad3d8cb52ffcf8b52e93e400438699ee4d9f9db8551a8439fb7202cf19ec5647",
+ "design_sha256": "7419b562d17b95f392bfd77f95ccb9e62bdcad367fb9c057eef510fbca0cf87e"
+}

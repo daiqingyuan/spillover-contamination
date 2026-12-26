@@ -1,0 +1,108 @@
+{
+ "schema": "spillcheck-calibration-1",
+ "name": "hubble-v1-env-passed",
+ "description": "as hubble-v1, without 8B/100B, whose clean twin fell short of the environment check",
+ "unit": "accuracy points",
+ "source": {
+  "record": "evidence/hubble_comparison_v01_evaluation/analysis/CALIBRATION.json",
+  "sha256": "eccd63b69973cd02a6e2ce07acc5d4d46d659a7f7d8d7caf392da450a2bfa987",
+  "registration": "osf.io/y5pwk",
+  "metric": {
+   "popqa_hubble": "exact_match",
+   "mmlu_hubble": "acc",
+   "hellaswag_hubble": "acc",
+   "piqa_hubble": "acc",
+   "winogrande_hubble_infill": "acc",
+   "winogrande_hubble_mcq": "acc"
+  },
+  "items": "the 4,000 never-inserted items of each task (minimal pairs for WinoGrande)"
+ },
+ "aliases": {
+  "popqa": "popqa_hubble",
+  "mmlu": "mmlu_hubble",
+  "hellaswag": "hellaswag_hubble",
+  "piqa": "piqa_hubble",
+  "winogrande_infill": "winogrande_hubble_infill",
+  "winogrande_mcq": "winogrande_hubble_mcq"
+ },
+ "tasks": {
+  "popqa_hubble": {
+   "spillovers": {
+    "1B/100B": 8.8,
+    "1B/500B": 9.475,
+    "8B/500B": 8.174999999999999,
+    "1B/100B half depth": 11.225000000000001,
+    "1B/100B double depth": 10.25
+   },
+   "lower": 0.0,
+   "upper": 11.225000000000001,
+   "B_t": 11.225000000000001,
+   "B_unknown": 11.225000000000001
+  },
+  "mmlu_hubble": {
+   "spillovers": {
+    "1B/100B": -0.09999999999999787,
+    "1B/500B": 0.5249999999999986,
+    "8B/500B": -5.674999999999997,
+    "1B/100B half depth": 1.7750000000000021,
+    "1B/100B double depth": 0.375
+   },
+   "lower": -5.674999999999997,
+   "upper": 1.7750000000000021,
+   "B_t": 5.674999999999997,
+   "B_unknown": 7.449999999999999
+  },
+  "hellaswag_hubble": {
+   "spillovers": {
+    "1B/100B": 0.7249999999999943,
+    "1B/500B": 2.6499999999999986,
+    "8B/500B": -2.0249999999999986,
+    "1B/100B half depth": 1.2749999999999986,
+    "1B/100B double depth": -0.375
+   },
+   "lower": -2.0249999999999986,
+   "upper": 2.6499999999999986,
+   "B_t": 2.6499999999999986,
+   "B_unknown": 4.674999999999997
+  },
+  "piqa_hubble": {
+   "spillovers": {
+    "1B/100B": -1.0249999999999915,
+    "1B/500B": 0.5499999999999972,
+    "8B/500B": -1.75,
+    "1B/100B half depth": -1.2999999999999972,
+    "1B/100B double depth": -2.1499999999999915
+   },
+   "lower": -2.1499999999999915,
+   "upper": 0.5499999999999972,
+   "B_t": 2.1499999999999915,
+   "B_unknown": 2.6999999999999886
+  },
+  "winogrande_hubble_infill": {
+   "spillovers": {
+    "1B/100B": -4.8500000000000085,
+    "1B/500B": -4.875,
+    "8B/500B": -3.700000000000003,
+    "1B/100B half depth": -2.3999999999999986,
+    "1B/100B double depth": -7.799999999999997
+   },
+   "lower": -7.799999999999997,
+   "upper": 0.0,
+   "B_t": 7.799999999999997,
+   "B_unknown": 7.799999999999997
+  },
+  "winogrande_hubble_mcq": {
+   "spillovers": {
+    "1B/100B": -0.5499999999999972,
+    "1B/500B": 0.7000000000000028,
+    "8B/500B": 1.1000000000000014,
+    "1B/100B half depth": 1.0500000000000043,
+    "1B/100B double depth": 1.125
+   },
+   "lower": -0.5499999999999972,
+   "upper": 1.125,
+   "B_t": 1.125,
+   "B_unknown": 1.6749999999999972
+  }
+ }
+}

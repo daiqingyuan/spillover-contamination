@@ -1,0 +1,88 @@
+{
+ "addendum": "eighteenth addendum to osf.io/f8up7: persistence study (E3), Wikipedia domain, before any training session",
+ "this_addendum": 18,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2",
+  "sqxjg",
+  "vsk3w",
+  "ej7da"
+ ],
+ "osf_folder": "addendum_persistence_v01",
+ "zip": {
+  "name": "Persistence_study_addendum_v01.zip",
+  "sha256": "7b353ec04445fe3b6a7810601743fd3fa60ab08090fee7e6a27dd26892495dec",
+  "bytes": 123151,
+  "members": 32
+ },
+ "design_sha256": "63b1d7a127ee7a3dc228a0076f233b0067d305509dc9cbc84b1c5f226d973885",
+ "first_freeze_record_sha256": "5e78efdbf75141941a68a3304477bae715f1c5854c51c273c0e52fecd8c75350",
+ "second_freeze_record_sha256": "66f0b4badc57833469060215099f064efa23dc93ee01b33ce7f8c6afd408a6e4",
+ "frozen_utc": {
+  "first": "2026-11-26T05:42:53.099961+00:00",
+  "second": "2026-11-26T05:47:14.150803+00:00"
+ },
+ "inputs_manifest_sha256": "c677107c61ab971bc26168ca31e7e92bb208518a927db3b2b50b15b04fd93b37",
+ "bundle": {
+  "zip": "pretraining_exposure_persistence_wiki_v01.zip",
+  "sha256": "0c5c0ba3b5c8df7f0e56002eb9247e68d5eed69c4bfa5458f9057fd43c3b6bcd",
+  "manifest_sha256": "e61f3ab98b7ff3ab5c1732201abbb480fb808ded4b30421dc0397221cafde3f8",
+  "notebooks": {
+   "138_colab_persistence_wiki_chronos2_per_a_v01.ipynb": "2158dc09bdbc5a30b6c919e5018f623b4779c339f2d786b9806660f33be9b568",
+   "139_colab_persistence_wiki_chronos2_per_b_v01.ipynb": "49f1caf4bb8f1141f468c6d709c36fce0c9d7e92caf33aa7f1a2f9da8e3123a3",
+   "140_colab_persistence_wiki_timesfm25_per_a_v01.ipynb": "98962c789dea06892569f7fd0d20ad417077daed4ace6d2439d62b8ae32d2b1c"
+  }
+ },
+ "rehearsal_summary_sha256": "352d13d80bcc0acbbbe07004e1252f2e932e1cdead6dd270ccfce16509e23c5e",
+ "dry_run_sha256": "f5dcd61f244c8833fe5728e5bff97b88115941a383a2a9886c84d46854572b2c",
+ "texts_sha256": {
+  "README.md": "7a3bc329b460ade15911234e09eebf1394864b08a35e4ecb113a3de43b72876f",
+  "OSF_ADDENDUM_TEXT_en.md": "d5f2721231f57eba47f3fa1aabc199a0a08230ce4d65cd22411f72b058d7dc5a"
+ },
+ "files": {
+  "data/controlled/persistence_wiki_rehearsal_v01/manifest.json": "d9314aa472d6542cd67f705b9732098c1f7c1fd45e985a71a53362467941a919",
+  "data/controlled/persistence_wiki_v01/manifest.json": "c677107c61ab971bc26168ca31e7e92bb208518a927db3b2b50b15b04fd93b37",
+  "dist/START_HERE_PERSISTENCE_WIKI_v01.txt": "07d6d17f6c667fd86eee79a99d2fc9af1b12d310dc8c1759eaf8b175be20d631",
+  "dist/persistence_wiki_bundle_manifest_v01.json": "e61f3ab98b7ff3ab5c1732201abbb480fb808ded4b30421dc0397221cafde3f8",
+  "dist/persistence_wiki_rehearsal_bundle_manifest_v01.json": "7e12a88ab0a7801a4a91a877ab29ae526879eaabc93058bdcd14a092119f6178",
+  "dist/persistence_wiki_rehearsal_bundle_manifest_v02.json": "f108be7a6a2481b724a9bc561ca0cd9b3da8462d3f8705d0e2033f6e28f531e7",
+  "dist/persistence_wiki_rehearsal_bundle_manifest_v03.json": "a545cc1b3e73821e175c6b48ca76f2afe1b3d8e1e9ed0b3d5c33869b8c5eb1eb",
+  "evidence/persistence_wiki_v01/dry_run/analysis_dry_run_v01.json": "f5dcd61f244c8833fe5728e5bff97b88115941a383a2a9886c84d46854572b2c",
+  "evidence/persistence_wiki_v01/rehearsal/attempt1_v01.json": "45e86e2f58e8f37293a76040ba696d3a895725405738d3895f62aa8a25def023",
+  "evidence/persistence_wiki_v01/rehearsal/attempt2_v02.json": "8f3bff830ed2495f2154f7ecc2e734e2e9de298b41825aa0e9c7396ef4705774",
+  "evidence/persistence_wiki_v01/rehearsal/summary_v03.json": "352d13d80bcc0acbbbe07004e1252f2e932e1cdead6dd270ccfce16509e23c5e",
+  "protocol/PERSISTENCE_DESIGN_DRAFT_v01.md": "319fa5e657153fe7ec4cf336c346d33ff46fe3be7a1dd4ff961160f25229df72",
+  "protocol/persistence_wiki_analysis_freeze_record_v01.json": "66f0b4badc57833469060215099f064efa23dc93ee01b33ce7f8c6afd408a6e4",
+  "protocol/persistence_wiki_design_v01.json": "63b1d7a127ee7a3dc228a0076f233b0067d305509dc9cbc84b1c5f226d973885",
+  "protocol/persistence_wiki_freeze_record_v01.json": "5e78efdbf75141941a68a3304477bae715f1c5854c51c273c0e52fecd8c75350",
+  "scripts/analyze_persistence_wiki_v01.py": "15ae03337742563c58b9c689aecc30dbf67408942d6c5e3aafa07d4169325f48",
+  "scripts/build_osf_addendum_persistence_v01.py": "035684cb1d2ed1703759bcd64aaa139946b2c39a66859d71b96297a31d316038",
+  "scripts/build_persistence_wiki_colab_v01.py": "5e25d905de68581fdf6578519e7d82fb797b485f632d9b1e58b426b3e994dc50",
+  "scripts/check_persistence_wiki_rehearsal_v01.py": "c0a30ef5e645228c373bfcda79fd9fdcc2b69127f40ed20b4dadcb438efa2556",
+  "scripts/dry_run_persistence_analysis_v01.py": "ef92cd105c91924ac20c950703965ab51e4f6e5a8c7263b18b7e1d6b86e08de8",
+  "scripts/freeze_persistence_wiki_analysis_v01.py": "27960c7645036b239a555246acbc9d1ae1505e953181ec5d8fa1d7bcd1aef1dd",
+  "scripts/freeze_persistence_wiki_v01.py": "39dfd70b8fda0e6c47151c8066bcf8b3edb28a2ae2bf7d590ac36e2740435025",
+  "scripts/prepare_persistence_wiki_v01.py": "79e88f62f5d4b2a0872053a7be557e4fbf71a2687af5a0acd1e123cb4b37e357",
+  "scripts/run_persistence_wiki_v01.py": "2fd71a946dca9288ed6152e5ff01d059eefab6ab5fa480da79a30e3b5dbcae33",
+  "scripts/test_analyze_persistence_wiki_v01.py": "fbb1904fc72cc8a430b5e437dae32274c65e7805d5c6ef0eeaf4948613f29260",
+  "scripts/test_build_persistence_wiki_colab_v01.py": "d07133c5828fd958e3ce4f57ffdedd85e8a37fa036e6badda28830ea506ef62c",
+  "scripts/test_freeze_persistence_wiki_analysis_v01.py": "f85ad85603598bb6abc5a8d646ec555ab568ebaa4e1251bc6a00eb4c01961d93",
+  "scripts/test_freeze_persistence_wiki_v01.py": "3e44b88851f40dd744a1fc496f044ff704b2e02f2372473bc4482416907b3630",
+  "scripts/test_prepare_persistence_wiki_v01.py": "ab4258e8670d596507bff46d48b027d331f88d52ed1fbb86fe4c88867f9f622d",
+  "scripts/test_run_persistence_wiki_v01.py": "d8bbca6790240d2e1896d55378a289d1ea321a59c5fa07a8d30dbb1e1872226f",
+  "scripts/test_verify_persistence_wiki_session_v01.py": "6791357cde8bd550a0366dda10db6c4b3974176ad31aa8567580cf96df994897",
+  "scripts/verify_persistence_wiki_session_v01.py": "560c4cfecec475f4844e4a28468f10d8b7bffb1df95662d570cfb672ded76737"
+ }
+}

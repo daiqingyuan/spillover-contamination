@@ -1,0 +1,18 @@
+{
+ "record_id": "llm_module_pilot_acquisition_freeze_record_v01",
+ "created_utc": "2026-11-11T12:42:05.375056+00:00",
+ "design": {
+  "path": "protocol/llm_module_pilot_acquisition_design_v01.json",
+  "sha256": "e2199eac8d3cd6dd621182e7f58830bd8457ac820b0760936b99c5c96b50dc6f"
+ },
+ "acquisition_script_sha256": "665449247e1be1a85b7f94e5a682d76d11dace79c210dc0fb743a9fefaa9b596",
+ "files": {
+  "scripts/llm_module_text_v01.py": "7ce8959515b30262c8c04010f3a560a20a9bac774628378b752895e12c3c5348",
+  "scripts/count_llm_module_feasibility_v01.py": "3760482905835394a0c7706abd458c9f87cbd75ad03f2a3c5953c5a222c7e9cb",
+  "scripts/test_acquire_llm_module_pilot_v01.py": "b878d856ee85925de2d31fe9da3ddd1be45fdabd1f2b0b1f83958ace419972bd",
+  "scripts/test_llm_module_text_v01.py": "3d91a9ef2514d9eef7143f83898c8792d01216eeefdb0fb105e5788ff26dbf18",
+  "scripts/freeze_llm_module_pilot_acquisition_v01.py": "cbb9b25fb1f7758c2255ff5a83c421f40a5770879b05492fff96856caa47b44e",
+  "scripts/test_freeze_llm_module_pilot_acquisition_v01.py": "e4c1e3eb6b96296d1bf57195d3512a688f7d0ebd37441d544ea35ac84ed0515e"
+ },
+ "note": "Frozen before the acquisition of the pilot texts. Test runs of the acquisition script before this freeze were made in scratch folders and are not evidence (design: text.chunk_length, text.development). The acquisition script refuses to run outside its test mode unless the design SHA-256 equals DESIGN_SHA."
+}

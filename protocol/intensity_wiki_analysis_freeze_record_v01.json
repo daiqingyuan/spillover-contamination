@@ -1,0 +1,23 @@
+{
+ "record_id": "intensity_wiki_analysis_freeze_record_v01",
+ "created_utc": "2026-11-14T13:35:33.396659+00:00",
+ "first_freeze_record_sha256": "96d724c229efabbb1909a58e2d3f06853ef8eee03e1980b66526fa29a4ce7640",
+ "design_sha256": "254d0563b1e9162e20338e25b237d830b0d722f6c0705220bafd0399658f94df",
+ "files": {
+  "scripts/verify_intensity_wiki_session_v01.py": "a481dea9dd174273164cff927a67a91c19256eec1f17fdd92d5afde19a5384bf",
+  "scripts/analyze_intensity_wiki_v01.py": "1eca54e455d59d8aac64c9d69569a05d22f3192d76f734e46ae00c3609dba4b3",
+  "scripts/test_verify_intensity_wiki_session_v01.py": "c2967fb6744a57494841371c589952d4c656683bdf8a8eae469c5b954b2c881e",
+  "scripts/test_analyze_intensity_wiki_v01.py": "a53da16128ad9864a2f43e9535e8f78a491b2fa1d1d3d99afff2d6c6884c40ea",
+  "scripts/freeze_intensity_wiki_analysis_v01.py": "bfaead0bb49edc0aa8e5d8e4c5fbfec2d910ce4f4334634973b3e2a90f14d6e2",
+  "scripts/test_freeze_intensity_wiki_analysis_v01.py": "b9ffa36c1d20a1e2c14dda0bbae9d52f9daaeaa020473e7b673a9decf50aa395"
+ },
+ "state": "no export of a training session of the study had been opened: evidence/intensity_wiki_v01 held no folder exports, run_copies, sessions, analysis when this record was written",
+ "readings": "the analysis script applies the two criteria of the design as they are written, each on its own: changed (the interval of the difference excludes 0) and stable (the interval lies inside the margin); an interval that meets both is reported as changed_within_stable_margin and counted under both",
+ "comparison_worlds": "a condition is compared with B on the worlds where both are defined (design: a condition without all its models in a world is undefined in that world)",
+ "registration_time": "the session verifier takes the time at which the registration of the design took effect and requires that the run started after it",
+ "identity": "for the two half-saturation policies pooled together the baseline term of the between-group comparison cancels (the exposed units of Z are the unexposed units of Z_complement, with one control), so the pooled recovery_G equals 1 - lambda_X and the difference of recovery_G equals minus the difference of lambda_X; the two readings of the design are therefore one difference read against two margins (0.10 and 0.15); both are reported as the design states",
+ "dry_run": "before this record the pooling of the analysis script was compared with the registered main-grid results by putting the main-grid predictions of C, Z and Z_complement in the place of condition B (the values agreed); no prediction of this study existed",
+ "tests": "34 passed in 18.61s",
+ "python": "3.10.12",
+ "numpy": "2.2.6"
+}

@@ -1,0 +1,34 @@
+{
+ "record_id": "llm_module_pilot_freeze_record_v01",
+ "created_utc": "2026-11-12T09:12:33.881074+00:00",
+ "design": {
+  "path": "protocol/llm_module_pilot_design_v01.json",
+  "sha256": "e2c59d5e6546bd80c8589abd940ad319b6b5813b74481089143e751bff80bcc3"
+ },
+ "runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+ "verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+ "analysis_sha256": "0de9ddef4667b8c51311d6f51667ed57d0a561bfa49d63696c5f23f3d033efdb",
+ "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+ "worlds": {
+  "manifest_sha256": "8d3f1c2bf631865508589b50f7b5bc7402ac0559c714402d4dcd386fefd5df95",
+  "worlds": 8
+ },
+ "files": {
+  "scripts/build_llm_module_pilot_colab_v01.py": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_controlled_colab_bundle_v02.py": "05f765b94341de80c75008e420762872136507386222c97c3d549109b4279ea3",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/test_run_llm_module_pilot_v01.py": "b5344bafdf8466cf33f095ccdd5205103b94c7bf42b1249213406fd43283c5b7",
+  "scripts/test_build_llm_module_pilot_colab_v01.py": "d4cd3a26391196e4eddd914540cce89fca6ceadf0d9db34e35f732f54846917f",
+  "scripts/test_verify_analyze_llm_module_pilot_v01.py": "e3c59730058b92a34c56016c543838fb2ee29a792aa8ce0a093eaf5a0ee52ea0",
+  "scripts/freeze_llm_module_pilot_v01.py": "a871fc9271f00d554895b968192b17e0a1e11d703fa5b121ce0461c37d0f94da",
+  "scripts/test_freeze_llm_module_pilot_v01.py": "09d81a8d651c96676d83052f6b65fe3fa3d1504072d06fcd39ad9820aa8d7c24",
+  "protocol/llm_module_pilot_worlds_design_v01.json": "955999806f7391346c36198abe3f4ab55b014675f745e620242e3c975308aced",
+  "protocol/llm_module_pilot_worlds_freeze_record_v01.json": "fe87f473d5df2896e7e1b32f76e37318008c26c59c8a0879d0e47e1152f9c408",
+  "protocol/llm_module_pilot_acquisition_design_v01.json": "e2199eac8d3cd6dd621182e7f58830bd8457ac820b0760936b99c5c96b50dc6f",
+  "protocol/llm_module_pilot_acquisition_freeze_record_v01.json": "09f0d8af790c7176c61584737133db7514936fe158ca9b1b430089773aad9467"
+ },
+ "note": "Frozen after the pilot worlds were built and after the rehearsal of the gates, before any pilot training. The runner refuses real jobs unless the design SHA-256 equals DESIGN_SHA and the worlds manifest equals the pin; the verifier and the analysis script refuse to run unless their SHA-256 equal the values here."
+}

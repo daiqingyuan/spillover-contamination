@@ -1,0 +1,69 @@
+{
+ "id": "hubble_ellie_exact_match_posthoc_rules_v02",
+ "written_utc": "2026-11-29T03:01:46.739903+00:00",
+ "status": "not registered: an analysis outside the rule of the registered design https://osf.io/c457r, fixed after the registered analysis had been run and before any exact_match value of ELLie was read in this analysis",
+ "replaces": "protocol/hubble_ellie_exact_match_posthoc_rules_v01.json (kept unchanged, SHA-256 68b6b122ec97c10d30707b99a6e7ff34f5fc31e722d92cfa6a7e17c94934f70d)",
+ "why_a_second_version": [
+  "The run under the first version stopped at its first lookup of a cell that the table does not hold; no result was written and no exact_match value of ELLie was read.",
+  "The table holds exact_match of ELLie for seven models only: the perturbed and standard models of 1B/500B, 8B/100B and 8B/500B, and the perturbed model of 1B/100B. The other fifteen models have acc and perplexity only (structure of the table: which task, model, level and metric it holds).",
+  "The first version kept all seven contrasts and the two pairs of 1B/100B models for the difference between runs; neither is possible with this metric."
+ ],
+ "reason": [
+  "The registered design takes one metric per test set, 'the first of the test set in the official figure', and lists acc for ELLie.",
+  "In the task ellie_hubble (output type loglikelihood) acc is whether greedy decoding reproduces the whole target continuation, the answer followed by the rest of the sentence (hubble-lm-eval-tasks/ellie_hubble/ellie_hubble.yaml; utils.py, doc_to_target).",
+  "The plotting notebook (notebooks/bigplot.ipynb) saves for ELLie the figure testset-set2, whose first panel is exact_match of the generation task ellie_hubble_gen (case and punctuation ignored); the overview from which the registered list was taken (testset-all) is not saved, the line that saves it being commented out.",
+  "The statement of the paper read before the registered rules (perturbed models above 50% on ELLie, also on never-inserted items) refers to exact_match. For ELLie the wording of the registered rule and its list disagree; the registered script followed the list.",
+  "Under acc ELLie is at the floor (at most 4.7% in any cell of the contrasts) and the registered result reports no ratio for it."
+ ],
+ "what_changes": [
+  "The metric of the row ellie: exact_match (held by the table under the task ellie) in place of acc.",
+  "Contrasts: K1 (1B/500B), K2 (8B/100B) and K3 (8B/500B), the three primary contrasts with a standard model. K4 to K7 are not available: their control models, or both models, lack the metric.",
+  "Difference between two training runs: the table has no pair of runs with this metric (neither the placebo pair nor the second exposed model has it). As a stand-in the criterion uses the largest difference between two runs over the twelve rows of the registered analysis, 1.2323 points (row winogrande_mcq_on_infill); stated as a stand-in wherever the flag is used.",
+  "For the perturbed 1B/100B model, which has the metric while its controls do not, the accuracies and the comparison inside the model G(d) = P(d) - P(0) are listed; no gain and no ratio.",
+  "The check of the standard errors runs over the seven models that have the metric."
+ ],
+ "what_stays": "The table (same file); the numbers of items per level (0: 212, 1: 212, 16: 106, 256: 43); the check of the standard errors with its three outcomes; the quantities and their formulas; the pooled levels (all inserted items; level 256 as high duplication); the thresholds for a ratio (gain of at least 2 points and twice its standard error; imprecise below four standard errors or when the gain does not exceed the difference between runs); the intervals (10,000 draws, the same seeds). By the functions and constants of the frozen analysis script, loaded unchanged; its loop for a test set without minimal pairs is written again in the script of this analysis.",
+ "reading": "Reading R2 of the design. The row of level 0 of ELLie holds minimal variants of inserted items (nearly the same wording, the same answer) and no far group. For every contrast and level: the gain g(d) = P(d) - S(d); the change of the never-inserted variants s(0) = P(0) - S(0); the comparison of an audit G(d) = P(d) - P(0); lambda = s(0)/g(d); the recovered share G(d)/g(d). Contrasts K1 to K3; all inserted items as the main reading.",
+ "known_when_written": "The registered result of all test sets under the registered metrics; the statement of the paper on ELLie; the names of the metrics that the table holds for ELLie (acc, exact_match, perplexity). Which models and levels have exact_match for ELLie.",
+ "not_read": "Any exact_match value of ELLie, in this analysis.",
+ "prediction": "None: the direction is stated in the paper.",
+ "reporting": "Reported whatever it shows, beside the registered result of ELLie (acc: no ratio), and marked as not registered wherever it is used. The registered result is not replaced.",
+ "checks": "Before the run the loop of this script, with the metric acc, all seven contrasts and the registered difference between runs, must reproduce the registered result of ELLie entry by entry, the intervals included. After the run an independent recomputation, written without the functions of the analysis scripts, is compared with the result.",
+ "first_version": {
+  "rules": "protocol/hubble_ellie_exact_match_posthoc_rules_v01.json",
+  "scripts": [
+   "scripts/hubble_ellie_exact_match_posthoc_v01.py",
+   "scripts/recompute_hubble_ellie_exact_match_posthoc_v01.py"
+  ],
+  "outputs": "evidence/hubble_ellie_exact_match_posthoc_v01/SELFTEST.json (the self-test passed); no result",
+  "kept": "unchanged"
+ },
+ "code_evidence": {
+  "repository": "allegro-lab/hubble",
+  "commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+  "files": [
+   "hubble-lm-eval-tasks/ellie_hubble/ellie_hubble.yaml",
+   "hubble-lm-eval-tasks/ellie_hubble/utils.py",
+   "hubble-lm-eval-tasks/ellie_hubble_gen/ellie_hubble_gen.yaml",
+   "notebooks/bigplot.ipynb (code cells only)",
+   "plotting_data/README.md"
+  ]
+ },
+ "table": {
+  "repository": "allegro-lab/hubble",
+  "commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+  "path": "plotting_data/testset.csv",
+  "bytes": 534900,
+  "rows": 4560,
+  "sha256": "48a9b1727b7cfe3eac1f88a7443641e9534c1c2565f60eb66585b9f72fb8b679",
+  "licence": "Apache-2.0"
+ },
+ "registered_result": "evidence/hubble_table_reanalysis_v01/RESULT.json",
+ "registered_result_sha256": "fcc4767e3ddf498983757ab472668ea66403623f80071a1e9ff808cbb7ca2fb2",
+ "files": {
+  "scripts/hubble_table_reanalysis_v01.py": "88eeac34e7350c8689076e38366436ebf67b7df86b213025dfd82c66a698b5d6",
+  "scripts/hubble_ellie_exact_match_posthoc_v02.py": "9a0fb02a5ed7b4f56c401a6262b621c63f4e1762e107c7089c26f66c6c8d8d51",
+  "scripts/recompute_hubble_ellie_exact_match_posthoc_v02.py": "2e937d6186ca78a9dfdad56c80ad7de70010844ff4e77abe4b2d00c3164d3bed"
+ },
+ "outputs": "evidence/hubble_ellie_exact_match_posthoc_v02/ (SELFTEST.json, RESULT.json, RECOMPUTATION.json, SUMMARY.md)"
+}

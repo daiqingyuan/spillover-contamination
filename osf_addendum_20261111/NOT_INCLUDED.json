@@ -1,0 +1,30 @@
+{
+ "note": "named by the freeze records of this addendum with their SHA-256, not included in this archive",
+ "n_files": 6,
+ "files": {
+  "protocol/NMI_UPGRADE_PLAN_v01.md": {
+   "sha256": "c07ae40b6682ac8f3386f1fa985b0036f9b90eaa9742bec6360462a2a71f34f3",
+   "reason": "internal planning document of the project (in Chinese); pinned by protocol/gradpred_wiki_freeze_record_v01.json"
+  },
+  "protocol/gradpred_wiki_amendment_a_freeze_record_v01.json": {
+   "sha256": "3c162455f9d757c59682cae9c927a6d5a701b6d8ad8f6b25e7dfaacc2e8b58af",
+   "reason": "freeze record of amendment A of the Wikipedia test; kept with the project; its SHA-256 and time are in evidence/gradpred_wiki_v01/analysis_v01a/RESULT.json (amendment.freeze_record)"
+  },
+  "protocol/GRADPRED_WIKI_REVIEW_v01.md": {
+   "sha256": "cd829c2c319d706950ea4926c4b9d473b32b0442b9359ed96410bf38909c73b5",
+   "reason": "record of the review of the Wikipedia test (working notes in Chinese); kept with the project"
+  },
+  "protocol/GRADPRED_DOMAIN_REVIEW_v01.md": {
+   "sha256": "d73792e0104f4859e3cf5a97fdbc4ab99577a01ba7f5ba552c345cd3cf2c834a",
+   "reason": "record of the review of the prediction design (working notes in Chinese); kept with the project"
+  },
+  "dist_rehearsal/pretraining_exposure_gradpred_domain_rehearsal_v01.zip": {
+   "sha256": "5257427bdcee4fabfb78ddcdbc399927e522c6afd1078684b4a6ce0fa076aa3d",
+   "reason": "bundle of the two rehearsal sessions (contains the 2020 rehearsal worlds); kept with the project"
+  },
+  "protocol/TPAMI_DOMAIN_FORMAL_RUNBOOK_v01.md": {
+   "sha256": "ff6ddf079ab43d67235f8eae37f901cf0d3ddfba79491a6bef0781f0701955d8",
+   "reason": "operating notes of the formal runs (in Chinese); draft"
+  }
+ }
+}

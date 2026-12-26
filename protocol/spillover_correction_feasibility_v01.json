@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-11-05T13:46:20.703313+00:00",
+  "status": "post_hoc_feasibility_plan_before_new_correction_computation",
+  "existing_results_already_seen": true,
+  "independent_validation_claimed": false,
+  "cohort": "spillover_stress_v01",
+  "independent_base_worlds": 8,
+  "primary_metric": "scaled_mae",
+  "secondary_metric": "mae",
+  "groups": [
+    "overall",
+    "ar1",
+    "weekly",
+    "level_shift",
+    "variance_shift"
+  ],
+  "conditions": [
+    "G0_Tlow",
+    "G0_Thigh",
+    "G1_Tlow",
+    "G1_Thigh"
+  ],
+  "methods": [
+    "original_complement_DID",
+    "pre_only_complement"
+  ],
+  "observable_formula": "s=2Z-1; Q_t=mean_i(s_i*(L_EZ,t-L_E1minusZ,t)); theta=Q_pre-Q_post; correction=Q_post; corrected=Q_pre",
+  "observable_inputs": [
+    "two_complementary_E_prediction_arrays",
+    "evaluation_targets",
+    "frozen_pre_scale",
+    "assignments",
+    "family_metadata"
+  ],
+  "forbidden_observable_inputs": [
+    "C_predictions",
+    "F_predictions",
+    "E_random_predictions",
+    "saved_reference_effects",
+    "saved_error_outcomes"
+  ],
+  "reference_stage": "Read C only after the observable result has been persisted and hashed; independently reconstruct losses and compare to the already-frozen complete results",
+  "same_finite_reference_for_two_methods": true,
+  "reported_quantities": [
+    "RMSE",
+    "MAE",
+    "bias mean",
+    "strict sign errors",
+    "better worlds",
+    "cross-pre remainder",
+    "post term",
+    "all worlds and families"
+  ],
+  "sensitivity_budgets_scaled_mae": [
+    0.0,
+    0.0025,
+    0.005,
+    0.01,
+    0.02,
+    0.04
+  ],
+  "sensitivity_scope": "Assumption-indexed delta in [Qpre-B,Qpre+B] if absolute cross-pre spillover <=B; empirical inclusion not coverage guarantee and no budget selection",
+  "extra_cpu_diagnostics": [
+    "rank of existing own/twin/global exposure support",
+    "toy full-support assignment design rank",
+    "observable pre-context twin recovery without prediction/reference inputs"
+  ],
+  "fitting_or_resampling": false,
+  "new_model_execution": false,
+  "no_old_worlds_pooled": true
+}

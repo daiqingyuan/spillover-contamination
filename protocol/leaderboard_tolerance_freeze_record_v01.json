@@ -1,0 +1,29 @@
+{
+ "record": "leaderboard_tolerance_freeze_record_v01",
+ "frozen_utc": "2026-12-20T14:44:27Z",
+ "design": "protocol/LEADERBOARD_TOLERANCE_DESIGN_v01_zh.md",
+ "design_sha256": "899a151794d17b9b794940a46589eb302f02d158782ecb8a004477f0c2f3942a",
+ "script": "scripts/leaderboard_tolerance_v01.py",
+ "script_sha256": "3ff46e14c9f3486175894b5c2979a52cea8d12e1a7894ae8f4bf34ef640017e9",
+ "data_manifest": "data/anchor_dif_v01/MANIFEST.json",
+ "data_manifest_sha256": "0b9085420dffc9d1bdc84cd24003c183352f04281554b4be9fd156e41ab3ff2e",
+ "opened_before_freeze": [
+  "data/anchor_dif_v01/models_meta.csv",
+  "data/anchor_dif_v01/README.md"
+ ],
+ "not_opened_before_freeze": [
+  "data/anchor_dif_v01/arc_normal.csv",
+  "data/anchor_dif_v01/arc_rephrase.csv",
+  "data/anchor_dif_v01/arc_synthetic.csv",
+  "data/anchor_dif_v01/gsm8k_normal.csv",
+  "data/anchor_dif_v01/gsm8k_rephrase.csv",
+  "data/anchor_dif_v01/gsm8k_synthetic.csv",
+  "data/anchor_dif_v01/hellaswag_normal.csv",
+  "data/anchor_dif_v01/hellaswag_rephrase.csv",
+  "data/anchor_dif_v01/hellaswag_synthetic.csv",
+  "data/anchor_dif_v01/mmlu_normal.csv",
+  "data/anchor_dif_v01/mmlu_rephrase.csv",
+  "data/anchor_dif_v01/mmlu_synthetic.csv"
+ ],
+ "note": "The correctness matrices were downloaded and checked against their SHA-256 before the freeze, and were not read otherwise. Before the freeze the script ran once on randomly generated data of the same format; no output of that run is kept."
+}

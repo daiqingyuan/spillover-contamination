@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "diagnostic_id": "no_c_feasibility_v01",
+  "analysis_type": "posthoc_observed_data_diagnostics_and_identification_assessment",
+  "fixed_before_new_diagnostic_computation_utc": "2026-11-04T23:57:17.756345+00:00",
+  "source_run_id": "controlled_replication_v01_20261104T171612_740426Z",
+  "world_keys": [
+    "world_01",
+    "world_02",
+    "world_03",
+    "world_04",
+    "world_05",
+    "world_06",
+    "world_07",
+    "world_08"
+  ],
+  "families": [
+    "ar1",
+    "weekly",
+    "level_shift",
+    "variance_shift"
+  ],
+  "metrics": [
+    "scaled_mae",
+    "mae"
+  ],
+  "native_dtype": "float32",
+  "scoring_dtype": "float64",
+  "scale": "unchanged positive lag-7 pre-context scale",
+  "diagnostic_prediction_inputs": [
+    "E",
+    "F"
+  ],
+  "C_available_to_diagnostic_function": false,
+  "diagnostics": {
+    "point_audit": "theta_E = mean across four equally weighted families of target minus sentinel mean of x_E, x_E=(L_Epre-L_Fpre)-(L_Epost-L_Fpost)",
+    "dispersion_score": "D_E^2=sum_f sample_var(x_E,f; ddof=1)/64; descriptive fixed-output heterogeneity, not actual assignment variance or standard error for E",
+    "dispersion_split": "For 16 units/8 per group S_pool^2=(7 S_T^2+7 S_S^2+4 d_f^2)/15; report within and between components, no exposure-effect claim",
+    "leave_one_unit_out": "Delete each of 64 observed evaluation units one at a time; recompute target/sentinel means in its family and average all 4 families equally. Keep original predictions/group labels fixed. Report every deleted-unit audit, min/max, max absolute change, strict sign flips and exact zeros. No retraining, no label randomization, no sampling interval.",
+    "sensitivity_frontier": "If a substantively justified budget |theta_E-delta|<=B is assumed, delta belongs to [theta_E-B,theta_E+B]. Observed zero-crossing budget = abs(theta_E); this is not an estimated admissible B. No budget fitted to the eight worlds."
+  },
+  "comparison_stage": {
+    "execution_order": "Save and hash E/F-only diagnostics before reading oracle JSON in a separate comparison script; histories already seen so this is not blinding or independent validation",
+    "reference_files": {
+      "evidence/ASSIGNMENT_NOISE_DIAGNOSTIC_v01.json": "6a6f8f722dbeb4b4350632c4804bd113c890b9d2a2484f3c31eddbdc3f972ec1",
+      "evidence/REPLICATION_EFFECT_RECOMPUTATION_v01.json": "872df43cb425ab6660f00eee929cd7a325c20b6bf096258e52964c76ef6d8699"
+    },
+    "reports": [
+      "each-world D_E versus prior analytic D_C with all eight ratios; pooled square ratio",
+      "observed abs(b)/D_E descriptively; no automatic error budget or coverage rate",
+      "all existing paired references, audit deviations and opposite signs unchanged",
+      "equal-world mean and RMS; no selecting estimator or best family"
+    ]
+  },
+  "forbidden": [
+    "no new GPU/training/inference/worlds",
+    "no deletion of worlds or families from main analysis",
+    "no estimated correction using C",
+    "no tuned thresholds, best method selection, CV claimed as independent validation",
+    "no research E relabeling/permutation",
+    "no p/CI/tail probability/power",
+    "no interpreting LOO as exposure unlearning or causal deletion",
+    "no treating synthetic family labels/known membership as verified for real Wikipedia"
+  ],
+  "input_sha256": {
+    "protocol/controlled_replication_v01.json": "3f64ad969a74b8cab971af60cf9ad1abf5bf3bebe74fecff5f187ca2589515e2",
+    "evidence/colab_replication_completed_v01/backup_manifest.json": "95f94c620bd3c717af38579b7b5e61ce71e5884e6d3155da30bd85cedd7f8da3",
+    "protocol/replication_worlds_v01/world_01.json": "26d33638ee5247e8d1e279c11c41f0219461f4647f28284982cedc6e5b5486a2",
+    "data/controlled/replication_v01/world_01/evaluation.npz": "9cd0f726c34473f996b467f48b82ee2478133e45e5db075598459dc0404d2077",
+    "data/controlled/replication_v01/world_01/schedule.json": "5268ca8801b6deda213c248c745f6ff010b64a0faaaf1e63f0dc4f5767fe1064",
+    "data/controlled/replication_v01/world_01/manifest.json": "3899ce0f625a75c05c4a1f19499f33aa37815f6e7594a50ba8134da4bd26da9a",
+    "evidence/colab_replication_completed_v01/scientific/world_01/evaluation/E_predictions.npz": "cc0e711d903cbd661a849be9086edc05c1333f1267dc85dc9eccbdca8a7795f8",
+    "evidence/colab_replication_completed_v01/scientific/world_01/evaluation/F_predictions.npz": "05fc0353260765fd5ec3de14f2e4a9421f017d1a7135ba5a35dbc994298298d4",
+    "protocol/replication_worlds_v01/world_02.json": "22f9187538e60a5c2e94c471c9a71f86622297f1c4cc59635bfa4bdfe211b118",
+    "data/controlled/replication_v01/world_02/evaluation.npz": "9ba22fe683828455dbaaf8e33f4358152f129ebedec337c9fec591442795e906",
+    "data/controlled/replication_v01/world_02/schedule.json": "07552a1e01a711adcb9d12aaf08d70b11153024e03102a91641faab0ff93958b",
+    "data/controlled/replication_v01/world_02/manifest.json": "1eb15025fa5648c981716764c0d57e0c1d8643eb7aa2683288c927d2a97f2d57",
+    "evidence/colab_replication_completed_v01/scientific/world_02/evaluation/E_predictions.npz": "ffd708cb0798d62d411ae8a037ac3186d9a341cdfc98bf165c6b41477b0803fe",
+    "evidence/colab_replication_completed_v01/scientific/world_02/evaluation/F_predictions.npz": "9d8b1e53b9599a5119ae034e932bb91657514c123852a1fb43014d9928852b0a",
+    "protocol/replication_worlds_v01/world_03.json": "6c377d8d9234eca23c1e79bf116772cbd3539dd061d56c9b2f157cae9d8c5925",
+    "data/controlled/replication_v01/world_03/evaluation.npz": "11b0e8f3a926c0cb3ab2787516e7a21e2570f754d385118db08c0d5c35f73ac6",
+    "data/controlled/replication_v01/world_03/schedule.json": "6aaf729b130e709d7ed2b76d0102fbb80ee1e40c36d77233be9a4bd15f2459ef",
+    "data/controlled/replication_v01/world_03/manifest.json": "9b33cf47dbf75d8a2d55c2ffbbdcef38798c7a0a4be9605a4747b68997a8a67a",
+    "evidence/colab_replication_completed_v01/scientific/world_03/evaluation/E_predictions.npz": "75c3e3d8e9afbe811b3fbc103fc36f86534fa989531390c84f22196945802aa5",
+    "evidence/colab_replication_completed_v01/scientific/world_03/evaluation/F_predictions.npz": "f096d7d4f44136538202e6e451a97cc05ba85cfef3391e74712fb013564df93a",
+    "protocol/replication_worlds_v01/world_04.json": "18e825496ee21850226beba8ad198a7f4ea7dde7d83b2da969036750dec599d8",
+    "data/controlled/replication_v01/world_04/evaluation.npz": "3539fb0ad386ca07300ca5ee0d0e864cce9b3fa03a874ff186e85f541cc53e45",
+    "data/controlled/replication_v01/world_04/schedule.json": "16cf7f68b7dd354994f39a0d0f7d2a55ac21115d7aafc1ec5abdf13ba28bbbc4",
+    "data/controlled/replication_v01/world_04/manifest.json": "17b25cb8ec35088be08c746ec8abe3a5567a7161e811d4a30f35d27c7d89dab4",
+    "evidence/colab_replication_completed_v01/scientific/world_04/evaluation/E_predictions.npz": "99275bc9a76ccd9d6e46ffc2b76a0510f4d4a693ee3718f5ac745f449bf428cb",
+    "evidence/colab_replication_completed_v01/scientific/world_04/evaluation/F_predictions.npz": "c191fa02af5b4c0db90bf220203d454062bf118f87e1e59bbdf0930b99b7253d",
+    "protocol/replication_worlds_v01/world_05.json": "ff5c57f6682439a43656fe39d74304f3c36cc8b6913ff37c3cffab30e1a835f4",
+    "data/controlled/replication_v01/world_05/evaluation.npz": "0c94ceef61b29e6a3a0ca592ef2ab0ecc068835850926014a2659ca2b079bff8",
+    "data/controlled/replication_v01/world_05/schedule.json": "1be7a2fc7b14465f89b05b649fda93bf6cad54f9b833a4d09a554973d1f2b55b",
+    "data/controlled/replication_v01/world_05/manifest.json": "d6ae450b4114b0060a650a835b22e6107f04293abe63c384849d54ea21349b9f",
+    "evidence/colab_replication_completed_v01/scientific/world_05/evaluation/E_predictions.npz": "94b3bbf6b763f7438fb35e677253f8ba62507b7c3d039a17b8809c9037296542",
+    "evidence/colab_replication_completed_v01/scientific/world_05/evaluation/F_predictions.npz": "0b50d39d6be8cde2b4dc35c249e68a6456790965ae43623a89c420372012e968",
+    "protocol/replication_worlds_v01/world_06.json": "dac4af3dc46a7ba308c6dbe3341cc72a98b3615dc9914eabfd2ccfc39bb410bb",
+    "data/controlled/replication_v01/world_06/evaluation.npz": "35ccceae1b5ee4cc2058c0abd8af479c8a4d2f950cbabe2267ea289e604d6a61",
+    "data/controlled/replication_v01/world_06/schedule.json": "c91d1b3c72e7996cf96d8e60ed2152c9ca52a3b30f772d24adb078ac11f28bb8",
+    "data/controlled/replication_v01/world_06/manifest.json": "26fcf562d6508a2366161bbc597e3bb3462b1180cfe2da70696e4fb8837c2d5a",
+    "evidence/colab_replication_completed_v01/scientific/world_06/evaluation/E_predictions.npz": "273749d12810c174589cef96e2d630f2cdde2aa87fd2d0300d19c35a7364e75c",
+    "evidence/colab_replication_completed_v01/scientific/world_06/evaluation/F_predictions.npz": "865d4cc248bfc1681bad5a75ad950cc50b85c1e1992b74c1cae73b0139018622",
+    "protocol/replication_worlds_v01/world_07.json": "fce06baf2b903b9230ab443a631a32363e00363443a651d3e260c8a32d7777ec",
+    "data/controlled/replication_v01/world_07/evaluation.npz": "ad1c1dd7b87e0af479553b04aac3bc1b9e87a06c6e5acbdf15137d3ff473d3e4",
+    "data/controlled/replication_v01/world_07/schedule.json": "7ae9e1b84ccf9a08edd060b78c3d551f8da98472b6a9bd93aff08dedaa94d3d5",
+    "data/controlled/replication_v01/world_07/manifest.json": "f4e282b2c9f1a07c50a399886af25fee94122326c8ddb8c8b53a3324c900230f",
+    "evidence/colab_replication_completed_v01/scientific/world_07/evaluation/E_predictions.npz": "39a1ad292c8e6dca4d710c049caf53a57d84ed01354074d5283c113511f57b93",
+    "evidence/colab_replication_completed_v01/scientific/world_07/evaluation/F_predictions.npz": "a77cdde25ee0d016838b469d94bdaf7876abe1cb7d7d24effa115b99d5cebd61",
+    "protocol/replication_worlds_v01/world_08.json": "97b40ada914e84e3476630131f93698fcb34a667e1af85cfe9f70e62b68a7515",
+    "data/controlled/replication_v01/world_08/evaluation.npz": "9d5563258653a5b44247cb2fe0cfb49d76c91d388ae48ec2a16a315f29946993",
+    "data/controlled/replication_v01/world_08/schedule.json": "0412b52c22ad7cc28966873195f6effbaf85ac898688b6f5efb54193d998cda6",
+    "data/controlled/replication_v01/world_08/manifest.json": "1c150cc4c2f1e4b16eebca2405c1421a104b58dcecbf67670fd5a3bc90492010",
+    "evidence/colab_replication_completed_v01/scientific/world_08/evaluation/E_predictions.npz": "e8c8f575a82cf13a8665cd78f20088d70af7a85a93ce53bda4363763423a0c76",
+    "evidence/colab_replication_completed_v01/scientific/world_08/evaluation/F_predictions.npz": "6b893b093fd3718ba60ad17cf692712356d7f73b5bd7503edd959241489843a0"
+  }
+}

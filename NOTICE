@@ -1,0 +1,23 @@
+Spillover biases contamination audits and decontaminated comparisons of foundation models: code, designs and records
+Copyright (c) 2026 Qingyuan Dai. Released under the MIT licence (LICENSE), except as stated below.
+
+TiRex
+The function _tirex_safe_pointwise in scripts/tpami_model_adapters_v01.py is a modification of the function
+slstm_forward_pointwise of TiRex (https://huggingface.co/NX-AI/TiRex, revision
+63c740922493f5fbe60b277609ec62babfba2762; package tirex-ts 1.4.2): the gate update min(exp(x), 1) is written as the
+algebraically identical exp(min(x, 0)), which keeps the gradients finite. The function released_pointwise in
+scripts/test_tpami_model_adapters_v01.py is an unchanged copy of slstm_forward_pointwise (tirex-ts 1.4.2), against
+which the test checks the modification.
+This product includes materials developed at NXAI that are licensed under the NXAI Community License, Copyright © NXAI
+GmbH, All Rights Reserved.
+A copy of the NXAI Community License Agreement is in LICENSES/NXAI_COMMUNITY_LICENSE.txt.
+Built with technology from NXAI.
+
+Other packages
+The adapters, runners and notebooks use the packages chronos-forecasting, timesfm, uni2ts, tirex-ts, granite-tsfm,
+tfc-t0, PyTorch and Transformers, which the sessions install from their distributors under their own licences. These
+packages and the model checkpoints are not part of this repository.
+
+SpillCheck data files
+The data files of software/spillcheck_v01/ (the margin tables in src/spillcheck/data/, the example in examples/popqa/ and
+the records in reproduce/records/) are licensed under CC BY 4.0; see software/spillcheck_v01/LICENSE-DATA.

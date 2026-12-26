@@ -1,0 +1,27 @@
+{
+ "record_id": "station_second_attempt_registration_v01",
+ "url": "https://osf.io/bm6k2",
+ "registered_utc": "2026-11-20T09:19:50.337958+00:00",
+ "effective_utc": "2026-11-20T09:25:54.966000+00:00",
+ "files": {
+  "protocol/station_second_attempt_v01.json": "28488b0a1a31694138e8ef355b3c8b817b2eb7ac0fa16889e057bac47cae31a0",
+  "protocol/station_second_attempt_freeze_record_v01.json": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8",
+  "protocol/auditor_methods_evaluation_v03.json": "a6248c62e19307133068b335808c88b1198520bbc171d92a96aafa87991f5b7a",
+  "protocol/auditor_methods_evaluation_freeze_record_v03.json": "250b99699897ed28024d2342b48a5bb4689294202d1bc9f2479dcff4f3cf9542",
+  "osf_addendum_second_attempt_v01/Station_second_attempt_v01.zip": "fbf604c1b2a7463f5e10faa043afbbe155ea89750a7046b1c7c5727b2fe5a123",
+  "osf_addendum_second_attempt_v01/README.md": "9e247c0c68bd3b863611805d6e4974af66287e5775d4f342b8fec97cb4a3cb84"
+ },
+ "remote_check": {
+  "verified_utc": "2026-11-20T09:27:35.035796+00:00",
+  "files": {
+   "osf_addendum_second_attempt_v01/Station_second_attempt_v01.zip": "fbf604c1b2a7463f5e10faa043afbbe155ea89750a7046b1c7c5727b2fe5a123",
+   "osf_addendum_second_attempt_v01/README.md": "9e247c0c68bd3b863611805d6e4974af66287e5775d4f342b8fec97cb4a3cb84",
+   "protocol/station_second_attempt_v01.json": "28488b0a1a31694138e8ef355b3c8b817b2eb7ac0fa16889e057bac47cae31a0",
+   "protocol/station_second_attempt_freeze_record_v01.json": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8",
+   "protocol/auditor_methods_evaluation_v03.json": "a6248c62e19307133068b335808c88b1198520bbc171d92a96aafa87991f5b7a",
+   "protocol/auditor_methods_evaluation_freeze_record_v03.json": "250b99699897ed28024d2342b48a5bb4689294202d1bc9f2479dcff4f3cf9542"
+  },
+  "source": "Station_second_attempt_v01.zip and README.md downloaded from the archive of the OSF registration; the rules, their freeze record and the evaluation protocol of the auditor methods (v03) with its freeze record read from that zip"
+ },
+ "note": "effective_utc is the time at which the registration was read back from OSF as approved, with no approval pending. The start record of the second attempt names this record; scripts/station_second_attempt_v01.py checks it at every use."
+}

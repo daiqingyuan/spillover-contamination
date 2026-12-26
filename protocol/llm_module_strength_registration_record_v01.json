@@ -1,0 +1,127 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "79cc7022b4777b6d3115197501f0eef35b18b465b1841d355b44d186095d7a66",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "llm_module_strength_registration_record_v01",
+ "created_utc": "2026-11-25T03:38:36.838906+00:00",
+ "registration_url": "https://osf.io/sqxjg",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "fifteenth",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: the language-model module with ten times the learning rates (E4), before any emulation or training",
+ "registered_utc": "2026-11-25T03:33:58.733861+00:00",
+ "read_back_utc": "2026-11-25T03:37:49.166000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 16,
+ "freeze_record": {
+  "path": "protocol/llm_module_strength_freeze_record_v01.json",
+  "sha256": "75377ae98ea68cd369822855a20f8ff180faa6f90f638589d1e9c90e4415dc2e",
+  "created_utc": "2026-11-25T02:59:10.641229+00:00",
+  "design": "protocol/llm_module_strength_design_v01.json",
+  "design_sha256": "1e1fd82f57edb75c07932d212d223c3063a4527daaea264c0fab25edb5fd99df",
+  "runner_sha256": "0f4a425204a2e46290fade610516ca47a60f3174d45493417b4b93950971a531",
+  "pinned_files": 50
+ },
+ "emulation_bundle": {
+  "zip": "pretraining_exposure_llm_strength_emulation_v01.zip",
+  "sha256": "de4246765ddee727ed20d136934715cf3ff4296679d9882ee7df4e61c7785431",
+  "manifest_sha256": "5d8f6b8159094261181e183b7df71ed2ecbf18a679b8f892a4e98397033d7a40"
+ },
+ "files": {
+  "osf_addendum_llm_strength_v01/Llm_strength_addendum_v01.zip": "e66e30d6b0fbaf6a06693eae34257c633ec0c0f1d15550cd3a471dc6394b2d4a",
+  "osf_addendum_llm_strength_v01/README.md": "b3db1b0f5c2707c3e71da9d472b4aea1c9ff844075c624767af2ca826d733536",
+  "osf_addendum_llm_strength_v01/MANIFEST.json": "fcdf1806afeb8390b2c72061dc15b5b95bab06b866096f0b3e391ef8d6627de0",
+  "osf_addendum_llm_strength_v01/OSF_ADDENDUM_TEXT_en.md": "9687a0a19279b0a3894d1c46014f9d07e9dd5d68b2e75db315a5ffd1e0b26ebf"
+ },
+ "remote_check": {
+  "files": {
+   "Llm_strength_addendum_v01.zip": {
+    "sha256": "e66e30d6b0fbaf6a06693eae34257c633ec0c0f1d15550cd3a471dc6394b2d4a",
+    "size": 101513,
+    "versions": 1,
+    "uploaded_utc": "2026-11-25T03:24:12.014924+00:00",
+    "path": "Archive of OSF Storage/addendum_llm_strength_v01/Llm_strength_addendum_v01.zip"
+   },
+   "README.md": {
+    "sha256": "b3db1b0f5c2707c3e71da9d472b4aea1c9ff844075c624767af2ca826d733536",
+    "size": 7419,
+    "versions": 1,
+    "uploaded_utc": "2026-11-25T03:24:30.560731+00:00",
+    "path": "Archive of OSF Storage/addendum_llm_strength_v01/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "d4c7f041524dd9e248b9cb13ddba54723f3577de59a61fd88b910c1fdc88d18b",
+    "chars": 137
+   },
+   "description": {
+    "sha256": "3d5cc177e1a72293ff576471979670d8848b171586829830ba4b17d1d127d869",
+    "chars": 756
+   },
+   "summary": {
+    "sha256": "605a3c5ae6269cabe1f5228f367cf92b9c5d78761385153c7ae1d07c7da712f0",
+    "chars": 4442,
+    "stored": "as prepared, without HTML entities"
+   }
+  },
+  "registrations": [
+   "f8up7",
+   "dyg8e",
+   "hkcs6",
+   "gfn5z",
+   "twqfg",
+   "2pk5x",
+   "fgmcu",
+   "suy6g",
+   "bm6k2",
+   "btqaw",
+   "2eqj4",
+   "9e4ng",
+   "y42m7",
+   "5dcxg",
+   "urhs2",
+   "sqxjg"
+  ],
+  "source": "OSF API v2 read in a browser, last request at 2026-11-25T03:37:49Z: the registrations of project b8yr7 (16: f8up7 and fifteen addenda, the newest sqxjg), registrations/sqxjg with its responses, licence, schema, subjects and tags, and its archived files in Archive of OSF Storage/addendum_llm_strength_v01 (two files); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared there with the local values"
+ },
+ "data_access_statement": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "schema_version": 4,
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "data contamination",
+   "gradient emulation",
+   "language models",
+   "preregistration",
+   "pretraining exposure"
+  ]
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. The registered title, description and summary are the prepared texts. No session of E4 had been run when this record was written; the emulation sessions start after it."
+}

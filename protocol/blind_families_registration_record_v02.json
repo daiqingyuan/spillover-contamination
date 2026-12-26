@@ -1,0 +1,154 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "28070a4972a69070ad5d1a8a6cdd0bf600cb781af5a86364b4e517a36f4d213a",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "blind_families_registration_record_v02",
+ "created_utc": "2026-12-21T14:53:56.331744+00:00",
+ "registration_url": "https://osf.io/692p7",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "twenty-fifth",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: blind test of range margins on forecasting model families that took no part in their calibration; margins, design and code frozen before the learning-rate pilot",
+ "registered_utc": "2026-12-21T14:50:06.797783+00:00",
+ "read_back_utc": "2026-12-21T14:53:19.877000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 26,
+ "design_sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d",
+ "design": {
+  "path": "protocol/blind_families_design_v02.json",
+  "sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d",
+  "frozen_utc": "2026-12-21T13:58:31.294979+00:00"
+ },
+ "freeze_record": {
+  "path": "protocol/blind_families_freeze_record_v02.json",
+  "sha256": "395c525bb423290eb7672d06c1eb479a104da5a78e60680e9056015355522ffb",
+  "created_utc": "2026-12-21T13:58:31.294979+00:00",
+  "files": 28,
+  "files_used_unchanged": 8
+ },
+ "margins": {
+  "path": "evidence/blind_families_v01/BLIND_MARGINS_v01.json",
+  "sha256": "5f4a12fc4efe6dfb77b21c9a9f6a3da40f945e28c676a6c6b10d58a20369809f"
+ },
+ "pilot_bundle": {
+  "zip": "dist/blind_families_pilot_v02.zip",
+  "sha256": "9eb85cd581b439a422efd6cece217544869606e1860e7bc29068e6fbd96bcbc9",
+  "manifest_sha256": "5522e4bede34cb38ba2cba1585402ac312c508c7b641cebe904392d04af347de",
+  "notebooks": {
+   "100_colab_blind_families_pilot_v02.ipynb": "7f7c7b609e6375c3caab6a846a4c5161c12ab6c9cdb831dc149d5451de22c3f7"
+  }
+ },
+ "files": {
+  "osf_addendum_blind_families_v02/Blind_families_addendum_v02.zip": "f423ef805b5fb1d8f7e40f59fab3a4fd9355ef4e290f615e78281ea8fa9a7a2a",
+  "osf_addendum_blind_families_v02/README.md": "493d87a796afcfbbae9e6bece92eca257492f998c9c4d22a6712c503861639f4",
+  "osf_addendum_blind_families_v02/MANIFEST.json": "9df8cb2f8cae3842ebad4e94df33255c5626eb454274b1a89bed4eb0a64d357c",
+  "osf_addendum_blind_families_v02/OSF_ADDENDUM_TEXT_en.md": "0020209b44d8ca58ec868a29722fd443e7a1a5ecfa0dc190e2db5c7cc885f213"
+ },
+ "remote_check": {
+  "files": {
+   "Blind_families_addendum_v02.zip": {
+    "sha256": "f423ef805b5fb1d8f7e40f59fab3a4fd9355ef4e290f615e78281ea8fa9a7a2a",
+    "size": 249058,
+    "versions": 1,
+    "uploaded_utc": "2026-12-21T14:40:23.045840+00:00",
+    "path": "Archive of OSF Storage/addendum_blind_families_v02/Blind_families_addendum_v02.zip"
+   },
+   "README.md": {
+    "sha256": "493d87a796afcfbbae9e6bece92eca257492f998c9c4d22a6712c503861639f4",
+    "size": 6336,
+    "versions": 1,
+    "uploaded_utc": "2026-12-21T14:40:24.213756+00:00",
+    "path": "Archive of OSF Storage/addendum_blind_families_v02/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "a5100c1b324bbc2a3bf5cd2936cfade03491b28d5d75286a3eb87c5e90cb2943",
+    "chars": 199
+   },
+   "description": {
+    "sha256": "b2cf9b073e5a1f701516e03f3da37e1e1243ac1ac52b7bc6798e5402e7802b72",
+    "chars": 1231
+   },
+   "summary": {
+    "sha256": "6fd9497c8948d8737ae10af9904fa1665f02af731bd140c0a48991ddbf1e7f9c",
+    "chars": 10103,
+    "stored": "as prepared, without HTML entities"
+   }
+  },
+  "registrations": [
+   "f8up7",
+   "dyg8e",
+   "hkcs6",
+   "gfn5z",
+   "twqfg",
+   "2pk5x",
+   "fgmcu",
+   "suy6g",
+   "bm6k2",
+   "btqaw",
+   "2eqj4",
+   "9e4ng",
+   "y42m7",
+   "5dcxg",
+   "urhs2",
+   "sqxjg",
+   "vsk3w",
+   "ej7da",
+   "x5wv8",
+   "bmzn6",
+   "x5uw2",
+   "p9rxs",
+   "c457r",
+   "c9y82",
+   "y5pwk",
+   "692p7"
+  ],
+  "source": "OSF API v2 read in a browser, last request at 2026-12-21T14:53:19Z: the registrations of project b8yr7 (26: f8up7 and twenty-five addenda, the newest 692p7), registrations/692p7 with its responses, licence, schema, provider, subjects and tags, and its archived files in Archive of OSF Storage/addendum_blind_families_v02 (two files) with their versions (one each); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared with the local values and found equal."
+ },
+ "data_access_statement": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "schema_version": 4,
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "data contamination",
+   "model comparison",
+   "preregistration",
+   "pretraining exposure",
+   "spillover",
+   "time series foundation models"
+  ]
+ },
+ "not_registered": {
+  "design": "protocol/blind_families_design_v01.json",
+  "sha256": "a8e6f0ad3b8125d64a751d8670f51ee02ba9c5765d42c7d8f8655c1d0c384b68",
+  "note": "Design v01 was withdrawn before registration; none of its files was uploaded."
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. The registered title, description and summary are the prepared texts. No pilot or formal job had run when this record was written; scripts/verify_blind_families_session_v02.py takes registered_utc as the registration time, and every job of a session must start after it."
+}

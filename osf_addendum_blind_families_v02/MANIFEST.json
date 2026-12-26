@@ -1,0 +1,89 @@
+{
+ "addendum": "twenty-fifth addendum to osf.io/f8up7: station blind test of range margins on new model families, before the learning-rate pilot",
+ "this_addendum": 25,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2",
+  "sqxjg",
+  "vsk3w",
+  "ej7da",
+  "x5wv8",
+  "bmzn6",
+  "x5uw2",
+  "p9rxs",
+  "c457r",
+  "c9y82",
+  "y5pwk"
+ ],
+ "osf_folder": "addendum_blind_families_v02",
+ "zip": {
+  "name": "Blind_families_addendum_v02.zip",
+  "sha256": "f423ef805b5fb1d8f7e40f59fab3a4fd9355ef4e290f615e78281ea8fa9a7a2a",
+  "bytes": 249058,
+  "members": 28
+ },
+ "design_sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d",
+ "freeze_record_sha256": "395c525bb423290eb7672d06c1eb479a104da5a78e60680e9056015355522ffb",
+ "frozen_utc": "2026-12-21T13:58:31.294979+00:00",
+ "pilot_bundle": {
+  "zip": "dist/blind_families_pilot_v02.zip",
+  "sha256": "9eb85cd581b439a422efd6cece217544869606e1860e7bc29068e6fbd96bcbc9",
+  "bytes": 487375,
+  "files": 21,
+  "notebook": "notebooks/100_colab_blind_families_pilot_v02.ipynb",
+  "sessions": [
+   "pilot"
+  ]
+ },
+ "not_in_the_archive": {
+  "dist/blind_families_pilot_v02.zip": "9eb85cd581b439a422efd6cece217544869606e1860e7bc29068e6fbd96bcbc9",
+  "dist/START_HERE_BLIND_FAMILIES_PILOT_v02.txt": "07a976cf98f2d92f62c536de5bb5ac2d311042af824cd557fa22fb5e4e221867",
+  "notebooks/100_colab_blind_families_pilot_v02.ipynb": "7f7c7b609e6375c3caab6a846a4c5161c12ab6c9cdb831dc149d5451de22c3f7"
+ },
+ "texts_sha256": {
+  "README.md": "493d87a796afcfbbae9e6bece92eca257492f998c9c4d22a6712c503861639f4",
+  "OSF_ADDENDUM_TEXT_en.md": "0020209b44d8ca58ec868a29722fd443e7a1a5ecfa0dc190e2db5c7cc885f213"
+ },
+ "files": {
+  "dist/blind_families_pilot_bundle_manifest_v02.json": "5522e4bede34cb38ba2cba1585402ac312c508c7b641cebe904392d04af347de",
+  "evidence/blind_families_v01/BLIND_MARGINS_v01.json": "5f4a12fc4efe6dfb77b21c9a9f6a3da40f945e28c676a6c6b10d58a20369809f",
+  "evidence/blind_families_v02/ENGINEERING_GATES_CPU_v02.json": "f285de42a1391685ce628db68fe007a972ec4c5f3dbb127057434cfb737b45af",
+  "evidence/blind_families_v02/replay_calibration_v02/FAMILY_SPILLOVERS.csv": "46e9192ed73a3736c95e71893c4a6af4e28739074b0c1518d16b8e74873bb2f9",
+  "evidence/blind_families_v02/replay_calibration_v02/RECOMPUTATION.json": "de2c8b9758db1e7d470b74b2a078edf9d0117ff0ebaaad97216fbc1939f173b4",
+  "evidence/blind_families_v02/replay_calibration_v02/REPLAY_RESULT.json": "434adc971840687026555b7d99974b7be409f34be2fbadfd2661ec88d991af84",
+  "evidence/blind_families_v02/replay_calibration_v02/S1_COMPARISONS.csv": "c0f3d888f06d3b02d3f2b6b25376d3eb04f4a87641f0e8f95836e1de0c850d5f",
+  "evidence/blind_families_v02/replay_calibration_v02/S2_COMPARISONS.csv": "734f4b546e77caa0297880d2747c6de4e7fdffd5080f33f1582a05730f538432",
+  "evidence/blind_families_v02/replay_calibration_v02/S3_COMPARISONS.csv": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+  "evidence/blind_families_v02/replay_calibration_v02/STAGE1_DECLARATIONS.json": "10a9d76aab86f6f3c603b20d0f91303f1c6719508c3b289e9a5b98acab712a08",
+  "evidence/blind_families_v02/replay_calibration_v02/STAGE1_SEAL.json": "a0d32205e46c6f23c64cdd583e394eaf171413b5d92ffdf0defd098a5069a867",
+  "evidence/blind_families_v02/replay_calibration_v02/STAGE2_RESULT.json": "2058069f1777ac399fc61ac7ec9424bb24f1e5a7b2a72c1d189a5f5e1098f704",
+  "protocol/BLIND_FAMILIES_DESIGN_v02_zh.md": "021dc23de8b5dc6c55a5aee876f3717dde99075896ccbd7f563c6c3fce43f66c",
+  "protocol/blind_families_design_v02.json": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d",
+  "protocol/blind_families_freeze_record_v02.json": "395c525bb423290eb7672d06c1eb479a104da5a78e60680e9056015355522ffb",
+  "scripts/analyze_blind_families_pilot_v02.py": "59daf8ca041dafe6984bbc631d82758b13fab682267598b11e6c7dacbb9707fe",
+  "scripts/blind_families_adapters_v02.py": "1e1a291acdcc0311f41cc67ab9c8c1eb206afb028fea4d4b914ff6fd40e78ed4",
+  "scripts/blind_families_analysis_v02.py": "00ddcf13f38c6ce0bab227a0747aecb31d035962494fee1268b5a6383750386e",
+  "scripts/blind_families_margins_v01.py": "e4aaf50fcff28776f79ff7e7b33dcd0122a4ec4062575c4e17efd91fcb9372c2",
+  "scripts/blind_families_recompute_v02.py": "245ca578dc92da19c1b91381181bf9ec37af8a3baec5d3afd658c3c155c9ab4e",
+  "scripts/build_blind_families_colab_v02.py": "3a1a20af5edc34df6acc11ab137a07ceaf92ab1c9b528a09126297c75ce4afae",
+  "scripts/build_osf_addendum_blind_families_stage1_v02.py": "d1a08d8941d482f32b25acdc32c2313e084a82194b0cac15db62dc8f32de3963",
+  "scripts/build_osf_addendum_blind_families_v02.py": "6225dc01511d1f8ebcd3a58b71cd36bbb8b31aeb9a5b105f84a315272f3d9ca7",
+  "scripts/collect_blind_families_cpu_gates_v02.py": "0ab781dab92f49adcc08f83ef34ad6d19307471514b9c46e2ae49cd2e637b462",
+  "scripts/freeze_blind_families_v02.py": "9f6bb2778193da51163d039f9efcb2f0828bdf0c1e23b9d9f618d9394b4e546e",
+  "scripts/run_blind_families_v02.py": "aa92f36b1fc4ff7ad76b0bf35ff5d1911c94d0a64d19ad29623c5f54674dcac0",
+  "scripts/test_blind_families_analysis_v02.py": "29b11ec947f4cd48b0925e91d448810d6f11e368857904e9dd6ff2120be204cd",
+  "scripts/verify_blind_families_session_v02.py": "5b78323e14b52db1d124aa397ad16163ecd8611e9a3c7eb0ac8de8b1f801e2dd"
+ }
+}

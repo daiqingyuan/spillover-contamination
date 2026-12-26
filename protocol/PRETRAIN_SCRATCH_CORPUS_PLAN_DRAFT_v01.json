@@ -1,0 +1,1069 @@
+{
+ "repository": "autogluon/chronos_datasets",
+ "revision": "eeecad0b82a8c237e212ce6f8d1abecb513e2cec",
+ "card_sha256": "1726bc69085b71b2189ff116b61951ae318e77a82b2103308297cf626ce14862",
+ "file_list_sha256": "d87b34a1214364958a2ea5f39a984ab0e840cfc37795be4439d13628799b95bc",
+ "allowed_licences": [
+  "CC BY 4.0",
+  "CC0",
+  "MIT",
+  "Apache 2.0"
+ ],
+ "max_bytes": 1000000000,
+ "shares": {
+  "real": 0.9,
+  "synthetic": 0.1
+ },
+ "real": [
+  {
+   "config": "electricity_15min",
+   "series": 370,
+   "bytes": 284497403,
+   "licence": "CC BY 4.0",
+   "homepage": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+   "columns": [
+    "consumption_kW"
+   ],
+   "files": [
+    {
+     "path": "electricity_15min/train-00000-of-00001.parquet",
+     "bytes": 284497403,
+     "sha256": "00016bc6a1abb9c759aa7c72bddc538d4934353afa9c0518ac9080850ff585f8"
+    }
+   ]
+  },
+  {
+   "config": "exchange_rate",
+   "series": 8,
+   "bytes": 401501,
+   "licence": "MIT",
+   "homepage": "https://github.com/laiguokun/multivariate-time-series-data/tree/master/exchange_rate",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "exchange_rate/train-00000-of-00001.parquet",
+     "bytes": 401501,
+     "sha256": "c214a83fe8d21ef6aea8a230d9131601e5a0a0157b1b0c713470974f1e565edc"
+    }
+   ]
+  },
+  {
+   "config": "monash_australian_electricity",
+   "series": 5,
+   "bytes": 16856156,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_australian_electricity/train-00000-of-00001.parquet",
+     "bytes": 16856156,
+     "sha256": "ba9cf43c70b00b2480199abae4a400d4b394229afb08217557d97dbb5ffd3c6a"
+    }
+   ]
+  },
+  {
+   "config": "monash_car_parts",
+   "series": 2674,
+   "bytes": 70278,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_car_parts/train-00000-of-00001.parquet",
+     "bytes": 70278,
+     "sha256": "7d31a7d55f41a3d326888fc50da9f8b0ba99b5014a4ab18d375876aa109c31fe"
+    }
+   ]
+  },
+  {
+   "config": "monash_cif_2016",
+   "series": 72,
+   "bytes": 70876,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_cif_2016/train-00000-of-00001.parquet",
+     "bytes": 70876,
+     "sha256": "9c570a2f42b15adeba850d2d2f76b06469996fc81aa1ee92a1a1b3229ed00f6e"
+    }
+   ]
+  },
+  {
+   "config": "monash_covid_deaths",
+   "series": 266,
+   "bytes": 58957,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_covid_deaths/train-00000-of-00001.parquet",
+     "bytes": 58957,
+     "sha256": "74b6e0c79e1eff821b4bcbc4d1b0a53674e6f22bf70dbd4495c7aa49baf46421"
+    }
+   ]
+  },
+  {
+   "config": "monash_electricity_hourly",
+   "series": 321,
+   "bytes": 31139117,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_electricity_hourly/train-00000-of-00001.parquet",
+     "bytes": 31139117,
+     "sha256": "b9a0bf2b13d6b4f93afbaa97b47db064a7ac7740f6c8e40f9a97261c475c9aee"
+    }
+   ]
+  },
+  {
+   "config": "monash_electricity_weekly",
+   "series": 321,
+   "bytes": 333563,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_electricity_weekly/train-00000-of-00001.parquet",
+     "bytes": 333563,
+     "sha256": "75bcd063612a657cfe19178d767fe89770b63e9fb5c606d50e9b6b1b7dea92cc"
+    }
+   ]
+  },
+  {
+   "config": "monash_fred_md",
+   "series": 107,
+   "bytes": 412207,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_fred_md/train-00000-of-00001.parquet",
+     "bytes": 412207,
+     "sha256": "55d622cf7a51cccb1fd4bdedd58f17a8409252450a20889e36bfa7fd811cae2e"
+    }
+   ]
+  },
+  {
+   "config": "monash_hospital",
+   "series": 767,
+   "bytes": 117078,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_hospital/train-00000-of-00001.parquet",
+     "bytes": 117078,
+     "sha256": "ba3720171df9da41a20bc58bc270a7211561351a5ee14b49cefe2795d0509f4d"
+    }
+   ]
+  },
+  {
+   "config": "monash_kdd_cup_2018",
+   "series": 270,
+   "bytes": 8780105,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_kdd_cup_2018/train-00000-of-00001.parquet",
+     "bytes": 8780105,
+     "sha256": "1dab9ce582d1fbb0a99dcc5e8f44104871a95484ff4dae605f705a5abfd78a8c"
+    }
+   ]
+  },
+  {
+   "config": "monash_london_smart_meters",
+   "series": 5560,
+   "bytes": 597389119,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_london_smart_meters/train-00000-of-00003.parquet",
+     "bytes": 204153500,
+     "sha256": "461bafd74a385b1be117ad16f447d8df088ce9e90dee6bd125ce5e3d9541b39b"
+    },
+    {
+     "path": "monash_london_smart_meters/train-00001-of-00003.parquet",
+     "bytes": 198328771,
+     "sha256": "f0e051e67d697d781eba863d59a07779c2f63252245b856a8f2b85d80abc3668"
+    },
+    {
+     "path": "monash_london_smart_meters/train-00002-of-00003.parquet",
+     "bytes": 194906848,
+     "sha256": "25b7024b9f50c8188be77a069c51d8b7ec86e8745d856fc7f934e6cbac747109"
+    }
+   ]
+  },
+  {
+   "config": "monash_m1_monthly",
+   "series": 617,
+   "bytes": 244372,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_m1_monthly/train-00000-of-00001.parquet",
+     "bytes": 244372,
+     "sha256": "e55d14f1605e17b4841ecc64d5dfde507a6fb2a7596e6d246c0556fd6fa059be"
+    }
+   ]
+  },
+  {
+   "config": "monash_m1_quarterly",
+   "series": 203,
+   "bytes": 48439,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_m1_quarterly/train-00000-of-00001.parquet",
+     "bytes": 48439,
+     "sha256": "a0eaa36bbe95e310ee2679171b0151a368afd6e2a2edad13a942dbe658f44d1f"
+    }
+   ]
+  },
+  {
+   "config": "monash_m1_yearly",
+   "series": 181,
+   "bytes": 30754,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_m1_yearly/train-00000-of-00001.parquet",
+     "bytes": 30754,
+     "sha256": "7260590626a7b7395b3291a55d35bc399b12e6ed72ce93d83e324e78ef875097"
+    }
+   ]
+  },
+  {
+   "config": "monash_m3_monthly",
+   "series": 1428,
+   "bytes": 589699,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_m3_monthly/train-00000-of-00001.parquet",
+     "bytes": 589699,
+     "sha256": "880053cdc255c04f959225eca23db3371d9c3163075857582b19cfd702293b6e"
+    }
+   ]
+  },
+  {
+   "config": "monash_m3_quarterly",
+   "series": 756,
+   "bytes": 188543,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_m3_quarterly/train-00000-of-00001.parquet",
+     "bytes": 188543,
+     "sha256": "502ec27dca4d629e6eca0599f06915a2f4fd22dae2e374d4bd66fe437106b2a8"
+    }
+   ]
+  },
+  {
+   "config": "monash_m3_yearly",
+   "series": 645,
+   "bytes": 100184,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_m3_yearly/train-00000-of-00001.parquet",
+     "bytes": 100184,
+     "sha256": "48b346b4922133bc6d0b85a39835308a85dd4f7108f4d9ad18dcc695fe8f3696"
+    }
+   ]
+  },
+  {
+   "config": "monash_nn5_weekly",
+   "series": 111,
+   "bytes": 64620,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_nn5_weekly/train-00000-of-00001.parquet",
+     "bytes": 64620,
+     "sha256": "b4848302e4e5645187e425fcc09e4c7da0151f13d0c2fc65fd722f9956dd32c2"
+    }
+   ]
+  },
+  {
+   "config": "monash_pedestrian_counts",
+   "series": 66,
+   "bytes": 12377357,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_pedestrian_counts/train-00000-of-00001.parquet",
+     "bytes": 12377357,
+     "sha256": "6bdda69390f539cd77a2b6c4833c577b2678b85ae1c9bb98fd43203b86ebd8e1"
+    }
+   ]
+  },
+  {
+   "config": "monash_saugeenday",
+   "series": 1,
+   "bytes": 222678,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "T1"
+   ],
+   "files": [
+    {
+     "path": "monash_saugeenday/train-00000-of-00001.parquet",
+     "bytes": 222678,
+     "sha256": "7f56c40b85baf50902d26f0ecdb8037a1ca95841dc92bacd458cad7664bfcd42"
+    }
+   ]
+  },
+  {
+   "config": "monash_tourism_monthly",
+   "series": 366,
+   "bytes": 334951,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_tourism_monthly/train-00000-of-00001.parquet",
+     "bytes": 334951,
+     "sha256": "ac8d1c6a87cbdea71c1327828c58d9628f0be3dd322da545e17425b427c898ee"
+    }
+   ]
+  },
+  {
+   "config": "monash_tourism_quarterly",
+   "series": 427,
+   "bytes": 177407,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_tourism_quarterly/train-00000-of-00001.parquet",
+     "bytes": 177407,
+     "sha256": "07069411c08f6781e15e6d42e93c6811e072e972003d42fe00a1e332b46d1051"
+    }
+   ]
+  },
+  {
+   "config": "monash_tourism_yearly",
+   "series": 518,
+   "bytes": 81479,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_tourism_yearly/train-00000-of-00001.parquet",
+     "bytes": 81479,
+     "sha256": "1a23bae41bc76d02db0b494cddd2adafa29c2d7ca260bbe0f62704419282b44a"
+    }
+   ]
+  },
+  {
+   "config": "monash_traffic",
+   "series": 862,
+   "bytes": 52748547,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_traffic/train-00000-of-00001.parquet",
+     "bytes": 52748547,
+     "sha256": "c2ef1656931b3a33925817c461ccb724dfd19e948ca4c237ead59fc5e6be768f"
+    }
+   ]
+  },
+  {
+   "config": "monash_weather",
+   "series": 3010,
+   "bytes": 133164027,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "monash_weather/train-00000-of-00001.parquet",
+     "bytes": 133164027,
+     "sha256": "50f7ebecd006b9bff3f5b872924efd1e8820bcaf0ab9973d10138924dc762643"
+    }
+   ]
+  },
+  {
+   "config": "taxi_1h",
+   "series": 2428,
+   "bytes": 2265297,
+   "licence": "Apache 2.0",
+   "homepage": "https://github.com/mbohlkeschneider/gluon-ts/tree/mv_release/datasets",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "taxi_1h/train-00000-of-00001.parquet",
+     "bytes": 2265297,
+     "sha256": "5aa0c12040d16b905cfcfb41992ed86b9ec12daa97221a03010c711494b6e638"
+    }
+   ]
+  },
+  {
+   "config": "taxi_30min",
+   "series": 2428,
+   "bytes": 4541244,
+   "licence": "Apache 2.0",
+   "homepage": "https://github.com/mbohlkeschneider/gluon-ts/tree/mv_release/datasets",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "taxi_30min/train-00000-of-00001.parquet",
+     "bytes": 4541244,
+     "sha256": "0bff6eb58578a9be944a55b88b7b04fb104b92613cd3d1c18f31570a93858a96"
+    }
+   ]
+  },
+  {
+   "config": "wind_farms_daily",
+   "series": 337,
+   "bytes": 598834,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "wind_farms_daily/train-00000-of-00001.parquet",
+     "bytes": 598834,
+     "sha256": "d6e33bad173d6e1721da61da846931d846c79be7f3b94b66f193167f4347d8a6"
+    }
+   ]
+  },
+  {
+   "config": "wind_farms_hourly",
+   "series": 337,
+   "bytes": 12333116,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "target"
+   ],
+   "files": [
+    {
+     "path": "wind_farms_hourly/train-00000-of-00001.parquet",
+     "bytes": 12333116,
+     "sha256": "0898cb58f0e99dc31fcfa7211bc23ed9d02e06cddb7ac6938ce672b747ae1178"
+    }
+   ]
+  }
+ ],
+ "synthetic": {
+  "config": "training_corpus_kernel_synth_1m",
+  "files": [
+   {
+    "path": "training_corpus/kernel_synth_1m/train-00000-of-00020.parquet",
+    "bytes": 415665733,
+    "sha256": "de21af74a3c6a30d581896085ac56afce0b692bf1ce66c7f514e88a837d077f4"
+   },
+   {
+    "path": "training_corpus/kernel_synth_1m/train-00001-of-00020.parquet",
+    "bytes": 415655236,
+    "sha256": "1a9042bf060e4a2f6fd62be7c3d79d3c3b8a7ccd56dd07e82a52e5c5133f74f7"
+   }
+  ],
+  "bytes": 831320969,
+  "licence": null,
+  "columns": [
+   "target"
+  ],
+  "series_per_file": 50000
+ },
+ "excluded": [
+  {
+   "config": "dominick",
+   "series": 100014,
+   "bytes": 42290010,
+   "licence": null,
+   "homepage": null,
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "ercot",
+   "series": 8,
+   "bytes": 14504261,
+   "licence": null,
+   "homepage": null,
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m4_daily",
+   "series": 4227,
+   "bytes": 65546675,
+   "licence": null,
+   "homepage": "https://github.com/Mcompetitions/M4-methods",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m4_hourly",
+   "series": 414,
+   "bytes": 1336971,
+   "licence": null,
+   "homepage": "https://github.com/Mcompetitions/M4-methods",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m4_monthly",
+   "series": 48000,
+   "bytes": 52772258,
+   "licence": null,
+   "homepage": "https://github.com/Mcompetitions/M4-methods",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m4_quarterly",
+   "series": 24000,
+   "bytes": 13269789,
+   "licence": null,
+   "homepage": "https://github.com/Mcompetitions/M4-methods",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m4_weekly",
+   "series": 359,
+   "bytes": 2556691,
+   "licence": null,
+   "homepage": "https://github.com/Mcompetitions/M4-methods",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m4_yearly",
+   "series": 23000,
+   "bytes": 5488601,
+   "licence": null,
+   "homepage": "https://github.com/Mcompetitions/M4-methods",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "m5",
+   "series": 30490,
+   "bytes": 78063286,
+   "licence": null,
+   "homepage": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/rules",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "mexico_city_bikes",
+   "series": 494,
+   "bytes": 103206946,
+   "licence": null,
+   "homepage": "https://ecobici.cdmx.gob.mx/en/open-data/",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "monash_rideshare",
+   "series": 156,
+   "bytes": 781873,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "price_min",
+    "price_mean",
+    "price_max",
+    "distance_min",
+    "distance_mean",
+    "distance_max",
+    "surge_min",
+    "surge_mean",
+    "surge_max",
+    "api_calls",
+    "temp",
+    "rain",
+    "humidity",
+    "clouds",
+    "wind"
+   ],
+   "reason": "not exactly one value column"
+  },
+  {
+   "config": "monash_temperature_rain",
+   "series": 422,
+   "bytes": 44967856,
+   "licence": "CC BY 4.0",
+   "homepage": "https://zenodo.org/communities/forecasting",
+   "columns": [
+    "t_mean",
+    "prcp_sum",
+    "t_max",
+    "t_min",
+    "fcst_0_dailypop",
+    "fcst_0_dailypop1",
+    "fcst_0_dailypop10",
+    "fcst_0_dailypop15",
+    "fcst_0_dailypop25",
+    "fcst_0_dailypop5",
+    "fcst_0_dailypop50",
+    "fcst_0_dailyprecip",
+    "fcst_0_dailyprecip10pct",
+    "fcst_0_dailyprecip25pct",
+    "fcst_0_dailyprecip50pct",
+    "fcst_0_dailyprecip75pct",
+    "fcst_1_dailypop",
+    "fcst_1_dailypop1",
+    "fcst_1_dailypop10",
+    "fcst_1_dailypop15",
+    "fcst_1_dailypop25",
+    "fcst_1_dailypop5",
+    "fcst_1_dailypop50",
+    "fcst_1_dailyprecip",
+    "fcst_1_dailyprecip10pct",
+    "fcst_1_dailyprecip25pct",
+    "fcst_1_dailyprecip50pct",
+    "fcst_1_dailyprecip75pct",
+    "fcst_2_dailypop",
+    "fcst_2_dailypop1",
+    "fcst_2_dailypop10",
+    "fcst_2_dailypop15",
+    "fcst_2_dailypop25",
+    "fcst_2_dailypop5",
+    "fcst_2_dailypop50",
+    "fcst_2_dailyprecip",
+    "fcst_2_dailyprecip10pct",
+    "fcst_2_dailyprecip25pct",
+    "fcst_2_dailyprecip50pct",
+    "fcst_2_dailyprecip75pct",
+    "fcst_3_dailypop",
+    "fcst_3_dailypop1",
+    "fcst_3_dailypop10",
+    "fcst_3_dailypop15",
+    "fcst_3_dailypop25",
+    "fcst_3_dailypop5",
+    "fcst_3_dailypop50",
+    "fcst_3_dailyprecip",
+    "fcst_3_dailyprecip10pct",
+    "fcst_3_dailyprecip25pct",
+    "fcst_3_dailyprecip50pct",
+    "fcst_3_dailyprecip75pct",
+    "fcst_4_dailypop",
+    "fcst_4_dailypop1",
+    "fcst_4_dailypop10",
+    "fcst_4_dailypop15",
+    "fcst_4_dailypop25",
+    "fcst_4_dailypop5",
+    "fcst_4_dailypop50",
+    "fcst_4_dailyprecip",
+    "fcst_4_dailyprecip10pct",
+    "fcst_4_dailyprecip25pct",
+    "fcst_4_dailyprecip50pct",
+    "fcst_4_dailyprecip75pct",
+    "fcst_5_dailypop",
+    "fcst_5_dailypop1",
+    "fcst_5_dailypop10",
+    "fcst_5_dailypop15",
+    "fcst_5_dailypop25",
+    "fcst_5_dailypop5",
+    "fcst_5_dailypop50",
+    "fcst_5_dailyprecip",
+    "fcst_5_dailyprecip10pct",
+    "fcst_5_dailyprecip25pct",
+    "fcst_5_dailyprecip50pct",
+    "fcst_5_dailyprecip75pct"
+   ],
+   "reason": "not exactly one value column"
+  },
+  {
+   "config": "nn5",
+   "series": 111,
+   "bytes": 203096,
+   "licence": null,
+   "homepage": "http://www.neural-forecasting-competition.com/downloads/NN5/datasets/download.htm",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "solar",
+   "series": 5166,
+   "bytes": 1507924920,
+   "licence": null,
+   "homepage": "https://www.nrel.gov/grid/solar-power-data.html",
+   "columns": [
+    "power_mw"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "solar_1h",
+   "series": 5166,
+   "bytes": 124515417,
+   "licence": null,
+   "homepage": "https://www.nrel.gov/grid/solar-power-data.html",
+   "columns": [
+    "power_mw"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "training_corpus_kernel_synth_1m",
+   "series": 1000000,
+   "bytes": 8313239368,
+   "licence": null,
+   "homepage": null,
+   "columns": [
+    "target"
+   ],
+   "reason": "training corpus of the Chronos models"
+  },
+  {
+   "config": "training_corpus_tsmixup_10m",
+   "series": 10000000,
+   "bytes": 82189589906,
+   "licence": null,
+   "homepage": null,
+   "columns": [
+    "target"
+   ],
+   "reason": "training corpus of the Chronos models"
+  },
+  {
+   "config": "uber_tlc_daily",
+   "series": 262,
+   "bytes": 84747,
+   "licence": null,
+   "homepage": "https://github.com/fivethirtyeight/uber-tlc-foil-response",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "uber_tlc_hourly",
+   "series": 262,
+   "bytes": 1878515,
+   "licence": null,
+   "homepage": "https://github.com/fivethirtyeight/uber-tlc-foil-response",
+   "columns": [
+    "target"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "ushcn_daily",
+   "series": 1218,
+   "bytes": 221089890,
+   "licence": null,
+   "homepage": "https://data.ess-dive.lbl.gov/portals/CDIAC",
+   "columns": [
+    "PRCP",
+    "SNOW",
+    "SNWD",
+    "TMAX",
+    "TMIN"
+   ],
+   "reason": "no licence stated on the card"
+  },
+  {
+   "config": "weatherbench_daily",
+   "series": 225280,
+   "bytes": 18924392742,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_10m_u_component_of_wind",
+   "series": 2048,
+   "bytes": 7292845757,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_10m_v_component_of_wind",
+   "series": 2048,
+   "bytes": 7292352508,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_2m_temperature",
+   "series": 2048,
+   "bytes": 7276396852,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_geopotential",
+   "series": 26624,
+   "bytes": 87305564613,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_potential_vorticity",
+   "series": 26624,
+   "bytes": 92426240043,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_relative_humidity",
+   "series": 26624,
+   "bytes": 94728788382,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_specific_humidity",
+   "series": 26624,
+   "bytes": 85139896451,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_temperature",
+   "series": 26624,
+   "bytes": 94081539079,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_toa_incident_solar_radiation",
+   "series": 2048,
+   "bytes": 6057953007,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_total_cloud_cover",
+   "series": 2048,
+   "bytes": 6628258398,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_total_precipitation",
+   "series": 2048,
+   "bytes": 6473160755,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_u_component_of_wind",
+   "series": 26624,
+   "bytes": 94801498563,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_v_component_of_wind",
+   "series": 26624,
+   "bytes": 94800557482,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_hourly_vorticity",
+   "series": 26624,
+   "bytes": 94720960560,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "weatherbench_weekly",
+   "series": 225280,
+   "bytes": 2243012083,
+   "licence": "MIT",
+   "homepage": "https://github.com/pangeo-data/WeatherBench",
+   "columns": [
+    "target"
+   ],
+   "reason": "larger than the size limit"
+  },
+  {
+   "config": "wiki_daily_100k",
+   "series": 100000,
+   "bytes": 592554033,
+   "licence": "CC0",
+   "homepage": "https://dumps.wikimedia.org/other/pageviews/readme.html",
+   "columns": [
+    "target"
+   ],
+   "reason": "Wikipedia page views"
+  }
+ ],
+ "totals": {
+  "real_configs": 30,
+  "real_files": 32,
+  "real_bytes": 1160237908,
+  "real_series": 25462,
+  "synthetic_bytes": 831320969
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "record_id": "auditor_methods_evaluation_freeze_record_v03",
+ "created_utc": "2026-11-20T07:02:50.586090+00:00",
+ "protocol": {
+  "path": "protocol/auditor_methods_evaluation_v03.json",
+  "sha256": "a6248c62e19307133068b335808c88b1198520bbc171d92a96aafa87991f5b7a"
+ },
+ "script": {
+  "path": "scripts/evaluate_auditor_methods_v03.py",
+  "sha256": "30bd07eed97dcde20223ea9722a595064f36b80177537ea0ebad217d7d4cf5bc"
+ },
+ "dependencies": {
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/analyze_tpami_domain_v01.py": "32038c0c9db54c79e61af84effb49d48e12afbdafbfa30b6004b75acb7ee205c",
+  "scripts/station_domains_v02.py": "891a3550d596ca6c00e41bdbad52be92f7024d580aae01c000068dc928db30c5",
+  "scripts/station_second_attempt_v01.py": "c82aed64be853d42236b208bb1c5fae1dfa990a273ccdf0cdf7f75203da88f6c",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829"
+ },
+ "station_run_freeze_at_this_freeze": null,
+ "earlier_version": {
+  "protocol/auditor_methods_evaluation_v02.json": "a6da893346bd725972a311f9602223d7808e775cacc26e2e5b30f7cf8a8ead69",
+  "protocol/auditor_methods_evaluation_freeze_record_v02.json": "cd398d78c31ab242cf128ce9527756198500b2c946eb3ef8f9fd0e4d63f5dddd",
+  "scripts/evaluate_auditor_methods_v02.py": "b280cf5fd4535b622ef77e877fd497dc9823841cc21443cba927fdd79fedfacf"
+ },
+ "recorded": {
+  "scripts/test_evaluate_auditor_methods_v03.py": "ba126399b98929bc63d442d10ea3819cf2c840d401a266ff1000a37f2617c331",
+  "scripts/test_freeze_auditor_methods_evaluation_v03.py": "89c321b5ec7f9fa3b6b2d9646fc66b3e3212ec533fbfa36c59dafa26d040a619",
+  "scripts/freeze_auditor_methods_evaluation_v03.py": "06ba9a88399f86b122b51c605f9c60f04caa9ca7248a01b89d171dfb80a264ca",
+  "evidence/auditor_methods_v03_prefreeze/TESTS_v01.log": "f2815af781589cc4ba315e3b4ceae477b67b361256e7c5aa0939002cb2069ab9",
+  "evidence/auditor_methods_v03_prefreeze/BOUNDARY_CASES_v01.json": "519de16b1cf2e4419c714700b744ccef1be322eddcfbb5cc74df2c14100de565",
+  "protocol/AUDITOR_METHODS_EVALUATION_DRAFT_v05.md": "eed8d9c3cd662948119fea39a558291a4e5fb4ad9f40ddd796cd666e293ee295"
+ },
+ "absent_at_freeze": [
+  "data/domains_v02/usgs/worlds",
+  "data/domains_v02/ghcn/worlds",
+  "evidence/gradpred_domain_v01",
+  "evidence/tpami_domain_v01/usgs",
+  "evidence/tpami_domain_v01/ghcn",
+  "data/auditor_units_v02",
+  "evidence/auditor_methods_v02",
+  "data/auditor_units_v03",
+  "evidence/auditor_methods_v03"
+ ],
+ "note": "Version v03: the rules of v02 (frozen on 2026-11-18, not registered; earlier_version) with the station domain set of the second attempt of the station domains. Frozen after the formal acquisitions of the first attempt and before any world of the second attempt, station-domain GradPred value, unit table or evaluation output existed. The evaluation script checks protocol, script and dependencies at every extraction and evaluation; recorded holds the SHA-256 at the freeze of the tests, the freeze script, the test log, the boundary-case outputs and the Chinese draft, and a later change of one of them is reported as a deviation with both versions. The OSF registration states its own time."
+}

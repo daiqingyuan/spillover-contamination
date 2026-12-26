@@ -1,0 +1,153 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "9e63b9b9f4c4729dc4b4bf894d2107224262dd189990a357d79cc8e341d7998d",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "station_same_date_registration_record_v01",
+ "created_utc": "2026-11-26T13:44:23.813584+00:00",
+ "registration_url": "https://osf.io/bmzn6",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "nineteenth",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: same-date control in every station world (E2), design, readings and code frozen before training",
+ "registered_utc": "2026-11-26T13:40:16.064883+00:00",
+ "read_back_utc": "2026-11-26T13:44:05.383000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 20,
+ "freeze_records": {
+  "first": {
+   "path": "protocol/station_same_date_freeze_record_v01.json",
+   "sha256": "f148da832718acd9c150188e004b777b6e2b037378f5744562a5b5ac99b70234",
+   "created_utc": "2026-11-26T13:01:13.272836+00:00",
+   "design": {
+    "path": "protocol/station_same_date_design_v01.json",
+    "sha256": "1fbe92534121f38e94a1a7695b0800b32e9705884556f4bb01a71b1f92443f41"
+   },
+   "inputs_manifest_sha256": {
+    "usgs": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9",
+    "ghcn": "bd37ded12683978504d7f772314e8acb49bd661cd49acf67d1ee316a123c3ee4"
+   }
+  },
+  "second": {
+   "path": "protocol/station_same_date_analysis_freeze_record_v01.json",
+   "sha256": "3626ed628d9f697f147b76f6191b39e85c13d92c545d70993ad6920655ffc7e7",
+   "created_utc": "2026-11-26T13:02:41.479796+00:00",
+   "files": 5
+  }
+ },
+ "session_bundle": {
+  "zip": "pretraining_exposure_station_same_date_v01.zip",
+  "sha256": "05cebfb3d0f9986d08e79ce35b44c3582694a8cdf59d44ca94c2e1512e052af9",
+  "notebooks": {
+   "143_colab_station_same_date_chronos2_usgs_sd_v01.ipynb": "af32a55d7c96b73140f44c2240acd1d261ce3539d93907aebffa6e69560fd8bc",
+   "144_colab_station_same_date_timesfm25_usgs_sd_v01.ipynb": "322f313f8c1dffb018453d0136dbfdb32650b01f019a00f572d5a59cfc48d307",
+   "145_colab_station_same_date_moirai2_usgs_sd_v01.ipynb": "8c74c95a8f0cebfd5379d05a7efe39d1fe03013ba3741d141d2732bbfb9f8483",
+   "146_colab_station_same_date_tirex_usgs_sd_v01.ipynb": "28a0890ed1b4fae773406d5a52f455633286d9d08f49d1d61a63d03acc067cc1",
+   "147_colab_station_same_date_chronos2_ghcn_sd_v01.ipynb": "7c4bf57405b7af81d32db6e74d0a100dc047ef08b81c5f7202eecfa06c445749",
+   "148_colab_station_same_date_timesfm25_ghcn_sd_v01.ipynb": "78e77d673510b32f66d3d17d1a76bd892081412e70051da8e9415a50bfe085a7",
+   "149_colab_station_same_date_moirai2_ghcn_sd_v01.ipynb": "fdfd7f2d4458961889073141980a93566c9a2df4b0c54dc94bf16c7837d4d237",
+   "150_colab_station_same_date_tirex_ghcn_sd_v01.ipynb": "9364795e33d128634757a345e5c27d1574678a38c5ebe39546f7bce3b029c152"
+  }
+ },
+ "files": {
+  "osf_addendum_station_same_date_v01/Station_same_date_addendum_v01.zip": "f6ff74f2c85603d941660b184b9d670518f828974cf1d9ab31642f4ff956af6d",
+  "osf_addendum_station_same_date_v01/README.md": "d987ada8771921e425a429f8c543224e8484a03c9db5dcb7fbbbd9de06b903d9",
+  "osf_addendum_station_same_date_v01/MANIFEST.json": "e9ebe4cad481e1d81a7de4df8e455eff951be11efd7fe0bd04c518d4a5f86ac2",
+  "osf_addendum_station_same_date_v01/OSF_ADDENDUM_TEXT_en.md": "06be14cbc239c4dd11217c4a97fae274f3485ebfcb716040d998f6ed6564e906"
+ },
+ "remote_check": {
+  "files": {
+   "Station_same_date_addendum_v01.zip": {
+    "sha256": "f6ff74f2c85603d941660b184b9d670518f828974cf1d9ab31642f4ff956af6d",
+    "size": 170309,
+    "versions": 1,
+    "uploaded_utc": "2026-11-26T13:32:48.901459+00:00",
+    "path": "Archive of OSF Storage/addendum_station_same_date_v01/Station_same_date_addendum_v01.zip"
+   },
+   "README.md": {
+    "sha256": "d987ada8771921e425a429f8c543224e8484a03c9db5dcb7fbbbd9de06b903d9",
+    "size": 13754,
+    "versions": 1,
+    "uploaded_utc": "2026-11-26T13:32:48.144665+00:00",
+    "path": "Archive of OSF Storage/addendum_station_same_date_v01/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "f6bea8e0bdfe3c42bfba5abce4e6b8dc010c2abcc9a1b6dc55718dd657741416",
+    "chars": 134
+   },
+   "description": {
+    "sha256": "3d4947281afe1653f739182be27f34d2c0f5d11d4b0b18424ee81a4c8a3c0eeb",
+    "chars": 994
+   },
+   "summary": {
+    "sha256": "5f159e33b682ff231b979614c39c7cd49925c8fcb361cb523958a090c96dccff",
+    "chars": 6131,
+    "stored": "as prepared, without HTML entities"
+   }
+  },
+  "registrations": [
+   "f8up7",
+   "dyg8e",
+   "hkcs6",
+   "gfn5z",
+   "twqfg",
+   "2pk5x",
+   "fgmcu",
+   "suy6g",
+   "bm6k2",
+   "btqaw",
+   "2eqj4",
+   "9e4ng",
+   "y42m7",
+   "5dcxg",
+   "urhs2",
+   "sqxjg",
+   "vsk3w",
+   "ej7da",
+   "x5wv8",
+   "bmzn6"
+  ],
+  "source": "OSF API v2 read in a browser, last request shortly before 2026-11-26T13:44:05Z: the registrations of project b8yr7 (20: f8up7 and nineteen addenda, the newest bmzn6), registrations/bmzn6 with its responses, licence, schema, provider, subjects and tags, and its archived files in Archive of OSF Storage/addendum_station_same_date_v01 (two files) with their versions (one each); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared with the local values. The two files as downloaded from OSF were also compared byte for byte with the local files and are identical."
+ },
+ "data_access_statement": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "schema_version": 4,
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "data contamination",
+   "preregistration",
+   "pretraining exposure",
+   "spillover",
+   "time series foundation models"
+  ]
+ },
+ "verifier_registered_utc": "2026-11-26T13:40:16.064883+00:00",
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. The registered title, description and summary are the prepared texts. No export of a session of the study had been opened when this record was written; verifier_registered_utc is the time the session verifier takes as --registered-utc."
+}

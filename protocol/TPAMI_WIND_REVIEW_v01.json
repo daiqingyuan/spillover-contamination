@@ -1,0 +1,2295 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-20). The original is not part of this release; its SHA-256 is original_sha256. Internal remarks are removed. Further internal remarks are removed or reworded (2026-12-23). No rule, number or conclusion is changed.",
+  "original_sha256": "d88b654f12c0eedbabfe4889e09a344216cbb533ba60fdf755208c2899160b29",
+  "fields": [
+   "change_entry_judgments",
+   "checks",
+   "findings",
+   "inputs",
+   "not_checked",
+   "scope"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "wind_pre_freeze_review_v01",
+ "created_utc": "2026-11-08T11:52:17.651040+00:00",
+ "scope": "Independent pre-freeze review of the AEMO wind domain (protocol/wind_design_v01.json, draft_not_frozen): phase 1 blind recomputation of the one-year-shifted rehearsal and of the recount capacity from the cached raw AEMO responses and the design text (written before the wind scripts were opened; frozen shared modules reused), phase 2 review of code, design, change entries and open questions. No network, no AEMO file of an archive month after 2025-12 requested or opened; project copy and cache read only.",
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "note": "every computation of this review ran with numpy 2.2.6"
+ },
+ "method": {
+  "phase1": "Independent code (code/cachelib.py, registration.py, parse_scada.py, aggregate.py, run_daily.py, pipeline.py, run_rehearsal.py, compare_rehearsal.py, run_recount.py, check_listings_months.py, check_reports.py) written from the design text before scripts/acquire_wind_v01.py, prepare_wind_worlds_v01.py, invariance_test_wind_v01.py, report_a_removed_wind_v01.py and test_wind_domain_v01.py were opened. Reused frozen modules: tpami_policies_v01 (masks, T strata), tpami_wiki_worlds_v01 (policy_fragments, schedules, training seed), prepare_real_exposure_v01 (exact_hits), tpami_domain_common_v01 (lag_correlations, longest_lagged_identical_run). Read for reference: count_wind_candidates_v01.py, and the frozen station builder prepare_station_worlds_v01.py for the leak-check counting convention; field names of the stored outputs were used to compare.",
+  "phase2": "Review of the six wind scripts, the design, the change entries and the open questions; re-run of the stored test suite and of the stored invariance test with the project code (no bytecode, pytest cache or file written in the project; parse caches in this folder); offline simulations with fake servers (no network, no AEMO file of a month after 2025-12); what-if counts on pre-cutoff data only.",
+  "cache": "read only: file count (137), directory and request-log modification times unchanged after the review; every SHA-256 equals the request log"
+ },
+ "inputs": {
+  "project_files": {
+   "protocol/wind_design_v01.json": "8de92e2c3a81955809782ed01ba0395d4bc6087b712b1f3b9c660daa160eac0a",
+   "protocol/WIND_DESIGN_DRAFT_NOTES_v01.md": "ca9b05cc2600d2405e02a0ea72bac86997df86d2458ed2b288d15772689fc814",
+   "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md": "5a70992327642f7551052fdbf09a81d78d19e9ab6b57f8925af1dd62e67f0667",
+   "protocol/TPAMI_WIND_REHEARSAL_2025_REPORT_v01.md": "8140dae27677c248122f387beb3d21d2ae48ed3b9497974766239b7078f59fb0",
+   "protocol/TPAMI_DOMAIN_REVIEW_v01.md": "ab5a8e60e7ec59593135b72acbbafa5fec558e3bcdf52924a51631433232cb63",
+   "protocol/usgs_design_v01.json": "2850c294af3a2b7521cf864cd8eab7f8365bed678ea2c248653517e46f280884",
+   "protocol/ghcn_design_v01.json": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+   "protocol/tpami_analysis_plan_v01.json": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189",
+   "protocol/tpami_domain_analysis_plan_v01.json": "0f3fb4fdd81cf59486e62cd6eeb96c981b4678ade247f162594a94ce4290d8a5",
+   "protocol/tpami_domain_runs_design_v01.json": "c057678e343308c0435154c854da5eb10270069ae1e1017072ad1e042fdae16c",
+   "protocol/tpami_main_wiki_freeze_record_v01.json": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1",
+   "protocol/wiki_batch2_freeze_record_v01.json": "ec11486fc2fa676542ce83d3aece2d9ddf58b5a839ff47aeb9a71c5ed71ff589",
+   "scripts/acquire_wind_v01.py": "81558164651b1dc3e3184df8ac59a7a79a12f93eb63d388bc34bc6af0aebe7a5",
+   "scripts/prepare_wind_worlds_v01.py": "662d272da33691b9a1b1f4bcf15d3f1a9d6fad0128764b249941c2c175b20149",
+   "scripts/wind_freeze_v01.py": "7c4dfe91c6e87e0a8c33bf1d23ab395d4606bb8cfe7183fffc3075ea3cb2bd16",
+   "scripts/invariance_test_wind_v01.py": "5b993563e9ece17008a4710ca7dcde89723304449a91b6a2ccdc8408bc16f819",
+   "scripts/report_a_removed_wind_v01.py": "f8e7351f7a3e7a5d5bef0776d35a929fa94074bf69ab834474a95d1b7b604991",
+   "scripts/test_wind_domain_v01.py": "60183f3cd4ca431645d1654b625a55eabeb5d16484916e762d385ab12ec6dec1",
+   "scripts/count_wind_candidates_v01.py": "c838d258dc77456d759b555551108aae473e06d6302a308d5e9b13a8b9e3b0e0",
+   "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+   "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+   "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+   "scripts/prepare_real_exposure_v01.py": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a",
+   "scripts/acquire_real_exposure_v01.py": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6",
+   "scripts/acquire_usgs_v01.py": "60e44226e22264ce657d4de63ec0ca01f83cb7041012be5e34fd2866bce8490a",
+   "scripts/prepare_station_worlds_v01.py": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8",
+   "scripts/analyze_tpami_domain_v01.py": "18853412bce98c910e689e3210d1e929feccc8905fd4e1a9d1594a745fb7353f",
+   "scripts/build_tpami_domain_colab_v01.py": "69c49294bb74dbded9abef80016daa3acbf74315ddb9895a81f022268a1b98d4",
+   "scripts/run_tpami_domain_v01.py": "fa7b6ca0a5692a0dbb909c8192f4c47f9703514ddb8e486ed2e7423da0933e2d",
+   "scripts/freeze_tpami_domain_runs_v01.py": "049f404a7ce8edbf3ceaf0dd0666c5c57ea16cc6aa002b3fbac011320cbee193",
+   "data/domains_feasibility_v01/wind_count_2025/wind_count_report.json": "573bb60d4d6557913255ec8304005770853ad4d99c3318b9d20fd4ef11a50cba",
+   "data/domains_feasibility_v01/wind_recount_2025/acquisition/a_removed_pairs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "data/domains_feasibility_v01/wind_recount_2025/acquisition/acquisition_report.json": "5b7025090d9738463336d5fedcaad8eeb2f3d5b068a13fc3ae2d1b93c154f2da",
+   "data/domains_feasibility_v01/wind_recount_2025/acquisition/candidates.json": "5890290cb584e6dbe8c7412d5f949f45956ecb0d0b5ca04bb24a4fd56006a9d2",
+   "data/domains_feasibility_v01/wind_recount_2025/acquisition/daily.npz": "15975ccc16b821847a39ea27347c47ee818693c2c91c556fd9fac9ad10b96840",
+   "data/domains_feasibility_v01/wind_recount_2025/acquisition/passed_pairs.json": "9a6e8824cc7e1d8ef7a5f78360e45802ece1b58cf687882a9a81987519bcf138",
+   "data/domains_feasibility_v01/wind_recount_2025/acquisition/screening_log.json": "65444fded35a3bd56ad59df9f898aa509fa6d594f1052e833b3cf841fc67759f",
+   "data/domains_feasibility_v01/wind_recount_2025/capacity/capacity_report.json": "6b65b7f31ddabfa065161e507f864e400c8d3155f16c4404224e5dbfac898296",
+   "data/domains_rehearsal_v01/wind_2025/acquisition/a_removed_pairs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "data/domains_rehearsal_v01/wind_2025/acquisition/acquisition_report.json": "b02ac2affd6dd6ecb82235cabd20024aced11ed00533ca415788eec3055304f8",
+   "data/domains_rehearsal_v01/wind_2025/acquisition/candidates.json": "001a69f2bcb427ac1fcea270fb55d346d4fc13c6e2ad1f115e23167cd6db944f",
+   "data/domains_rehearsal_v01/wind_2025/acquisition/daily.npz": "d02a8dd82f0e1ce054f38bfe64cf2e98e5cea9a63ce46ee0efe15e374226adb9",
+   "data/domains_rehearsal_v01/wind_2025/acquisition/passed_pairs.json": "2c9ebde9bf0f35689e9382948c7873519c843d11c301621604eab54a72cab691",
+   "data/domains_rehearsal_v01/wind_2025/acquisition/screening_log.json": "e9c6e8fb7e7f6ef8ae1977a72b11bd6d6715f9d49357e7e84867d726c8d5f933",
+   "data/domains_rehearsal_v01/wind_2025/worlds/manifest.json": "c2d38a4843966230178faa4923e5687bc90082ed73717f5ab0cfd21b48d95ebe",
+   "data/domains_rehearsal_v01/wind_2025/worlds/selection_summary.json": "6ab947e749a9c076af9211f0254794d7997c8f5d984d117183b2f86968d6b902",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/C/schedule.json": "835bdf335dc74118117ca078f37b3b9c03ef79e140fe4ed46012fdc86464c8eb",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/C/train.npz": "a002b42f1b4f34d4c6437476c1782ba4612393ec9441285d86c57b8ee14da634",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/L/schedule.json": "f89d63bb40bdd26ba6c367ffaaef176c4a4b29a28763ba52fbc2332ef0ec7a8e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/L/train.npz": "cd440a8a4a024e7c6cb04158de05ddd6d4836c07ad443f84e91d981d8d7f2517",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/Q/schedule.json": "849ed4d9118d0900eface0bee0eb4141328fe0f52b9ba31713fd41ea34346f3e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/Q/train.npz": "af1813f6293c60e79390fe7c4916117b153c8ed237e68f89cef2d4d25d1f1ad7",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/R/schedule.json": "7138fc8f657f81806050b67515e9d6e9eed077a06cd31f9998712478c04f6704",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/R/train.npz": "04e44fb3a09a841990205013163cbe404c01c2370517a5ea097e5f48bb1e3a68",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/S/schedule.json": "ad3ce7b376aa0b0492a726951a59e8138471a4237a1327b68472fd6f086d8574",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/S/train.npz": "96126b28944c1288533aade098fadbf51bf3cf7a70099435d61bc622ec8d198f",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/T/schedule.json": "51d91851b959859f2b9ff381ad3aee31597c2b5cb0383b71a385503f862db483",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/T/train.npz": "7a0c9ec94bf99a99076c76f061b8cae41b966f732082bf13beb9438996f33a79",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/Z/schedule.json": "a3b54ce7c6ca422320c2b10c87c96b379b6f00e01c9c0fb5dffe59b9a75c256e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/Z/train.npz": "5aea5ce0d8522560a95d2518131f47118835abbeeb1be33648f859f51961976a",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/Z_complement/schedule.json": "f17e59633fd91ecda085f901a7b6b199c03e7b7e6f538c49c73916454cb47a01",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/Z_complement/train.npz": "ff841e07ae3e6923cca582f6b8c7b6d7c13ce5cbadfe343197f6a03f7c863264",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/assignments.npz": "c109305be38a2dc9d004182ea085cb733c5bbd6a4d4743a7b2c94785a821425b",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/evaluation.npz": "496a9ca690ae105486d623bc8c6c1851443e8a85639ec0cf84092784477b5b9c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/target_flags.npz": "c456bfe77665c4992c3ef1c1c97520ccea717fada0ed6fb0ec07cc1174789a2d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_01/world_metadata.json": "24961870c9ed4ee22fe9c0d7ee163b3a05d17f3ba8f803c064e754b03f1a4e7c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/C/schedule.json": "30dc30bb72c4954bba3307285844d5e70a459e76105f24674a883c4b0d39874d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/C/train.npz": "f46f99018366481993d61e0a0786c4ae5071c2c79dcb3b8d78127e08dc38a3a0",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/L/schedule.json": "d630da4ca1c76b62e901c98c87b1ca1403e2eb341115bd0a3e81fc46c9de5538",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/L/train.npz": "244520bdfcaf5c906c7864eda8899a438d3cd06eb91ab545740840be2d2275db",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/Q/schedule.json": "97401ccfbc11d2b0fba5c369b36de2df4b84d81657a890de6032dc65794ca14e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/Q/train.npz": "9c477acd01347ac0db1a82d688a2061f58b32734198ab845aa5aef64ba035373",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/R/schedule.json": "7a5cdd8d42e0d6c4defc5f4e699d206bda50c6aa63b708ffc3a7168113dee11e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/R/train.npz": "84ae9b25201598b60252543cb177178e65bbdd465838703ae298d08fb7a9f855",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/S/schedule.json": "b289189b5acc7dea1c4a7baca9ac48cd7e07123da0933e0367da630b542d4837",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/S/train.npz": "b6c640504725a8e1cd012d1aa005b5c424ebe4c123e9674f3d2cd1b19ab9ffda",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/T/schedule.json": "115fcb66c21215fecf81e44be85fa5d97cab05dc223ca114ffa78d29cc4ef304",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/T/train.npz": "75f55f1bd9bc375e854bd659c909a21c7e99b404fac0865824999d2894147b52",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/Z/schedule.json": "b46a6a8f1f9569ff323d021c6ff93e01326d78ae0646ae5e2e1bfc45a2b574fa",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/Z/train.npz": "5f40221a03047ca2b6db2dec33d8d2167828e70a8c37ab08bc8d29be6e370eb6",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/Z_complement/schedule.json": "6f317dcb8bc4d930e0937bf310a5b5d7c7eab2f42f18f8705aa22a0d2f7fddf1",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/Z_complement/train.npz": "755ea64136ff2c0288dc57f590f93641b56e4a6b22eeca9e72d33d7241ec4c67",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/assignments.npz": "808aaff421757205b06aa3bb983c2797ba5b19bda93ffe603f45125450f28d79",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/evaluation.npz": "a9b1523a5406dcd61e40564ddd206b6440f2f27e93eddfd917bb87e78cad98e7",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/target_flags.npz": "c456bfe77665c4992c3ef1c1c97520ccea717fada0ed6fb0ec07cc1174789a2d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_02/world_metadata.json": "031da974cc2a3b1efa0b04e2e6d4d067f30a74df67d8622909aef390600b7877",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/C/schedule.json": "f41db9bdf65c3deb8bc31d9d6756c1fc74797aefa04372939e043591e75d3235",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/C/train.npz": "4172a387e855901a4761646d7b6c28a5bc7c7b9b06c8115c9d1e281d43220ddf",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/L/schedule.json": "c8672a8cd4f86e2694bc2b08b78b601015487c1470a76b10284ecd0bf029eabf",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/L/train.npz": "288e462b289a6fc89394a2f05f3ab96d3e123fe4bcfbc0c31d5a545d97ba1947",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/Q/schedule.json": "1fee0fb44bc8959afbe7157eadf98ddfc90ee37827d8a6742d24a598eb52e4c3",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/Q/train.npz": "fef632622a24630d79e754aa7d6e9892f4c32c3f958c5d914adec4c57f1e547c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/R/schedule.json": "0c807a299eb85b153dd9fd7e8c11b935576e9981f3a172e4b607a14aefb94a31",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/R/train.npz": "656ca61f356b3644410b8e8f02d5f9b693cc596481c35ba3581758fec63c84e9",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/S/schedule.json": "ee3986ac1a1012c767d7f649f2d704bfd03d1f06cc7f48e4c388a74e69c2c86a",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/S/train.npz": "f2a77e902d4788ff4e35fd32881a27eb2db49fedfd842b7c547c587cb9e20497",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/T/schedule.json": "bcb9e9c22386657e20385f899dd0bf39baf71478897b2c0f24e266648b52a896",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/T/train.npz": "8f12f89c8bbfcb49d03af972599e146443188746072b2087830537281658032b",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/Z/schedule.json": "22983a20bd0b177c52705938b4828769aeea03d10c2987e30d4ea76215f082dc",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/Z/train.npz": "ae69a59b2da3f08651565ded42499b5333609cbb659ff3a9f56c93a8f564473d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/Z_complement/schedule.json": "1e695df2bd7a3ba3aa198d667d781ca10d66effdf3f835d253f92f8ee125d4ec",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/Z_complement/train.npz": "2d2dfa8b7b98609ad3e9bae488901513806dbb6c889ef363581627335caed5b3",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/assignments.npz": "cecf7b0916f9b3059109b7a53d391e217aaf629be2b78bde37eef189b9edc015",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/evaluation.npz": "2b8a77c1969075196710d4f5e47e3c397405fe2f43452a41cc1332b97a23a7e4",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/target_flags.npz": "bf94633325860f3f19399ca5d3c87326766b62f5d4e31c8489609f5d8e070272",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_03/world_metadata.json": "ffadc91456f017b66c73b504b5abefb13f4bca5d1b823f97e4893742626e4e3b",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/C/schedule.json": "192dd421462b0ed729b0a580fe83b87348eca0a0778b064e3b0b3beddaf1c33f",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/C/train.npz": "d42a09a114989571144201ebf7fda2affde4fe5fb2a3b7ddd1f230c03f6b5c4d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/L/schedule.json": "15c10b2cbffaa9b3047bfa7f26c44ebf24879d5da3fa06db51bdb8904e178c24",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/L/train.npz": "1d2fa1d16f8cdc9da2ae4efe456ea02de92171fb7f5b0c44b74457af1ff80ea3",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/Q/schedule.json": "32c8fb0add762e4aa4e8011568a91da38ebe8007050f02d827e9471884d5ca7c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/Q/train.npz": "8d4aa841a00d9ef3c7367564e565d8f24baf6fd5d44d8b6bb7660ddb1f60023f",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/R/schedule.json": "767146bac0e91e1a1769366bbd6fba22b76faf82e94820089a304327ba86a86b",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/R/train.npz": "d7373293779638bc5191efabee2b1533e2110453a9c95de57536d1117dcd6873",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/S/schedule.json": "8712f3640c1c76f025b18a05f8f4516dd87f29ea4387934943c7d1d5630f97c4",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/S/train.npz": "91c56fc8d99adfd1ab2c3c96a2972b89efb1a0bb8bd4f4150a893a72d78e6f06",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/T/schedule.json": "5112591d950f2b14908304aecd443e2b6e14c99e847a5637fffe842ed13bc0b2",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/T/train.npz": "4514632e07fbd1a985f82cd709c1270f1a7725a86535979a562d81cdc4a1d597",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/Z/schedule.json": "98ef1a45abef47a7a39050463af48f8eb10e70ea99a955bda59819db2077bd62",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/Z/train.npz": "fd7b368bce23ea70ce6179ac5cc8dff30275bbd06cdd7c6217e2e74ea3a123e5",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/Z_complement/schedule.json": "8565155273b4d577e0d03e3d305491ea4fdfe4dc90fda184d0fc90007bafc90d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/Z_complement/train.npz": "ba42491fc19e38cbfae10816029e6ad24f79170393d2331fdc2fec76dd30fee2",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/assignments.npz": "129b43001aeaa20645ea2fd0ccc57814bdda30be1f0eb1b9e9143f36815ded9a",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/evaluation.npz": "fe137d861eceb28205dedba35fc2864c3b6afa3b98c42dde4d76b3b579775c4d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/target_flags.npz": "9fd552740f4146fe8e70cc4b869ea8afd411dbf64f89234cc9e08d474715df69",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_04/world_metadata.json": "f5a153103b7ded0dae62ec982742244372e29130034a37d5ea257f53db09fa37",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/C/schedule.json": "80de11cf73a0149503cf9ac2448d927ef39246829846e6dc873ef4c82ebee3fc",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/C/train.npz": "71b7e51426f11ba3b5785c68e73f6a308b460cc91961603cf1eef3aa36483dba",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/L/schedule.json": "ee1b4e236f02167900976654ea931f3760bb78295e5c10079ed733de27642b61",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/L/train.npz": "80165ed67003168115ed4f3a4df7a3cb9059582ffb75022c2a93c7503886cba4",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/Q/schedule.json": "cf834964a89063531084a2cca1c22bebabcef08a398afe35dc6d37ae79666c86",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/Q/train.npz": "f38d44a8e792cb03d2b79e7ccc84cf32821711094a3527bd9070541f1d3dbeb0",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/R/schedule.json": "4575b6eb4b1b7995846c336fb0dea12117803bdb91a9b99a6b5eb6abdc2db6ee",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/R/train.npz": "eca51314c17820a1bf4165425cf1ad371bea2f8afe7717ab5192682d20dcd319",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/S/schedule.json": "82930fe01d2003cdd4ee01a0baafb4d57197a491bd679eed8ea34faa876f4af1",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/S/train.npz": "915aba7bd6ae97cf7f24739812d9d41fee41d93c5bc54666aa04589e05186c9d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/T/schedule.json": "85eb3bb9cf95dae1706ca4bd0304f2efa16ba39149d2aa198fffaf3f8989ca07",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/T/train.npz": "d7050622a7dee728b032723e83c29b42d45c2bd3c141065004b757b724c57bfc",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/Z/schedule.json": "4e8a005d1d2aa6918fa9e6902314b0809b52624d936a27af9240c27dc327548b",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/Z/train.npz": "8ec1597ec4f604fb41261dfcf16d354515b6ba6f3efd7646d62520d90115062d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/Z_complement/schedule.json": "132c597b1e126ed968e3f6a52a3b50e8ab070d7401e2f9ee81c3c25aeb97c28e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/Z_complement/train.npz": "55d61f8438facd88a701c5cf88b325fb1564ff7f52a25f8098eb8c212f630e92",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/assignments.npz": "76985c8f7f91045ee48997db956cef53ae813df358e0771ccaf3e0721930817e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/evaluation.npz": "bd337abfe1c86e4b6b684a151961ae977f154446265e0d74fb19d5c288029cd6",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/target_flags.npz": "c456bfe77665c4992c3ef1c1c97520ccea717fada0ed6fb0ec07cc1174789a2d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_05/world_metadata.json": "269ca705e322ef5f821bb367413387530cde2563746864ab3bf90f5c4642bd16",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/C/schedule.json": "ac4b56d71470f3b97f2d6a1ba8d452f5362c63713db1db22f512053e6187decc",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/C/train.npz": "82db3332426f634579207168d48350d3a6957047fedbc3319973f9062270ab4e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/L/schedule.json": "0c389577151cab19a6f733dc2f4b0b0c92576cc02e28dcf37f1a1775793fd581",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/L/train.npz": "4db4159aa3b5967ba325c366c7f8fe1f42f076c839f9691639a228a049678628",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/Q/schedule.json": "ec4a3d8a21b988c2e4a1b376b7785fe21ce64f15a8488100dab4cbbd0ed86459",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/Q/train.npz": "bc0f7a1431b8e8e712f4d6e6d81339b7cfd175c57fdb49cb1af0c8ec7f5e6d7c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/R/schedule.json": "77bd78fbe378c7dea4071d7df5cf2fb454bb80f1ce20bfa013087db640970881",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/R/train.npz": "f3e3ee655694a64d23afb09ef2ecf978e14216ff63a629bf0c6258275b25ef8c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/S/schedule.json": "607d8fce17ba9892b015e5079072936ac86a7e2d1624a102a5e73bb346d93fad",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/S/train.npz": "1a11dc545ea224663aea4e686dad40165f987ae19492a54c3adc63b0f1037459",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/T/schedule.json": "b7fe429f1d898fa2d6788a7050a98684a7b4a752516ea79091cef4dae04cdc74",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/T/train.npz": "f35535d4f2c01c72a29f505e9ff031cf84518c0706b52f4c36809110be6c2e9e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/Z/schedule.json": "d9cefcbba0bb5345abdea3e478a332645a6f4da39d7756c7e6b02e24749babb5",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/Z/train.npz": "f236a835d215e3af2fc91d436aa4b8528736ccd95b9e8985a4fff6863ade7014",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/Z_complement/schedule.json": "6c5c746bf8c637d06954477edd606d94da854f686883a96b988ea1833465d6a8",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/Z_complement/train.npz": "4cb22e87c78f67b23fe825bcb778da48efa1554d190477bc1df4a54edab45fa1",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/assignments.npz": "5e66efe5b5fe87dd2f02b750be7fb00be9ed6c3033ee4728e013afd339fd4f48",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/evaluation.npz": "7b3657e24b3d9a9e9fbee83204da7b14e49c89240e7da0143d4313fbb0efd49a",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/target_flags.npz": "c456bfe77665c4992c3ef1c1c97520ccea717fada0ed6fb0ec07cc1174789a2d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_06/world_metadata.json": "ab4ab860521982cb13fc47b6f7866c2dfe337fc4c144ebbbadc086bd94556abc",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/C/schedule.json": "1284abd1fefff58c462e029a0c13025de7b0f978af61fa5a9755ddaca410f36e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/C/train.npz": "870331c1e8143b87d94c00bd4cef5beb7f047f698bf208a717e2f26ac554ca80",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/L/schedule.json": "001bc58ed00c861a370422bdb236909dbf8a00b00d09058a6ecb51b32624ce7c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/L/train.npz": "f6fccc65a867f62d84f805ad88dfed42623acaef88e6cc3ee8874abc26e89eae",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/Q/schedule.json": "fa950759625a1a6717f7e65435a7e36681421c08396f1607bc73a9f34345d000",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/Q/train.npz": "d5c04579b3388e19892a43d4d791b4674f52f1be581aca6ff1a4e85236ce1e24",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/R/schedule.json": "7835fbefdca0e78159ea89a7b743f633a4439e7a090c0c3e9ba88bb80df45797",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/R/train.npz": "cbd804ca3ec615fc66611f1ed87bcbf9dfa178521a4077ff7c5d6b1a2dabb106",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/S/schedule.json": "168180a8d1149398ec6e104016b60ec66759b905cf45f0b1256c1b6c507ecba0",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/S/train.npz": "156b9926191d31a2df4e4b6a486aa029b48aa0d497f592cd03ca4851ad86fc33",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/T/schedule.json": "5baa4cc3dba465bc30b2eea49db2bb4c4a9ec786ac7926aa9b342b03f816da11",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/T/train.npz": "e6641b86ece544e2498e5e79bc7dd44594ee9f266d456fe470e75e3ae4cbe378",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/Z/schedule.json": "6567a3e15b15f0b5a331a5775037bf0921ac606acc0ed4cfb3c99ec890d17791",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/Z/train.npz": "f6b818685b7a3d84acfe3c012c8e6077dbe476d3e9c118ab7fc604440886125e",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/Z_complement/schedule.json": "8f7f9521eb5b2cd2035eda4828ab7c74bc7c3420a65f9776b97a9bb22fdaf9f5",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/Z_complement/train.npz": "f335166a960d66f8ddd6c8acc7cccc7bf83a2de49cd17c7a831d3bd586e50cc9",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/assignments.npz": "f583de1434e165e776a001753b6930c10f1265f2afada21a7cf8f0ed4c64fdac",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/evaluation.npz": "f8d9ab0c6dbc03bd5ee99e6b5b2eda85a3f0f100946ee8cefdf583b9e8aafed0",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/target_flags.npz": "c456bfe77665c4992c3ef1c1c97520ccea717fada0ed6fb0ec07cc1174789a2d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_07/world_metadata.json": "a0c296e6a01a2b88d4458065b20e1e5ed1d5afc38d8a931fe94a9363d66eafc1",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/C/schedule.json": "d651319f736619aa69452321682a4160a98cfa484c2497f543d960314b077192",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/C/train.npz": "39c95c1cefd108950a932d87609dff10b659ea72f078d8b535bfc6908f2a50af",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/L/schedule.json": "06d51500b83da44115fdf7927e78cec0837af44a41ad2a4d6cb95b3d417eef3c",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/L/train.npz": "868725e5bd6b13769de0cf50fdec493c779b4136c05d438fcf160d5acca7d584",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/Q/schedule.json": "ffa8fcc6167631d317364485f00a71ee35d77305c5e5a3e76f766da08644a5e7",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/Q/train.npz": "f992c92150ea87434566877f614e69e540b847a15a2bf399256e4c172317b2a1",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/R/schedule.json": "90f80f5f3d3355ae2ca6cd1d01f1120d05ad55027edb5ea0f6d0c915b949dabd",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/R/train.npz": "1cb5e4cb98be218ad3cb547a9882425d1a45b8311a6108a5fb3b2f03cec95f17",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/S/schedule.json": "8424374775e6ca47ce963ed50051f86b09d1b4c04ddde410f64437486da4ecd3",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/S/train.npz": "6e91273220bb85d4edf915b7ab6ba43de1a5906f41e01744d23b2bcf8c3df3b3",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/T/schedule.json": "2decc3a99a6afc30ddded55bdf82be136678f52997489f871790885a631361e2",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/T/train.npz": "23d5350f50c905e227db7125a778b6d173c41107384f979fcf6f85f89a0edb0d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/Z/schedule.json": "ec20317db8b7b2f7e594cc341f9447799ed03d7be7b2f55781ecd78b56598503",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/Z/train.npz": "916868dc5f2f93b52ea32622cd0de374b953a197f1f1ecff51f74f069e97dfc7",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/Z_complement/schedule.json": "1a93d5299eaaa676cd9fafcc1db9f5e3c6909963d6ae0475285ab4de1bf00de0",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/Z_complement/train.npz": "023a18df9c7a8bc822f590f6d7ecf87e3703ed41388cdf83f1a34d1950027d8b",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/assignments.npz": "2dc9cee1d17dba430dbdad65a4a5f4deccd4d23ad5e16c45e7e156e744a0fdcb",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/evaluation.npz": "04c4ff2199060d9fb030be12bf49efb6712c4bd163e5eb0ff1e3c258412996be",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/target_flags.npz": "c456bfe77665c4992c3ef1c1c97520ccea717fada0ed6fb0ec07cc1174789a2d",
+   "data/domains_rehearsal_v01/wind_2025/worlds/world_08/world_metadata.json": "1af91a3dce3e42925b1dfd7a2316342b9f70fba9a7cc25188d75f63c434b06ed",
+   "data/domains_feasibility_v01/wind_recount_2025/acquire.log": "de0659dc9e77cff1c89abe0f647f3bd3d80a1e61417357502a8d69f1c9c55858",
+   "data/domains_feasibility_v01/wind_recount_2025/capacity.log": "68f4cc6d3cf2bca87714fc3e99c4cea9cc0b80449c56d0d61593059084651a08",
+   "data/domains_rehearsal_v01/wind_2025/invariance_report.json": "7f3d45fdb81c9f80dc138bd21c6ea517f57eaf0bd254ea4ddc478281114242be",
+   "data/domains_rehearsal_v01/wind_2025/a_removed_report.json": "d7b187284de1206b59d0835fb7a7f1dc33455bdb59400fe1242a4659e5fc4c75",
+   "data/domains_rehearsal_v01/wind_2025_acquire.log": "b5644a2c13eafa7f470ccd95bbf2b997f6acb5b603d7f83b232a8abbd02d9f5d",
+   "data/domains_rehearsal_v01/wind_2025_worlds.log": "493759e80d70fefd4e7063cfc2e1260523d51ca269818a4d7e8705a55ec17678",
+   "data/domains_rehearsal_v01/wind_2025_a_removed.log": "7f292f505c95235fd3593f854cfff084490f0ec48c10c2980e6ebd2509fb2726",
+   "data/domains_rehearsal_v01/wind_2025_invariance.log": "f8d7601ceb874617f9b8130963d8a368d30ccfaeacd1161014d074ef03affdea",
+   "data/domains_rehearsal_v01/wind_2025_tests.log": "b23b0b66f806f33796e3810e7d6453b31aca2995758701bbcf2c466ae62305be"
+  },
+  "project_files_changed_during_review": [
+   "protocol/tpami_domain_analysis_plan_v01.json",
+   "protocol/tpami_domain_runs_design_v01.json",
+   "scripts/analyze_tpami_domain_v01.py",
+   "scripts/freeze_tpami_domain_runs_v01.py",
+   "scripts/test_analyze_tpami_domain_v01.py"
+  ],
+  "project_note": "the five listed non-wind files changed between 11:24 and 11:32 UTC during this review; their SHA-256 above is the value at record time; no wind file, shared module or rehearsal/recount output changed (SHA-256 equal to the rehearsal report table and to the frozen pins)",
+  "cache_entries": [
+   {
+    "file": "<cache>/a9a1debe3d381206fd7b94ac.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202512010000.zip",
+    "sha256": "133c509191604f142c91a699785b62559d076f1c49406dbc29a437071e536848",
+    "sha256_equals_request_log": true,
+    "bytes": 350869
+   },
+   {
+    "file": "<cache>/eea2bf954d94e5f9633416d3.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUALLOC%23FILE01%23202512010000.zip",
+    "sha256": "ea3519128baf5522feaa8c82853342049c04edc6c6e7590ac2c5b67d758416db",
+    "sha256_equals_request_log": true,
+    "bytes": 25703
+   },
+   {
+    "file": "<cache>/f40cc359a8eea6faa965ddb0.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23GENUNITS%23FILE01%23202512010000.zip",
+    "sha256": "fb109fd2d96ee9bf2c83d8e302ddd65ca6e6a912a01e6f262c9c47fe5eb103c0",
+    "sha256_equals_request_log": true,
+    "bytes": 14622
+   },
+   {
+    "file": "<cache>/e7431c11f6c4b75f2fda8df2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202410010000.zip",
+    "sha256": "c226ddee21a7ed673d20756d0d5cb0d41814324f1a1a812252e051e861bea3df",
+    "sha256_equals_request_log": true,
+    "bytes": 21855822
+   },
+   {
+    "file": "<cache>/f0674ab541f1ad931cbe581b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202411010000.zip",
+    "sha256": "699dab2f3acd8af9803365927593157bee3b199c214ad17811234ca9493da777",
+    "sha256_equals_request_log": true,
+    "bytes": 27417569
+   },
+   {
+    "file": "<cache>/5cebee8a058b7771d71e1502.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202412010000.zip",
+    "sha256": "cdeaa61a4a9a974e6aa75846c11d504dec60f8171fe2de768ea87235a54f114b",
+    "sha256_equals_request_log": true,
+    "bytes": 30367823
+   },
+   {
+    "file": "<cache>/c142a0a3644ea0e1a59388ce.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202501010000.zip",
+    "sha256": "b35b37e36d2947c99251bbe789698d9cc1e001295856465aaa31f511e3ba5214",
+    "sha256_equals_request_log": true,
+    "bytes": 30490625
+   },
+   {
+    "file": "<cache>/236e2fb32195ebc9f74919de.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202502010000.zip",
+    "sha256": "f9b3467f89c77501d4c65c14494ac7e7d5e532efee2fa0c3a1073b4f1d93aaae",
+    "sha256_equals_request_log": true,
+    "bytes": 27777265
+   },
+   {
+    "file": "<cache>/3498aa79881540599fd8920d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202503010000.zip",
+    "sha256": "4218161a53127788720db3870db2e479cf9927f2f442246ebfa0629d4974f2b5",
+    "sha256_equals_request_log": true,
+    "bytes": 30602450
+   },
+   {
+    "file": "<cache>/ad35760393f7f5871db7a5c2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202504010000.zip",
+    "sha256": "f8ddbf7f38534ac270ee83b2bbc741f975291a181000046cf08b1a961fce9b55",
+    "sha256_equals_request_log": true,
+    "bytes": 29513171
+   },
+   {
+    "file": "<cache>/3a9ea3d163004a7032f23b8b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202505010000.zip",
+    "sha256": "953f124d766eb0af93e9ee229ef61a6dfdf25c40ee34eb5b15b6a64a7dc2dca1",
+    "sha256_equals_request_log": true,
+    "bytes": 30651298
+   },
+   {
+    "file": "<cache>/01219cfa27cf5e8c9e7f9cab.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202506010000.zip",
+    "sha256": "4dad36eaf4f5316c66ca78697aba1d4b5c9c4e6939c3ee5b2384518b11edb2df",
+    "sha256_equals_request_log": true,
+    "bytes": 30231488
+   },
+   {
+    "file": "<cache>/0f3ada37860817065125356b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202507010000.zip",
+    "sha256": "6e1eded9f1daadf6b23c244b7ffd773d9e22e23bc5142b4241c356a55b234021",
+    "sha256_equals_request_log": true,
+    "bytes": 31684847
+   },
+   {
+    "file": "<cache>/8aaf25a291ed5af8f8ea24a7.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202508010000.zip",
+    "sha256": "7b589395ac6b6e5102a556d91ad636e08b5c9a15c7c5d2a9be4732c86c668100",
+    "sha256_equals_request_log": true,
+    "bytes": 31578697
+   },
+   {
+    "file": "<cache>/ebb6d01f10a1080d58fe95ab.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202509010000.zip",
+    "sha256": "b20d17bf415d932f6ac94a2797e7bfcdfba561b42d7978f4be699c4313d8742f",
+    "sha256_equals_request_log": true,
+    "bytes": 30516525
+   },
+   {
+    "file": "<cache>/8d8b9f00b3e29649e65b19cf.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202510010000.zip",
+    "sha256": "1e61c2c518bf5371159886a29865d118cea3aeca40ffce12182f7f33cbc65305",
+    "sha256_equals_request_log": true,
+    "bytes": 31911161
+   },
+   {
+    "file": "<cache>/a9ce7af72350b6511ec7ce6a.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202511010000.zip",
+    "sha256": "423734d0c7f96bbadaa3bbd8fe9a59dffe87ea5573912abdd8bfc69561cc1142",
+    "sha256_equals_request_log": true,
+    "bytes": 31342528
+   },
+   {
+    "file": "<cache>/a17c3bbb18aab29ced87146c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202512010000.zip",
+    "sha256": "292ad23d294830441a7979283cdc5ba56ff5cfc55def087af9f2c9d67a6df3e4",
+    "sha256_equals_request_log": true,
+    "bytes": 32744632
+   },
+   {
+    "file": "<cache>/3242e1a1430bcba0e105a83a.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUDETAILSUMMARY%23FILE01%23202412010000.zip",
+    "sha256": "0ea20aa0188413ef8f7359d88ccef64a9ce885cbeaa2cbb0aa76d3980fe0a0b8",
+    "sha256_equals_request_log": true,
+    "bytes": 208685
+   },
+   {
+    "file": "<cache>/a683106f3e89c9aafead63a8.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DUALLOC%23FILE01%23202412010000.zip",
+    "sha256": "71d87d50126eb52b1dd2c18820dfe0424a0f4a4425d61cb79919228af7b832ed",
+    "sha256_equals_request_log": true,
+    "bytes": 25011
+   },
+   {
+    "file": "<cache>/d0a097f5ce12f99dda7334ef.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23GENUNITS%23FILE01%23202412010000.zip",
+    "sha256": "b2846345d7e4cfe9bf1c4b2ed9bb0681c5d6a5b0c90a59e3aff8257b8d8fdc8a",
+    "sha256_equals_request_log": true,
+    "bytes": 13234
+   },
+   {
+    "file": "<cache>/75911a5fd967d253d20c0833.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_08/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "497c6828ceba9fdcddb5091d99cfc5e32e42cac712174bd26ecb6e94b83b031a",
+    "sha256_equals_request_log": true,
+    "bytes": 42681
+   },
+   {
+    "file": "<cache>/5bee74815c2a90306260561d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_09/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "b56ff367799965e55af7c828d70b0247a88be2fe731a4057e98fd978a22cb7ab",
+    "sha256_equals_request_log": true,
+    "bytes": 43697
+   },
+   {
+    "file": "<cache>/50dbc6c4889d0bdef45a55ba.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_10/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "abae4e2a07695e80ac7b42bfa989d3daed57c141b5e9a56b8b9100a0212324f8",
+    "sha256_equals_request_log": true,
+    "bytes": 44189
+   },
+   {
+    "file": "<cache>/522d8921ca2d737c649452e8.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_11/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "5b7982e226e0404881e095aab61bc624799427b7f97e3e62ca52ae35d2e950f1",
+    "sha256_equals_request_log": true,
+    "bytes": 42673
+   },
+   {
+    "file": "<cache>/9111e0ab774804aa7c4a8742.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_12/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "0caa42edcee2f841d1152d6da42d80b4fdba4cb0c052cc60733d5f16c2269340",
+    "sha256_equals_request_log": true,
+    "bytes": 44187
+   },
+   {
+    "file": "<cache>/bb8118235316cf75b24ef20a.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_01/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "240c8417141fdecbfa7494a7952c2318b31681b667964db55e92846a319f5b24",
+    "sha256_equals_request_log": true,
+    "bytes": 44978
+   },
+   {
+    "file": "<cache>/8fbbd7483e2b567f876265b5.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_02/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "4dc43cfd274a860bf102e0216647fcaa9ac24923e4d999d60a19804f90bbac8a",
+    "sha256_equals_request_log": true,
+    "bytes": 43988
+   },
+   {
+    "file": "<cache>/c271d51478b4931044947717.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_03/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "2c7421ef9785b9426be26ad76b52ede77dbe1f1ddee0e9b3bf2c75131b2226b0",
+    "sha256_equals_request_log": true,
+    "bytes": 43727
+   },
+   {
+    "file": "<cache>/0379955e152b5a4840360433.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_04/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "8a44905d7ce0011a37989dc74894a6a2239b7bd72f2f3421160789d4db18ec99",
+    "sha256_equals_request_log": true,
+    "bytes": 44233
+   },
+   {
+    "file": "<cache>/1f19a930ad4c7fc3f1693a25.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_05/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "712dd6f035bed8039a158e59cc209933e0f1875094a190c045a305f3e632133b",
+    "sha256_equals_request_log": true,
+    "bytes": 39292
+   },
+   {
+    "file": "<cache>/c0884f3a099b131e38ab1ed9.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_06/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "0548f58e5c3f5f326d55032780cfb5ab9b095136c1b113ba76938ce4a450b92f",
+    "sha256_equals_request_log": true,
+    "bytes": 44508
+   },
+   {
+    "file": "<cache>/2b733f629a41e7339e0662a0.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_07/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "eaa558301c03110738aa958b3ec180746435cc882896071dfa0ec4b3f426c5d0",
+    "sha256_equals_request_log": true,
+    "bytes": 44006
+   },
+   {
+    "file": "<cache>/363e0fc3c9b680c5dc2e55e6.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_08/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "deb39c9c0d1a7336c7571b0c925fd681da1ab5053c97385ed144034fcb5233fb",
+    "sha256_equals_request_log": true,
+    "bytes": 42474
+   },
+   {
+    "file": "<cache>/107f771f8ea43a6b9046c0d8.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_09/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "dcb081896503207e6d5de21ab4c9a604260a3921c07e1ee738fa5ff4a4ec4423",
+    "sha256_equals_request_log": true,
+    "bytes": 43484
+   },
+   {
+    "file": "<cache>/026b814d649ffbfb24ed67eb.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_10/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "2ed5ad4ff6379234e066d35634d3c064bd6637a9fc92f1ee406895b81bdb3c35",
+    "sha256_equals_request_log": true,
+    "bytes": 43225
+   },
+   {
+    "file": "<cache>/3084667dc483eb6cc27aece4.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_11/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "5c6159578e6194c34204656943c15c0c314752875c2492b5e002e12c01cb8072",
+    "sha256_equals_request_log": true,
+    "bytes": 42233
+   },
+   {
+    "file": "<cache>/3528a6a4b175078b4d2a5fdb.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_12/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "d72500b3759a0daf70e4f01d118777b8a35f49f5f19832a61b1ff0d8a43482ae",
+    "sha256_equals_request_log": true,
+    "bytes": 43500
+   },
+   {
+    "file": "<cache>/58765d19796c258a66b6d766.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_01/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "648430e247973d6e089ff4f82652102397c4431c4662032decc3b616d3ac236c",
+    "sha256_equals_request_log": true,
+    "bytes": 43239
+   },
+   {
+    "file": "<cache>/3408a72b87261a20999cbd65.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_02/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "ac6ccef8a79b41fc7220d8ebe5b13da50d40519d8aad97bd8095fbf0df38217f",
+    "sha256_equals_request_log": true,
+    "bytes": 42504
+   },
+   {
+    "file": "<cache>/5d5da3c3e7a805f7e3de9203.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_03/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "fcee7dc12a798fcf9efae50c9d598f4f32893cdd89eaaf3991e97d0eab36bc28",
+    "sha256_equals_request_log": true,
+    "bytes": 43514
+   },
+   {
+    "file": "<cache>/28a546db0f4844c6d191c089.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_04/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "20d499835f286fa1b9cef87873613cba454677df6a1fd8cc4fbacc5be506975c",
+    "sha256_equals_request_log": true,
+    "bytes": 44552
+   },
+   {
+    "file": "<cache>/3889a3ac257cbbf5b8e6e45f.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_05/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "47d8cd6cbb75db09c417eb509cf129763a7896b684734b29f69f3bcd7fc5cdbb",
+    "sha256_equals_request_log": true,
+    "bytes": 43012
+   },
+   {
+    "file": "<cache>/554d755b1db351d8a7b84c2b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_06/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "6a5ad6d3cc8c4aecedb2ada05b1d30de797b778ef227450fbc4091c16e7016a7",
+    "sha256_equals_request_log": true,
+    "bytes": 44524
+   },
+   {
+    "file": "<cache>/0e9561e815153d3355e30289.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_07/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "0c9039def19edd771df982251878a88890e8900118ab389146aa1018fe3a3c4b",
+    "sha256_equals_request_log": true,
+    "bytes": 44022
+   },
+   {
+    "file": "<cache>/74aa545e225c2d30f1c9ea11.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_08/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "dd234abfb9e290bacf8af9db10a2c293c6a60de275ccc0f2289234b16c13be81",
+    "sha256_equals_request_log": true,
+    "bytes": 43024
+   },
+   {
+    "file": "<cache>/a05e3a09d0859bc9a3031e44.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_09/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "33ee5570d4b4db870c4293c056f4048c8ec5fb32eb138f5d101c95cbabc22106",
+    "sha256_equals_request_log": true,
+    "bytes": 43500
+   },
+   {
+    "file": "<cache>/9ce23bf27935db1f3292d37c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_10/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "b2038de58cb53777fc00e2896a57c8c7ebc8ac6b6ae6a06f940c2191185bb94e",
+    "sha256_equals_request_log": true,
+    "bytes": 44022
+   },
+   {
+    "file": "<cache>/825ba1555e0b787cbc3fdcc7.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_11/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "72a3bafa926367e93a4f6805e424fca8298c54b80125a747838a6f8e84ae9e05",
+    "sha256_equals_request_log": true,
+    "bytes": 43514
+   },
+   {
+    "file": "<cache>/8363324cba70fda953dd379e.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_12/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "5b447b22ddf9c5386c63b0e47aceaed671747779e280fb3337d262022b0ead00",
+    "sha256_equals_request_log": true,
+    "bytes": 44020
+   },
+   {
+    "file": "<cache>/ec6e4e4f40bcce26f4161503.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_01/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "f2751bcbb23d1e52743db2362508e2abd3d8479aa95432fa1d6b447fb0b7627f",
+    "sha256_equals_request_log": true,
+    "bytes": 43759
+   },
+   {
+    "file": "<cache>/ade89ea545d9e73ecd2e4c7f.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_02/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "cecd0d4fce86b7501ccf18f9f52a6c208371eeed9c8f67cc2ccf6624747dee6e",
+    "sha256_equals_request_log": true,
+    "bytes": 43010
+   },
+   {
+    "file": "<cache>/1dab0ed4095edb6508d286ec.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_03/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "bf8bf4971d84110d4e73b2bebfe9440bdaa013b5024911d35c797982914a1e82",
+    "sha256_equals_request_log": true,
+    "bytes": 44291
+   },
+   {
+    "file": "<cache>/22f3727740b70c08b5403a70.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_04/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "b1a299616d3d7b16afd7657f94c57f2787199a6fdfe98c3fbe1aa389654cc777",
+    "sha256_equals_request_log": true,
+    "bytes": 44293
+   },
+   {
+    "file": "<cache>/ba3d7473bd96ea07f7e6eba0.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_05/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "d81b20a294dca7c7f849ee6c41cfbc7b3cdc68cb0fa88faafedb39bd9fef5210",
+    "sha256_equals_request_log": true,
+    "bytes": 42753
+   },
+   {
+    "file": "<cache>/c2c5e6b1eea130c14239da59.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_06/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "2c457eb70700ff4d7656be0bde92e01560830d8ef090f9e8ef8d9cf6bc203e90",
+    "sha256_equals_request_log": true,
+    "bytes": 43763
+   },
+   {
+    "file": "<cache>/4df79b1a1ee68ec8eeca513c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_07/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "7f3dccad66f20cf86beb188c301f9f7a714a6bfedfd065029213b10482d0a81f",
+    "sha256_equals_request_log": true,
+    "bytes": 44532
+   },
+   {
+    "file": "<cache>/0b4c1d81560289165743049b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_08/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "085e52ad02a7894ce49264c84d718f1cc283ef0776904135d71e68ea51bd7996",
+    "sha256_equals_request_log": true,
+    "bytes": 42753
+   },
+   {
+    "file": "<cache>/6a61c1523ee68e31d0efac01.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_09/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "676ac778afdd0039100d09b8f2dcf1b16084f5d9c236440f8e16b20dd1eaae7c",
+    "sha256_equals_request_log": true,
+    "bytes": 43763
+   },
+   {
+    "file": "<cache>/0a17ed218f4ae4d5250856ac.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_10/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "fb90cadfb309be8b3e95419e9ac4c94bf4de1aaf9ac0a82f8ce1d3c5ae121476",
+    "sha256_equals_request_log": true,
+    "bytes": 44022
+   },
+   {
+    "file": "<cache>/3cc824dd4ee629929d18cfe6.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_11/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "1b643130931e0ad7f7ebaf8a15fa68501469ceb3755aee7cb803e3fa64ac685b",
+    "sha256_equals_request_log": true,
+    "bytes": 43791
+   },
+   {
+    "file": "<cache>/d2883d5ddd82cc555a5f9f58.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_12/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "9d1e609ca930798cf3041e5a32f306aa65b1ecf235ad9b4c6718222cd31817f8",
+    "sha256_equals_request_log": true,
+    "bytes": 44020
+   },
+   {
+    "file": "<cache>/6edaa573811ea0d0f8a9c9fc.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "027bd724b2a82c36def407a60f951f714ab93b51554c886d55afa866548d0312",
+    "sha256_equals_request_log": true,
+    "bytes": 43490
+   },
+   {
+    "file": "<cache>/cde5eccbf5700be9764cde37.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "0170347ce548f98a6c180b4933208f5cceee39c59ab8d1d6fb05bea08bfe429a",
+    "sha256_equals_request_log": true,
+    "bytes": 42500
+   },
+   {
+    "file": "<cache>/33a06d9f01949ea5bfe0652b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "3db7d511bf1b768127819e19c8fc08ffeea26bb4db72bbdb88f6eb67cd983792",
+    "sha256_equals_request_log": true,
+    "bytes": 43763
+   },
+   {
+    "file": "<cache>/04fdaa8ade475f424ec69719.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "037776ea22e178c588672bcc5860c6746825f6122c5b1e95030370b32df9bf9d",
+    "sha256_equals_request_log": true,
+    "bytes": 44022
+   },
+   {
+    "file": "<cache>/9348b2123bfd73125dbd75b2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "a938068fa1cbce6faf02813b18d0cc6c32ebe38acf29c4a386ad424d3a0bcc30",
+    "sha256_equals_request_log": true,
+    "bytes": 44512
+   },
+   {
+    "file": "<cache>/532891ffc138b99b2f1c5e78.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "6fdae5eb2d055f87baa2340d10d0e234189e484a9ee6595d6e591b3da7fe00d8",
+    "sha256_equals_request_log": true,
+    "bytes": 43763
+   },
+   {
+    "file": "<cache>/b6528cbda910a28d9bf605af.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "4378908f7c3aad2d053ed354988846dc9843824cfce173d3aa278b1f6d73804f",
+    "sha256_equals_request_log": true,
+    "bytes": 44022
+   },
+   {
+    "file": "<cache>/c525094b45b127d23cc7a86d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "f182f12eda2cf8e1a7c5551f5d019d20f7196605d530ab54018e21b10bd5020b",
+    "sha256_equals_request_log": true,
+    "bytes": 72963
+   },
+   {
+    "file": "<cache>/8f295629a27631aa769473d9.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "264adfdb7f07f1922ddf0a2b48712338d2f3d2a119f9358ba33e2eddafe7e2d9",
+    "sha256_equals_request_log": true,
+    "bytes": 74727
+   },
+   {
+    "file": "<cache>/998e9c6cdc8fcab3db1e2705.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_10/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "caf99d1675968b9b2d3b2b86658714550cbda758ff9bf5b6bd6182971e53df08",
+    "sha256_equals_request_log": true,
+    "bytes": 73842
+   },
+   {
+    "file": "<cache>/698a0a6fb43a8c5a997fe437.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_11/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "4e7af87f344501230b396644efe12fbd41e35736ee96458c0286cdfa564bf53a",
+    "sha256_equals_request_log": true,
+    "bytes": 74462
+   },
+   {
+    "file": "<cache>/f916c7a893395c831e1498c4.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_12/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "6fb9602a7e07d94d8d36f4dbca430027de158dda2ece0c48785779efee338ea4",
+    "sha256_equals_request_log": true,
+    "bytes": 83720
+   },
+   {
+    "file": "<cache>/4fd06a01b3e91468a1d7f21c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_01/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "5975c3bb3469c633a4d9c4c1b9486c3e06ab3f929ed45776541f268a7d119922",
+    "sha256_equals_request_log": true,
+    "bytes": 84422
+   },
+   {
+    "file": "<cache>/725553e57642e5430da154c4.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_02/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "31469d16d92847bcdbeeae818ee87be7f4692081739009a6fd78e5293da80e95",
+    "sha256_equals_request_log": true,
+    "bytes": 84466
+   },
+   {
+    "file": "<cache>/0d8918b362678dfb8dfecb13.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_03/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "45429fc15569355f390de981762157b25d871854dbfce75ffe3f324bb26f219b",
+    "sha256_equals_request_log": true,
+    "bytes": 86985
+   },
+   {
+    "file": "<cache>/8b69b0c90b21959621d31b8f.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_04/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "44efdfe17046a19c9822d783570321e233ae9296dd500271933cc8433d9feb9e",
+    "sha256_equals_request_log": true,
+    "bytes": 86471
+   },
+   {
+    "file": "<cache>/1677551ab67799075214cd15.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "a47a1f3850faa8e13ce6ea33fbfec4961c5530cd04a6e081a444549537a39632",
+    "sha256_equals_request_log": true,
+    "bytes": 88861
+   },
+   {
+    "file": "<cache>/dc54cb40e647499be07b00b6.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_06/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "c63002b2eb5bde7bb82aee0d7ce42cb17f2c94921f390db01e5570d6788dab2c",
+    "sha256_equals_request_log": true,
+    "bytes": 92058
+   },
+   {
+    "file": "<cache>/09a9f8add8be1d026417f881.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_07/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "d8c37b4dc91022636c2af08581966918e0de84df7344d87de8f609f855ec42f3",
+    "sha256_equals_request_log": true,
+    "bytes": 92600
+   },
+   {
+    "file": "<cache>/d3ef580ad422d3e8642e33cc.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "ac9bd1a61096766cb3c1b838ca4dcf9589611eb306bb8a54af61d205b159ed58",
+    "sha256_equals_request_log": true,
+    "bytes": 92981
+   },
+   {
+    "file": "<cache>/ea0397f5b7c567b0e8d65ac2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_09/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "4703167e16c7651250c4e78da4d804832e4e2c613eeac5c260fcb57d25a904fd",
+    "sha256_equals_request_log": true,
+    "bytes": 96286
+   },
+   {
+    "file": "<cache>/0f68b54aea2ed4dc1ea0f4ad.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_10/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "54675ea8a22b4eeecb3db3076f47078b2e944d3efc3b4b958545b43d0c9782fe",
+    "sha256_equals_request_log": true,
+    "bytes": 95316
+   },
+   {
+    "file": "<cache>/7555ac2c9aa4fef4d78d52c8.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "dd851aa37b55f05ff0c2f535b2869aeda01cfabce0fa1b6349dba66f59da7806",
+    "sha256_equals_request_log": true,
+    "bytes": 100755
+   },
+   {
+    "file": "<cache>/2a73884616a084b2715a1559.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/",
+    "sha256": "03e8e53968432e39915e3fdbbb7c8ca48aa3253db19af2095561e9298ac28370",
+    "sha256_equals_request_log": true,
+    "bytes": 107127
+   },
+   {
+    "file": "<cache>/cc0e0467f4ef1dcfcd13085b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202008010000.zip",
+    "sha256": "85fe5524aeff44fad5992acd3f2014475c1c8b60903fef0d37b32762d5fbfd74",
+    "sha256_equals_request_log": true,
+    "bytes": 14841400
+   },
+   {
+    "file": "<cache>/68ffb5c98f1cfac342a2175b.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202009010000.zip",
+    "sha256": "39bf7d3ebd8ce7ec5b1a20b18bbd32b2461939b0ab9d256e35d4fac440726c42",
+    "sha256_equals_request_log": true,
+    "bytes": 14944117
+   },
+   {
+    "file": "<cache>/91286493c18b7e59c0615172.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202010010000.zip",
+    "sha256": "83515dae4d678e474b48ba95f8411126552c38fabe28b6f363563b12920cc066",
+    "sha256_equals_request_log": true,
+    "bytes": 14982818
+   },
+   {
+    "file": "<cache>/2aa51d795b27d85d08565483.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202011010000.zip",
+    "sha256": "ded14f71145cc398d72dfd47fc861a2389e4228fd144c7b03b5e1c2016a2e6fa",
+    "sha256_equals_request_log": true,
+    "bytes": 16843488
+   },
+   {
+    "file": "<cache>/aa25c02830e97d39d0d63aa2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2020/MMSDM_2020_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202012010000.zip",
+    "sha256": "0dbedcd758eca1a0fbe2e97ec3e9fe4a92e527a0959aba83e227d74b5abba44a",
+    "sha256_equals_request_log": true,
+    "bytes": 17614377
+   },
+   {
+    "file": "<cache>/af0a7aa3ec50f1b3eb29850e.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202101010000.zip",
+    "sha256": "ff85bf9987ad045a405d7ea66fe19a37a63f34003ded2a14a320b6633a76c7d2",
+    "sha256_equals_request_log": true,
+    "bytes": 17766696
+   },
+   {
+    "file": "<cache>/c53021d25361b319bab9336a.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202102010000.zip",
+    "sha256": "1e5dcd11820b198c59510d359a7d38c563cd7b652ca68f1f86798df4d3045b43",
+    "sha256_equals_request_log": true,
+    "bytes": 14454974
+   },
+   {
+    "file": "<cache>/6998befd99f588fbe1e2dff1.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202103010000.zip",
+    "sha256": "2c4113840c85a0cb21bf58c728373ec64d88c91342521bae49d5982909859403",
+    "sha256_equals_request_log": true,
+    "bytes": 18221265
+   },
+   {
+    "file": "<cache>/0960e3b368a3abf8e76d7d28.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202104010000.zip",
+    "sha256": "1171d8458fbecd4dbfc363cac96f2781e5440d3dc20148ac52ccde892c08ecbf",
+    "sha256_equals_request_log": true,
+    "bytes": 15347983
+   },
+   {
+    "file": "<cache>/ebeb13d67becb91ad3b775d1.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202105010000.zip",
+    "sha256": "9df2b81a7f066456bd451a6e7f3f792ef618698479aacd570b7c5f0425130c11",
+    "sha256_equals_request_log": true,
+    "bytes": 18358662
+   },
+   {
+    "file": "<cache>/be8031d5160da0ce53387828.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202106010000.zip",
+    "sha256": "596d8e64e1750eea1c5c4a146eea2b90cd296b14770ef4793e2b50fa7807c81a",
+    "sha256_equals_request_log": true,
+    "bytes": 17869691
+   },
+   {
+    "file": "<cache>/fb288309b85f5e1612927e4d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202107010000.zip",
+    "sha256": "9e5f70f3a1e651822c344021347c9c28b8365eadd99150d31322de3115e9296f",
+    "sha256_equals_request_log": true,
+    "bytes": 18513272
+   },
+   {
+    "file": "<cache>/3473b784f21daf8a8cf643c2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202108010000.zip",
+    "sha256": "52d2d2449ca987ce12a2797e363ed2e6fabbafc8cc82672da54dde31bf3c78ca",
+    "sha256_equals_request_log": true,
+    "bytes": 16856584
+   },
+   {
+    "file": "<cache>/85d75c01d234c4f129df340a.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202109010000.zip",
+    "sha256": "bf729d6d191104adf4fec989a50123660f5668820d6bcebff668a5075215b0d0",
+    "sha256_equals_request_log": true,
+    "bytes": 16197600
+   },
+   {
+    "file": "<cache>/b899d2729bfec481bceaa0b2.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202110010000.zip",
+    "sha256": "7e03a24dbf25149dba96eedd336680252babb94742244822499c0068a351a76f",
+    "sha256_equals_request_log": true,
+    "bytes": 19337508
+   },
+   {
+    "file": "<cache>/bec20fea703f9241de635915.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202111010000.zip",
+    "sha256": "9151f9b0ce1b08def9fda5b3ef6d00cb298d7ff3406d327cb58dfdd4b216b6c5",
+    "sha256_equals_request_log": true,
+    "bytes": 16483212
+   },
+   {
+    "file": "<cache>/899d3ebe3cbaeb84de28429d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202112010000.zip",
+    "sha256": "fffc83df6aa69ba5ef46f7da06fd3d143ab3adf66fde552ef00042afd799679e",
+    "sha256_equals_request_log": true,
+    "bytes": 19723498
+   },
+   {
+    "file": "<cache>/2a5a1711439ca6491d4d69fc.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202201010000.zip",
+    "sha256": "6d1ee59e021d25096cbf0becdc921e616b364f60cd986da35eb1b1f175f1c816",
+    "sha256_equals_request_log": true,
+    "bytes": 17545731
+   },
+   {
+    "file": "<cache>/192b4be4ccf2b26a86246b39.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202202010000.zip",
+    "sha256": "a5c53d5ced31697b96b3f56081d66890c5516b74ebc28b47752ec3350a18191f",
+    "sha256_equals_request_log": true,
+    "bytes": 18222748
+   },
+   {
+    "file": "<cache>/306166ef8d47cd74d68ad40e.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202203010000.zip",
+    "sha256": "5a453185fc371a527bd5a6d2a88fe4c0e0c14280d4958124166bced2c0ed51ee",
+    "sha256_equals_request_log": true,
+    "bytes": 17502436
+   },
+   {
+    "file": "<cache>/6389d20a85f1fb5ad897df97.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202204010000.zip",
+    "sha256": "1a56f4006eb15c56d63e2998f3069f27515d36b53a78aa6d53878e1cb0d9989c",
+    "sha256_equals_request_log": true,
+    "bytes": 19464357
+   },
+   {
+    "file": "<cache>/8e1db59184a1ae42f3875dd0.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202205010000.zip",
+    "sha256": "15c266f36fd249fdc6d545d169013afe8334e185136a9007edfedb3bb5e7e6b5",
+    "sha256_equals_request_log": true,
+    "bytes": 17675744
+   },
+   {
+    "file": "<cache>/90a90e7314eb87069276ca9c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202206010000.zip",
+    "sha256": "d5ce331df3c20992a26722a15d68bed8fdad88f49302807aae23e71084b3f5ca",
+    "sha256_equals_request_log": true,
+    "bytes": 20514122
+   },
+   {
+    "file": "<cache>/de064af3ce3f92399b7f65de.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202207010000.zip",
+    "sha256": "64679231bcdd40ffe533274b96aff2acfd7b2941eecdbd1a089948192d89b8d6",
+    "sha256_equals_request_log": true,
+    "bytes": 18209672
+   },
+   {
+    "file": "<cache>/35609a23646cbb3fc18d8af7.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202208010000.zip",
+    "sha256": "544d5cdbb10332429146daa01ef82179a2632c76000d3287abd32912844b3307",
+    "sha256_equals_request_log": true,
+    "bytes": 21201191
+   },
+   {
+    "file": "<cache>/d2d375a7ca3880e93a27cf41.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202209010000.zip",
+    "sha256": "c86b6e691967f390b7071245beabbb685ad7589e1c228eb93004c0d02a1586de",
+    "sha256_equals_request_log": true,
+    "bytes": 17938897
+   },
+   {
+    "file": "<cache>/9b4f46df51632afc61fc4921.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202210010000.zip",
+    "sha256": "f0e012e069bf94456b47b600eee3ad4adea8dfd5b861233c4e8a9d8b27c765f5",
+    "sha256_equals_request_log": true,
+    "bytes": 23819085
+   },
+   {
+    "file": "<cache>/5a75377766831cd5c158a2a7.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202211010000.zip",
+    "sha256": "f0ff1ad4c7cc1d9ce4bab475bd09f0f5a54046a1692aeda0f22ff70f7d55ef6e",
+    "sha256_equals_request_log": true,
+    "bytes": 19625565
+   },
+   {
+    "file": "<cache>/4a3823cc01d006524da7ffae.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202212010000.zip",
+    "sha256": "fdb94d78a755951795a37e1a853d0ddc583905e073f8bee3beb4109ae7cbc98f",
+    "sha256_equals_request_log": true,
+    "bytes": 24231724
+   },
+   {
+    "file": "<cache>/da4f7d26c43686c41bda7732.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202301010000.zip",
+    "sha256": "0cc2037b79527caef5c186df90aa4b7e97c856bfce636a222cadaacac0b252c8",
+    "sha256_equals_request_log": true,
+    "bytes": 20616110
+   },
+   {
+    "file": "<cache>/7ae6dc49e85391fc580868ac.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202302010000.zip",
+    "sha256": "c63c675219c07c75887684b4b5830ba7c712edda9d5e6b4f27444b0c9418fa20",
+    "sha256_equals_request_log": true,
+    "bytes": 18714124
+   },
+   {
+    "file": "<cache>/5035d47965e63d423da1ff05.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202303010000.zip",
+    "sha256": "2ea0d2a0f2218a24ceb9cdfeac0dc07c3e9340efa725fe0f91cf8e43732d435d",
+    "sha256_equals_request_log": true,
+    "bytes": 24581001
+   },
+   {
+    "file": "<cache>/3f64716efd81831cc5798987.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202304010000.zip",
+    "sha256": "f5278f7da21525335d9d575c0af393e725af1fe8987ac46c34f7025071213727",
+    "sha256_equals_request_log": true,
+    "bytes": 23627942
+   },
+   {
+    "file": "<cache>/544115e4bd2bb38e2baf038c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202305010000.zip",
+    "sha256": "527a95b7c00bc51504b9b34b8cafa8316ea0df437088c868ea773a6207a97b19",
+    "sha256_equals_request_log": true,
+    "bytes": 20865664
+   },
+   {
+    "file": "<cache>/b260d4c6525bd9c39ec6c534.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202306010000.zip",
+    "sha256": "c5a4de41adc14c5149b33a7a2dec694272c4519cb7731385f4649d77c579a726",
+    "sha256_equals_request_log": true,
+    "bytes": 24583122
+   },
+   {
+    "file": "<cache>/24db87518ffc0b4d95b15199.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202307010000.zip",
+    "sha256": "2ba486e8da9f365768fe3956bbc0930e9d0c91ca3995692fa65f12238e8684ce",
+    "sha256_equals_request_log": true,
+    "bytes": 21811614
+   },
+   {
+    "file": "<cache>/a07d7dd3be9ac14293bbbae5.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202308010000.zip",
+    "sha256": "ff89f0ff4203f1d977973910876a6e886fceccd6f7b655cde7cb362c356dda38",
+    "sha256_equals_request_log": true,
+    "bytes": 21563163
+   },
+   {
+    "file": "<cache>/cc4e3594f1fbb877dc390d06.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202309010000.zip",
+    "sha256": "b43ddc188032102e0e88a5a8c7c6616d2298e28d1a2cf2739da942f67baee3dd",
+    "sha256_equals_request_log": true,
+    "bytes": 20762557
+   },
+   {
+    "file": "<cache>/71d83aafe5d5680ae3786549.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202310010000.zip",
+    "sha256": "974851de11d5d7a59cd3b4363d9248b31422353a3b1ef40cb45374b73c84705c",
+    "sha256_equals_request_log": true,
+    "bytes": 25838907
+   },
+   {
+    "file": "<cache>/83d6342d3c7aede498718500.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202311010000.zip",
+    "sha256": "34d8c59303e3dee2853fb8e768bb9d27008a76ebbbe9bc50a791179e417b0942",
+    "sha256_equals_request_log": true,
+    "bytes": 25171530
+   },
+   {
+    "file": "<cache>/992d066039efd01207671230.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202312010000.zip",
+    "sha256": "fdcdfa6db08d3a6ff76a9d0f84f3f6db649d4c3449860ed091506a45f468d96f",
+    "sha256_equals_request_log": true,
+    "bytes": 26475819
+   },
+   {
+    "file": "<cache>/c3b85066a9f918acddd35853.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202401010000.zip",
+    "sha256": "d07beea6bea8692f915590bbc13e05119653d742d6aaf6e24283131d647bb7b5",
+    "sha256_equals_request_log": true,
+    "bytes": 22576818
+   },
+   {
+    "file": "<cache>/5f9c144a8a0132e51202e56c.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202402010000.zip",
+    "sha256": "c974eac6aea7a771e484c9ecfc28bc2912427f1319526b0c640e8146cf66c8d9",
+    "sha256_equals_request_log": true,
+    "bytes": 24959947
+   },
+   {
+    "file": "<cache>/33e6b5809226401643859021.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202403010000.zip",
+    "sha256": "5f1aa705b72bce47e222abbb38c2bbf20672e1db6c8165b003118d53888a5db2",
+    "sha256_equals_request_log": true,
+    "bytes": 26555438
+   },
+   {
+    "file": "<cache>/328ac2d7a4d4f0ca9ab0b7bf.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202404010000.zip",
+    "sha256": "ad1e914684e02e5bfa63faa6dc10cfeb640e1653f3633f2f349a3852e6587c82",
+    "sha256_equals_request_log": true,
+    "bytes": 21314358
+   },
+   {
+    "file": "<cache>/9ddf2d8e9c05b1098f01a0fa.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202405010000.zip",
+    "sha256": "741ed97259fcc58a4264fb18540c31926f46a184a170cf401814684411434ff1",
+    "sha256_equals_request_log": true,
+    "bytes": 26290753
+   },
+   {
+    "file": "<cache>/120c9610b7b858ffe2d67d03.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202406010000.zip",
+    "sha256": "6815dd2fff1417ac08f3d7e696da6166440c0f06b1e511ebad81d62577217a6f",
+    "sha256_equals_request_log": true,
+    "bytes": 25791691
+   },
+   {
+    "file": "<cache>/81ae91734b0d0cefecdc562d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202407010000.zip",
+    "sha256": "31804ec05289f3f2292191de8aab8c2aaed0d4881baa871478ab3bcdfcc426b2",
+    "sha256_equals_request_log": true,
+    "bytes": 27095474
+   },
+   {
+    "file": "<cache>/b12a8c6185ed149b5861507d.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202408010000.zip",
+    "sha256": "5aa2747e0ce5fc9a377550b6367a509a0b94095cea543d2a4816a37cd177a58c",
+    "sha256_equals_request_log": true,
+    "bytes": 21775934
+   },
+   {
+    "file": "<cache>/3e4987c5f8e0f42fd7ad0ad6.bin",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202409010000.zip",
+    "sha256": "0beda530d6fb6afef33cf905fc320217898d4975df4a3ea4b8ca6dbafc9e6eaa",
+    "sha256_equals_request_log": true,
+    "bytes": 21241428
+   }
+  ],
+  "cache_request_log": {
+   "file": "<cache>/requests.jsonl",
+   "sha256": "71204f686571809a3df209a0174e012a9b1c6e736bbb7b0f6deec9a3cd0975c4",
+   "entries": 136
+  },
+  "cache_note": "all 136 cached responses were read (6 registration tables, 65 monthly DISPATCH_UNIT_SCADA files 2020-08..2025-12, 65 DATA listings); newest archive month 2025-12; every SHA-256 equals the request log"
+ },
+ "checks": [
+  {
+   "item": "registration snapshot, rehearsal (2024-12)",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "wind 76 stations / 82 DUIDs, solar 100 / 101, hybrids left out of solar ['GULLRGWF', 'KEP', 'PAREP']; DUALLOC tie report equal; DUDETAILSUMMARY ties 0, 678 in-effect DUIDs; VERSIONNO as string changes neither set"
+  },
+  {
+   "item": "registration snapshot, recount (2025-12)",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "wind 77 / 84 DUIDs (regions {'NSW1': 17, 'QLD1': 8, 'SA1': 25, 'TAS1': 3, 'VIC1': 24}, the count's 77), solar 108 / 109; 728 in-effect DUIDs, 0 DUDETAILSUMMARY ties, DUALLOC ties 58 (20 candidates), none changes the energy source; 'Solar' on 147 GENUNITS rows"
+  },
+  {
+   "item": "daily values, rehearsal (aggregation, valid days)",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "176 x 1918 station-days; counts equal; float32 means bit-identical on 280768 valid cells; NaN elsewhere; sequential, pairwise and fsum summation give the same float32 values; data issues {'identical_repeats': 0, 'conflicts': 0, 'nonfinite': 0, 'out_of_range_rows': 0, 'dropped_rows_post_cutoff_file': 0, 'rows_used': 83633280}"
+  },
+  {
+   "item": "daily values, recount",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "185 x 1614 station-days; bit-identical on 252001 valid cells; data issues {'identical_repeats': 0, 'conflicts': 0, 'nonfinite': 0, 'out_of_range_rows': 0, 'dropped_rows_post_cutoff_file': 0, 'rows_used': 75181296}"
+  },
+  {
+   "item": "file assignment at the cutoff",
+   "agreement": "exact (rule not exercised)",
+   "largest_difference": 0,
+   "detail": "implemented independently; 0 rows of a pre-cutoff day in a post-cutoff file in either run: every monthly file holds the intervals ending M-01 00:05 .. (M+1)-01 00:00, so the 00:00 interval of the cutoff day is in the cutoff month file; every station has 288 intervals on 2024-12-31 and 2025-12-31"
+  },
+  {
+   "item": "monthly file records and month logs",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "URL, cache file and SHA-256 of the 63 rehearsal and 53 recount files; rows, candidate rows, days without rows, last row day per month; no off-grid row"
+  },
+  {
+   "item": "archive layout check (DATA listings 2020-08..2025-12)",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "each of the 65 cached listings names exactly one DISPATCH_UNIT_SCADA file with the expected name (PUBLIC_DVD_ before 2024-08, FILE01 after); stored archive_layout_check equal"
+  },
+  {
+   "item": "S1-S4 per station, rehearsal",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "S1 69, S2 69, S3 75, S4 69; n = 66; the same ten failing stations"
+  },
+  {
+   "item": "S1-S4 per station, recount",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "{'S1': 75, 'S2': 76, 'S3': 77, 'S4': 75}; n = 74; failures {'CLRKCRWF': ['S1'], 'GSWF1B': ['S4'], 'WAMBOWF1': ['S1', 'S2', 'S4']}"
+  },
+  {
+   "item": "degenerate station pairs",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "none among 2,145 (rehearsal) and 2,701 (recount) station pairs"
+  },
+  {
+   "item": "greedy matching, rehearsal (P_greedy, pair order, r)",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "P_greedy 33, no unpaired station; r bit-identical; logged share, run, lag correlations, level and weekday-removed correlations: max difference 0.0"
+  },
+  {
+   "item": "greedy matching, recount",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "P_greedy 37 in the stored order; r bit-identical; against the count report the same 37 pairs, max |r difference| 1.50e-08 (float32 storage)"
+  },
+  {
+   "item": "rule A, rehearsal",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "all 66 units valid on 2025-01-01..2025-10-08; 0 pairs removed; P = 33"
+  },
+  {
+   "item": "strata",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "rehearsal 8, 8, 8, 9 (r 0.0034-0.6285, 0.6577-0.8035, 0.8076-0.8567, 0.8715-0.9891); recount 9, 9, 9, 10 with the stored bounds"
+  },
+  {
+   "item": "per-world pair selection (key [3, s, w])",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "8 worlds x 32 pairs, stratum and k"
+  },
+  {
+   "item": "wind reserve and solar sequences (keys [6], [8])",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "rehearsal 76 wind / 100 solar, recount 77 / 108"
+  },
+  {
+   "item": "probe-slot order (key [9, w]) and probe strata order",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "all eight worlds"
+  },
+  {
+   "item": "probe and background fill, fragment of every slot",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "8 worlds x 128 reserve rows: class, station, k, context and label dates, solar label text; counts by block, class and k equal (probe wind 13-20, solar 44-51; background wind 0-2)"
+  },
+  {
+   "item": "control class per unit and per stratum",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "probe_control_class and control_class_by_stratum of every world"
+  },
+  {
+   "item": "fragment arrays (train.npz of the 8 policies)",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "64 arrays of 256 x 144 float32, bit-identical"
+  },
+  {
+   "item": "evaluation arrays",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "pre/post_near/post_far contexts and targets, scale_lag7_fixed_pre_context and scale_lag1_fixed_pre_context (shared window), bit-identical in every world"
+  },
+  {
+   "item": "target flags",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "64 flagged target days in world_03 (post_near) and world_04 (pre): 2025-03-04 has 287 intervals for every DUID; no other flag"
+  },
+  {
+   "item": "policy files: masks (assignments.npz), schedules, training seeds, T strata",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "masks C, Z, Z_complement, R, Q, L, S, T from tpami_policies_v01 with the wind master seed; schedule.json content equal"
+  },
+  {
+   "item": "leak-check counts and low-information targets",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "no fatal hit; world_03: 115 low-information post hits per policy (WOODLWN post_near target at 0 MW); world_04: 109-113 post and 109-112 pre hits (WOODLWN pre, KEP post_far); expected pre hits 32/32/32/16/8/4/2"
+  },
+  {
+   "item": "probe-label diagnostic (max |r| of first differences)",
+   "agreement": "agrees within rounding",
+   "largest_difference": 3.3306690738754696e-16,
+   "detail": "0.77-0.90 per world"
+  },
+  {
+   "item": "reserve report and rule-A report",
+   "agreement": "exact",
+   "largest_difference": 0.0,
+   "detail": "manifest reserve_report (scale, CV, share <= 0, regions) of every world; a_removed_report counts and selected-unit summary"
+  },
+  {
+   "item": "recount capacity (formal calendar, 32 pairs and layout_24_pairs)",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "32 pairs: probe 34-36 wind / 28-30 solar, background 0-3 wind / 61-64 solar, pools probe 34-36 wind and 83-91 solar, background 0-3 and 215-221; layout_24_pairs: 29 reserve stations, probe 64 wind, background 21-32 wind / 32-43 solar, vacated rows 32 solar; control-class totals 71/74/66/73 wind units per stratum"
+  },
+  {
+   "item": "windows.by_world of the design",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "reproduced by the recomputed calendar and by acquire_wind_v01.calendar; shared window, S1 union, A range, evaluation range, pair-rule period equal"
+  },
+  {
+   "item": "world manifest integrity",
+   "agreement": "exact",
+   "largest_difference": 0,
+   "detail": "SHA-256 of the 160 world files equal to manifest.json"
+  },
+  {
+   "item": "offline tests re-run",
+   "agreement": "27 passed",
+   "largest_difference": 0,
+   "detail": "scripts/test_wind_domain_v01.py with numpy 2.2.6, run outside the project (no bytecode or pytest cache written)"
+  },
+  {
+   "item": "stored invariance test re-run (their script, read-only on the cache)",
+   "agreement": "reproduced",
+   "largest_difference": 0,
+   "detail": "invariant True; base equals stored {'selection': True, 'world_files': True, 'daily_values': True, 'report_counts': True}; perturbed rows 16021833; fragment level only allowed True; negative control changed selection True"
+  }
+ ],
+ "additional_analyses": {
+  "newest_month_listing_simulation": {
+   "day1": "NotYetPublished",
+   "day1_listing_cached": true,
+   "day2": "NotYetPublished again (stale cached listing)",
+   "day2_requests_sent": [],
+   "partial_day1_parts": [
+    "PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202610010000.zip"
+   ],
+   "partial_day2_parts_after_restart": [
+    "PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202610010000.zip"
+   ]
+  },
+  "invariance_power_planted_leaks": [
+   {
+    "variant": "correct",
+    "detected": false,
+    "changed": {
+     "stations": false,
+     "formed": false,
+     "world_pairs": false,
+     "fragments": false
+    }
+   },
+   {
+    "variant": "S2_leak",
+    "detected": false,
+    "changed": {
+     "stations": false,
+     "formed": false,
+     "world_pairs": false,
+     "fragments": false
+    }
+   },
+   {
+    "variant": "S3_leak",
+    "detected": false,
+    "changed": {
+     "stations": false,
+     "formed": false,
+     "world_pairs": false,
+     "fragments": false
+    }
+   },
+   {
+    "variant": "S4_leak",
+    "detected": true,
+    "changed": {
+     "stations": true,
+     "formed": true,
+     "world_pairs": true,
+     "fragments": true
+    }
+   },
+   {
+    "variant": "r_leak",
+    "detected": true,
+    "changed": {
+     "stations": true,
+     "formed": true,
+     "world_pairs": true,
+     "fragments": true
+    }
+   }
+  ],
+  "world_overlap": {
+   "rehearsal": {
+    "P": 33,
+    "stratum_sizes": [
+     8,
+     8,
+     8,
+     9
+    ],
+    "pairs_used_in_any_world": 33,
+    "pairs_in_every_world": 27,
+    "pairwise_shared_pairs_min": 31,
+    "pairwise_shared_pairs_max": 32,
+    "pairwise_shared_pairs_mean": 31.071428571428573
+   },
+   "recount_as_if_all_pass_A": {
+    "P": 37,
+    "stratum_sizes": [
+     9,
+     9,
+     9,
+     10
+    ],
+    "pairs_used_in_any_world": 37,
+    "pairs_in_every_world": 13,
+    "pairwise_shared_pairs_min": 27,
+    "pairwise_shared_pairs_max": 29,
+    "pairwise_shared_pairs_mean": 27.678571428571427
+   }
+  },
+  "exposed_units_by_control_class": {
+   "rehearsal": {
+    "C": {
+     "wind": 0,
+     "solar": 0
+    },
+    "Z": {
+     "wind": 66,
+     "solar": 190
+    },
+    "Z_complement": {
+     "wind": 67,
+     "solar": 189
+    },
+    "R": {
+     "wind": 67,
+     "solar": 189
+    },
+    "Q": {
+     "wind": 33,
+     "solar": 95
+    },
+    "L": {
+     "wind": 16,
+     "solar": 48
+    },
+    "S": {
+     "wind": 6,
+     "solar": 26
+    },
+    "T": {
+     "wind": 1,
+     "solar": 15
+    }
+   },
+   "recount": {
+    "C": {
+     "wind": 0,
+     "solar": 0
+    },
+    "Z": {
+     "wind": 143,
+     "solar": 113
+    },
+    "Z_complement": {
+     "wind": 141,
+     "solar": 115
+    },
+    "R": {
+     "wind": 142,
+     "solar": 114
+    },
+    "Q": {
+     "wind": 74,
+     "solar": 54
+    },
+    "L": {
+     "wind": 35,
+     "solar": 29
+    },
+    "S": {
+     "wind": 17,
+     "solar": 15
+    },
+    "T": {
+     "wind": 8,
+     "solar": 8
+    }
+   }
+  },
+  "sensitivity_i_coverage": {
+   "rehearsal": {
+    "S": [
+     {
+      "w": 0,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 1,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 2,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 3,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 4,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 5,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 6,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 7,
+      "exposed": 4,
+      "exposed_in_wind_wind_pairs": 0
+     }
+    ],
+    "T": [
+     {
+      "w": 0,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 1,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 2,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 3,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 4,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 5,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 6,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 7,
+      "exposed": 2,
+      "exposed_in_wind_wind_pairs": 0
+     }
+    ],
+    "L": [
+     {
+      "w": 0,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 1,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 2,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 3,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 2
+     },
+     {
+      "w": 4,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 5,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 1
+     },
+     {
+      "w": 6,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 7,
+      "exposed": 8,
+      "exposed_in_wind_wind_pairs": 1
+     }
+    ],
+    "Q": [
+     {
+      "w": 0,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 1,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 2,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 0
+     },
+     {
+      "w": 3,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 5
+     },
+     {
+      "w": 4,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 4
+     },
+     {
+      "w": 5,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 3
+     },
+     {
+      "w": 6,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 7
+     },
+     {
+      "w": 7,
+      "exposed": 16,
+      "exposed_in_wind_wind_pairs": 6
+     }
+    ]
+   },
+   "recount_S_T_exposed_kept_per_world": {
+    "S": [
+     3,
+     3,
+     2,
+     2,
+     1,
+     1,
+     3,
+     2
+    ],
+    "T": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     0,
+     1
+    ]
+   }
+  },
+  "zero_spans_in_s1_union": {
+   "recount": [
+    {
+     "station": "ELAINEWF",
+     "days_le_zero": 73,
+     "longest_run": 73,
+     "share": 0.1825
+    },
+    {
+     "station": "MCINTYR",
+     "days_le_zero": 34,
+     "longest_run": 11,
+     "share": 0.085
+    },
+    {
+     "station": "WOODLWN",
+     "days_le_zero": 31,
+     "longest_run": 26,
+     "share": 0.0775
+    },
+    {
+     "station": "BULGANA",
+     "days_le_zero": 27,
+     "longest_run": 9,
+     "share": 0.0675
+    },
+    {
+     "station": "STWF",
+     "days_le_zero": 27,
+     "longest_run": 7,
+     "share": 0.0675
+    }
+   ],
+   "rehearsal": [
+    {
+     "station": "GSWF1A",
+     "days_le_zero": 188,
+     "longest_run": 160,
+     "share": 0.47
+    },
+    {
+     "station": "CROOKWF2",
+     "days_le_zero": 43,
+     "longest_run": 43,
+     "share": 0.1075
+    },
+    {
+     "station": "FLYCRKWF",
+     "days_le_zero": 29,
+     "longest_run": 17,
+     "share": 0.0725
+    },
+    {
+     "station": "BRYB2WF",
+     "days_le_zero": 17,
+     "longest_run": 17,
+     "share": 0.0425
+    },
+    {
+     "station": "LKBONNY3",
+     "days_le_zero": 14,
+     "longest_run": 7,
+     "share": 0.035
+    }
+   ]
+  },
+  "k5_probe_windows_what_if": {
+   "note": "wind probe windows with k = 5 that pass the fragment rule (all 144 days valid, S2-S4 on the context), per world; they share no station-day with background windows k = 0..2 or probe windows k = 1..4",
+   "per_world": [
+    {
+     "w": 0,
+     "probe_wind_k1_4": 36,
+     "valid_wind_k5_windows": 5,
+     "k5_context": [
+      "2020-08-26",
+      "2020-12-31"
+     ]
+    },
+    {
+     "w": 1,
+     "probe_wind_k1_4": 35,
+     "valid_wind_k5_windows": 9,
+     "k5_context": [
+      "2020-09-11",
+      "2021-01-16"
+     ]
+    },
+    {
+     "w": 2,
+     "probe_wind_k1_4": 35,
+     "valid_wind_k5_windows": 8,
+     "k5_context": [
+      "2020-09-27",
+      "2021-02-01"
+     ]
+    },
+    {
+     "w": 3,
+     "probe_wind_k1_4": 36,
+     "valid_wind_k5_windows": 8,
+     "k5_context": [
+      "2020-10-13",
+      "2021-02-17"
+     ]
+    },
+    {
+     "w": 4,
+     "probe_wind_k1_4": 34,
+     "valid_wind_k5_windows": 7,
+     "k5_context": [
+      "2020-10-29",
+      "2021-03-05"
+     ]
+    },
+    {
+     "w": 5,
+     "probe_wind_k1_4": 36,
+     "valid_wind_k5_windows": 8,
+     "k5_context": [
+      "2020-11-14",
+      "2021-03-21"
+     ]
+    },
+    {
+     "w": 6,
+     "probe_wind_k1_4": 36,
+     "valid_wind_k5_windows": 8,
+     "k5_context": [
+      "2020-11-30",
+      "2021-04-06"
+     ]
+    },
+    {
+     "w": 7,
+     "probe_wind_k1_4": 36,
+     "valid_wind_k5_windows": 9,
+     "k5_context": [
+      "2020-12-16",
+      "2021-04-22"
+     ]
+    }
+   ],
+   "data_issues": {
+    "identical_repeats": 0,
+    "conflicts": 0,
+    "nonfinite": 0,
+    "out_of_range_rows": 0,
+    "dropped_rows_post_cutoff_file": 0,
+    "rows_used": 87228672
+   }
+  },
+  "archive_wide_short_days_2020_08_to_2025_12": [
+   [
+    "2024-09-05",
+    279
+   ],
+   [
+    "2024-11-19",
+    284
+   ],
+   [
+    "2025-03-04",
+    287
+   ]
+  ]
+ },
+ "findings": [
+  {
+   "id": "B1",
+   "severity": "blocker",
+   "title": "The newest-month DATA listing is cached even when it names no DISPATCH_UNIT_SCADA file or only some parts",
+   "where": [
+    "scripts/acquire_wind_v01.py:596-609 (month_parts)",
+    "scripts/acquire_wind_v01.py:248-268 (WindClient.get: the not-yet-published wrapper covers HTTP 404 only)",
+    "scripts/acquire_usgs_v01.py:105-112 (any validated 200 is cached)",
+    "scripts/acquire_wind_v01.py:999-1001, 1008-1009",
+    "protocol/wind_design_v01.json:1387 (fetch_failures)"
+   ],
+   "detail": "fetch_failures says that for 2026-10 'a listing that names no DISPATCH_UNIT_SCADA file means not yet published: the run stops without caching'. valid_listing() accepts any HTML listing, so the 2026-10 listing is cached on HTTP 200; month_parts() then raises NotYetPublished and main() prints 'nothing cached or recorded'. Every restart reads the cached listing and sends no request. Offline simulation with the project code and a fake server (logs/sim_newest_listing.json): day 1 listing without the file -> NotYetPublished and the listing cached; day 2 the server lists FILE01 and FILE02 -> NotYetPublished again, zero requests sent. With FILE01 listed and FILE02 published later, the restart keeps reading FILE01 only.",
+   "failure_scenario": "The formal run starts on the first day the MMSDM_2026_10 DATA folder appears, before DISPATCH_UNIT_SCADA (or its FILE02) is uploaded. Either the run never proceeds without editing the formal cache by hand, or 2026-10 is read from FILE01 alone: days without rows make it a failed file in the stop range (domain stops, no rule may change), or missing DUID-intervals make units fail rule A.",
+   "fix": "Before freezing (the code is pinned at freezing): never cache the 2026-10 listing (fetch it on every start and record its SHA-256 in the report), or cache it only once it names FILE01, and re-read it after all parts are fetched, requiring an unchanged part list. Add an offline restart test."
+  },
+  {
+   "id": "S1",
+   "severity": "should-fix",
+   "title": "The eight worlds share almost all pairs and adjacent calendars, but uncertainty is a world-level bootstrap only",
+   "where": [
+    "protocol/wind_design_v01.json:1152 (worlds.rule)",
+    "protocol/wind_design_v01.json:1210 (uncertainty)",
+    "protocol/wind_design_v01.json:5 and 1220 ('non-overlapping 2026 periods')"
+   ],
+   "detail": "Rehearsal: every pair of worlds shares 31-32 of its 32 pairs, and 27 pairs are in all eight worlds. Recount (as if all 37 pairs passed A): 27-29 shared, 13 in all worlds. World w's post_near target equals world w+1's pre target, and contexts overlap. Only the pre targets are non-overlapping.",
+   "failure_scenario": "Percentile intervals from resampling 8 worlds treat 8 calendar shifts of one panel of about 32 pairs as independent replicates. They mostly show calendar variation, not variation over pairs, and are too narrow for claims about wind stations. A referee will ask why.",
+   "fix": "State the overlap. Describe world-level intervals as calendar variation. Add a pair-cluster bootstrap sensitivity (resample the P pairs; every world keeps the resampled pairs' units). Correct 'non-overlapping periods' to 'non-overlapping pre targets'."
+  },
+  {
+   "id": "S2",
+   "severity": "should-fix",
+   "title": "Nearly half of the probe-slot controls are solar, and the decision text still says the probe block stays wind",
+   "where": [
+    "protocol/wind_design_v01.json:1396 (decisions.fragment_pool_capacity.reason)",
+    "protocol/wind_design_v01.json:1162 (probe_sequence)",
+    "protocol/wind_design_v01.json:1177 (capacity_note)"
+   ],
+   "detail": "Recount: 28-30 of 64 probe slots per world are solar (44-47%); Z replaces a solar fragment for 113 of 256 exposed units. Rehearsal: 44-51 of 64 are solar (69-80%); Z 190 of 256, T 15 of 16. Solar contexts differ from wind contexts (median lag-7 scale about 7.5 MW against 18-44 MW; CV 0.36 against 0.5-0.7). The k = 1..4 limit is not forced: wind windows with k = 5 (2020-21, pre-cutoff, no station-day overlap with background k <= 2) add 5-9 valid wind windows per world in the recount (logs/k5_capacity.json). That would cut solar to 19-23 of 64 at the cost of 12 more pinned files (2020-08..2021-07).",
+   "failure_scenario": "tau and sigma mix 'add own pre window' with 'remove a wind or a solar fragment' in about equal parts. Sensitivity (i) removes units from contrasts but not solar fragments from the treatment (the exposed slots of other pairs). A referee can attribute part of the spillover to the class of the removed control.",
+   "fix": "Amend the stale reason. Decide k = 5 (and possibly k = 6) before freezing. Preregister the control-class contrast (tau and sigma by the class of the replaced fragment). Class is assigned to random positions of the [3, s, w] permutation, independently of the masks, so this is a randomized comparison."
+  },
+  {
+   "id": "S3",
+   "severity": "should-fix",
+   "title": "The invariance test compares decisions only, so leaks into threshold rules go undetected",
+   "where": [
+    "scripts/invariance_test_wind_v01.py:65-75 (selection)",
+    "scripts/invariance_test_wind_v01.py:152-155 (negative control)",
+    "scripts/invariance_test_wind_v01.py:163"
+   ],
+   "detail": "Planted-leak experiment with the pipeline of this review on the rehearsal data (post-cutoff daily means replaced at random, presence kept; one rule reads 8 post-cutoff days; logs/leak_power.json). S2 leak: not detected. S3 leak: not detected. S4 leak: detected. Pairing-r leak: detected. The negative control drops rows (a presence change), not values, so it does not show that a value change before the cutoff would be detected. Static review finds no leak: every rule reads only windows ending on or before the cutoff, and the calendars equal the design.",
+   "failure_scenario": "A later code edit lets S2 or S3 (or the fragment S2-S4 rule) read days after the cutoff. The invariance test still reports 'invariant'.",
+   "fix": "Also compare the statistics behind the decisions: positive-day counts, lag-7 MAE and longest run per station and per candidate fragment; r for all station pairs; the stored scales. Add a value-based negative control: perturb the values of one shared-window day of one station, keep presence, and require r to change."
+  },
+  {
+   "id": "S4",
+   "severity": "should-fix",
+   "title": "Nothing ties the frozen formal run to the reviewed recount",
+   "where": [
+    "scripts/wind_freeze_v01.py:73, 84-88 (pins fetched from the network unless --source-cache is given)",
+    "scripts/wind_freeze_v01.py:157 (--record optional)",
+    "scripts/prepare_wind_worlds_v01.py:449-454 (formal builder checks code and design, not the acquisition outputs)",
+    "scripts/acquire_wind_v01.py:959-966 (no SHA-256 of daily.npz recorded)"
+   ],
+   "detail": "pre_freeze_tasks item 9 requires the recount, rehearsal and review records, but freeze() pins them only if they are passed as optional arguments. Pinning from the network can give bytes that differ from the 53 files of the recount. No check compares the formal pre-cutoff selection (S1-S4, degenerate pairs, formed pairs and r) with the recount. The builder reads daily.npz without any recorded hash.",
+   "failure_scenario": "AEMO republishes a 2024 month before freezing, or a daily.npz is replaced between acquisition and world building. The formal pairs and strata then differ from the reviewed recount, and no step notices.",
+   "fix": "Freeze from the recount cache and require every pin's SHA-256 to equal the recount report's files. Make the recount, rehearsal, invariance and review records mandatory. In formal mode, stop unless the pre-cutoff screening log equals the recount's, before any 2026 file is parsed. Record the SHA-256 of daily.npz and the other acquisition outputs, and check them in the builder."
+  },
+  {
+   "id": "S5",
+   "severity": "should-fix",
+   "title": "An archive-wide gap would remove every unit through rule A",
+   "where": [
+    "protocol/wind_design_v01.json:1133 (availability_rule)",
+    "protocol/wind_design_v01.json:1389 (stop)"
+   ],
+   "detail": "Over 1,979 archive days (2020-08..2025-12), three days lack intervals for every DUID: 2024-09-05 (279 intervals), 2024-11-19 (284) and 2025-03-04 (287). Rule A needs at least 274 intervals on each of 281 days for each unit.",
+   "failure_scenario": "A day in 2026-01-01..10-08 misses 15 or more intervals for every DUID. Every unit fails A, P = 0, and the domain stops with 'no rule changed', for an archive artefact rather than a station property.",
+   "fix": "Before freezing, state this consequence, or define a rule for days on which the archive itself lacks intervals for every DUID. Report the archive-wide interval count per day."
+  },
+  {
+   "id": "S6",
+   "severity": "should-fix",
+   "title": "The domain's evidential role is contradictory, and its analysis items exist in no frozen plan",
+   "where": [
+    "protocol/wind_design_v01.json:1208 ('all worlds of this domain confirmatory' and 'non-blind supplementary')",
+    "protocol/wind_design_v01.json:1195, 1216-1217",
+    "protocol/tpami_domain_analysis_plan_v01.json (scope: USGS and GHCN only)"
+   ],
+   "detail": "No analysis plan or script yet implements the wind items: the stored lag-1 scale instead of recomputation, sensitivities (i) and (ii), flag masking, the control-class contrast and the 48-unit mode.",
+   "failure_scenario": "The wind analysis is written after predictions exist, or reuses the station code and recomputes the lag-1 scale from each world's own pre context, against changes_after_rehearsal entry 7.",
+   "fix": "State whether wind results enter any confirmatory claim. Name the wind analysis amendment and require it to be frozen before any wind prediction is generated."
+  },
+  {
+   "id": "N1",
+   "severity": "note",
+   "title": "The degenerate rule removes station pairs, not stations",
+   "where": [
+    "protocol/wind_design_v01.json:1132",
+    "scripts/acquire_wind_v01.py:874-882"
+   ],
+   "detail": "In the recount, none of the 2,701 station pairs is degenerate before the cutoff. A record copied between two evaluation stations after the cutoff (in different pairs, or in one pair) would put one unit's target inside the other's exposed probe window: a fatal leak-check hit, and the domain stops.",
+   "failure_scenario": "A SCADA substitution in 2026 makes two stations' daily means identical for 16 days. The build stops, with no reselection.",
+   "fix": "State the consequence."
+  },
+  {
+   "id": "N2",
+   "severity": "note",
+   "title": "Zero-output histories of evaluation units are not screened",
+   "where": [
+    "protocol/wind_design_v01.json:1124-1128 (S2-S4 on the shared window only)",
+    "protocol/wind_design_v01.json:1217"
+   ],
+   "detail": "Rehearsal GSWF1A: 188 days at or below 0 MW in the S1 union, 160 of them consecutive. Its early-history fragment in worlds 3-4 is almost all zeros, which gives 109-115 low-information hits per policy. Recount ELAINEWF: 73 consecutive days at or below 0 (also WOODLWN 26, MCINTYR 11). Sensitivity (ii) covers targets only.",
+   "failure_scenario": "A few units train on near-empty history fragments, which changes their tau. This is visible only if reported.",
+   "fix": "Report, per unit, the zero-day share of its history fragments. Applying S2 to the S1 union would be a rule change that drops ELAINEWF (P_greedy stays at least 32 by the recount)."
+  },
+  {
+   "id": "N3",
+   "severity": "note",
+   "title": "Sensitivity (i) leaves few exposed units for S and T",
+   "where": [
+    "protocol/wind_design_v01.json:1216"
+   ],
+   "detail": "Recount: S keeps 1-3 of 4 exposed units per world; T keeps 0-2 of 2 (world 6 none). Rehearsal: T keeps an exposed unit in 1 world, S in 6.",
+   "failure_scenario": "Many strata are undefined, and S and T results under (i) are driven by a handful of units.",
+   "fix": "Declare S and T under (i) descriptive, with the undefined handling of the analysis plan."
+  },
+  {
+   "id": "N4",
+   "severity": "note",
+   "title": "An odd wind count leaves one mixed pair",
+   "where": [
+    "protocol/wind_design_v01.json:1165"
+   ],
+   "detail": "Rehearsal worlds 0, 2 and 5 and recount worlds 1 and 2 each have one pair with a wind control for member 0 and a solar control for member 1.",
+   "failure_scenario": "Control class is not a pair attribute in pair-level and sibling analyses.",
+   "fix": "Recommended: when a world's wind count is odd, release the last accepted wind probe fragment, so its slot takes the next solar candidate and its station-days are freed. Cost: one wind fragment in 2 of 8 recount worlds. Keeping the mixed pair is acceptable if stated."
+  },
+  {
+   "id": "N5",
+   "severity": "note",
+   "title": "The formal registration snapshot was rewritten after the cutoff",
+   "where": [
+    "protocol/wind_design_v01.json:40"
+   ],
+   "detail": "Every one of the 22,325 DUDETAILSUMMARY rows of the 2025-12 archive has LASTCHANGED 2026-01-09, including the in-effect rows of all 193 candidate DUIDs. In the 2024-12 rehearsal snapshot, only 2 rows have LASTCHANGED after its cutoff. These are registration attributes, not output values, so this is no value leak, and the rehearsal could not exercise it.",
+   "failure_scenario": "A referee asks whether the candidate set used information after the cutoff.",
+   "fix": "Disclose it in source.registration_snapshot."
+  },
+  {
+   "id": "N6",
+   "severity": "note",
+   "title": "Stale or inaccurate texts",
+   "where": [
+    "protocol/wind_design_v01.json:1203 (pre_freeze_count.not_yet_counted: capacity is now counted)",
+    "protocol/wind_design_v01.json:1396 (fragment_pool_capacity.reason)",
+    "protocol/wind_design_v01.json:1251 (change entry 1 still says source.archive is not edited; entry 3 resolved it)",
+    "protocol/wind_design_v01.json:30 (only DVD-named files are said to lack LASTCHANGED; the FILE01 files of 2024-08 and 2024-09 also lack it, and it appears from 2024-10)",
+    "data/domains_rehearsal_v01/wind_2025_invariance.log:1 (leftover 'interrupted' line)"
+   ],
+   "detail": "Text only; no effect on results.",
+   "failure_scenario": "Readers of the frozen JSON find statements that contradict the recount and the change log.",
+   "fix": "Update the texts before freezing."
+  },
+  {
+   "id": "N7",
+   "severity": "note",
+   "title": "Provenance: the acquisitions ran under an earlier design text",
+   "where": [
+    "data/domains_rehearsal_v01/wind_2025/acquisition/acquisition_report.json and data/domains_feasibility_v01/wind_recount_2025/acquisition/acquisition_report.json (design_sha256 dcb88e23...)"
+   ],
+   "detail": "The worlds, capacity and invariance outputs record design 8de92e2c..., the current text. The earlier text is not kept in the project. The acquisition code reads only the master seed from the design, so the acquisition results are unaffected.",
+   "failure_scenario": "The freeze record pins outputs bound to a design version that no longer exists.",
+   "fix": "Re-run both acquisitions under the final design (about 4 minutes each), or state this in the freeze record."
+  },
+  {
+   "id": "N8",
+   "severity": "note",
+   "title": "Formal-run robustness gaps",
+   "where": [
+    "scripts/acquire_wind_v01.py:999-1001 (a FetchError from the first 2026-10 request is not caught)",
+    "scripts/acquire_usgs_v01.py:102-132 (10 attempts, backoff of at most 300 s)",
+    "scripts/acquire_wind_v01.py:1003-1004 (snapshot_check only after all downloads and parsing)"
+   ],
+   "detail": "A failure of the first 2026-10 request crashes the run without a stop report. A NEMWEB 5xx or maintenance period of about 15 minutes during a 2026 request becomes a permanent recorded failure, and so a domain stop, because one file serves every station. The pin check runs only at the end; the station review had moved it to just after the candidate stage. The risk is low because formal_setup copies every pin first.",
+   "failure_scenario": "A short NEMWEB outage on the formal start day stops the domain for good.",
+   "fix": "Catch FetchError and write a stop report. Consider a longer retry budget for the 20 formal requests. Run snapshot_check right after the candidate stage."
+  },
+  {
+   "id": "N9",
+   "severity": "note",
+   "title": "The calendar is hard-coded, with no runtime check against the design",
+   "where": [
+    "scripts/acquire_wind_v01.py:50-57, 141-161"
+   ],
+   "detail": "Both the recomputed calendar and acquire_wind_v01.calendar('formal') reproduce windows.by_world and the other range fields exactly. No code checks this at run time.",
+   "failure_scenario": "A later edit of the design's window table, or of the code, goes unnoticed.",
+   "fix": "In formal mode, assert that calendar('formal') equals design.windows."
+  },
+  {
+   "id": "N10",
+   "severity": "note",
+   "title": "Pairing by correlation: what a 'sibling' is",
+   "where": [
+    "protocol/wind_design_v01.json:1145-1150, 1132"
+   ],
+   "detail": "Stratum 0 holds forced weak pairs: recount r 0.031-0.705 (CATHROCK/MCINTYR 0.031), rehearsal 0.003-0.629 (CRURWF/KEP). The top stratum holds stages of one farm (HORNSDAL2/HORNSDAL3, 0.994), where sigma_sib approaches tau by construction. The largest lag-1 minus same-day correlation is 0.061 (recount) and 0.094 (rehearsal), so timing is consistent.",
+   "failure_scenario": "A referee reads stratum-0 'siblings' as physical neighbours.",
+   "fix": "State that siblings are statistical pairs, and that the cross-domain comparisons use the fixed weekday-removed bins."
+  },
+  {
+   "id": "N11",
+   "severity": "note",
+   "title": "Non-blind label: the prior-contact check is still open",
+   "where": [
+    "protocol/wind_design_v01.json:1220-1224",
+    "protocol/wind_design_v01.json:1492 (pre_freeze_tasks 8)"
+   ],
+   "detail": "The earlier project computed unit-by-hour intermediate data from DISPATCHLOAD for 2026-01..09. So the author has processed station-level 2026 output, which includes outage behaviour relevant to rule A and to the targets. The label is warranted.",
+   "failure_scenario": "The statement in the paper understates the prior contact.",
+   "fix": "Complete task 8. State explicitly that station-level 2026 data of the same DUIDs were processed in that project and were not used here."
+  }
+ ],
+ "change_entry_judgments": [
+  {
+   "entry": 1,
+   "change": "DVD file names up to 2024-07",
+   "judgment": "justified; reflected in code (acquire_wind_v01.file_name) and, through entry 3, in the text",
+   "evidence": "the 65 cached listings each name exactly one DISPATCH_UNIT_SCADA file with the expected name; counts 36/27 (formal) and 48/15 (rehearsal) verified",
+   "remark": "its last sentence ('texts ... not edited in this draft') is superseded by entry 3; mark it as resolved"
+  },
+  {
+   "entry": 2,
+   "change": "probe-slot order with key [9, w]",
+   "judgment": "justified and correctly implemented",
+   "evidence": "the independent implementation reproduces probe_slot_order, strata order, control class per unit and per stratum, and the totals 71/74/66/73 (recount) and 33/34/29/37 (rehearsal); fragment counts unchanged",
+   "remark": "a pre-freeze change informed by selection-level diagnostics, not outcomes; decisions.fragment_pool_capacity.reason is stale (S2)"
+  },
+  {
+   "entry": 3,
+   "change": "source.archive and values.requests state both names",
+   "judgment": "justified; text correct",
+   "evidence": "file counts and name switch at 2024-08 verified",
+   "remark": "FILE01 files of 2024-08 and 2024-09 also lack LASTCHANGED (N6)"
+  },
+  {
+   "entry": 4,
+   "change": "missing VERSIONNO = 0; exact ties take the later row",
+   "judgment": "justified; counts verified",
+   "evidence": "728 and 678 in-effect DUIDs, 0 DUDETAILSUMMARY ties, DUALLOC ties 58 (20 candidates) and 55 (17), no change of energy source, VERSIONNO as string changes neither set; the code of this review gives the same sets",
+   "remark": "none"
+  },
+  {
+   "entry": 5,
+   "change": "invariance reading of 'dated' and how presence is kept",
+   "judgment": "justified; implemented as stated (acquire_wind_v01.py:479, 418-422)",
+   "evidence": "perturbed values are keyed by DUID, SETTLEMENTDATE and the original string; re-run of the stored test reproduces its result",
+   "remark": "test power is limited (S3)"
+  },
+  {
+   "entry": 6,
+   "change": "derived rehearsal ranges",
+   "judgment": "justified; values correct",
+   "evidence": "evaluation range 2023-10-27..2025-10-08, pair-rule period 2023-10-27..2024-12-31, recent window 2024-01-02..2024-12-31 and stop range 2023-10..2025-10 recomputed",
+   "remark": "none"
+  },
+  {
+   "entry": 7,
+   "change": "stored lag-7 and lag-1 scales over the shared window",
+   "judgment": "justified; the arrays are written correctly (bit-identical to the recomputation)",
+   "evidence": "evaluation.npz holds both keys in every world",
+   "remark": "no analysis code reads them yet (S6)"
+  },
+  {
+   "entry": 8,
+   "change": "acquire_real_exposure_v01.py added to reused_unchanged",
+   "judgment": "justified",
+   "evidence": "imported by prepare_real_exposure_v01; listed in wind_freeze_v01.CODE; SHA-256 equals the station-design pin",
+   "remark": "none"
+  },
+  {
+   "entry": 9,
+   "change": "changes_after_rehearsal_note updated",
+   "judgment": "justified",
+   "evidence": "text current",
+   "remark": "pre_freeze_count.not_yet_counted is still stale (N6)"
+  },
+  {
+   "entry": 10,
+   "change": "sensitivities (i) control class and (ii) low-information targets",
+   "judgment": "justified, and the bookkeeping is correct (probe_control_class, control_class_by_stratum and low_information_targets equal the recomputation)",
+   "evidence": "rehearsal low-information targets WOODLWN post_near (world_03), WOODLWN pre and KEP post_far (world_04) reproduced",
+   "remark": "(i) is thin for S and T (N3) and does not remove solar fragments from the treatment (S2); a randomized control-class contrast is the stronger design"
+  }
+ ],
+ "open_question_judgments": {
+  "odd_wind_count_mixed_pair": "Avoid it, at low cost: release the last accepted wind probe fragment when the count is odd. This affects 2 of 8 recount worlds by one fragment each and makes control class a pair attribute everywhere. Keeping the mixed pair is defensible if stated, since it is at most 1 of 32 pairs per world and is already excluded from (i).",
+  "solar_share_of_probe_block": "Too large to leave without a design response: 44-47% of probe slots in the recount and 69-80% in the rehearsal. Reduce it with wind windows k = 5 (recount: +5-9 valid per world, solar 19-23 of 64), preregister the randomized control-class contrast, and amend the stale decision reason. The 24-pair layout would give all-wind controls for the real units, at the cost of the saturation ladder; this trade-off should be stated explicitly.",
+  "low_information_targets": "Sensitivity (ii), on the leak-check criterion (fewer than 4 distinct values), is adequate as preregistered. In addition, report the number of flagged unit-periods per world and the zero-day shares of history fragments (N2). Do not add a screening rule after the fact."
+ },
+ "design_should_state_before_freezing": [
+  "the fix of B1 (newest-month listing) with a restart test, since the code is pinned at freezing",
+  "world dependence: shared pairs, adjacent and overlapping target periods, what world-level intervals mean, and a pair-cluster bootstrap sensitivity (S1)",
+  "the solar share expected in the formal run, the decision on k = 5 (or more) wind windows, the randomized control-class contrast, and the amended fragment_pool_capacity reason (S2)",
+  "the strengthened invariance comparison (statistics, not only decisions) and a value-based negative control (S3)",
+  "freeze from the recount cache with SHA equality; mandatory recount, rehearsal, invariance and review records; formal pre-cutoff selection must equal the recount; acquisition-output hashes checked by the builder (S4)",
+  "the consequence of an archive-wide gap for rule A (S5)",
+  "the evidential role of the non-blind domain, and the name and freeze point of the wind analysis amendment (S6)",
+  "the post-cutoff copied-record stop (N1), the registration rewrite of 2026-01-09 (N5), the odd-count rule (N4), and the stale texts (N6)",
+  "the completed prior-contact check, stating that station-level 2026 data of the same DUIDs were processed in the earlier project (N11)"
+ ],
+ "not_checked": [
+  "the prior-contact statement against the files of the earlier project",
+  "every formal-mode path with real 2026 files (none may be opened; the paths were reviewed in code and simulated offline only)",
+  "byte identity of the .npz containers beyond their array contents (the manifest SHA-256 of all 160 world files was verified)",
+  "the superseded *_fill_order_v1 outputs (listed, not read)",
+  "the curl listings and HEAD requests mentioned in the rehearsal report (outside the client log)",
+  "the earlier design text (SHA-256 dcb88e23...) under which the acquisitions ran (not kept)",
+  "wind training, evaluation and analysis code (not written yet)",
+  "runs with numpy other than 2.2.6",
+  "wind windows with k = 6 (would need 2019 files, which are not cached)",
+  "whether the 2025-12 registration tables and the pre-cutoff monthly files will still be byte-identical when they are pinned at freezing (no network access)"
+ ],
+ "code": {
+  "code/aggregate.py": "84204d520e9ce5f13984a3078f36a5b49e3f18875bdeddbe8f52cdb334b04171",
+  "code/build_record.py": "d933c559f783bef1eefb268da0be8546c8e3d3218b2bb680bcfc6ee80c4ffc2d",
+  "code/cachelib.py": "518802332787208c59c4ffe7771b5b9945f7c7ee6e687e8fc9f96d8764163174",
+  "code/check_listings_months.py": "e73e3a4e1c56fac7ffcce252bf402f20e376c07b90dd277cb109c376ec1257b7",
+  "code/check_reports.py": "850ac22c17d1d7f2d206d9ccd8186f7b18b2fbdfe8c560a4ec6813e20e0ff604",
+  "code/compare_rehearsal.py": "3c476a19db04eaec92d6b07c5f592b97f9a929ba413c18e33cf320fa39439839",
+  "code/extra_stats.py": "d423a46e773cea3395c3c47097e5c0c3e61d2dde96b775bf64d107bbcb480d9a",
+  "code/k5_capacity.py": "0cd41a66fde6e34371ebcc851a3df4c8b11e720dd3565c4047cdb59a9713b017",
+  "code/leak_power.py": "2d2b130e9bfdfa30d1e6bf5f79b083076b6a6c8c44e64de79a9bc5d0423383af",
+  "code/parse_scada.py": "02d62971d41868503bfbb23ae3c6c332a4f1d9c84664c09172b68c22d99d1166",
+  "code/paths.py": "aaa716850ccf313d2675d582e55e25bc3d9d83473948db67f1987e47e328e19b",
+  "code/pipeline.py": "c401b87a9451c73e7512f44ee42e42c832e4b2443a84d40e35115791a95617c0",
+  "code/registration.py": "3d1c3f1d0ed0d4b7cd576f2db75c1856fcff24af0e60a8588d150037447a5090",
+  "code/run_daily.py": "27bb6736e737bdb6c2f92656d50602bd72f7eeae631f28e1f779e092b80e6c60",
+  "code/run_recount.py": "6ffd357bbdbc8e076a9d3c6ae9c336dd7bc2f29c0bce828ced8d942c4b2121c0",
+  "code/run_rehearsal.py": "0a6e9b42d39039f2f50952dbf80e98a9a3cf54e84f9263b547536c98b3827114",
+  "code/sim_newest_listing.py": "9179691a3100260dfe1eb748892b40c081fb60548f221f44ac1ac30f8fa274c7"
+ },
+ "logs": {
+  "logs/cache_request_index.txt": "1c159af1710374d0ceb5802c321e4020ed4d760d3422454b3a20a8856893fcc9",
+  "logs/check_listings_months.log": "beba44f3967854fd9be74ce87c5f2cfad6071a4fb6b35794ca946896c6baedae",
+  "logs/check_reports.json": "7da365c4925a8703f6828cc634c34c4bd10b7865be17b47507632f71efa83174",
+  "logs/compare_recount.json": "b1f84e4e9fcd518ea01f65162246633b4bc8aa5242843b6df05b29dfe7961cb0",
+  "logs/compare_rehearsal.json": "6ee2357108b6d5ca1c60d88411e10725cf156e04a68aa6e0af2257d1e8ea27d2",
+  "logs/daily_compare_recount.json": "64e1fc04f1c12f48d6523f2aeaf43d968ee692078033a3180046693521224317",
+  "logs/daily_compare_rehearsal.json": "50eb4814afaff6a239919f16f1f5b161192d9bd85229c269a306dc9071c94af1",
+  "logs/extra_stats.json": "81cde1cb300ece4365be061d97be913db9eaf9cd95ae55c661d751049fc40f63",
+  "logs/invariance_rerun.log": "6eea8ba73300b3ee853eabc30a5f3dc77ff6fa74bfe7dc190b8ed3a128afced6",
+  "logs/invariance_rerun_report.json": "eb90aa1145938fbdee74c2857ac135315c27dde76696ed84a1301ad66ac27ab0",
+  "logs/k5_capacity.json": "9718adf3432ef27e8ac27a6317299e981f582303e9f63ae4e04fbe05e8d04d29",
+  "logs/leak_power.json": "2b350342815562a9f27fa658e724f3bed44013b3c02260a41ad27695126433c9",
+  "logs/listings_months.json": "1954bf93b1489b42cc3ff3aa538d2f720c943fa94fd8579dd22b521254973ff7",
+  "logs/parse_a.log": "c38a9e613b017d9f733d6616d27dab65fa1e1195d53473007eb4b14b594ab766",
+  "logs/parse_a.time": "81e9a0202ee26eb620c860e102411e2d1c7a88161f0e9e0ef04538b3d453bab1",
+  "logs/parse_b.log": "2eedb262ff674eb0e551ec54f94d8324d590e6f6388283bac97cb193b8dd6b86",
+  "logs/parse_b.time": "478e1b3ff15b169458eef5b46ff220956bfcc0df4619c1bce440b121614c2c0b",
+  "logs/rerun_wind_tests.log": "d20df5ecd84fadd8a74f122bc4cf7811a1d6d881362212472bb3a74322b490a7",
+  "logs/run_recount.log": "9061ebfc0556d85d867858b54946fb99a1f3428f04488d6d2325958678b14191",
+  "logs/run_rehearsal.log": "e30627e19bdc1f3fcb3f295d4b49c422ac2484e60c1dd6dc23731e218c2093c0",
+  "logs/sim_newest_listing.json": "3c6db9322885ece41cfe98699ba262b163f26efff5ff286af7a315125484de16"
+ }
+}

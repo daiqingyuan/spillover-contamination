@@ -1,0 +1,63 @@
+{
+ "addendum": "seventeenth addendum to osf.io/f8up7: training-mode emulation of Chronos-2 under two conditions of the exposure-intensity study (post hoc diagnostic of osf.io/urhs2)",
+ "this_addendum": 17,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2",
+  "sqxjg",
+  "vsk3w"
+ ],
+ "osf_folder": "addendum_gradpred_trainmode_v01",
+ "zip": {
+  "name": "Gradpred_trainmode_addendum_v01.zip",
+  "sha256": "79ced7750a57b60fd36d67ab2e2882af0fb93357a650723fe617384538dcfad8",
+  "bytes": 88467,
+  "members": 16
+ },
+ "design_sha256": "0971e7392c2202ceae96f740806d5076af1d3f77ab758eb57ad84454616d7e8c",
+ "freeze_record_sha256": "ff88a7f0a52fb84aaf7394b2b19e6ce53de110b1f538b9fded9f4100a9478c27",
+ "frozen_utc": "2026-11-26T04:07:16.146373+00:00",
+ "bundle": {
+  "zip": "pretraining_exposure_gradpred_trainmode_v01.zip",
+  "sha256": "c182e4a3ef7009f5e1437c2eb16276d5d91905f99929fa8bbd81a62475e0da16",
+  "manifest_sha256": "bf4119ec0aecee7a0d734d6bea97ab2bd71e45625757dcd11c8384a4b1060de3",
+  "notebooks": {
+   "141_colab_gradpred_trainmode_chronos2_tm_a_v01.ipynb": "e8731a3750776268cbfea40badb90cf3d4c45c7afb002de879fad1fad3feb1f1",
+   "142_colab_gradpred_trainmode_chronos2_tm_b_v01.ipynb": "6b2114b3503694b4cbc5e36229b9cad42cc9dd30ec8ce57b6ba13bc030f7f836"
+  }
+ },
+ "texts_sha256": {
+  "README.md": "83ba482d928dbeec64e44a21bd3d13dc06b40c377cc94afb9c988c15cfcce765",
+  "OSF_ADDENDUM_TEXT_en.md": "2e98963c9c6107f03b1d7ea959e4f66280c57d608369d4a61274043c7661e398"
+ },
+ "files": {
+  "dist/START_HERE_GRADPRED_TRAINMODE_v01.txt": "26e5671930f47129bdbb881a372b6100e8968b2849fce9480a4b88fc98c267b3",
+  "dist/gradpred_trainmode_bundle_manifest_v01.json": "bf4119ec0aecee7a0d734d6bea97ab2bd71e45625757dcd11c8384a4b1060de3",
+  "protocol/GRADPRED_TRAINMODE_DESIGN_DRAFT_v01.md": "7c266f82297bb796ff86452f81a85bd6ba761ec277c65c4e193583eb4f3f2e90",
+  "protocol/gradpred_trainmode_design_v01.json": "0971e7392c2202ceae96f740806d5076af1d3f77ab758eb57ad84454616d7e8c",
+  "protocol/gradpred_trainmode_freeze_record_v01.json": "ff88a7f0a52fb84aaf7394b2b19e6ce53de110b1f538b9fded9f4100a9478c27",
+  "scripts/analyze_gradpred_trainmode_v01.py": "b659c3454e128c6eeab4247cdaed53968e650957bcf7384c026f52b59f52cbfb",
+  "scripts/build_gradpred_trainmode_colab_v01.py": "b27b311c3f86febeae9ac52e9adf5aa408306a412aafaf12f73f18ba47a1a075",
+  "scripts/build_osf_addendum_gradpred_trainmode_v01.py": "abe2241056d4d2ba0ece8e73ae847b230379e500c784e3f977b9b2077d8cec03",
+  "scripts/freeze_gradpred_trainmode_v01.py": "0edad923aadf3e574da4cad02469bb546975b98c039bc0d2d5a5f9a5c1b56fba",
+  "scripts/gradpred_core_v01b.py": "e5a157097b547c2e6ebad3691364dff07e36b45f6e6b13993ec97c78a518c81a",
+  "scripts/run_gradpred_trainmode_v01.py": "a4572f503c50605705cb13a2e7195cc5527d9966233695353d9d0ac1a9f31997",
+  "scripts/test_analyze_gradpred_trainmode_v01.py": "5103a3418973aa6da58b46d93908afef757e8c90468457e9b122067ce3ea289a",
+  "scripts/test_build_gradpred_trainmode_colab_v01.py": "20cdc8aa5bdf05f48f4a16fecf2a068f197a65b8e90502982cc7b34eaf08d10b",
+  "scripts/test_freeze_gradpred_trainmode_v01.py": "9d41358610cdb64555790ce7dba0623ea0738502a15be6966463ec4c2e4bec79",
+  "scripts/test_gradpred_core_v01b.py": "f43421363cc146e55816a1b87aaee8cf29617a28bbbd2d8edfab2c6c4be9e08e",
+  "scripts/test_run_gradpred_trainmode_v01.py": "7c11abf8539c2e37e742cb965ab2663f8749cff5afa1d92a28c3d537b1ef14d0"
+ }
+}

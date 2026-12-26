@@ -1,0 +1,286 @@
+{
+ "design_id": "llm_variants_precheck_design_v01",
+ "status": "frozen_before_the_download_of_mgsm_and_before_any_emulation",
+ "frozen_utc": "2026-11-27T00:27:46.882551+00:00",
+ "created_date_perth": "2026-11-27",
+ "role": "calculation without training; exploratory; it decides whether a formal experiment is designed for a kind of sibling; not evidence and no part of any reading of the paper",
+ "purpose": "Size of the spillover that the frozen gradient emulation of the language-model module predicts when the sibling of an exposed problem is a variant of it: another instance of the same template (cells a, b), its translation (cell c) or the same problem in other words (cell d).",
+ "decisions": [
+  "2026-11-27: the calculation precedes any formal experiment; four cells; thresholds 0.20 and 0.15 in at least two of the three families, not changed afterwards",
+  "2026-11-27: cells a, b and d use problems generated from templates written for the study; cell c uses MGSM; GSM-Symbolic is not used; no larger model",
+  "2026-11-27: every template was read; the wording of 24 templates and the number range of one were revised; the revised templates were read again; consecutive instances of a template differ in every number slot"
+ ],
+ "design_document": "protocol/LLM_VARIANTS_PRECHECK_DESIGN_DRAFT_v03.md",
+ "master_seed_string": "llm_variants_precheck_v01|templates_and_mgsm|2026-11-27",
+ "master_seed": 2379797818,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16), as in the module",
+ "base": {
+  "formal_design": "protocol/llm_module_formal_design_v01.json",
+  "formal_design_sha256": "7c630ca4569ffa6496afd274d98af6ce1d5ca89b35572d31f676516859e93ab8",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "emulation": "scripts/llm_module_emulation_v01.py",
+  "emulation_sha256": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "scorer": "scripts/score_tpami_wiki_v01.py",
+  "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "policies": "scripts/tpami_policies_v01.py",
+  "policies_sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "module_worlds": "scripts/prepare_llm_module_worlds_v01.py",
+  "module_worlds_sha256": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "module_text": "scripts/llm_module_text_v01.py",
+  "module_text_sha256": "7ce8959515b30262c8c04010f3a560a20a9bac774628378b752895e12c3c5348",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "pilot_bundle_builder": "scripts/build_llm_module_pilot_colab_v01.py",
+  "pilot_bundle_builder_sha256": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "first_bundle_builder": "scripts/build_tpami_lr_pilot_colab_v01.py",
+  "first_bundle_builder_sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "reviewed_bootstrap": "scripts/build_scientific_colab_bundle_v01.py",
+  "reviewed_bootstrap_sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "note": "the frozen files of the language-model module that this calculation calls unchanged; families, revisions, weight pins and learning rates are those of the formal design of the module"
+ },
+ "families": {
+  "qwen3_17b": {
+   "repo": "Qwen/Qwen3-1.7B-Base",
+   "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+   "license": "Apache-2.0",
+   "released": "2025-04-28",
+   "weights": {
+    "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,441,185,608 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     727,
+     "1bb33a92c3548fbc68b889b490e810440435253598835bd71dff0396060c12db"
+    ],
+    "generation_config.json": [
+     138,
+     "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+    ],
+    "model.safetensors": [
+     3441185608,
+     "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: Qwen3ForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration",
+   "learning_rate": 1e-07
+  },
+  "eurollm_17b": {
+   "repo": "utter-project/EuroLLM-1.7B",
+   "revision": "c730cd9b616799ace3c65e927d63191446f59374",
+   "license": "Apache-2.0",
+   "released": "2024-09-24",
+   "weights": {
+    "pytorch_model.bin": "bfe9be53d19031a71d013ded9939747ae8e0c5dd7f07b9173cfa25521d7a9bc8"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,313,771,830 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     637,
+     "dd8454cff5627edbbae0fb010a876ee9e61af0093d1aa3fd076908ecbbedd006"
+    ],
+    "generation_config.json": [
+     111,
+     "596b24533e30077af73e4115712ef57ecbbbe2c80c1f4af91a6692ddff67c52a"
+    ],
+    "pytorch_model.bin": [
+     3313771830,
+     "bfe9be53d19031a71d013ded9939747ae8e0c5dd7f07b9173cfa25521d7a9bc8"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: LlamaForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration",
+   "learning_rate": 1e-07
+  },
+  "granite4_1b": {
+   "repo": "ibm-granite/granite-4.0-1b-base",
+   "revision": "649d9472fd3bcf45920f13e6e1dcf7bab32ec40e",
+   "license": "Apache-2.0",
+   "released": "2025-10-28",
+   "note": "the repository has two commits of 2026-06-12 that change the signature file only; the weights are those uploaded on 2025-10-14, and the revision of 2025-10-23 is pinned",
+   "weights": {
+    "model.safetensors": "ab0dfd9681e67f40fb5ae0641fdfa4545a9191b9d765ca54b887db1de9c45ca8"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,263,538,464 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     1969,
+     "5313872f81102e62617e638f8be541ee68f14ded1ae484a892645b5c5a10aea9"
+    ],
+    "generation_config.json": [
+     147,
+     "7c04cb9d2ba771f7528fba5a7104999cdaf7566d02b5fbd58472829f62716177"
+    ],
+    "model.safetensors": [
+     3263538464,
+     "ab0dfd9681e67f40fb5ae0641fdfa4545a9191b9d765ca54b887db1de9c45ca8"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: GraniteMoeHybridForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration",
+   "learning_rate": 3e-08
+  }
+ },
+ "policies": [
+  "C",
+  "Z",
+  "Z_complement",
+  "Q"
+ ],
+ "training": {
+  "steps": 96,
+  "batch_size": 8,
+  "rounds": 3,
+  "precision": "fp32",
+  "optimizer": "AdamW non-fused, foreach=False",
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "max_grad_norm": 1.0,
+  "schedule": "linear decay to 0 over 96 steps, no warm-up",
+  "loss": "causal language-model loss: cross-entropy of every token of the fragment given the tokens before it, averaged over the predicted tokens of the batch",
+  "micro_batches": "the 8 fragments of a step are processed as 4 forward and backward passes of 2 fragments in schedule order; each pass back-propagates its summed token loss divided by the number of predicted tokens of the whole batch; one clipping and one optimizer update per step. This limits memory on a 40 GB GPU and leaves the loss definition unchanged",
+  "fresh_model_per_training": true,
+  "seed": "torch.manual_seed(training_seed) immediately before each training",
+  "mode": "the families' dropout probabilities are 0 (checked from the configurations at the freeze); the model is in training mode during training and in evaluation mode during evaluation",
+  "weights_saved": false,
+  "padding": "within a pass the shorter fragment is padded on the right with token id 0 under an attention mask; padded positions enter no loss"
+ },
+ "displacement_scales": [
+  1,
+  10
+ ],
+ "displacement_scale_note": "the emulated model is evaluated with the displacement and with ten times the displacement; with weights that are never updated and weight decay 0 the displacement is proportional to the learning rate; one job per session runs the emulation at ten times the learning rate for comparison",
+ "cells": {
+  "a": {
+   "material": "templates",
+   "siblings": "instances 0 and 1 of a template (other names, another value in every number slot, another answer), wording 1",
+   "fragment": "Question: <question>\\nAnswer: <worked solution ending with #### answer>",
+   "target": "the worked solution and the answer"
+  },
+  "b": {
+   "material": "templates",
+   "siblings": "as cell a (the same units)",
+   "fragment": "Question: <question>\\nAnswer: <answer>",
+   "target": "the answer"
+  },
+  "c": {
+   "material": "mgsm",
+   "siblings": "the English and the German version of a problem (same answer)",
+   "fragment": "Question: <question>\\nAnswer: <answer> and Frage: <question>\\nAntwort: <answer>",
+   "target": "the answer"
+  },
+  "d": {
+   "material": "templates",
+   "siblings": "wording 1 and wording 2 of instance 0 of a template (same persons, integers and answer)",
+   "fragment": "Question: <question>\\nAnswer: <answer>",
+   "target": "the answer"
+  }
+ },
+ "materials": {
+  "templates": {
+   "script": "scripts/llm_variants_templates_v01.py",
+   "sha256": "6cca7c2def1e2ef392e3aef24731d7d3bd739e09fc8acc49f0a028b74575421a",
+   "written": "2026-11-27",
+   "count": 100,
+   "master_seed_string": "llm_variants_precheck_v01|own_templates|2026-11-27",
+   "tests": "scripts/test_llm_variants_templates_v01.py",
+   "review_list": "protocol/LLM_VARIANTS_TEMPLATES_REVIEW_v02.md",
+   "gsm8k_comparison": "scripts/check_llm_variants_templates_v01.py: against every single GSM8K problem a wording shares at most 0.25 of its word 4-grams and a run of at most 8 tokens",
+   "note": "no template is taken or adapted from an existing benchmark item; the templates postdate the release of the three families"
+  },
+  "mgsm": {
+   "repo": "juletxara/mgsm",
+   "revision": "b2f13d426afe3be8d69a7e739b36724db8b66bbc",
+   "files": {
+    "en": "en/test-00000-of-00001.parquet",
+    "de": "de/test-00000-of-00001.parquet"
+   },
+   "bytes": {
+    "en": 39072,
+    "de": 43336
+   },
+   "sha256": {
+    "en": "3d0e84285dfb00d40e73d264628b0b0c65ca42e7112ff115b65787b20e1214dd",
+    "de": "8a18ae04bd783a0fe1ed7148a36d5eade77dca1c94c2143216892963f9c95201"
+   },
+   "license": "CC BY-SA 4.0",
+   "fields": [
+    "question",
+    "answer_number"
+   ],
+   "acquisition": "scripts/acquire_llm_variants_mgsm_v01.py",
+   "note": "250 GSM8K test problems translated by annotators; the problems predate the three families. Bytes and SHA-256 are those of the file listing of the repository at the revision, read on 2026-11-27; the files are downloaded after the freeze and must equal them"
+  },
+  "gsm8k": {
+   "folder": "data/llm_variants_v01/gsm8k",
+   "files": {
+    "train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+   },
+   "note": "downloaded on 2026-11-27 for the comparison of the templates (text only). The English MGSM questions are GSM8K test problems, so their text was in the project before the freeze; no model was run on it."
+  }
+ },
+ "worlds": {
+  "folder": "data/llm_variants_v01/precheck/worlds",
+  "pin": "protocol/llm_variants_precheck_worlds_pin_v01.json",
+  "per_cell": 3,
+  "keys": [
+   "a_01",
+   "a_02",
+   "a_03",
+   "b_01",
+   "b_02",
+   "b_03",
+   "c_01",
+   "c_02",
+   "c_03",
+   "d_01",
+   "d_02",
+   "d_03"
+  ],
+  "max_chars": 1200,
+  "max_tokens": 256,
+  "builder": "scripts/prepare_llm_variants_worlds_v01.py",
+  "rules": "the rules in the module text of the builder: split of the templates [master, 2] and of the usable MGSM problems [master, 3]; reserve and background from the other templates or problems of a world; an MGSM problem is usable when its questions are not empty, its two answers are the same integer and its fragments are within the limits; strata = quartiles of the Jaccard similarity of the two questions of a pair within the world; masks, schedule and training seed of the module for the world index 0, 1, 2, the same in every cell; token ids from the tokenizers of the families"
+ },
+ "sessions": {
+  "names": "<family>_precheck",
+  "jobs": [
+   "gate_<family>",
+   "f_eval_<family>_<world> for the 12 worlds",
+   "emu_<family>_<world>_<policy> for the 12 worlds and the 4 policies",
+   "emu_<family>_a_01_C_again: identical bit for bit (required)",
+   "emu10_<family>_a_01_Z: the emulation at ten times the learning rate"
+  ],
+  "runner": "scripts/run_llm_variants_precheck_v01.py",
+  "gpu": "one of the GPUs allowed by the pilot runner; one GPU model for all jobs of a session",
+  "nonfinite": "a job with a non-finite loss or gradient norm, or with non-finite losses of the emulated model, ends with the status nonfinite and the session goes on; the cell is then not evaluated for that family. Non-finite losses at ten times the displacement alone are recorded and leave the job passed",
+  "interrupted": "a session that is interrupted is started again from the beginning as a new run; every run is kept; the run with all jobs is verified and analysed (the emulation is deterministic and no model is trained)",
+  "verifier": "scripts/verify_llm_variants_precheck_session_v01.py",
+  "bundle_builder": "scripts/build_llm_variants_precheck_colab_v01.py"
+ },
+ "analysis": {
+  "script": "scripts/analyze_llm_variants_precheck_v01.py",
+  "input": "the verified runs of the three sessions",
+  "quantities": "per family, cell and displacement scale: the records of the frozen scorer for Z, Z_complement and Q against C of the same world; half saturation pooled over Z and Z_complement of the three worlds as ratios of sums (lambda_X, Ghat/tau, DE/tau); Q over the three worlds (lambda_sib, lambda_far, (sigma_sib - sigma_far)/tau); primary loss = mean negative log-likelihood of the target tokens; no interval"
+ },
+ "decision_rule": {
+  "read_at_scale": 1,
+  "lambda_X_half_min_abs": 0.2,
+  "sibling_contrast_min_abs": 0.15,
+  "families_min": 2,
+  "text": "a family supports a cell when tau < 0 in every record of the cell (three worlds; Z, Z_complement, Q), |lambda_X| at half saturation >= 0.20 and |(sigma_sib - sigma_far)/tau| at Q >= 0.15; a cell is worth a formal experiment when at least two of the three families support it. A negative lambda_X counts: exposure that worsens the sibling makes a between-group comparison overstate tau. A family with a job of the cell without finite losses does not support the cell.",
+  "if_no_cell": "E9 is not run; the numbers are reported as an exploratory calculation",
+  "if_a_cell": "a design of a formal experiment is drafted for that cell (inference, registered reading rules, predictions registered before training, a stronger exposure condition, a reading of answer accuracy, larger models, a repetition on a public benchmark)"
+ },
+ "checks": [
+  "the tests of the templates and of the scripts, and the comparison with GSM8K, are run at the freeze",
+  "leak checks of the builder: no unit fragment and no unit template or problem among the background and reserve fragments of its world; distinct fragments",
+  "emulation: parameters unchanged (state SHA-256 before and after), displacement not zero, the first emulation job repeated bit for bit",
+  "the evaluation at ten times the displacement is compared with one emulation at ten times the learning rate (reported)"
+ ],
+ "registration": "not registered on OSF; frozen with a SHA-256 record before MGSM is downloaded; the design and the result are archived with the registration of a formal experiment"
+}

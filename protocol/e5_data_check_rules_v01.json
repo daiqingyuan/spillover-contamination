@@ -1,0 +1,116 @@
+{
+ "id": "e5_data_check_rules_v01",
+ "date": "2026-11-26",
+ "role": "Data check E5 of protocol/NEW_EXPERIMENTS_PLAN_v02.md. Post hoc and descriptive; not registered. It changes no registered classification and no number of the prevalence study; its result is reported as a supplement to the prevalence study. These rules were written before any value of the files below was compared for this check; the prevalence study had read the files to classify the series.",
+ "questions": {
+  "favorita": "Are the fev-bench Favorita store-sales series (favorita_stores 1D, 1W and 1M; 1,579 series each, one store and one product family; the 4,737 series that the prevalence study classifies for TiRex as unseen with siblings in the corpus) sums of the corpus item series (GIFT-Eval Pretrain favorita_sales: daily unit sales of one item at one store) over their test windows?",
+  "sdwpf": "Are the fev-bench SDWPF series at 30 minutes and one day (kdd_cup_2022 30T and 1D, target Patv; the 268 series that the prevalence study classifies for TiRex as unseen with siblings) aggregates of the corpus 10-minute series of the same turbines (GIFT-Eval Pretrain kdd2022) over their test windows?"
+ },
+ "inputs": [
+  {
+   "role": "fev-bench favorita_stores 1D",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/autogluon__fev_datasets/d3e7e720f4158eab03ebcb021f1cce779cd92acc/favorita_stores/1D/train-00000-of-00001.parquet",
+   "repo": "autogluon/fev_datasets",
+   "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+   "file": "favorita_stores/1D/train-00000-of-00001.parquet",
+   "bytes": 7374782,
+   "sha256": "67cb55451afdec909198a04a529f2d153db23e1dfcdee92d9423628ce5e4cf6b"
+  },
+  {
+   "role": "fev-bench favorita_stores 1W",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/autogluon__fev_datasets/d3e7e720f4158eab03ebcb021f1cce779cd92acc/favorita_stores/1W/train-00000-of-00001.parquet",
+   "repo": "autogluon/fev_datasets",
+   "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+   "file": "favorita_stores/1W/train-00000-of-00001.parquet",
+   "bytes": 1299236,
+   "sha256": "42e4fe0e213ac8f75fe7a174b5182930dad564bdc4d42931be4fdb538b428bbd"
+  },
+  {
+   "role": "fev-bench favorita_stores 1M",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/autogluon__fev_datasets/d3e7e720f4158eab03ebcb021f1cce779cd92acc/favorita_stores/1M/train-00000-of-00001.parquet",
+   "repo": "autogluon/fev_datasets",
+   "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+   "file": "favorita_stores/1M/train-00000-of-00001.parquet",
+   "bytes": 396823,
+   "sha256": "92bd4730fcdee9efc40125de4f7c947c8a7cf9c8de8b78f94030a17d46f809fe"
+  },
+  {
+   "role": "corpus favorita_sales, shard 1 of 2",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/Salesforce__GiftEvalPretrain/6830b624de7ed2b3d3e5b85bb6959d81dcc5d874/favorita_sales/data-00000-of-00002.arrow",
+   "repo": "Salesforce/GiftEvalPretrain",
+   "revision": "6830b624de7ed2b3d3e5b85bb6959d81dcc5d874",
+   "file": "favorita_sales/data-00000-of-00002.arrow",
+   "bytes": 295029528,
+   "sha256": "280d3915c595da747210c9e2230e4ad6276ed9cc66057d4780f1eaa16a3faef4"
+  },
+  {
+   "role": "corpus favorita_sales, shard 2 of 2",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/Salesforce__GiftEvalPretrain/6830b624de7ed2b3d3e5b85bb6959d81dcc5d874/favorita_sales/data-00001-of-00002.arrow",
+   "repo": "Salesforce/GiftEvalPretrain",
+   "revision": "6830b624de7ed2b3d3e5b85bb6959d81dcc5d874",
+   "file": "favorita_sales/data-00001-of-00002.arrow",
+   "bytes": 265132480,
+   "sha256": "df07d7ae43f182713bd94d3a61ea13ac3e5f28da92b8376e6a1696570bf9d6a0"
+  },
+  {
+   "role": "fev-bench kdd_cup_2022 10T",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/autogluon__fev_datasets/d3e7e720f4158eab03ebcb021f1cce779cd92acc/kdd_cup_2022/10T/train-00000-of-00001.parquet",
+   "repo": "autogluon/fev_datasets",
+   "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+   "file": "kdd_cup_2022/10T/train-00000-of-00001.parquet",
+   "bytes": 79405166,
+   "sha256": "b0b5f4ecff659e22e5ea927a7b32fdd017efc9b9ce66636fde9b3d7521050df8"
+  },
+  {
+   "role": "fev-bench kdd_cup_2022 30T",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/autogluon__fev_datasets/d3e7e720f4158eab03ebcb021f1cce779cd92acc/kdd_cup_2022/30T/train-00000-of-00001.parquet",
+   "repo": "autogluon/fev_datasets",
+   "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+   "file": "kdd_cup_2022/30T/train-00000-of-00001.parquet",
+   "bytes": 36019166,
+   "sha256": "3be8ed13393bb8e9c0226fde3bb630f110047a38abd48b53a6aedd3af4d5eb93"
+  },
+  {
+   "role": "fev-bench kdd_cup_2022 1D",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/autogluon__fev_datasets/d3e7e720f4158eab03ebcb021f1cce779cd92acc/kdd_cup_2022/1D/train-00000-of-00001.parquet",
+   "repo": "autogluon/fev_datasets",
+   "revision": "d3e7e720f4158eab03ebcb021f1cce779cd92acc",
+   "file": "kdd_cup_2022/1D/train-00000-of-00001.parquet",
+   "bytes": 1883318,
+   "sha256": "853fe7a8dabfc2c31e890ae2a16aea6b934c32e3abc6bcdc5d7a334f3207834d"
+  },
+  {
+   "role": "corpus kdd2022",
+   "path": "data/prevalence_v01/raw/huggingface/datasets/Salesforce__GiftEvalPretrain/6830b624de7ed2b3d3e5b85bb6959d81dcc5d874/kdd2022/data-00000-of-00001.arrow",
+   "repo": "Salesforce/GiftEvalPretrain",
+   "revision": "6830b624de7ed2b3d3e5b85bb6959d81dcc5d874",
+   "file": "kdd2022/data-00000-of-00001.arrow",
+   "bytes": 189110448,
+   "sha256": "01ef4808b8f221b1469b0f9991a24da4f87943d2623b9ec5d1b31eb5c27fea47"
+  },
+  {
+   "role": "fev-bench task parameters at the pinned commit",
+   "path": "evidence/prevalence_v01/coding_v01/material_v1.0/文档/D21/tasks.yaml",
+   "sha256": "c7160f61a5e1ded66a3954ef1c514d55d13be18534b34fca817356312a6520a9"
+  }
+ ],
+ "test_windows": "The fev windows of each series, computed by fev_windows of scripts/prevalence_rules_v01.py (the frozen function of the prevalence study) with the task parameters of tasks.yaml: favorita_stores_1D horizon 28, 10 windows; favorita_stores_1W horizon 13, 10 windows; favorita_stores_1M horizon 12, 2 windows; kdd_cup_2022_30T horizon 96, 10 windows; kdd_cup_2022_1D horizon 14, 10 windows; integer cutoffs with the step equal to the horizon. The test values of a series are its values at the timestamps of its windows.",
+ "agreement": "Two values a and b agree when |a - b| <= 1e-5 * max(|a|, |b|) + 1e-3, computed in float64 from the stored float32 values; the tolerance absorbs the float32 storage of sums and means.",
+ "favorita": {
+  "store_totals": "For every store present in favorita_stores_1D and every day of the 1D test windows of its series: A = the sum of the sales of the store's fev-bench series on that day (all its families, non-finite values skipped) and B = the sum of the corpus item series of that store on that day (item_id \"store_item\", non-finite values skipped). A store-day is covered when at least one corpus series of the store has a finite value on that day. Reported: the covered share of the store-days, the share of covered store-days on which A and B agree, and, as description, the median and the 5th and 95th percentiles of A / B and the median over stores of the Pearson correlation of A and B over the test days.",
+  "weekly_monthly_within_fev": "fev-bench 1W and 1M against 1D of the same series, at every test timestamp of 1W and 1M: candidates are the sum and the mean of the 1D values in the bin; weekly bins are the seven days ending on the weekly timestamp or the seven days starting on it; the monthly bin is the calendar month of the monthly timestamp. A bin is compared only when 1D has a finite value on every day of it. The candidate with the most agreeing values is reported, with its share.",
+  "family_level": "Whether each store-family series is the sum over the items of its family is not checked: the item catalogue (item to family) is in neither the corpus copy nor the benchmark."
+ },
+ "sdwpf": {
+  "identity_10T": "The corpus target against fev-bench kdd_cup_2022_10T Patv of the same turbine (corpus item_id equal to the fev-bench id), on common timestamps where both are finite: the share of agreeing values.",
+  "aggregation": "For 30T and 1D, at every test timestamp t of every turbine: candidates are the mean and the sum of the finite corpus 10-minute values in the bin, for bins [t, t + d) and (t - d, t], with d = 30 minutes or one day. A bin with no finite corpus value is not covered. The candidate with the most agreeing values among covered bins is reported with its agreement share and the covered share; for that candidate, the share of bins with every 10-minute value finite."
+ },
+ "reading": {
+  "aggregate over the test windows": "agreement in at least 99% of covered values and coverage of at least 99% of the test values",
+  "aggregate where covered": "agreement in at least 99% of covered values and coverage below 99%",
+  "partly": "agreement in at least 50% and below 99% of covered values",
+  "not an aggregate": "agreement in fewer than 50% of covered values",
+  "scope": "Favorita: the reading concerns the store totals, so \"aggregate over the test windows\" means that each day's store total of the benchmark series equals the sum of the corpus item series of that store; the family level is not read. SDWPF: one reading for 30T and one for 1D."
+ },
+ "output": "evidence/e5_data_check_v01/RESULT.json, written once by scripts/e5_data_check_v01.py"
+}

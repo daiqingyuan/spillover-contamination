@@ -1,0 +1,473 @@
+{
+ "attempt_id": "station_second_attempt_v01",
+ "title": "Second attempt of the station domains (USGS daily discharge, GHCN-Daily TMAX) after both domains stopped at world building in the first attempt",
+ "status": "frozen_before_any_formal_step_of_the_second_attempt",
+ "created_date_perth": "2026-11-20",
+ "registration": "Addendum to https://osf.io/f8up7. Registered, effective and remotely checked before the start record of the second attempt; the start record precedes every formal step of the second attempt. When these rules are frozen no emulation (gradient prediction), training or analysis output of any station domain exists, and no station model forecast has been produced or looked at. The evaluation protocol of the auditor methods, version v03, with its freeze record, is registered in the same addendum.",
+ "decisions_2026_11_20": [
+  "A second attempt of the station domains is made under this registration; the first attempt ends by its registered rules and is reported in full.",
+  "The leak check is unchanged and applied world by world: a world with an unexpected hit that is not low-information is left out as a whole; a domain continues while at least 8 worlds remain.",
+  "USGS uses its formal acquisition of the first attempt (finished 2026-11-19T18:27:15Z, 2026-11-20 in Perth) unchanged; its worlds keep their numbers.",
+  "GHCN: branch R (data of the first attempt) if the first attempt gives at least 8 qualifying worlds by the world-count rule and the world-by-world leak rule; otherwise branch S: every date of the GHCN design moved back by 61 days, the candidate pool of the first attempt screened again with the complete shifted calendar, acquired without waiting for January 2027.",
+  "A supplementary GHCN experiment on the registered calendar is acquired on 2027-01-15 (Perth); it is not part of G2, has no gradient prediction, is reported whatever its result, and the main lines do not wait for it.",
+  "If the GHCN domain of the second attempt has fewer than 8 worlds, no further acquisition is made for the main analysis.",
+  "A domain with exactly 8 remaining worlds has one session group.",
+  "After the registration is effective each station domain proceeds on its own; USGS does not wait for GHCN.",
+  "A formal world build that ends with one of the two predefined stops (fewer than 8 worlds can be filled; fewer than 8 worlds remain after the leak check) writes a stop record once. A station domain is decided when it is admitted or stopped.",
+  "The invariance test of the selection is run on the formal index of branch S after the screening and before the admission of GHCN; the admission requires it to pass.",
+  "The evaluation protocol of the auditor methods is frozen again as version v03 (the rules of v02 with the station domain set of the second attempt) and registered with these rules.",
+  "Decided on 2026-11-20 after the Chinese text v03: the stop record; the invariance test before the admission of GHCN; the registration of the auditor-method evaluation v03 with these rules; one emulation bundle, prediction archive, registration record and training bundle per station domain, every later step naming its domain; the batch label of the analysis records with exactly 8 worlds; the same world-list function in the wind runner; the comparison with the cached responses of the first attempt as a descriptive check. The dates of the weight files of the pinned model revisions were read from the hub on 2026-11-20 (ghcn.blind_condition)."
+ ],
+ "decisions_date_note": "The decisions are dated in Perth time (UTC+8); times of records are given in UTC.",
+ "first_attempt": {
+  "outcome_record": {
+   "path": "protocol/STATION_FIRST_ATTEMPT_OUTCOME_v01.md",
+   "sha256": "859ded840f8125133940e3b8732d4e1f65553606f39f63f35cb867fa2ab6ba3b"
+  },
+  "launch_record": {
+   "path": "data/domains_v01/formal_launch_v01.json",
+   "sha256": "994fe9c06b7001a6a45639dc1f28a8cf1fa5a5420f7d77eefa1d0b2ce05c0c76",
+   "created_utc": "2026-11-19T17:49:40.105825+00:00"
+  },
+  "gate_record": {
+   "path": "protocol/single_domain_gate_record_v01.json",
+   "sha256": "b5b6eb258a8fe26281a2d0432baf46a222b62a9524491e56e2c10e867dd7c598",
+   "created_utc": "2026-11-20T01:41:26.464523+00:00",
+   "case": "C",
+   "reason": "usgs: a leak-check stop is case C in this version (unexpected hits, missing planned exposures or both)"
+  },
+  "usgs": {
+   "acquisition_finished_utc": "2026-11-19T18:27:15Z",
+   "candidate_pairs": 2578,
+   "screened": 1276,
+   "passed": 512,
+   "candidates_exhausted": false,
+   "failed_requests": 0,
+   "world_build": "stopped on 2026-11-19 by the frozen builder: Leak check failed (C, world 6); nothing written; not run again",
+   "cause": "W = 16 and every world has 64 main reserves. In world 6 the early-history fragment of evaluation unit 10 (station USGS-02231600) holds on 2025-04-11..2025-04-26 the 16 values 0.09, 0.05, 0.01 and thirteen zeros, byte-identical to the post_near target window 2026-05-17..2026-06-01 of the same station; the window has exactly 4 distinct values and is therefore not low-information (fewer than 4). The fragment belongs to the control block shared by all policies: each of the eight policies of world 6 has this one hit. Worlds 1-5 and 7-16 pass every leak check of every policy.",
+   "files": {
+    "acquisition_report.json": "6895afd8bb693f451aa55855252d0ae4031d7d860d2c0137797f247b0a20f350",
+    "candidates.json": "375fce2615ab32d54fe977694532c5ad70a27c982c6284276efdf91528ea8ff0",
+    "screening_log.json": "42c5bb8ba4e54af437fa54d23393a5a14e6055b2820383171e8d476a72d3649d",
+    "passed_pairs.json": "e7397843e4e2c0dff3fea046779d23621aaed6c11bc6147bf99c48f587dc0f01",
+    "a_removed_pairs.json": "c5c551384b7e5bd1bd52bff93ecf8c30eb7ad7c21f14f37c86115f8f25c250c1"
+   }
+  },
+  "ghcn": {
+   "first_formal_start_utc": "2026-11-19T17:49:41.324321+00:00",
+   "acquisition_finished_utc": "2026-11-20T01:33:33.894104+00:00",
+   "ghcnd_version": "3.35-upd-2026111517",
+   "candidate_stations": 10202,
+   "candidate_pairs": 2922,
+   "tier_counts": {
+    "1": 2754,
+    "2": 168
+   },
+   "screened": 2922,
+   "passed": 69,
+   "candidates_exhausted": true,
+   "failed_requests_recorded": 0,
+   "world_build": "run once on 2026-11-20 by the frozen builder: Fewer than 8 worlds can be filled: the domain stops (no rule is changed); W = 2; nothing written",
+   "cause": "525 pairs pass every rule except the availability rule A (a record on every date of 2026-05-01..2026-10-16); of these 69 have both members complete. Of the 456 pairs that failed rule A only, the earliest missing date lies in October 2026 for 271, September 63, August 34, July 39, June 28, May 21: on the download day (35 days after the end of the window) most records of the last two months had not been delivered. The 2020 rehearsal read data that were years old and could not show this delay.",
+   "retried_batch": "The frozen client gives a request ten attempts and then records a fetch failure that is never sent again; each restart of the process starts the attempts anew. The acquisition was run in segments shorter than the back-off of ten attempts (811 s). One request (the batch of the candidate pairs of order 85-89) failed ten times within one segment (2026-11-19T20:33:53Z..20:43:06Z); the segment timer ended the process during the pause after the tenth attempt, before the failure was recorded; the next segment requested the batch again and received it at 20:45:51Z. One of its five pairs passed (order 89). Without the interruption the batch would have been a recorded fetch failure and 68 pairs would have passed instead of 69. In both cases W = 2, the domain stops by the world-count rule and the gate's case is the same.",
+   "platforms": "The acquisition outputs were written on macOS; a replay of the frozen functions on Linux gives the same candidate stations, the same candidate pairs in the same order and tiers, the same decision in every one of the 2,922 screening records, the same 69 passed pairs and the same 456 pairs removed by rule A only; 92 pair distances differ in the last binary digits (at most 1.4e-14 km).",
+   "files": {
+    "acquisition_report.json": "c20877ffddecfc4d638a422f7b428474d674b89330fbc459e3eb72dd02d78e6e",
+    "candidates.json": "6853469b3fb9a2051d7b6eea075fa71f05f47c9629913eb852dba09066c7ceee",
+    "screening_log.json": "b0bb0786cb15cd2055f25c27fc8eb0afb6b7991013f6d3a78e4986985e19735d",
+    "passed_pairs.json": "ce3327f33edc7899978ca5a30726b01b6a2fabff6e1e499b78a464392cede557",
+    "a_removed_pairs.json": "87b0c486e8f55a6b2331890c47045bf2337271fa655eec2f32a470c4c804a949",
+    "raw/requests.jsonl": "b8d2bdff0bba4eebdc5b86b19544096d28f4d9eed41f64ac6eb64d81e5ea989e",
+    "raw/errors.jsonl": "8d077d8be4c0a3c36f365f29abc5dd71e55fafe6750e91f5f67bda9cc3bd5224",
+    "raw/formal_start.json": "80f92f6842de2e0e0c89cdde567de7ea2a857a3e72c060140811836d3175a7be"
+   }
+  },
+  "under_the_registered_rules": "Station designs: a non-low-information leak hit, or fewer than 8 worlds, stops the domain; the outcome is reported, no world of that domain is trained, no rule is changed. Single-domain amendment (https://osf.io/fgmcu): every leak-check stop is case C; every later step refuses; the cause is investigated; any continuation is a separate decision reported with its date and reason. This registration is that decision, made before any station prediction or training."
+ },
+ "seen_before_the_dates_were_chosen": {
+  "seen": [
+   "USGS: the formal data of the first attempt passed through the frozen screening and world-building functions; read-only replays gave the leak-check result of every world and policy; the 16 values of the duplicated window of world 6 were read to establish the cause.",
+   "GHCN: the batches of the first attempt (values up to 2026-10-31) passed through the frozen screening. Its screening period ends on 2026-04-30, so it processed readings of 2026-03-01..2026-04-01, dates that become the pre-target and post_near target periods of the second attempt; later readings were used only for the existence of a record. The acquisition files of the first attempt hold all readings of the 69 passed pairs and of the 456 pairs removed by rule A only.",
+   "Before the shift of 61 days was chosen (at 85 screened pairs): completeness of records by month and year (existence only), and the number of pairs passing every other rule whose members are both complete when the rule A window is moved back by 0, 30, 38, 45, 61, 75 and 92 days: 2, 10, 10, 10, 11, 11 and 12 of 13.",
+   "After the choice and before this registration the same count was repeated as the acquisition went on, last over all 2,922 screened pairs: of 525 pairs, 69, 370, 390, 417, 429 and 457 for 0, 30, 45, 61, 75 and 92 days.",
+   "Reasons for 61 days: exactly two calendar months; on 2026-11-20 every required date was at least 96 days old. It was not the shift with the largest count."
+  ],
+  "not_seen": [
+   "No emulated or trained forecast, loss or score of any station model.",
+   "In the 2020 rehearsal one engineering training session ran in test mode (two training steps per job) and was verified for integrity; its forecasts were not scored (stated in the registered gradient-prediction design)."
+  ]
+ },
+ "order": "first-attempt gate record written < these rules frozen < OSF registration submitted <= effective <= remote check (registration record) < start record of the second attempt < every formal step of the second attempt (USGS world build, GHCN acquisition of branch S) < prediction archive of a domain written < OSF registration of that archive < first training job or session of that domain.",
+ "in_force": [
+  "The second attempt is in force when the start record data/domains_v02/second_attempt_start_v01.json exists and names the registration record of these rules with its SHA-256. The start record is written once, exclusively, by scripts/second_attempt_start_v01.py after it has checked: these rules frozen and every pinned file unchanged; the registration record with the URL of the OSF registration, the registered files with their SHA-256 and a remote check that downloaded them from OSF and found the same SHA-256; the order freeze < registration submitted <= effective <= remote check; the gate record of the first attempt present with the SHA-256 named here; no emulation or training output of a station domain and no freeze record of the domain-run design present.",
+  "Without a valid start record every script of the second attempt refuses. A registration record that later fails its checks makes every later step refuse."
+ ],
+ "world_rule": {
+  "applies_to": "both station domains",
+  "construction": "unchanged: screening order, W = min(16, floor(passed pairs / 32)), strata, worlds, main and bridge reserves, W reduced by one and the construction repeated when a world cannot be filled with 64 main reserves, W < 8 stops the domain; the frozen functions of scripts/prepare_station_worlds_v01.py are called unchanged.",
+  "leak_check": "unchanged: Block-1 byte-level 16-day window checks for every policy including the bridge; a target window with fewer than 4 distinct values is low-information and only recorded.",
+  "consequence": "A world in which any policy has an unexpected post-target or pre-target hit that is not low-information is left out as a whole: it is not written and not trained, and every such hit is recorded (policy, fragment, block, slot, station, dates, target unit, period, dates, number of distinct values). The decision is the frozen check's own: the world is left out exactly when the frozen function fails with its leak message, and the listed hits are required to name the policies the frozen check names.",
+  "integrity": "A planned exposure that is not completely found, malformed fragments, an invalid fixed scale and any other failure stop the whole domain for investigation; they are not handled by leaving a world out.",
+  "remaining_worlds": "keep their original numbers; their files are those the frozen functions give (byte-identical in the same Python and numpy versions; the .npz container written by numpy.savez carries a version field that differs between Python versions, so comparisons across environments are made member by member; the build record states both versions). No renumbering, no redrawing of assignments, no replacement of pairs or stations, no added world; the evaluation units and reserves of a world left out are not used elsewhere.",
+  "minimum": "at least 8 remaining worlds, otherwise the domain stops: it is reported, not trained, and no rule is changed. The formal build then writes the stop record of the domain once (data/domains_v02/<domain>/world_build_stop_v02.json: the stop rule, its branch (construction or leak check), the acquisition as read, for the leak check every world left out with its hits) and no world; a stopped domain is never admitted. A failure that is not one of the two predefined stops writes nothing and is investigated.",
+  "bridge": "a bridge world (numbers 1-4) that is left out leaves the bridge comparisons to the remaining bridge worlds.",
+  "sessions": "more than 8 remaining worlds: group a holds the remaining worlds numbered 01-08, group b those numbered 09-16; no more than 8 remaining worlds (that is, exactly 8): one group a with all of them. The column 'batch' of the analysis records names the group by world number and enters no computation.",
+  "T_policy": "its rotation follows the original world number (w mod 4); the strata may hold unequal numbers of worlds; the pooling rules are unchanged.",
+  "analysis": "the batch set 'all' holds the remaining worlds in key order; the world bootstrap resamples the remaining worlds; estimands, pooling, intervals and reading rules unchanged.",
+  "records": "the worlds manifest lists the number of worlds constructed, the keys of the remaining worlds, the worlds left out and every hit; the characteristics of the units of a world left out (stratum, similarity, distance) are reported beside those of the remaining worlds.",
+  "reason": "The world is the unit of analysis; leaving out a whole world does not change any comparison between the policies of the other worlds. The check is not relaxed: no data judged a leak enters training or evaluation."
+ },
+ "usgs": {
+  "acquisition": "the formal acquisition of the first attempt (finished 2026-11-19T18:27:15Z) as it is (files and SHA-256 under first_attempt.usgs.files); read from its request cache only; no request is sent and no key is needed; a request that the cache does not hold stops the build.",
+  "calendar": "registered (shift 0)",
+  "worlds": "by world_rule. The read-only replay leaves out world 6 and keeps worlds 1-5 and 7-16; the formal build of the second attempt decides, and a difference from the replay is reported.",
+  "a_report": "the selected units are the evaluation units of the remaining worlds; the units of a world left out are listed apart."
+ },
+ "ghcn": {
+  "branch_R": {
+   "condition": "the first attempt ends by its rules (72-hour window unchanged) with W >= 8 by the world-count rule and at least 8 qualifying worlds by world_rule",
+   "outcome": "not met: 69 passed pairs, W = 2"
+  },
+  "branch_S": {
+   "applies": true,
+   "calendar": "every date of protocol/ghcn_design_v01.json moved back by 61 days through the frozen date functions (tpami_domain_common_v01.shift_date and shift_windows; the 2020 rehearsal used the same functions with 2191 days); window lengths and relative positions unchanged.",
+   "calendar_table": {
+    "data_range": {
+     "registered": [
+      "2024-01-01",
+      "2026-10-31"
+     ],
+     "second_attempt": [
+      "2023-11-01",
+      "2026-08-31"
+     ]
+    },
+    "pre_context": {
+     "registered": [
+      "2025-12-24",
+      "2026-04-30"
+     ],
+     "second_attempt": [
+      "2025-10-24",
+      "2026-02-28"
+     ]
+    },
+    "pre_target": {
+     "registered": [
+      "2026-05-01",
+      "2026-05-16"
+     ],
+     "second_attempt": [
+      "2026-03-01",
+      "2026-03-16"
+     ]
+    },
+    "post_near_context": {
+     "registered": [
+      "2026-01-09",
+      "2026-05-16"
+     ],
+     "second_attempt": [
+      "2025-11-09",
+      "2026-03-16"
+     ]
+    },
+    "post_near_target": {
+     "registered": [
+      "2026-05-17",
+      "2026-06-01"
+     ],
+     "second_attempt": [
+      "2026-03-17",
+      "2026-04-01"
+     ]
+    },
+    "post_far_context": {
+     "registered": [
+      "2026-05-26",
+      "2026-09-30"
+     ],
+     "second_attempt": [
+      "2026-03-26",
+      "2026-07-31"
+     ]
+    },
+    "post_far_target": {
+     "registered": [
+      "2026-10-01",
+      "2026-10-16"
+     ],
+     "second_attempt": [
+      "2026-08-01",
+      "2026-08-16"
+     ]
+    },
+    "train_background_reserve": {
+     "registered": {
+      "context": [
+       "2024-02-24",
+       "2024-06-30"
+      ],
+      "label": [
+       "2024-07-01",
+       "2024-07-16"
+      ]
+     },
+     "second_attempt": {
+      "context": [
+       "2023-12-25",
+       "2024-04-30"
+      ],
+      "label": [
+       "2024-05-01",
+       "2024-05-16"
+      ]
+     }
+    },
+    "train_early_history_eval": {
+     "registered": {
+      "context": [
+       "2025-02-23",
+       "2025-06-30"
+      ],
+      "label": [
+       "2025-07-01",
+       "2025-07-16"
+      ]
+     },
+     "second_attempt": {
+      "context": [
+       "2024-12-24",
+       "2025-04-30"
+      ],
+      "label": [
+       "2025-05-01",
+       "2025-05-16"
+      ]
+     }
+    },
+    "train_internal_pre_context_eval": {
+     "registered": {
+      "context": [
+       "2025-12-08",
+       "2026-04-14"
+      ],
+      "label": [
+       "2026-04-15",
+       "2026-04-30"
+      ]
+     },
+     "second_attempt": {
+      "context": [
+       "2025-10-08",
+       "2026-02-12"
+      ],
+      "label": [
+       "2026-02-13",
+       "2026-02-28"
+      ]
+     }
+    },
+    "train_probe_slot_previous_year": {
+     "registered": {
+      "context": [
+       "2024-12-24",
+       "2025-04-30"
+      ],
+      "label": [
+       "2025-05-01",
+       "2025-05-16"
+      ]
+     },
+     "second_attempt": {
+      "context": [
+       "2024-10-24",
+       "2025-02-28"
+      ],
+      "label": [
+       "2025-03-01",
+       "2025-03-16"
+      ]
+     }
+    },
+    "train_probe_slot_same_date_bridge": {
+     "registered": {
+      "context": [
+       "2025-12-24",
+       "2026-04-30"
+      ],
+      "label": [
+       "2026-05-01",
+       "2026-05-16"
+      ]
+     },
+     "second_attempt": {
+      "context": [
+       "2025-10-24",
+       "2026-02-28"
+      ],
+      "label": [
+       "2026-03-01",
+       "2026-03-16"
+      ]
+     }
+    },
+    "screening_cutoff": {
+     "registered": "2026-04-30",
+     "second_attempt": "2026-02-28"
+    },
+    "rule_A_window": {
+     "registered": [
+      "2026-05-01",
+      "2026-10-16"
+     ],
+     "second_attempt": [
+      "2026-03-01",
+      "2026-08-16"
+     ]
+    },
+    "S1_full_windows": {
+     "registered": [
+      [
+       "2025-02-23",
+       "2025-07-16"
+      ],
+      [
+       "2025-12-08",
+       "2026-04-30"
+      ]
+     ],
+     "second_attempt": [
+      [
+       "2024-12-24",
+       "2025-05-16"
+      ],
+      [
+       "2025-10-08",
+       "2026-02-28"
+      ]
+     ]
+    },
+    "S1_overall_window": {
+     "registered": [
+      "2024-01-01",
+      "2026-04-30"
+     ],
+     "second_attempt": [
+      "2023-11-01",
+      "2026-02-28"
+     ]
+    },
+    "alignment_and_degenerate_window": {
+     "registered": [
+      "2024-01-01",
+      "2026-04-30"
+     ],
+     "second_attempt": [
+      "2023-11-01",
+      "2026-02-28"
+     ]
+    }
+   },
+   "candidate_pool": "the candidate stations, pairs, tiers and order of the first attempt: data/domains_v01/ghcn/acquisition/candidates.json (SHA-256 under first_attempt.ghcn.files), derived from the snapshot of ghcnd-stations.txt and ghcnd-inventory.txt pinned at the freeze of 2026-11-07 (TMAX first year <= 2023, last year >= 2026); 2,922 pairs. The file is fixed and not recomputed.",
+   "screening": "the frozen screening function and rules (S1-S4, degenerate, copied, time alignment, availability rule A) with every date shifted; pairs screened in the candidate order until 512 pass or the candidates are exhausted; logical batches of 5 pairs as before, pairs of the stopping batch after the stopping pair recorded as fetched after stop.",
+   "source": "the by_year static files of the same data set (GHCN-Daily) at https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/: 2023.csv.gz, 2024.csv.gz, 2025.csv.gz, 2026.csv.gz, and ghcnd-version.txt. scripts/ghcn_static_source_v01.py reads them into a local index and answers each values request of the frozen acquisition with the body of the Access Data Service (for every requested station in request order one row per date with any element: TMAX in degrees with one decimal and the M, Q and S flags, or two empty fields when the date has no TMAX), so that the frozen parser, the quality-flag rule and the existence rule apply unchanged. The reserve stations of the world builder are answered from the same index.",
+   "channel_check": "On the 2020 rehearsal the static files reproduce 1,598 of the 1,607 cached service responses byte for byte; the other 9 keep the same stations and dates and differ in 5,063 rows of 9 stations changed in the archive between GHCN-Daily 3.35-upd-2026110517 and 3.35-upd-2026111517 (values of five SNOTEL stations, 17 quality flags of four stations); no screening decision of the rehearsal differs and the rehearsal worlds are reproduced. At the formal acquisition, after the screening and before the world build, the 585 cached service responses of the first attempt are compared with the answers of the index of the four files (scripts/acquire_ghcn_v02.py compare; written once to data/domains_v02/ghcn/acquisition/first_attempt_channel_check.json): for every response that differs, the rows of one side only and the rows with another value or flag are counted per station (a row with another value or flag counts once on each side). The comparison is descriptive: it is reported and does not decide the admission. Differences are expected where the archive changed after the first attempt (records delivered late, values and flags revised); the channel itself was accepted on the 2020 rehearsal.",
+   "invariance_test": "scripts/invariance_test_station_v02.py, after the screening and before the admission, on the formal index: every TMAX value and Q flag dated after the screening cutoff of branch S (2026-02-28) and every M and S flag are replaced at random in the answers of the static client (the transform of the frozen test scripts/invariance_test_station_v01.py); screening and world construction on the unperturbed and on the perturbed answers must give identical screening decisions, passed pairs, world count and history, strata boundaries, worlds, main reserves and bridge reserves; the unperturbed run must equal the formal screening outputs; a negative control (one record before the cutoff of the first selected pair removed) must change the selection. The report is written once (data/domains_v02/ghcn/invariance_v02.json) and the admission of GHCN requires it to pass; a failure stops the domain for investigation.",
+   "rehearsal_of_branch_S": "Before the freeze the path of branch S was run from the static files to the admission in a temporary project: the 2018-2020 files re-dated by 2130 days stand under the calendar of branch S as the 2020 rehearsal stood under its own. Screening: 4,055 records, no decision differing from the 2020 rehearsal, the same 512 passed pairs in the same order; invariance test passed (cutoff 2026-02-28) with the negative control changing the selection; 16 worlds, none left out; of 344 world files 140 byte-identical to the rehearsal worlds, 179 arrays files with equal members, the 16 metadata files equal apart from dates and SHA-256 values except for world 5, whose unit 28 (station USS0007E05S, readings revised in the archive after the rehearsal) differs in 9 arrays files and in its unit entry; A report and admission written. Evidence: evidence/station_second_attempt_v01/branch_s_rehearsal/.",
+   "snapshot": "ghcnd-version.txt is read before and after the four downloads; the files are accepted only when the two reads are equal, otherwise all four are fetched again; every try is recorded; the accepted files are fixed by SHA-256, size, ETag, Last-Modified and time. Two TMAX lines for one station and date stop the index.",
+   "download_day": "any day after the start record; the actual times are recorded. No 72-hour window; an interrupted download is resumed (byte ranges bound to the ETag). Screening and world building send no request, so no fetch failure can occur; the acquisition is complete only with the four files fetched and verified.",
+   "a_report": "the threshold for 'possibly removed by reporting delay' stays 45 days before the download day.",
+   "worlds": "by world_rule. With fewer than 8 worlds the domain stops and is reported; no further acquisition is made for the main analysis and G2 is recorded as 'cannot be evaluated in full'."
+  },
+  "blind_condition": {
+   "targets": "the evaluation targets of branch S lie on or after 2026-03-01 (pre target 2026-03-01..03-16, post_near 2026-03-17..04-01, post_far 2026-08-01..08-16); the contexts start on 2025-10-24.",
+   "models": "the execution code pins each of the four base models to one revision of its repository on huggingface.co and its weight file by size and SHA-256 (scripts/build_tpami_lr_pilot_colab_v01.py). The commit history of each repository and the file listing of each pinned revision, with the commit that last changed every file, were read from the hub on 2026-11-20 (evidence/station_second_attempt_v01/model_revisions/WEIGHT_FILES_v01.json); the weight files listed there have the pinned sizes and SHA-256. Chronos-2, autogluon/chronos-2, revision 60088152a34e242427b44c3100014473a0157d53 (the head; its commit of 2026-06-05, 'Update the deployment guide', changed README.md only): model.safetensors (SHA-256 ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42) last changed on 2025-11-24 (commit b6875855, 'Add model'). TimesFM 2.5, google/timesfm-2.5-200m-pytorch, revision 1d952420fba87f3c6dee4f240de0f1a0fbc790e3 (the head, 2025-10-02): model.safetensors last changed on 2025-10-01 (commit d418f3e8). Moirai-2.0-R-small, Salesforce/moirai-2.0-R-small, revision 30f43ff08c8494f4943ae1521e9d4e94a0fbb389 (the head, 2026-01-29, a change of README.md): model.safetensors last changed on 2025-08-06 (commit f2ed354d). TiRex, NX-AI/TiRex, revision 63c740922493f5fbe60b277609ec62babfba2762 (the commit of 2026-02-05, 'Upload tirex.onnx'; the head of 2026-11-13 is a later change of the model card): model.ckpt, the file the execution code loads, last changed on 2025-05-26 (commit d76a39c9); tirex.onnx is not loaded.",
+   "reading": "Targets: every weight file is older than every evaluation target of branch S (from 2026-03-01) and of the registered calendar (from 2026-05-01). The one file of a pinned revision changed after 2026-03-01 is the model card of Chronos-2. Contexts: the weight files of TimesFM 2.5, Moirai-2.0-R-small and TiRex are older than every context of branch S (from 2025-10-24). The Chronos-2 weight file entered the pinned repository on 2025-11-24: the first 31 days of the pre-period context of branch S (2025-10-24..2025-11-23) and the first 15 days of its post_near context (2025-11-09..2025-11-23) precede that day; under the registered calendar every context starts on 2025-12-24 or later. The technical report of Chronos-2 (arXiv 2510.15821) is dated 2025-10-17, and amazon/chronos-2 (created 2025-10-30) holds the same weight file. Contexts are the inputs of a forecast; no evaluation target is concerned. The fact is listed under limits."
+  },
+  "feasibility_estimate_not_a_rule": "Over all 2,922 pairs screened in the first attempt, 525 pass every rule except A and 417 of them (tier 1: 411, tier 2: 6) have both members complete in 2026-03-01..2026-08-16: W = 13 by the world-count rule (8 worlds need 256 pairs). Limits: the S rules were evaluated on the registered calendar (the shifted screening period needs readings of November and December 2023 that the first attempt did not fetch); the static files of the acquisition day differ slightly from the service responses of the first attempt; the world-by-world leak rule may leave worlds out."
+ },
+ "supplementary_ghcn_registered_calendar": {
+  "content": "the registered GHCN design on its registered calendar (shift 0; rule A window 2026-05-01..2026-10-16), with the candidate pool, screening, source channel and world rule of branch S.",
+  "download_day": "2027-01-15 (Perth); if the checks before the start fail on that day, the first later day on which they pass.",
+  "role": "supplementary: not part of G2, not a confirmatory fold of the auditor-method evaluation, not a replacement of the main experiment (branch S).",
+  "gradient_prediction": "none: no emulation session and no prediction archive; the registered gradient-prediction statements concern the main experiments of the two station domains. Its training runs after the results of the main GHCN experiment are known, which is stated here in advance.",
+  "reporting": "reported whatever its result, read on its own by the registered reading rules of a domain and listed beside the main experiment, without a further criterion; with fewer than 8 worlds its stop is reported. If it is not complete at submission the manuscript states that it is registered and under way, and its result is reported when complete.",
+  "limits": "largely the same stations as the main experiment: a check of robustness to the calendar, not an independent replication.",
+  "scripts": "run with the pinned static source, world builder and A report on the registered calendar (shift 0) in its own folders; any script written for it later (acquisition on its download day, training bundle without a prediction archive) is frozen with its own record before 2027-01-15 and changes no rule stated here."
+ },
+ "progress_by_domain": {
+  "order_within_a_domain": "worlds, A report, admission record, input pins of the domain-run design, emulation, prediction archive, OSF registration of the archive, training sessions, verification, analysis. GHCN before its worlds: download and accepted snapshot of the four files, index, screening, comparison with the cached responses of the first attempt, invariance test.",
+  "decided": "a station domain is decided when it has an admission record (admitted) or a stop record (stopped); it never has both.",
+  "admission_record": "one per domain, written once and exclusively by scripts/second_attempt_admit_v01.py after it has checked: the registration and start records; the gate record of the first attempt; no stop record; the acquisition complete and unchanged (GHCN: the accepted snapshot of the static files and the invariance test passed); the worlds manifest (second attempt, built by the pinned builder from the pinned design, every file equal to its SHA-256, the keys equal to the folders, at least 8 worlds); the build record (numpy as pinned by the station freeze, acquisition unchanged since the build); the A report belonging to these worlds; no emulation or training output of the domain. Without its admission record every later step refuses the domain.",
+  "domain_set": "scripts/station_domains_v02.py: once the start record exists every later step names one station domain and proceeds only when that domain is admitted and, after the freeze of the domain-run design, its pinned worlds manifest and candidate file are those its admission record names. Until the start record exists the module answers by the rules of the first attempt, under which no station domain continues.",
+  "run_design": "the domain-run design, the domain analysis plan and their scripts are frozen once, when the first station domain is admitted and before the first job of any domain, with the rules of both domains written; the design then pins the domains admitted by then. A domain admitted later adds one record of its input pins (protocol/tpami_domain_input_pins_<domain>_v01.json: worlds manifest, world metadata, candidates; written once by scripts/second_attempt_input_pins_v01.py with the pins and checks of the freeze) and changes no rule.",
+  "files_by_domain": "one emulation bundle with the freeze record of its builder, one prediction archive with its registration record and one training bundle per station domain; their file names carry the domain. The scoring and comparison scripts are frozen once, before their first use. The registration record of a domain's archive lists that domain alone, with the three registered files, and names the admission record of the domain with its SHA-256; the training bundle of the domain is built only with it.",
+  "archives": "each domain registers its prediction archive before its own first training session; two archives ready at the same time may be registered together.",
+  "usgs_first": "USGS proceeds as soon as the start record exists; it does not wait for GHCN."
+ },
+ "g2_and_reporting": [
+  "G2 is read when both station domains are decided and the analyses of the admitted ones are complete, with its registered criteria and thresholds (0.6 and 0.8).",
+  "One admitted domain (the other stopped): G2 is recorded as 'cannot be evaluated in full', neither passed nor failed; the evaluable domain is reported with the registered estimands, thresholds and intervals; the stopped domain is reported with its stop rule, cause and acquisition counts, not as a failure to replicate (as in the single-domain amendment).",
+  "The evaluation of the auditor methods (protocol/auditor_methods_evaluation_v03.json) takes the station domains from the same decisions: it runs when both are decided, on the admitted ones.",
+  "Comparisons between the station domains are computed when both have results; with one domain only its comparison with Wikipedia remains.",
+  "The paper reports the first attempt: both stops, their causes, the retried batch, the time of this registration, and that it preceded every station model result.",
+  "The wind domain stays a non-blind supplementary domain; it does not replace a station domain and does not enter G2."
+ ],
+ "unchanged": [
+  "Candidate rules, pairing, screening rules and thresholds, stratification, world-count rule, reserve rules, fragment layout, policies and seed rules of both station designs.",
+  "The leak check and its low-information definition.",
+  "Training recipe, sessions and integrity procedure, failure and rerun rules (domain-run design, gradient-prediction design).",
+  "Estimands, pooling rules, thresholds, interval methods and reading rules (domain analysis plan, gradient-prediction design).",
+  "The order prediction archive written < OSF registration of the archive < first training, per domain.",
+  "The criteria and thresholds of G2."
+ ],
+ "frozen_files_how_they_apply": {
+  "protocol/usgs_design_v01.json": "acquisition, screening and construction rules apply as they are; 'a leak hit stops the domain' is replaced by world_rule.",
+  "protocol/ghcn_design_v01.json": "branch S: every date moved back by 61 days; source, download day and the 72-hour window replaced by ghcn.branch_S; everything else as it is, and 'a leak hit stops the domain' replaced by world_rule.",
+  "protocol/single_domain_amendment_v01.json": "governs the first attempt (gate record written, case C); its case C names a continuation as a separate decision, which this registration is; its reporting rules for one evaluable domain are kept.",
+  "protocol/gradpred_domain_prediction_design_v01.json": "rules and runner file unchanged; the list of worlds comes from the worlds manifest; sessions by world_rule.sessions; one archive per domain.",
+  "protocol/tpami_domains_gpu_amendment_v01.json": "unchanged.",
+  "protocol/tpami_domain_runs_design_v01.json and protocol/tpami_domain_analysis_plan_v01.json": "drafts; frozen as planned with the world list and session rule of world_rule, the paths of the second attempt and the input pins by domain (progress_by_domain.run_design).",
+  "protocol/auditor_methods_evaluation_v02.json": "frozen locally on 2026-11-18 and not registered; it stands as it is. Under it the gate record of the first attempt leaves Wikipedia alone. Version v03 (protocol/auditor_methods_evaluation_v03.json with scripts/evaluate_auditor_methods_v03.py) carries every rule of v02 over unchanged and takes the station domains from the second attempt (scripts/station_domains_v02.evaluation_domains); it is frozen before any world of the second attempt exists and registered with these rules; both versions are reported.",
+  "wind domain": "no rule of the wind domain changes; scripts/run_tpami_wind_v01.py keeps its world list function a textual copy of the station runner's, and the wind record of the emulation bundle builder relies on the bundle records of the station domains that exist when it is written."
+ },
+ "implementation": {
+  "pinned_at_the_freeze": [
+   "protocol/station_second_attempt_v01.json",
+   "scripts/station_second_attempt_v01.py",
+   "scripts/second_attempt_start_v01.py",
+   "scripts/prepare_station_worlds_v02.py",
+   "scripts/ghcn_static_source_v01.py",
+   "scripts/acquire_ghcn_v02.py",
+   "scripts/report_a_removed_v02.py",
+   "scripts/second_attempt_admit_v01.py",
+   "scripts/station_domains_v02.py",
+   "scripts/second_attempt_input_pins_v01.py",
+   "scripts/invariance_test_station_v02.py"
+  ],
+  "recorded_at_the_freeze": "the SHA-256 of the tests, of the test logs and acceptance results, of the freeze and registration scripts, and of the later-step scripts as they are: scripts/run_tpami_domain_v01.py, scripts/freeze_tpami_domain_runs_v01.py, scripts/build_gradpred_domain_colab_v01.py, scripts/freeze_gradpred_domain_later_v01.py, scripts/score_gradpred_domain_v01.py, scripts/analyze_gradpred_domain_v01.py, scripts/build_tpami_domain_colab_v01.py, scripts/verify_tpami_domain_session_v01.py, scripts/run_tpami_wind_v01.py, and the drafts protocol/tpami_domain_runs_design_v01.json and protocol/tpami_domain_analysis_plan_v01.json. Their versions before the changes for the second attempt are kept in evidence/station_second_attempt_v01/later_steps/before_change/ (the four scripts whose SHA-256 the single-domain amendment recorded among them); a change of one of them before its own freeze is reported with both versions.",
+  "not_changed": "the two station designs and their freeze records, the frozen acquisition and world-building scripts, the single-domain amendment and its scripts, the gradient-prediction design and its runner, scripts/analyze_tpami_domain_v01.py apart from the PLAN_SHA line rewritten by the domain-run freeze.",
+  "acceptance_before_the_freeze": {
+   "builder_on_the_rehearsals": "the builder of the second attempt on the 2020 rehearsal acquisitions of both domains leaves no world out and gives the rehearsal worlds (USGS 344 of 344 files byte-identical; GHCN 140 byte-identical and 204 with the same content: member by member against files written under another Python version). Evidence: evidence/station_second_attempt_v01/draft_checks/rehearsal_worlds_check_v02.log.",
+   "planted_cases": "a planted duplicate leaves out that world only and the other worlds are unchanged; a planted incomplete exposure stops the domain (scripts/test_prepare_station_worlds_v02.py).",
+   "usgs_replay": "offline replay on a copy of the formal USGS acquisition: 16 worlds constructed, world 6 left out with the one hit in its eight policies; the 324 files of the 15 remaining worlds are those the frozen functions alone give (frozen construction in formal mode and frozen arrays and leak check: the same digest over paths and SHA-256; evidence/station_second_attempt_v01/draft_checks/usgs_formal_replay_result_v02.json and usgs_formal_frozen_functions_v02.json); in a temporary project the start record, formal build, A report (960 selected units, 64 of the world left out) and admission, with their refusals and the stop record (scripts/test_second_attempt_usgs_path_v01.py).",
+   "construct": "construct() of the new builder is the frozen function without the line that takes the shift from the mode; the screening loop of scripts/acquire_ghcn_v02.py is textually the loop of the frozen acquire() (tests compare the sources).",
+   "static_channel": "ghcn.branch_S.channel_check and rehearsal_of_branch_S.",
+   "invariance": "the selection on the path of branch S is invariant to every value and flag after the screening cutoff: on the 2018-2020 files with the calendar of the rehearsal (shift 2191 days, cutoff 2020-04-30) and with a second calendar (shift 2130 days, cutoff 2020-06-30), and in the rehearsal of branch S on its own calendar (shift 61 days, cutoff 2026-02-28); each time the negative control changes the selection. Evidence: evidence/station_second_attempt_v01/invariance/ and branch_s_rehearsal/.",
+   "later_steps_with_a_gap": "with world_06 left out the job lists, session groups (seven and eight worlds), input checks, verification, analysis and prediction scoring run on formal-marked rehearsal worlds; every per-world record of the 15 remaining worlds equals the record of the same world in the 16-world analysis, and the pooled values and bootstrap draws equal a direct computation over the 15 worlds in key order (scripts/test_second_attempt_gap_analysis_v01.py, scripts/test_second_attempt_later_steps_v01.py).",
+   "later_steps_unchanged_otherwise": "with the second attempt not started and no world left out, the outputs of the changed scripts equal those of their earlier versions byte for byte apart from the SHA-256 values that follow from a changed script, and the test suites of 2026-11-18 give the same counts in a copy of the project as it was before the formal acquisitions (scripts/check_second_attempt_later_steps_v01.py; evidence/station_second_attempt_v01/later_steps/).",
+   "mutation_checks": "without the exclusion, with integrity failures treated as exclusions, with renumbered worlds, at least one test fails each (evidence/station_second_attempt_v01/draft_checks/mutation_checks_v02.json).",
+   "ghcn_checks": "the comparison with cached service responses counts rows of one side only and rows with another value as stated, on fabricated responses, and on the 2020 rehearsal finds 1,598 of the 1,607 responses identical and the same 9 stations as the acceptance check of the channel (evidence/station_second_attempt_v01/static_channel_check/compare_function_on_rehearsal.json); the invariance test in its formal mode on a small synthetic snapshot (two pairs pass, no world can be filled): values up to the cutoff unchanged, later values and the flags replaced, no row added or removed, the selection identical, the negative control changes it, a baseline that differs from the formal screening is refused; the formal build of that snapshot writes the stop record (scripts/test_second_attempt_ghcn_checks_v01.py). The construction of worlds on this path is covered at full size by the rehearsal of branch S.",
+   "freeze_and_registration": "in temporary projects the freeze writes the rules and the record and nothing else, and refuses in 22 cases (records of the second attempt present, a record of the first attempt changed, an open item, a calendar entry off by one day, stale or failing logs, a changed earlier version); the registration record is written from the downloaded files and the start record accepts both records; a pinned file changed afterwards makes every step refuse (scripts/test_freeze_station_second_attempt_v01.py).",
+   "sequence_rehearsal": "the sequence was run once with the command lines of the runbook in a copy of the project outside it: freeze of the rules, freeze of the auditor-method evaluation v03, addendum (114 files), registration record (stand-in URL and times), start record, USGS formal build (15 worlds, world 6 left out; the 324 files have the digest of the replay and of the frozen functions), A report, admission, freeze of the domain runs (the admitted domain pinned, 15 worlds), input checks, emulation bundle of USGS (15 worlds; sessions of 15, 7 and 8 worlds; the input checks pass inside the extracted bundle); steps out of order were refused. No model was run and nothing of the project was written (evidence/station_second_attempt_v01/sequence_rehearsal/SEQUENCE_v01.json)."
+  }
+ },
+ "limits": [
+  "The S rules of branch S are evaluated for the first time on the shifted screening period at the formal acquisition; the feasibility count is an estimate.",
+  "The worlds left out are chosen by a property of their data (an exact repetition of a target window); their unit characteristics are reported so that a selection effect can be judged.",
+  "The supplementary experiment shares most stations with the main GHCN experiment.",
+  "Under branch S the first 31 days of the pre-period context and the first 15 days of the post_near context precede the day on which the Chronos-2 weight file entered the pinned repository (2025-11-24); under the registered calendar every context is later. Every evaluation target of both calendars is later than every weight file of the four base models (ghcn.blind_condition)."
+ ],
+ "frozen_utc": "2026-11-20T07:02:43.873073+00:00"
+}

@@ -1,0 +1,109 @@
+{
+ "record_id": "llm_variants_confirmatory_registration_record_v01",
+ "created_utc": "2026-11-28T13:39:55.909044+00:00",
+ "registration_url": "https://osf.io/p9rxs",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "twenty-first",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: variants of benchmark problems in language models (E9), confirmatory design, materials, code and predictions registered before training",
+ "registered_utc": "2026-11-28T13:34:40.721214+00:00",
+ "read_back_utc": "2026-11-28T13:39:10.605000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 22,
+ "design_sha256": "0de73f0ba250948ad6c4f95cbb0c62341b9743ca2dc58b22a1331c1b69966ff7",
+ "design": {
+  "path": "protocol/llm_variants_confirmatory_design_v01.json",
+  "sha256": "0de73f0ba250948ad6c4f95cbb0c62341b9743ca2dc58b22a1331c1b69966ff7",
+  "frozen_utc": "2026-11-28T07:32:40.443016+00:00"
+ },
+ "freeze_record": {
+  "path": "protocol/llm_variants_confirmatory_freeze_record_v01.json",
+  "sha256": "0031d3bb7eb0aa690890067bfeafe436b659721c2948c59dc2ac2dfcce12d917",
+  "created_utc": "2026-11-28T07:32:40.443016+00:00"
+ },
+ "prediction_record": {
+  "path": "protocol/llm_variants_confirmatory_predictions_v01.json",
+  "sha256": "fa9adc0ca65972dd00bf8003337f0ec58232416fd5520ba9fd71b2884081ae9a",
+  "created_utc": "2026-11-28T13:13:44.470249+00:00"
+ },
+ "order": "freeze of the design < prediction record < upload <= registration <= read-back <= this record",
+ "uploaded_utc": [
+  "2026-11-28T13:25:13.573162+00:00",
+  "2026-11-28T13:25:29.808218+00:00"
+ ],
+ "registered_texts": {
+  "title": {
+   "characters": 174,
+   "sha256": "158b465dc69f4a47560d174a4f3b62452b2be0756020ee7e8a522a0400199ede"
+  },
+  "description": {
+   "characters": 1153,
+   "sha256": "cf27b14bee97bb1bb305f28232f453fca387e303a82aa4bf1a022bd2d9f5b249"
+  },
+  "summary": {
+   "characters": 8507,
+   "sha256": "8d63b4d40f580066f6e3c4aedc995aaecdb303cee69f9b893989c15923d42456"
+  }
+ },
+ "data_access_statement_begins": "Authors have observed the data, but have not performed the proposed analyses.",
+ "supplemental_files_attached": 0,
+ "tags": [
+  "benchmark contamination",
+  "language models",
+  "preregistration",
+  "pretraining exposure",
+  "spillover"
+ ],
+ "files": {
+  "osf_addendum_llm_variants_confirmatory_v01/Llm_variants_confirmatory_addendum_v01.zip": "64d3e9d1e6c00a9aa095a8c1972ec2d5f9606037bdcb07aafb2e4dab38f305d9",
+  "osf_addendum_llm_variants_confirmatory_v01/README.md": "ea4cbe438dd0928bdda345f41c0a6932c749b88d73a10ea040ed8dd4ff61e4cc",
+  "osf_addendum_llm_variants_confirmatory_v01/MANIFEST.json": "8689050b27c44bc548a375337d954cd2c050b317e45f8a25d5fde1cf76d29f89",
+  "osf_addendum_llm_variants_confirmatory_v01/OSF_ADDENDUM_TEXT_en.md": "9312b8ac8823be2aa3fcb2c27bb59e766292f469abe31c3058a6644d2506df43"
+ },
+ "osf_storage": {
+  "folder": "addendum_llm_variants_confirmatory_v01",
+  "files": {
+   "Llm_variants_confirmatory_addendum_v01.zip": {
+    "bytes": 570096,
+    "sha256": "64d3e9d1e6c00a9aa095a8c1972ec2d5f9606037bdcb07aafb2e4dab38f305d9",
+    "version": 1,
+    "date_created": "2026-11-28T13:25:13.573162+00:00"
+   },
+   "README.md": {
+    "bytes": 18228,
+    "sha256": "ea4cbe438dd0928bdda345f41c0a6932c749b88d73a10ea040ed8dd4ff61e4cc",
+    "version": 1,
+    "date_created": "2026-11-28T13:25:29.808218+00:00"
+   }
+  }
+ },
+ "archived": {
+  "folder": "Archive of OSF Storage/addendum_llm_variants_confirmatory_v01",
+  "files": {
+   "Llm_variants_confirmatory_addendum_v01.zip": {
+    "bytes": 570096,
+    "sha256": "64d3e9d1e6c00a9aa095a8c1972ec2d5f9606037bdcb07aafb2e4dab38f305d9",
+    "version": 1
+   },
+   "README.md": {
+    "bytes": 18228,
+    "sha256": "ea4cbe438dd0928bdda345f41c0a6932c749b88d73a10ea040ed8dd4ff61e4cc",
+    "version": 1
+   }
+  }
+ },
+ "note": "Values read from the OSF API after the approval. No training session of the design had been run and no training bundle had been built."
+}

@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-11-05T14:03:01.969289+00:00",
+  "status": "design_selected_not_execution_frozen",
+  "study_role": "fresh_mechanism_feasibility_not_confirmatory",
+  "independent_base_worlds": 4,
+  "G_levels": [
+    0.0,
+    0.95
+  ],
+  "T_evaluation_levels": [
+    0.0,
+    0.95
+  ],
+  "policies_per_training_cell": [
+    "Z",
+    "1-Z",
+    "B",
+    "1-B",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "C"
+  ],
+  "trained_models": 72,
+  "updates_per_model": 96,
+  "total_scientific_updates": 6912,
+  "evaluation_models_including_F": 80,
+  "evaluation_forwards_if_original_batching_retained": 1920,
+  "graph_information": "known twins for oracle structural feasibility; no real-world observability claim",
+  "primary_reference": "original Z/complement same finite own-pre policy average relative to C",
+  "main_candidate": "mean original-own pre loss minus mean local-00 loss from P0-P3",
+  "candidate_reads_C": false,
+  "success_gate": {
+    "high_G_scaled_rmse_reduction_vs_pre_only_at_least": 0.5,
+    "high_G_scaled_rmse_at_most": 0.005,
+    "better_base_worlds_at_least": 3,
+    "total_base_worlds": 4,
+    "raw_mae_direction": "improvement",
+    "any_family_rmse_worsening_above": 0.1,
+    "same_local_state_distant_assignment_rms_defect_above": 0.005
+  },
+  "gate_role": "development decision thresholds chosen using previously viewed evidence, no power or significance guarantee",
+  "new_worlds_generated": false,
+  "new_model_execution": false,
+  "execution_frozen": false,
+  "drive_uploaded": false,
+  "colab_runtime_started": false,
+  "gpu_target": "NVIDIA A100-SXM4-80GB",
+  "estimated_hours_range": [
+    6,
+    8
+  ],
+  "estimate_basis": "prior same-model A100-80 observed serial runs, workload-scaled, not a guarantee",
+  "next_preparation": [
+    "freeze new seeds and generated-input fingerprints",
+    "implement and verify policy generator",
+    "implement candidate-only output before C evaluation",
+    "freeze independent checker and runtime/save guards",
+    "build serial release"
+  ],
+  "report": "protocol/SPILLOVER_CORRECTION_NEXT_EXPERIMENT_v01.md"
+}

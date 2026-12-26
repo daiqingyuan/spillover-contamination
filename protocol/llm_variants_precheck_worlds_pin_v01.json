@@ -1,0 +1,13 @@
+{
+ "pin_id": "llm_variants_precheck_worlds_pin_v01",
+ "created_utc": "2026-11-27T00:28:47.090441+00:00",
+ "design_sha256": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+ "worlds_folder": "data/llm_variants_v01/precheck/worlds",
+ "worlds_manifest_sha256": "06d2b7c0ef227950ae51b990a5cdbe7e5474ceaaea428c9ffe1950838ba27580",
+ "worlds": 12,
+ "mgsm_files": {
+  "en/test-00000-of-00001.parquet": "3d0e84285dfb00d40e73d264628b0b0c65ca42e7112ff115b65787b20e1214dd",
+  "de/test-00000-of-00001.parquet": "8a18ae04bd783a0fe1ed7148a36d5eade77dca1c94c2143216892963f9c95201"
+ },
+ "builder_sha256": "87b99e071f7f6a8d5fec59cd11d34a7ab1a0b4063a253cbe33930eca19b83e39"
+}

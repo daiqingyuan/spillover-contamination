@@ -1,0 +1,118 @@
+{
+ "record_id": "pretrain_scratch_usgs_freeze_record_v01",
+ "created_utc": "2026-11-27T04:32:04.971834+00:00",
+ "design": {
+  "path": "protocol/pretrain_scratch_usgs_design_v01.json",
+  "sha256": "c9dc3f9c0a90dde1b05bf61232b55365dfdb7ecbeebe763f938235a34951f553"
+ },
+ "runner": {
+  "path": "scripts/run_pretrain_scratch_usgs_v01.py",
+  "sha256": "048e912b821a0716ddf39d682658a31a23f6f8553aa83b276c04f968955945a8"
+ },
+ "design_text": {
+  "path": "protocol/PRETRAIN_SCRATCH_USGS_DESIGN_DRAFT_v02.md",
+  "sha256": "c01c7851be3e34a370b4b9e442c3efea5c7e98da6f0c7d41a617399c57294055"
+ },
+ "scripts": {
+  "scripts/pretrain_scratch_usgs_v01.py": "b3400aa30f011054ecdd15415c3e25f23f5e5ff038a245e49d866f2190333c25",
+  "scripts/pretrain_scratch_usgs_standin_v01.py": "e2d3dd97058aff9a1103563bff3a6fa69836c635e2a719112ae30007a0e9238f",
+  "scripts/pretrain_scratch_usgs_design_v01.py": "9a96c608d31ba9ecb9eb0cd632c48c5afac8edbed79056a23e53d12909670548",
+  "scripts/prepare_pretrain_scratch_usgs_v01.py": "5117ed37197423306e81a25c6472328ffa35442a3a22f23bf73d11f0bf431964",
+  "scripts/build_pretrain_scratch_usgs_colab_v01.py": "d1b4c66d938f25f467dacb5347d830890130fda6d07ed807a408f6aa14fc0bdd",
+  "scripts/verify_pretrain_scratch_usgs_session_v01.py": "597dc3f602a36282e0b85b11343405931202b229da2103ce0d1a1be6e71de46f",
+  "scripts/analyze_pretrain_scratch_usgs_v01.py": "d603a98781aca20348218739a514b135f81f26b93a1e35eef82c1afd956214dd",
+  "scripts/freeze_pretrain_scratch_usgs_v01.py": "9a4e1335c9ac226d7f125d36db6ab52ec1287b55142673afa72a2ed7253df7ef",
+  "scripts/rehearse_pretrain_scratch_usgs_v01.py": "e9f66d5c8188bb701c273d2fabf138e872dd8243f61fef5ca48b6c9fc1b87e97",
+  "scripts/pretrain_scratch_usgs_feasibility_v01.py": "9b5bfd9bbfafeb3f96df162c79a980a53cef9fa969a810df71268baaf420b732"
+ },
+ "tests": {
+  "scripts/test_pretrain_scratch_usgs_v01.py": "8c112c1bc1d697ecdb56546a26e60d17e80ac171d0f6cde690cc0418116ae710",
+  "scripts/test_run_pretrain_scratch_usgs_v01.py": "6954ec02eb7ee6491beb55362b7fc346b1794c4d90ea93d4c8ab1fa21ac77e65",
+  "scripts/test_verify_pretrain_scratch_usgs_session_v01.py": "437affe9f019025664a1e0ede11e16fd72da0898faa2127a21780a968ac500ef",
+  "scripts/test_analyze_pretrain_scratch_usgs_v01.py": "ea45cc8a326a1dba9b583f99a176b3410c1169bdc87768f7d27daf9be1392239",
+  "scripts/test_build_pretrain_scratch_usgs_colab_v01.py": "34db517f5804a0add5fa1c2336fbf5e3da419e29392aca6d408be95e97aedb78",
+  "scripts/test_freeze_pretrain_scratch_usgs_v01.py": "7ed204f4555dccb2d9e7a099753a0f7b914d393b3c85f2ef9a24d3259f839de1"
+ },
+ "base_files": {
+  "scripts/acquire_ghcn_v01.py": "2d6dc40735b2df16b3b8b68d3030e18a1ec8147c98c1a98ca3f727559d4013c4",
+  "scripts/acquire_real_exposure_v01.py": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6",
+  "scripts/acquire_usgs_v01.py": "60e44226e22264ce657d4de63ec0ca01f83cb7041012be5e34fd2866bce8490a",
+  "scripts/analyze_tpami_domain_v01.py": "8b8271bbe3769c7867fb3dce183b0fe89cda95fbfe1bf3ed849b763b40f90f5c",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/build_controlled_colab_bundle_v02.py": "05f765b94341de80c75008e420762872136507386222c97c3d549109b4279ea3",
+  "scripts/build_intensity_wiki_colab_v01.py": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "scripts/build_pretrain_scratch_colab_v01.py": "c08cf5c30f9952870ffd270da2a354a1db8579f49cfd144de55e74595cf5d16b",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/build_tpami_main_wiki_colab_v01.py": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "scripts/prepare_real_exposure_v01.py": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a",
+  "scripts/prepare_station_same_date_v01.py": "d347115d26932a0d10bdfd8130e4766ce08c562d9042dbc479770dcdafc98bdf",
+  "scripts/prepare_station_worlds_v01.py": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8",
+  "scripts/prepare_station_worlds_v02.py": "e371e8ab85279b2fb3f95ddd1bef83d9b1400ccc722bb73d70146d2e3c41512b",
+  "scripts/pretrain_scratch_corpus_v01.py": "ecc8a37c03c808afa6f97015e87ed9e4d202aa0de2affb2a676a5b856404c19a",
+  "scripts/pretrain_scratch_data_v01.py": "a3c5f21db485c8feabd681d25fd08ccebef4c3c38ead357e9fc0d9d19a10268f",
+  "scripts/pretrain_scratch_job_v01.py": "79476fd0fa346a26eaf9eced5f1dac32118577f9ecf4b4b250245a2e3cf84bac",
+  "scripts/pretrain_scratch_v01.py": "8c099eaf3dc3246befb91958b8760daa177e4909ede4bdd85e61928e52f203e4",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/run_intensity_wiki_v01.py": "d449c6588486ccfd90ede12dc0367bc686dd6b3d0e3fb914615245c96f0045d2",
+  "scripts/run_pretrain_scratch_v01.py": "e43fac0f9d1e199ce84d279d12c25661f5ed3f2822de09988cd82406eda4f3cd",
+  "scripts/run_tpami_domain_v01.py": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b",
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829",
+  "scripts/station_second_attempt_v01.py": "c82aed64be853d42236b208bb1c5fae1dfa990a273ccdf0cdf7f75203da88f6c",
+  "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+  "scripts/verify_pretrain_scratch_session_v01.py": "5acac64a56b0bc04a918f98e774ab9f5df6cb6e52d8ccdf165fc876a8fd2c3b2"
+ },
+ "registered_control": {
+  "registration": "https://osf.io/2eqj4",
+  "design_sha256": "ee37059763fc34fb06ef42e1e760977b4feb98ec53739489bec0ca07bb50a3a4",
+  "called_files": {
+   "scripts/pretrain_scratch_v01.py": "8c099eaf3dc3246befb91958b8760daa177e4909ede4bdd85e61928e52f203e4",
+   "scripts/pretrain_scratch_job_v01.py": "79476fd0fa346a26eaf9eced5f1dac32118577f9ecf4b4b250245a2e3cf84bac",
+   "scripts/pretrain_scratch_data_v01.py": "a3c5f21db485c8feabd681d25fd08ccebef4c3c38ead357e9fc0d9d19a10268f",
+   "scripts/pretrain_scratch_corpus_v01.py": "ecc8a37c03c808afa6f97015e87ed9e4d202aa0de2affb2a676a5b856404c19a",
+   "scripts/run_pretrain_scratch_v01.py": "e43fac0f9d1e199ce84d279d12c25661f5ed3f2822de09988cd82406eda4f3cd",
+   "scripts/verify_pretrain_scratch_session_v01.py": "5acac64a56b0bc04a918f98e774ab9f5df6cb6e52d8ccdf165fc876a8fd2c3b2",
+   "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92"
+  }
+ },
+ "corpus": {
+  "plan": "protocol/PRETRAIN_SCRATCH_CORPUS_PLAN_DRAFT_v01.json",
+  "plan_sha256": "21990671470d75ff7dca2f837349f78151458e3606be957a6d7da16180b68a02",
+  "digest": "2da002a78745bf9f1728ed859df9eeb5f6cf247d15ce8b486d29969e15301b85",
+  "real": 10933,
+  "synthetic": 100000
+ },
+ "world_pack": {
+  "path": "data/controlled/pretrain_scratch_usgs_v01",
+  "worlds_sha256": "19de8da0e884ae995630c3421d0155fd0807b21079a3e16404aa215a998fd419",
+  "manifest_sha256": "f7c2ffd7340cd6cdddb51591ffa11c85e2c9a334aae0911041cfb974c7d05b58",
+  "sources": {
+   "worlds": {
+    "path": "data/domains_v02/usgs/worlds/manifest.json",
+    "sha256": "fbbe510cfec598ff6b24b74317cf1ed123e71206f92008e5329c84c9ac7ce035"
+   },
+   "same_date": {
+    "path": "data/domains_v02/usgs/same_date_v01/manifest.json",
+    "sha256": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9"
+   }
+  },
+  "arrays_equal_to_the_rebuilt_material": 135
+ },
+ "state_at_freeze": {
+  "formal_sessions": "none: no pilot session and no confirmatory session has run",
+  "gpu_training": "none: no model of this study was trained on a GPU",
+  "cpu_rehearsal": "an engineering rehearsal in test mode (scripts/rehearse_pretrain_scratch_usgs_v01.py): a micro model, not the architecture of the study, was trained for 300 steps with 3 repeats on a toy corpus for the three arms of every session, on the material of world_01 and world_02 standing in for every world; it computed toy values of the pilot rule and of the readings, listed in its record; no material of a confirmatory world entered; the tests of the study train the same micro model on the same stand-in material",
+  "numbers_read": "listed in the design text, section 8, and in the record of the facts read for the design",
+  "not_evidence": {
+   "evidence/pretrain_scratch_usgs_v01/feasibility/FEASIBILITY_v01.json": "a0c825451a0bec8404219204cb094af29516e7fbc0ffe1533fdcf7bcc906786d",
+   "evidence/pretrain_scratch_usgs_v01/rehearsal_cpu_v01/RESULT.json": "64c035cc22656c2165991b5f1eb8c101e55ea7d1fefa8bd00f79eece78ac1244",
+   "evidence/pretrain_scratch_usgs_v01/TESTS_BEFORE_FREEZE_v01.txt": "6564f1653bf76d2bbe5520971b771954044ec9971cbc21653ea4639320b15849"
+  }
+ },
+ "note": "Frozen before the pilot and the confirmatory run. The runner refuses formal jobs unless the design equals DESIGN_SHA; the decision of the pilot is written by scripts/analyze_pretrain_scratch_usgs_v01.py from the verified pilot session by the rule of the design; the local tools of the formal stages refuse to run when a frozen file differs from this record."
+}

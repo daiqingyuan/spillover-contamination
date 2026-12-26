@@ -1,0 +1,32 @@
+{
+ "zip": {
+  "name": "Prevalence_design_v01.zip",
+  "sha256": "c5035eea35579516b1881c399edc3089e8866916de4397e8a94dd9e431608e89",
+  "bytes": 105560
+ },
+ "readme_sha256": "6c16fa26c74af092ba938dddab3451f3a4751dd182d5ba3fb0539d7fe380aa4b",
+ "osf_folder": "addendum_prevalence_v01",
+ "freeze_record": {
+  "path": "protocol/prevalence_design_freeze_record_v01.json",
+  "sha256": "c1ede4daea3f5acaa6d95a9ff4ce46dba0d41fbaca2c3be39df97f1dc00a27ab",
+  "created_utc": "2026-11-18T15:54:58.372450+00:00"
+ },
+ "files": {
+  "evidence/prevalence_design_v01/AFTER_FREEZE_TESTS_v01.log": "38969d55e21e15acb91536efec7e9b08ddabcab8f1279f5007a46fd62024c40f",
+  "evidence/prevalence_design_v01/REVIEW_CASES_v06.json": "a87d0e56558c2bd31adc0e43edd79c4330c20b4bec6e8b9ee8321740fe353a2e",
+  "evidence/prevalence_design_v01/TESTS_FREEZE_v01.log": "3e1e36153a98e1f29acee7c0cf17dcd2fd49666e1f798118f9e8102dffa12305",
+  "evidence/prevalence_design_v01/reviewed_v06/PREVALENCE_DESIGN_DRAFT_v06.md": "47015b2fbbdaea0636ee37e96cb36875550d4428842d8fc7adb10a33eb9884bd",
+  "evidence/prevalence_design_v01/reviewed_v06/prevalence_classify_v01.py": "e9146d152babf9c90053259e861b37a6f767e16c542e13665385087aceaef3e0",
+  "evidence/prevalence_design_v01/reviewed_v06/prevalence_design_v01.json": "04ea0ffcb8b039e02e3288e56c21b598fd2232f05de978f382ac66d7543c1b96",
+  "evidence/prevalence_design_v01/reviewed_v06/prevalence_review_cases_v01.py": "edcb42a7358074ad24d45112ae686006321635a879d32af16d007eb70e027679",
+  "evidence/prevalence_design_v01/reviewed_v06/test_prevalence_classify_v01.py": "f20762c8234b041b4483252d62e28ae0469e4a4ef07a6b6ff4817ef2ea787abf",
+  "protocol/PREVALENCE_DESIGN_DRAFT_v06.md": "6b78c7689e81d364c6654becb90556f250d5ab061324c167a56a1b9b52488275",
+  "protocol/prevalence_design_freeze_record_v01.json": "c1ede4daea3f5acaa6d95a9ff4ce46dba0d41fbaca2c3be39df97f1dc00a27ab",
+  "protocol/prevalence_design_v01.json": "e15e051539c3c766d2f0b7c0f4ef06812bb9906d97a22bfdfb65e5931af30d39",
+  "scripts/freeze_prevalence_design_v01.py": "1e78ad045564d312858f4d93d23f8c004c35495d9ce2cf228ec51bfe468e17a0",
+  "scripts/prevalence_classify_v01.py": "e9e15df5a086fb1bd46dfc118494b6262020d3fad3a7d7b54969cd65b793df56",
+  "scripts/prevalence_review_cases_v01.py": "edcb42a7358074ad24d45112ae686006321635a879d32af16d007eb70e027679",
+  "scripts/test_freeze_prevalence_design_v01.py": "6ddd7022afef4fbb331d220514b1426ba64c0e2c296aac926ae48a3ee994cb41",
+  "scripts/test_prevalence_classify_v01.py": "f20762c8234b041b4483252d62e28ae0469e4a4ef07a6b6ff4817ef2ea787abf"
+ }
+}

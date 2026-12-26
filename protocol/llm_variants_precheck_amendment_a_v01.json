@@ -1,0 +1,33 @@
+{
+ "record_id": "llm_variants_precheck_amendment_a_v01",
+ "created_utc": "2026-11-27T00:31:21.510997+00:00",
+ "decision": "2026-11-27: the notebooks of the three sessions release the Colab runtime when the session ends: after the export is written, and after any cell that fails, once the records are mirrored to Drive (the practice of the session notebooks of the project since 2026-11-25).",
+ "change": "the notebooks and the operating note only: the release code of the exposure-intensity notebooks is added by scripts/build_llm_variants_precheck_colab_release_v01.py, which calls the frozen builder unchanged",
+ "unchanged": "the bundle zip (byte for byte), the design, the worlds, the runner, the job lists, every other cell, the verification and the analysis",
+ "freeze_record": {
+  "path": "protocol/llm_variants_precheck_freeze_record_v01.json",
+  "sha256": "87456139b02cd8421fa4a5c6bc52a96ba8c397cb4dd593a68338903061d71d30"
+ },
+ "design_sha256": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+ "bundle_zip_sha256": "a96959d42c4c2ff7d59a2b78ea7a22dbdcbfc6a942cbff8047bf8efb5d9b2d16",
+ "notebooks_of_the_frozen_builder": {
+  "151_colab_llm_variants_qwen3_17b_precheck_v01.ipynb": "52a306aacf7b4c0292d8d72ad1fab1f7d3ed3b9d842f7cb35adfa6cb78d268a5",
+  "152_colab_llm_variants_eurollm_17b_precheck_v01.ipynb": "472f11864090f400f7f7f7735e6d6c0af43bae15860fc154564a780f644d3ce3",
+  "153_colab_llm_variants_granite4_1b_precheck_v01.ipynb": "fa52d6693bb6b6594c54823c6ff7e40df13dfbcdaaffae37b4f4a687e887d576"
+ },
+ "notebooks_with_the_release": {
+  "151_colab_llm_variants_qwen3_17b_precheck_v01.ipynb": "c915645daf22e4423a5b01fbc47d608a00bf82bf88e4463b2a3b7a1e777979e9",
+  "152_colab_llm_variants_eurollm_17b_precheck_v01.ipynb": "486d2a454bc49f90543a8fbf8ac00e03ef34716ae39be7e6e617028a5565cdb4",
+  "153_colab_llm_variants_granite4_1b_precheck_v01.ipynb": "388a1f9d6f5246969a6eaa30bbd6890793adc6e0bbe2dcb731f068ddbc3b3acd"
+ },
+ "files": {
+  "scripts/build_llm_variants_precheck_colab_release_v01.py": "3a523ca7183231b976be2ec68749958aa621df28cc6bbc5bf386e7b8960174a3",
+  "scripts/test_build_llm_variants_precheck_colab_release_v01.py": "a1d3426cfd4eba8274a84330f283b0c9f504dc13351f8536cd705b3e83e8be8c",
+  "scripts/build_intensity_wiki_colab_v01.py": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "scripts/build_llm_variants_precheck_colab_v01.py": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882"
+ },
+ "state": {
+  "sessions": "none",
+  "note": "the notebooks of the frozen builder were written on 2026-11-27 and were not run"
+ }
+}

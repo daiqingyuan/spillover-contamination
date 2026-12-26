@@ -1,0 +1,9 @@
+{
+ "record_id": "wind_domain_decision_v01",
+ "date": "2026-11-25",
+ "decision": "The wind domain is not run for this paper: neither the non-blind supplementary wind domain of the original registration (https://osf.io/f8up7) nor the supplementary wind predictions of the second addendum (https://osf.io/hkcs6).",
+ "reason": "The two blind station domains, daily streamflow at USGS gauges and daily maximum temperature at GHCN-Daily stations, were completed and read under their registered rules (second attempt https://osf.io/bm6k2, predictions https://osf.io/btqaw). The wind domain was registered as a non-blind supplementary domain and enters no registered statement.",
+ "state_at_decision": "The formal wind data were acquired on 2026-11-11 from 06:02:24 to 06:09:58 UTC and the eight formal wind worlds were built at 06:10:43 UTC (data/domains_v01/wind/). No wind runs design or wind analysis plan was frozen, no wind emulation or training bundle was built, no wind prediction was generated, and no model was trained or evaluated on the wind worlds.",
+ "kept": "The wind design, the acquired data, the worlds and the wind scripts are kept unchanged and are not run.",
+ "reported_in": "Supplementary Table 22 of the manuscript and the sixteenth addendum to https://osf.io/f8up7."
+}

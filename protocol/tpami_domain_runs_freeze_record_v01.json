@@ -1,0 +1,221 @@
+{
+ "record_id": "tpami_domain_runs_freeze_record_v01",
+ "created_utc": "2026-11-20T12:40:23.326922+00:00",
+ "design": {
+  "path": "protocol/tpami_domain_runs_design_v01.json",
+  "sha256": "371e866bca4c1db5d8e2838716fb28744f1115689deb957cfb08856a2adb5b52"
+ },
+ "runner_sha256": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b",
+ "plan_sha256": "ed549f75f6fccc68f7f07fbf539029b683b04bd30f44750398b3039742438d96",
+ "analysis_script_sha256": "8b8271bbe3769c7867fb3dce183b0fe89cda95fbfe1bf3ed849b763b40f90f5c",
+ "input_pins": {
+  "usgs": {
+   "manifest_sha256": "fbbe510cfec598ff6b24b74317cf1ed123e71206f92008e5329c84c9ac7ce035",
+   "world_metadata_sha256": {
+    "world_01": "b332a5b0f1b23c4abb7a89434198800990fea02c678bf0ebbd7dcca1c2acb3ac",
+    "world_02": "17b9a798a000c28c7f4fe70170961d9a1d0618c4e0cf313f4cd0fff34b0602a0",
+    "world_03": "30022711efd225b6c305bff2e39349b628d0dae7e994715a580d7b16a88dcbcf",
+    "world_04": "26219a94230169396bad579c064824fa79641f2cde5e6c919578d6b5b411155f",
+    "world_05": "560da220d48d3ca164ba88cf30306a41db7f9dc798d1ea89bd6395e178b8616d",
+    "world_07": "959f391c38ed00e26e4554747b425231efc364820fc7a3fc1f2a24a22d38ed3e",
+    "world_08": "fbf5235e2e6b2235184c29e02818309e84903c96f20b3f2a08d2b7d2295415ac",
+    "world_09": "5c0780af3117a0e1759e03ab8f5b5ea7087cda6c9229fa90115666c5317ed8be",
+    "world_10": "0bd7991785a938930bee15ca33d83825537582dadf55b57a43eb4bafd1303d9e",
+    "world_11": "56c15ef3f2404dcbc7a0694227ffe0e9f083d27d04d6313c531abbed33830b27",
+    "world_12": "2122b4011e0ae9fff9a4577947d8acc6556f984a6e8b01fa782ca42ae1adacf4",
+    "world_13": "0fa52d2cd2593a4101330af3b9033d06f9e7e411299684e789c38aedca4496b6",
+    "world_14": "3584d1cc6adbb16c8ffd6be7e358a7d2493d183cefc082541aba26501314b8e3",
+    "world_15": "6843714a157287ed0188753f3b85d4b2a97847aea0fc0ae86d499e7812d402f1",
+    "world_16": "9b8b68eff179e77a572221147d49a6a83f041f9951425871dbc0d1f09c2340ab"
+   },
+   "candidates_sha256": "375fce2615ab32d54fe977694532c5ad70a27c982c6284276efdf91528ea8ff0"
+  },
+  "ghcn": {
+   "manifest_sha256": "6e515560ef044f598d3ed57c8550146255f0f00c45da792c279242d073fe65b9",
+   "world_metadata_sha256": {
+    "world_01": "f0270866761daa3d1fc26cd112cc2c9212434fcf17092ae9280c4c8665cd7adf",
+    "world_02": "3d18eed85966cb42f8a387336b029f4e5de4df507cfb9eb7dc4191d9bc621f30",
+    "world_03": "56c74450d0f1c61a5c7df537563defb01c6894be3752ea5fe23252305ef3684d",
+    "world_04": "780e7fc3b87c0319f65b0277f97fc2a15b37226f2e09be2f11c5eeb1c245c13f",
+    "world_05": "05f374e533d5abd2b016d36894b53cbf485a30cab5088048e751b943bd2ffdbd",
+    "world_06": "8d5ce0b8d9f3ca00f53084aa7f068ac49081daaa2087c452fec6b63fd47da2b0",
+    "world_07": "65396f6511e040efe4072a5a3ca69788ac2c91431d5c7ddf8ba928a97174f312",
+    "world_08": "8d2147e91f0d9d30817dd607d4a45ee2798b20039bc51825793715379cdc906e",
+    "world_09": "209eee71c497f176e7163f4d35f2c59b0fbd5cadbc728418d2196eea5a045b58",
+    "world_10": "2f1fabb793e5f486dea973677459a66a3c3add2638c0dfaeb00222dcbf13d214",
+    "world_11": "ce1ba4f29bf452aa0ae5d387143d0b3ff79327d2786afa82304cd461884c5bf6",
+    "world_12": "2bcc9c698e13d92782f32b3ba86d046be66a23a91c35ece5adecf533e2e6f755"
+   },
+   "candidates_sha256": "6853469b3fb9a2051d7b6eea075fa71f05f47c9629913eb852dba09066c7ceee"
+  }
+ },
+ "worlds": {
+  "usgs": 15,
+  "ghcn": 12
+ },
+ "wikipedia_inputs": {
+  "chronos2": {
+   "result": {
+    "path": "evidence/tpami_main_wiki_v01/chronos2/RESULT.json",
+    "sha256": "1fe35065f2161ba6bfc684c7f58f835036efdae18ad9c29e308c356c9fb218f1"
+   },
+   "draws": {
+    "path": "evidence/tpami_main_wiki_v01/chronos2/DRAWS.npz",
+    "sha256": "490a292f3b14948b2b9a32fc24d97d7599d642e63ba48ef7be0a56d36d6eec8c"
+   }
+  },
+  "timesfm25": {
+   "result": {
+    "path": "evidence/tpami_main_wiki_v01/timesfm25/RESULT.json",
+    "sha256": "6859e41160f1c2523c0576981d308e88ca7431f63a5bca3c3af4a3a3b3336a4c"
+   },
+   "draws": {
+    "path": "evidence/tpami_main_wiki_v01/timesfm25/DRAWS.npz",
+    "sha256": "57b26686e753f909b5eefe02ea566b3260e03e056c1c2a120a8ed0c830a0da21"
+   }
+  },
+  "moirai2": {
+   "result": {
+    "path": "evidence/tpami_main_wiki_v01/moirai2/RESULT.json",
+    "sha256": "0a9e458c4df5682b04b6e03f6676d0d3a324b238334b670123e06158f76ee0f4"
+   },
+   "draws": {
+    "path": "evidence/tpami_main_wiki_v01/moirai2/DRAWS.npz",
+    "sha256": "1181d656195f3fad6f90c09cd6caea1d8c9be430fb8fb4e9123c771c176049f4"
+   }
+  },
+  "tirex": {
+   "result": {
+    "path": "evidence/tpami_main_wiki_v01/tirex/RESULT.json",
+    "sha256": "c52c7e2dbee4121de6283581c92ca865e4ae489b7440eca13bcac1ea63e03f89"
+   },
+   "draws": {
+    "path": "evidence/tpami_main_wiki_v01/tirex/DRAWS.npz",
+    "sha256": "03f786f5d4caa8360a7dfd8e5f5fdf47dc8ec574a116cea6bb880ba0ab4c6ef9"
+   }
+  }
+ },
+ "files": {
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/smoke_real_exposure_cuda_v01.py": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/prepare_station_worlds_v01.py": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8",
+  "scripts/build_tpami_domain_colab_v01.py": "b28956387ae30a0d3a486d4ea9afa9fd7ea9c53abadff6f8e96f9c9b75325077",
+  "scripts/build_tpami_main_wiki_colab_v01.py": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/verify_tpami_domain_session_v01.py": "ed1723b946b7479eae1bfb1fe05aaba4066f6dbb1bd41fe098a886a87f09fd8a",
+  "scripts/test_run_tpami_domain_v01.py": "5c68c7847ef76560633d81e37492065d48c9c13e6a7389e97198626cd20d3028",
+  "scripts/test_build_tpami_domain_colab_v01.py": "8ad850703e4688bfd1a521baaf407b12c709f8785ee2cbe2e07488a3127f63b3",
+  "scripts/test_build_tpami_domain_colab_release_v01.py": "3024aef8d477740ed5d58436d75ef994fc8af6ecd43af86a6858cba32aeab79b",
+  "scripts/test_verify_tpami_domain_session_v01.py": "e4473ec59c2a8778b919995c75996195efff7043cefd431645108d6cb121a2c0",
+  "scripts/test_analyze_tpami_domain_v01.py": "e8bbee6b4aac18dfc62d87bbbe26d96e681e6f2a1d42c52b3edd42dcf24b78b5",
+  "scripts/freeze_tpami_domain_runs_v01.py": "4178be71b76c8c571d696a84b80105b90f5fadc3214fdbb038cf465664a00791",
+  "scripts/test_freeze_tpami_domain_runs_v01.py": "45af9c9b1181629c4be2a5a448f1ddc52203bbd0b950f46d3a681c335883154b",
+  "protocol/tpami_analysis_plan_v01.json": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189",
+  "protocol/usgs_design_v01.json": "2850c294af3a2b7521cf864cd8eab7f8365bed678ea2c248653517e46f280884",
+  "protocol/usgs_freeze_record_v01.json": "e96d79f8694a6935e6628a03ad12e7da06e320d6c803ce7d3197de9ed3e40070",
+  "protocol/ghcn_design_v01.json": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+  "protocol/ghcn_freeze_record_v01.json": "4cd913f027d3b692de128ef0323295bef078cd801504061665f89ff9b6ebe67b",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829",
+  "scripts/station_domains_v02.py": "891a3550d596ca6c00e41bdbad52be92f7024d580aae01c000068dc928db30c5",
+  "scripts/station_second_attempt_v01.py": "c82aed64be853d42236b208bb1c5fae1dfa990a273ccdf0cdf7f75203da88f6c",
+  "scripts/prepare_station_worlds_v02.py": "e371e8ab85279b2fb3f95ddd1bef83d9b1400ccc722bb73d70146d2e3c41512b",
+  "scripts/second_attempt_input_pins_v01.py": "c9fc442024c9f7a52c7f3b0c84f931f15ae8ed23cd88f90bc40c91ecfe6648e6",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_controlled_colab_bundle_v02.py": "05f765b94341de80c75008e420762872136507386222c97c3d549109b4279ea3",
+  "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+  "protocol/tpami_main_wiki_freeze_record_v01.json": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1",
+  "protocol/station_second_attempt_v01.json": "28488b0a1a31694138e8ef355b3c8b817b2eb7ac0fa16889e057bac47cae31a0",
+  "protocol/station_second_attempt_freeze_record_v01.json": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8",
+  "protocol/station_second_attempt_registration_v01.json": "1151117b525055d45ffa5acd8f99a0d894dfed543fff3f43722215039f6d3e42",
+  "data/domains_v02/second_attempt_start_v01.json": "ce1c30a86f2d8c0cb24b405aeb80b61c54edc1daaa29f034049f4423b7cd16c2",
+  "protocol/single_domain_gate_record_v01.json": "b5b6eb258a8fe26281a2d0432baf46a222b62a9524491e56e2c10e867dd7c598",
+  "protocol/station_second_attempt_admission_usgs_v01.json": "85ba548269da5a4be2c4d1687ee3610f6030b90516f7e82179940f85bd95a610",
+  "protocol/station_second_attempt_admission_ghcn_v01.json": "379ed2c3f19454bcb12b13b721898d3a4b50f0d393eb2ff29a5604e0b835464f"
+ },
+ "note": "Frozen under the second attempt of the station domains (protocol/station_second_attempt_v01.json) after the formal worlds of usgs and ghcn were admitted and before any domain job; a station domain admitted later adds its record of input pins (protocol/tpami_domain_input_pins_<domain>_v01.json) and changes no rule. The runner refuses real jobs unless the design SHA-256 equals DESIGN_SHA; the analysis script refuses to run unless its SHA-256 equals analysis_script_sha256 here and, outside its test mode, reads only the worlds and candidates.json pinned in input_pins and the Wikipedia files pinned in wikipedia_inputs; later changes to any file above are deviations reported with both versions.",
+ "station_second_attempt": {
+  "case": "second_attempt",
+  "domains": [
+   "usgs",
+   "ghcn"
+  ],
+  "rules": {
+   "path": "protocol/station_second_attempt_v01.json",
+   "sha256": "28488b0a1a31694138e8ef355b3c8b817b2eb7ac0fa16889e057bac47cae31a0"
+  },
+  "rules_freeze_record": {
+   "path": "protocol/station_second_attempt_freeze_record_v01.json",
+   "sha256": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8"
+  },
+  "registration": {
+   "path": "protocol/station_second_attempt_registration_v01.json",
+   "sha256": "1151117b525055d45ffa5acd8f99a0d894dfed543fff3f43722215039f6d3e42",
+   "url": "https://osf.io/bm6k2",
+   "effective_utc": "2026-11-20T09:25:54.966000+00:00"
+  },
+  "start_record": {
+   "path": "data/domains_v02/second_attempt_start_v01.json",
+   "sha256": "ce1c30a86f2d8c0cb24b405aeb80b61c54edc1daaa29f034049f4423b7cd16c2",
+   "created_utc": "2026-11-20T09:27:41.899784+00:00"
+  },
+  "first_attempt_gate_record": {
+   "path": "protocol/single_domain_gate_record_v01.json",
+   "sha256": "b5b6eb258a8fe26281a2d0432baf46a222b62a9524491e56e2c10e867dd7c598"
+  },
+  "admissions": {
+   "usgs": {
+    "path": "protocol/station_second_attempt_admission_usgs_v01.json",
+    "sha256": "85ba548269da5a4be2c4d1687ee3610f6030b90516f7e82179940f85bd95a610",
+    "created_utc": "2026-11-20T09:28:38.510074+00:00",
+    "world_keys": [
+     "world_01",
+     "world_02",
+     "world_03",
+     "world_04",
+     "world_05",
+     "world_07",
+     "world_08",
+     "world_09",
+     "world_10",
+     "world_11",
+     "world_12",
+     "world_13",
+     "world_14",
+     "world_15",
+     "world_16"
+    ],
+    "worlds_left_out": [
+     "world_06"
+    ]
+   },
+   "ghcn": {
+    "path": "protocol/station_second_attempt_admission_ghcn_v01.json",
+    "sha256": "379ed2c3f19454bcb12b13b721898d3a4b50f0d393eb2ff29a5604e0b835464f",
+    "created_utc": "2026-11-20T10:01:51.615267+00:00",
+    "world_keys": [
+     "world_01",
+     "world_02",
+     "world_03",
+     "world_04",
+     "world_05",
+     "world_06",
+     "world_07",
+     "world_08",
+     "world_09",
+     "world_10",
+     "world_11",
+     "world_12"
+    ],
+    "worlds_left_out": []
+   }
+  },
+  "input_pin_records": {}
+ }
+}

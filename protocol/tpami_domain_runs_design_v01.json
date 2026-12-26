@@ -1,0 +1,205 @@
+{
+ "design_id": "tpami_domain_runs_design_v01",
+ "status": "frozen_before_domain_runs",
+ "created_date_perth": "2026-11-08",
+ "purpose": "Runs of the four model families on the worlds of the station domains (USGS daily streamflow, GHCN-Daily TMAX), with the same training, evaluation, session and integrity procedure as the frozen Wikipedia main grid (protocol/tpami_main_wiki_design_v01.json). Only the world loader differs: it reads the domain worlds written by the station world builder in formal mode (second attempt: scripts/prepare_station_worlds_v02.py, which calls the frozen functions of scripts/prepare_station_worlds_v01.py unchanged) and checks every file against the pinned manifest. The wind domain is added by an amendment after its own freeze. No scores are computed by the runner.",
+ "second_attempt": {
+  "rules": "protocol/station_second_attempt_v01.json (second attempt of the station domains, decided on 2026-11-20 after both domains stopped in the first attempt; registered on OSF before its start record and before any station model output). This design is frozen under those rules; its training, evaluation, session, integrity and failure rules are unchanged.",
+  "worlds": "the worlds of a domain are those its worlds manifest lists (world_keys): a world left out by the world-by-world consequence of the leak check is not written, and the remaining worlds keep their numbers. W is the number of worlds listed.",
+  "by_domain": "each station domain goes through the steps after world building on its own: admission record, input pins, emulation sessions, prediction archive, OSF registration of the archive, training sessions, verification, analysis. One emulation bundle, one prediction archive with its registration record and one training bundle exist per domain; their file names carry the domain.",
+  "freeze_once": "this design, the domain analysis plan and their scripts are frozen once, when the first station domain is admitted and before any job of any domain; input_pins then holds the domains admitted by then. A domain admitted later adds one record of its input pins (protocol/tpami_domain_input_pins_<domain>_v01.json, written once by scripts/second_attempt_input_pins_v01.py with the same pins and checks) and changes no rule.",
+  "domain_set": "scripts/station_domains_v02.py: every later step names its station domain and proceeds only for an admitted domain whose pinned worlds are those its admission record names.",
+  "delivery": "added on 2026-11-20 after the independent review of the later-step scripts (protocol/STATION_SECOND_ATTEMPT_LATER_STEPS_REVIEW_RESPONSE_v01.md), before this design was frozen. The training bundle of a domain holds the files its worlds manifest lists and nothing else of the worlds folder: the builder refuses a folder that holds a file the manifest does not list, lacks a listed file or holds a changed one, and reads the bundle back after writing it. The bundle holds the registration record of the domain's prediction archive, and its manifest names it (prediction_registration). Before it reads a session export the verifier checks the admission of the domain and reads the bundle of the domain itself: the ZIP on disk against the SHA-256 and the list of files of its manifest, and the freeze record of the domain runs and the registration record it holds against those of the project. The comparison of predicted and measured values takes the registration record the training bundle holds."
+ },
+ "domains": {
+  "usgs": {
+   "design": "protocol/usgs_design_v01.json",
+   "freeze_record": "protocol/usgs_freeze_record_v01.json",
+   "acquisition": "data/domains_v01/usgs/acquisition",
+   "worlds": "data/domains_v02/usgs/worlds"
+  },
+  "ghcn": {
+   "design": "protocol/ghcn_design_v01.json",
+   "freeze_record": "protocol/ghcn_freeze_record_v01.json",
+   "acquisition": "data/domains_v02/ghcn/acquisition",
+   "worlds": "data/domains_v02/ghcn/worlds"
+  }
+ },
+ "world_construction": "python3 scripts/prepare_station_worlds_v02.py --domain <domain> --mode formal (second attempt: the acquisition, the calendar shift and the output folder come from the rules, scripts/station_second_attempt_v01.SPEC: USGS from the acquisition of the first attempt, data/domains_v01/usgs/acquisition, without a shift; GHCN from data/domains_v02/ghcn/acquisition with every date moved back by 61 days; worlds in data/domains_v02/<domain>/worlds). The number of worlds constructed follows the frozen domain design (at most 16); a world with an unexpected leak-check hit that is not low-information is left out as a whole, and the domain goes on with at least 8 remaining worlds",
+ "input_pins": {
+  "usgs": {
+   "manifest_sha256": "fbbe510cfec598ff6b24b74317cf1ed123e71206f92008e5329c84c9ac7ce035",
+   "world_metadata_sha256": {
+    "world_01": "b332a5b0f1b23c4abb7a89434198800990fea02c678bf0ebbd7dcca1c2acb3ac",
+    "world_02": "17b9a798a000c28c7f4fe70170961d9a1d0618c4e0cf313f4cd0fff34b0602a0",
+    "world_03": "30022711efd225b6c305bff2e39349b628d0dae7e994715a580d7b16a88dcbcf",
+    "world_04": "26219a94230169396bad579c064824fa79641f2cde5e6c919578d6b5b411155f",
+    "world_05": "560da220d48d3ca164ba88cf30306a41db7f9dc798d1ea89bd6395e178b8616d",
+    "world_07": "959f391c38ed00e26e4554747b425231efc364820fc7a3fc1f2a24a22d38ed3e",
+    "world_08": "fbf5235e2e6b2235184c29e02818309e84903c96f20b3f2a08d2b7d2295415ac",
+    "world_09": "5c0780af3117a0e1759e03ab8f5b5ea7087cda6c9229fa90115666c5317ed8be",
+    "world_10": "0bd7991785a938930bee15ca33d83825537582dadf55b57a43eb4bafd1303d9e",
+    "world_11": "56c15ef3f2404dcbc7a0694227ffe0e9f083d27d04d6313c531abbed33830b27",
+    "world_12": "2122b4011e0ae9fff9a4577947d8acc6556f984a6e8b01fa782ca42ae1adacf4",
+    "world_13": "0fa52d2cd2593a4101330af3b9033d06f9e7e411299684e789c38aedca4496b6",
+    "world_14": "3584d1cc6adbb16c8ffd6be7e358a7d2493d183cefc082541aba26501314b8e3",
+    "world_15": "6843714a157287ed0188753f3b85d4b2a97847aea0fc0ae86d499e7812d402f1",
+    "world_16": "9b8b68eff179e77a572221147d49a6a83f041f9951425871dbc0d1f09c2340ab"
+   },
+   "candidates_sha256": "375fce2615ab32d54fe977694532c5ad70a27c982c6284276efdf91528ea8ff0"
+  },
+  "ghcn": {
+   "manifest_sha256": "6e515560ef044f598d3ed57c8550146255f0f00c45da792c279242d073fe65b9",
+   "world_metadata_sha256": {
+    "world_01": "f0270866761daa3d1fc26cd112cc2c9212434fcf17092ae9280c4c8665cd7adf",
+    "world_02": "3d18eed85966cb42f8a387336b029f4e5de4df507cfb9eb7dc4191d9bc621f30",
+    "world_03": "56c74450d0f1c61a5c7df537563defb01c6894be3752ea5fe23252305ef3684d",
+    "world_04": "780e7fc3b87c0319f65b0277f97fc2a15b37226f2e09be2f11c5eeb1c245c13f",
+    "world_05": "05f374e533d5abd2b016d36894b53cbf485a30cab5088048e751b943bd2ffdbd",
+    "world_06": "8d5ce0b8d9f3ca00f53084aa7f068ac49081daaa2087c452fec6b63fd47da2b0",
+    "world_07": "65396f6511e040efe4072a5a3ca69788ac2c91431d5c7ddf8ba928a97174f312",
+    "world_08": "8d2147e91f0d9d30817dd607d4a45ee2798b20039bc51825793715379cdc906e",
+    "world_09": "209eee71c497f176e7163f4d35f2c59b0fbd5cadbc728418d2196eea5a045b58",
+    "world_10": "2f1fabb793e5f486dea973677459a66a3c3add2638c0dfaeb00222dcbf13d214",
+    "world_11": "ce1ba4f29bf452aa0ae5d387143d0b3ff79327d2786afa82304cd461884c5bf6",
+    "world_12": "2bcc9c698e13d92782f32b3ba86d046be66a23a91c35ece5adecf533e2e6f755"
+   },
+   "candidates_sha256": "6853469b3fb9a2051d7b6eea075fa71f05f47c9629913eb852dba09066c7ceee"
+  },
+  "rule": "filled when this design is frozen, for every station domain admitted by then (after its formal worlds exist and before its first job): {\"manifest_sha256\": SHA-256 of domains.<domain>.worlds/manifest.json, \"world_metadata_sha256\": {world: SHA-256 of <world>/world_metadata.json}, \"candidates_sha256\": SHA-256 of domains.<domain>.acquisition/candidates.json (station coordinates and USGS huc8, read by the domain analysis)}; a domain admitted after the freeze stays null here and has the same three pins in its record protocol/tpami_domain_input_pins_<domain>_v01.json, which names this design and its freeze record (second_attempt.freeze_once). The world builder's manifest lists every world file, the world_metadata.json files included, so the separate metadata pins are redundant (kept: the runner checks each metadata file against them)"
+ },
+ "families": [
+  "chronos2",
+  "timesfm25",
+  "moirai2",
+  "tirex"
+ ],
+ "learning_rates": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06,
+  "moirai2": 1e-05,
+  "tirex": 1e-05
+ },
+ "learning_rate_source": "protocol/tpami_main_wiki_design_v01.json learning_rates (pilot protocol/tpami_lr_pilot_design_v01.json with amendment A); the same rates in every domain (design v03 section 1.11)",
+ "training": "identical to protocol/tpami_main_wiki_design_v01.json training (96 optimizer steps, batch 8, three presentations of each of the 256 fragments, AdamW without fusion, weight decay 0, betas (0.9, 0.999), eps 1e-8, gradient clipping 1.0, linear decay without warmup, FP32); the world training seed and the policy schedules come from the frozen domain world files",
+ "evaluation": "identical to protocol/tpami_main_wiki_design_v01.json evaluation: base model F and every trained model on the 64 units x 3 periods (pre, post_near, post_far), context 128, horizon 16, native median of each family",
+ "policies": {
+  "every_world": [
+   "C",
+   "Z",
+   "Z_complement",
+   "R",
+   "Q",
+   "L",
+   "S",
+   "T"
+  ],
+  "bridge_worlds": [
+   "C_sd",
+   "Z_sd",
+   "Q_sd"
+  ],
+  "bridge_rule": "the bridge policies are trained only on worlds whose world_metadata.json has bridge = true (world_01..04 unless the frozen domain design dropped a bridge or the world was left out); C_sd is the control with same-date reserve probes, Z_sd and Q_sd its exposed counterparts (domain designs, control_bridge)"
+ },
+ "sessions": {
+  "definition": "one session per family, domain and world group, the groups by world number: <family>_<domain>_a holds the worlds numbered 01..08 and <family>_<domain>_b those numbered 09..16; a domain with no more than 8 worlds has only group a, which then holds all of them (for worlds numbered 1..W without a gap: world_01..08 and world_09..W, and only group a when W <= 8)",
+  "order": "the adapter gate of the session's family (new families) and the Chronos-2 two-update gate (every session), then F for every world of the group, then for each world in ascending order the policies C, Z, Z_complement, R, Q, L, S, T (then C_sd, Z_sd, Q_sd on bridge worlds), then one repeat of the session's first training job",
+  "jobs_per_session": "gate (new families only) + n_worlds base evaluations + 8 x n_worlds trainings + 3 x n_bridge_worlds bridge trainings + 1 repeat",
+  "runner": "scripts/run_tpami_domain_v01.py, which reuses the pilot execution code (scripts/run_tpami_lr_pilot_v01b.py) unchanged and replaces only the world and policy loaders, as scripts/run_tpami_main_wiki_v01.py does",
+  "notebooks": "one Colab notebook per session from scripts/build_tpami_domain_colab_v01.py (the main-grid builder with these changes only: the domain runner, the domain world folders, the session list, the two GPU models of the gpu item, and the prediction archive manifests of predictions_before_training among the bundled files); one training bundle per station domain (second_attempt.by_domain); notebooks numbered from 40 for USGS and from 48 for GHCN (28 to 31 are the Wikipedia emulation sessions, 32 to 37 the emulation sessions of the station domains)"
+ },
+ "gpu": "NVIDIA A100-SXM4-40GB or NVIDIA A100-SXM4-80GB for every session (protocol/tpami_domains_gpu_amendment_v01.json, SHA-256 10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc, frozen on 2026-11-11 before any job of the domains). A session uses one GPU model (one Colab runtime); the model and the driver are recorded in every job record; the notebook stops when a job reports another GPU than the one checked at the start of the session; the sessions of one family and domain may run on different models of the two, which the analysis reports per session. Implementation: the execution code scripts/run_tpami_lr_pilot_v01b.py is unchanged, and the runner sets its GPU constant at the start of every job of every kind to the GPU of the session after checking it against the two models; the verifier requires one of the two models and the same model in every job record of the session; the analysis requires every job record to name the GPU of its session's verification record. Driver recorded; a different driver is reported, not a stopping condition",
+ "predictions_before_training": {
+  "design": "protocol/gradpred_domain_prediction_design_v01.json (SHA-256 74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c, frozen on 2026-11-11 before any formal data of the station domains)",
+  "order": "per station domain, after this design is frozen (and, for a domain admitted later, after its record of input pins) and before any training session of that domain: the input checks and the emulation sessions of the domain (scripts/run_gradpred_domain_v01.py), its prediction archive (evidence/gradpred_domain_v01/<domain>/: PREDICTIONS.json, REFERENCES.json, ARCHIVE_MANIFEST.json), the registration of these three files on OSF by the author; then the training bundle of the domain is built and its training sessions run",
+  "bundle": "the training bundle of a domain holds evidence/gradpred_domain_v01/<domain>/ARCHIVE_MANIFEST.json; the builder refuses to build without it and without the registration record of that archive (the URL of the OSF registration, that domain alone, the three registered files with the SHA-256 of the archive's files, a registration later than the archive manifest and not dated after the build, the admission record of the domain with its SHA-256, and an archive that names the domain and that admission record and follows the admission). Every training session records the SHA-256 of the bundle, which commits to the manifest and to the registration record (second_attempt.delivery)",
+  "exports": "no export of a training session of a domain is opened before the registration of that domain's archive (the verifier checks the bundle of the domain, with the registration record it holds, before it reads an export)",
+  "role": "the predictions enter no estimand, pooling rule or reading rule of protocol/tpami_domain_analysis_plan_v01.json; they are compared with the measured values afterwards under the prediction design"
+ },
+ "failure_policy": "identical to protocol/tpami_main_wiki_design_v01.json failure_policy (non-finite new-family training job: status nonfinite, session continues, the job's estimands undefined for that family and world; any other failure stops the session; no rerun, reseeding or reordering without a written amendment)",
+ "weights_saved": false,
+ "integrity": "identical to the main grid: per job intended batch hashes, initial and final state SHA-256, prediction file and array hashes, environment; Drive mirroring with read-back after every job; export in parts; local verification of every session with scripts/verify_tpami_domain_session_v01.py; an independent recomputation of the records and pooled values of every family and domain",
+ "analysis": "protocol/tpami_domain_analysis_plan_v01.json: the frozen Wikipedia analysis plan protocol/tpami_analysis_plan_v01.json applied to each domain, plus the domain items it adds (distance covariate, spatial-cluster bootstrap, hemispheres for GHCN, flagged-target masking, the C_sd bridge, the cross-domain ratio of tau); computed once per family and domain by a frozen analysis script after the sessions of that family and domain are verified (two, or one when the domain has no more than 8 worlds)",
+ "dry_run": "before the freeze, the runner job lists and loaders, the builder and the verifier are exercised on the 2020 rehearsal worlds (data/domains_rehearsal_v01/<domain>_2020_worlds) in the test mode of the runner; no rehearsal prediction enters any analysis",
+ "freeze": "when the first station domain is admitted to the second attempt and before any domain job: input_pins filled for the domains admitted by then; this design, the runner, the builder, the verifier, the domain analysis plan and its scripts frozen together in protocol/tpami_domain_runs_freeze_record_v01.json with their SHA-256; that record also pins the rules of the second attempt with their freeze and registration records, the start record, the gate record of the first attempt and the admission records of the domains pinned, and the SHA-256 of each family's Wikipedia RESULT.json and DRAWS.npz (evidence/tpami_main_wiki_v01/<family>/, inputs of the cross-domain tau ratio); the freeze stops if a family's files are missing; no bundle is built at this freeze (predictions_before_training); under the second attempt the record also pins the two builders whose templates the training builder runs, the common module of the domains and the freeze record of the Wikipedia analysis, and the freeze refuses when the design names other paths than the rules fix for either domain, when it does not follow the admission of a domain it pins, or when an output of a later step exists",
+ "interpretation": "Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia.",
+ "frozen_utc": "2026-11-20T12:40:23.326922+00:00",
+ "station_second_attempt": {
+  "case": "second_attempt",
+  "domains": [
+   "usgs",
+   "ghcn"
+  ],
+  "rules": {
+   "path": "protocol/station_second_attempt_v01.json",
+   "sha256": "28488b0a1a31694138e8ef355b3c8b817b2eb7ac0fa16889e057bac47cae31a0"
+  },
+  "rules_freeze_record": {
+   "path": "protocol/station_second_attempt_freeze_record_v01.json",
+   "sha256": "477df667dc545bb28747226762b3b77c0549251aa2832f73341398340ffc88d8"
+  },
+  "registration": {
+   "path": "protocol/station_second_attempt_registration_v01.json",
+   "sha256": "1151117b525055d45ffa5acd8f99a0d894dfed543fff3f43722215039f6d3e42",
+   "url": "https://osf.io/bm6k2",
+   "effective_utc": "2026-11-20T09:25:54.966000+00:00"
+  },
+  "start_record": {
+   "path": "data/domains_v02/second_attempt_start_v01.json",
+   "sha256": "ce1c30a86f2d8c0cb24b405aeb80b61c54edc1daaa29f034049f4423b7cd16c2",
+   "created_utc": "2026-11-20T09:27:41.899784+00:00"
+  },
+  "first_attempt_gate_record": {
+   "path": "protocol/single_domain_gate_record_v01.json",
+   "sha256": "b5b6eb258a8fe26281a2d0432baf46a222b62a9524491e56e2c10e867dd7c598"
+  },
+  "admissions": {
+   "usgs": {
+    "path": "protocol/station_second_attempt_admission_usgs_v01.json",
+    "sha256": "85ba548269da5a4be2c4d1687ee3610f6030b90516f7e82179940f85bd95a610",
+    "created_utc": "2026-11-20T09:28:38.510074+00:00",
+    "world_keys": [
+     "world_01",
+     "world_02",
+     "world_03",
+     "world_04",
+     "world_05",
+     "world_07",
+     "world_08",
+     "world_09",
+     "world_10",
+     "world_11",
+     "world_12",
+     "world_13",
+     "world_14",
+     "world_15",
+     "world_16"
+    ],
+    "worlds_left_out": [
+     "world_06"
+    ]
+   },
+   "ghcn": {
+    "path": "protocol/station_second_attempt_admission_ghcn_v01.json",
+    "sha256": "379ed2c3f19454bcb12b13b721898d3a4b50f0d393eb2ff29a5604e0b835464f",
+    "created_utc": "2026-11-20T10:01:51.615267+00:00",
+    "world_keys": [
+     "world_01",
+     "world_02",
+     "world_03",
+     "world_04",
+     "world_05",
+     "world_06",
+     "world_07",
+     "world_08",
+     "world_09",
+     "world_10",
+     "world_11",
+     "world_12"
+    ],
+    "worlds_left_out": []
+   }
+  },
+  "input_pin_records": {}
+ }
+}

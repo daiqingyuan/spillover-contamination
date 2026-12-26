@@ -1,0 +1,189 @@
+{
+ "design_id": "gradpred_trainmode_v01",
+ "status": "frozen_before_any_training_mode_emulation",
+ "created_date_perth": "2026-11-26",
+ "role": "post hoc diagnostic of the frozen-gradient emulation under the exposure-strength conditions (E1b); the measured values and the emulation of E1 in evaluation mode are known; reported as post hoc",
+ "question": "The emulation of E1 overestimated tau for Chronos-2 in every condition, by 18-77%, most at the tenth of the learning rate (LM); from LM to B the measured tau grew 9.81 times and the emulated tau 7.85 times. The registered emulation takes the gradients in evaluation mode, and Chronos-2, alone of the four forecasting families, trains with dropout 0.1 (protocol/gradpred_wiki_design_v01.json). Is the overestimate removed when the gradients of the replay are taken in training mode, with the dropout masks of the training runs?",
+ "design_document": "protocol/GRADPRED_TRAINMODE_DESIGN_DRAFT_v01.md (working draft, in Chinese); this JSON is the text that is frozen",
+ "decisions": "the Chronos-2 diagnostic in training mode is run as a post hoc diagnostic, registered before it runs; conditions B and LM on the 16 worlds; decided on 2026-11-26 (Perth)",
+ "base": {
+  "e1_design": {
+   "path": "protocol/gradpred_intensity_design_v01.json",
+   "sha256": "3b61e5d99447111c705ee826632e71b835cfa9f443f2b2239d5df3590b294da5"
+  },
+  "e1_freeze_record": {
+   "path": "protocol/gradpred_intensity_freeze_record_v01.json",
+   "sha256": "97e9603fd49c530f820296700bc8371093f5c752711b7a9baa7364ddc359175a"
+  },
+  "e1_result": {
+   "path": "evidence/gradpred_intensity_v01/analysis/RESULT.json",
+   "sha256": "81ae2264ba0b6214847229c2c9f27c6a23993ceca960628a5fe80ee1411aff84"
+  },
+  "e1_exports": {
+   "chronos2_a": {
+    "path": "evidence/gradpred_intensity_v01/exports/chronos2_a/export_index.json",
+    "sha256": "95e3c0be640ae2bd0d18eff98aec688533c13551c46bdd2ab8eb74df4c48b1b8"
+   },
+   "chronos2_b": {
+    "path": "evidence/gradpred_intensity_v01/exports/chronos2_b/export_index.json",
+    "sha256": "ec22a67761f937533e36699b2813cc73cc84af41109e6ea688364a6353bdd899"
+   }
+  },
+  "e1_analysis_script": {
+   "path": "scripts/analyze_gradpred_intensity_v01.py",
+   "sha256": "9052db44effbb91ca9ffa2d093709baa73e06568e55c5b4bf24228c4fe3a873d"
+  },
+  "e1_runner": {
+   "path": "scripts/run_gradpred_intensity_v01.py",
+   "sha256": "b14bdd231b73378f9abc8a06a0d34c8243094b217eddf2e9ecf689cdac86effd"
+  },
+  "e1_core": {
+   "path": "scripts/gradpred_core_v01a.py",
+   "sha256": "299d659a41ebf084609ec043af7ab926a264b81923470f54953a6a0875ea3c9f"
+  },
+  "frozen_core": {
+   "path": "scripts/gradpred_core_v01.py",
+   "sha256": "caff6450d15f050577748fddcaa2669878ed3a9f0c36ffcbe00311bfa514886e"
+  },
+  "emulation_design": {
+   "path": "protocol/gradpred_wiki_design_v01.json",
+   "sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136"
+  },
+  "step0_reference": {
+   "path": "protocol/gradpred_intensity_step0_reference_v01.json",
+   "sha256": "e1bab92dd1c48d2ee00e5860607ce16d1291dcb61bd1f5552c9f36ca29be5471"
+  },
+  "intensity_result_chronos2": {
+   "path": "evidence/intensity_wiki_v01/analysis/chronos2/RESULT.json",
+   "sha256": "a618a57ae8b1dce7eef15338b62befbc4fb18c152349651b47b64de39f2f361a"
+  },
+  "analysis_plan": {
+   "path": "protocol/tpami_analysis_plan_v01.json",
+   "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189"
+  }
+ },
+ "families": [
+  "chronos2"
+ ],
+ "base_state_sha256": {
+  "chronos2": "f0bbb6385210732175906dc4b13db750cb061fef068b60f388f43241d0ec762e"
+ },
+ "worlds": [
+  "world_01",
+  "world_02",
+  "world_03",
+  "world_04",
+  "world_05",
+  "world_06",
+  "world_07",
+  "world_08",
+  "world_09",
+  "world_10",
+  "world_11",
+  "world_12",
+  "world_13",
+  "world_14",
+  "world_15",
+  "world_16"
+ ],
+ "policies": [
+  "Z",
+  "Z_complement"
+ ],
+ "conditions": {
+  "B": {
+   "label": "baseline (main grid)",
+   "control_input_set": "B",
+   "input_set": "B",
+   "steps": 96,
+   "learning_rate_factor": 1,
+   "true_window_presentations": 3,
+   "renumbering": "none",
+   "core_rounds": 3
+  },
+  "LM": {
+   "label": "learning rate x 0.1",
+   "control_input_set": "B",
+   "input_set": "B",
+   "steps": 96,
+   "learning_rate_factor": 0.1,
+   "true_window_presentations": 3,
+   "renumbering": "none",
+   "core_rounds": 3
+  }
+ },
+ "learning_rates": {
+  "B": {
+   "chronos2": 1e-06
+  },
+  "LM": {
+   "chronos2": 1e-07
+  }
+ },
+ "emulation": {
+  "core": "scripts/gradpred_core_v01b.emulate_world_direct_train: scripts/gradpred_core_v01a.emulate_world_direct (the core of E1) with the replacements listed in the module and no other change: every gradient of the replay is taken with the module in training mode (dropout active) and the module is returned to evaluation mode right after; the generators are seeded with the training seed of the world at the start of every replay pass; at the start of every step the state of the generator is kept and set again before the batch of every group of the step, so that the control and the policies draw the same dropout masks at a step, as their training runs (same seed, same shapes) did; the composition record of the frozen core is not formed; forecasts, the unit pass and the row-independence check stay in evaluation mode. Without active dropout it returns the results of the frozen core bit for bit (tested)",
+  "inputs": "as E1: scripts/run_gradpred_intensity_v01.condition_inputs, called unchanged (the frozen inputs of the intensity study, every file checked against its manifest, and the main-grid world)",
+  "learning_rate": "the learning rate of the condition; LM replays the batches and gradients of B with a tenth of the rate, as in E1",
+  "replay_state_bytes": 15032385536,
+  "equivalence": {
+   "required_for": [
+    "chronos2"
+   ],
+   "tolerance": 1e-05,
+   "rule": "as E1: the differentiable path against the official forecast, in evaluation mode, required for Chronos-2"
+  },
+  "step0_alignment": {
+   "tolerance": 1e-06,
+   "rule": "before the replay, with the generators seeded with the training seed of the world, the loss of the first control batch at the released parameters in training mode against the loss that the control training job of the condition logged at step 0 (protocol/gradpred_intensity_step0_reference_v01.json): a relative difference of at most the tolerance says that the forward pass and the dropout masks are those of the training run; recorded, not a stopping rule. The loss in evaluation mode is recorded beside it, as in E1"
+  }
+ },
+ "reproduction": "the first job of every session emulates the first world of the session under B in evaluation mode with the core of E1 called unchanged (scripts/gradpred_core_v01a.emulate_world_direct); its arrays are compared with the arrays of the same job of E1 (array hashes of the verified E1 records) and the GPU models are recorded; reported, not a condition for the analysis",
+ "sessions": {
+  "definition": "chronos2_tm_a (world_01..08), chronos2_tm_b (world_09..16)",
+  "jobs": "the notebook runs the Chronos-2 two-update gate of the main grid; then the reproduction job, then per world in ascending order the jobs of B and LM in training mode",
+  "runner": "scripts/run_gradpred_trainmode_v01.py",
+  "notebooks": "scripts/build_gradpred_trainmode_colab_v01.py (the builder of E1 with the runner, design, sessions and names of this diagnostic)",
+  "gpu": "NVIDIA A100-SXM4-40GB or NVIDIA A100-SXM4-80GB, one model per session, recorded in every job record",
+  "failure_policy": "a job that fails stops the session with its records kept. An engineering failure before the first emulated forecast in training mode of a session exists may be corrected, with a written record, and the session started again under a new run name; after that point no rerun, reseeding or reordering without a written amendment"
+ },
+ "analysis": {
+  "script": "scripts/analyze_gradpred_trainmode_v01.py, run once after both sessions are exported and verified",
+  "measured": "the trained models of the intensity study, conditions B and LM, read and scored as in E1 (scripts/analyze_gradpred_intensity_v01 and scripts/analyze_intensity_wiki_v01, functions called unchanged); the pooled values must equal the stored results",
+  "emulated_train": "the forecasts of this diagnostic: F, C, Z and Z_complement of the job of the condition (training mode)",
+  "emulated_eval": "the forecasts of E1 for Chronos-2 under B and LM, read from its verified exports with the frozen functions of its analysis script",
+  "scoring": "the frozen scoring and pooling of the main grid as in E1: scaled MAE with the frozen lag-7 scale (primary), all units, Z and Z_complement pooled over the 16 worlds (ratio of means), the 10,000 world-bootstrap draws of the analysis plan",
+  "comparisons": {
+   "r_tau": "emulated (training mode) tau / measured tau",
+   "d_lambda": "emulated (training mode) lambda_X - measured lambda_X",
+   "log_ratio_to_eval": "log(r_tau in training mode / r_tau in evaluation mode), with both emulations and the measured values pooled over the same resampled worlds in every draw",
+   "intervals": "paired world bootstrap; descriptive except where a reading uses them"
+  },
+  "readings": {
+   "applies_to": "per condition (B, LM), primary loss, all units",
+   "reading": "the rule of E1 on the point estimates of the training-mode emulation: accurate when r_tau lies inside [0.8, 1.25] and |d_lambda| <= 0.05; inaccurate when r_tau lies outside [0.67, 1.5] or |d_lambda| > 0.10; intermediate otherwise",
+   "attribution": {
+    "accounted_for": "the training-mode emulation reads accurate",
+    "partly_accounted_for": "it reads intermediate or inaccurate, |log r_tau| in training mode is smaller than in evaluation mode, and the 95% interval of log_ratio_to_eval excludes 0",
+    "not_accounted_for": "every other case"
+   }
+  },
+  "descriptive": [
+   "tau emulated in training mode under B over that under LM, against the measured 9.81 and the 7.85 of evaluation mode",
+   "lambda_X per similarity stratum; the displacement norms in training mode relative to those of E1; d_G",
+   "the step-0 alignment, reproduction, equivalence and generator records"
+  ],
+  "p_values": null
+ },
+ "stated_before_the_runs": "If the overestimate comes from the noise of dropout, which raises the second moments of AdamW and shortens the steps of training, the training-mode emulation should give r_tau closer to 1 than evaluation mode in both conditions; how close is not stated. The readings are applied as written.",
+ "what_is_known": "the measured values of B and LM (intensity study) and the emulation of E1 in evaluation mode for both conditions (r_tau 1.42 and 1.77, d_lambda -0.10 and -0.12); no emulation in training mode has been run on any world of the study",
+ "interpretation": "A reading of accounted for says that taking the gradients in training mode removes the overestimate of the emulation for Chronos-2 under these conditions; it does not change the registered readings of E1, which stay as reported. The diagnostic is post hoc and the manuscript says so.",
+ "order": [
+  "this design and the draft are written; the training-mode core, the runner, the bundle builder, the analysis script and their tests are written",
+  "design, scripts and tests are frozen together (freeze record)",
+  "registration on OSF; no session before it is in effect",
+  "the two sessions",
+  "verification and the analysis, run once"
+ ],
+ "registration": "an OSF addendum with this design, its freeze record and the SHA-256 of the frozen scripts, before the first session",
+ "frozen_utc": "2026-11-26T04:07:16.146373+00:00"
+}

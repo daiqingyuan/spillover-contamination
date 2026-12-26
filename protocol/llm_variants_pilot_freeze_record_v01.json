@@ -1,0 +1,216 @@
+{
+ "record_id": "llm_variants_pilot_freeze_record_v01",
+ "created_utc": "2026-11-27T10:23:32.211735+00:00",
+ "design": {
+  "path": "protocol/llm_variants_pilot_design_v01.json",
+  "sha256": "6656597d057157c69c8dd216d0473a9ff5967e63a4b78bae6953e66ff59a23a0"
+ },
+ "files": {
+  "data/llm_variants_v01/pilot/token_pieces/eurollm_17b.json": "872669c5b3a42177b822c439468e0a984a7685cf8bcc0c708df100f0a6e2fd93",
+  "data/llm_variants_v01/pilot/token_pieces/granite4_1b.json": "395b8f6d1eee22e19ef877638e21eae8fbfbd32ef61c934b760c7e33a361acba",
+  "data/llm_variants_v01/pilot/token_pieces/manifest.json": "0acf937c245117c7865dc6d3f263f2c9c61c886ad2b4945527959650cb531cd6",
+  "data/llm_variants_v01/pilot/token_pieces/qwen3_17b.json": "25c3bc22b2b4537778f1e5d77f038ea5df9fa032c43e8e0ea693aa8672910393",
+  "data/llm_variants_v01/precheck/worlds/a_01/arrays.npz": "4d05cdf0a0e9d369ecf3377b54ac1ea9f94b153005bd22c7f6b08718f2e7c66e",
+  "data/llm_variants_v01/precheck/worlds/a_01/texts.json": "c4f8251dcaba7642165ae76967d6635e68cece99ede882cc29e26b047c9f3315",
+  "data/llm_variants_v01/precheck/worlds/a_01/world_metadata.json": "d081c0c53b3cc6c60840fb309c237572d7f6a2eb2ca658e9e4099acd21b3cdbe",
+  "data/llm_variants_v01/precheck/worlds/a_02/arrays.npz": "11f1fbbbead9b25db96ae975dd613d2e34caab7b44ac49792efce52d8d8bc646",
+  "data/llm_variants_v01/precheck/worlds/a_02/texts.json": "ddba653b07671c131ad20d02c36ce12c1f9a2335167bc352cdb765085b870d8c",
+  "data/llm_variants_v01/precheck/worlds/a_02/world_metadata.json": "e6f8abafd08c94fe50f55940c1e089f1ca0ed454e51dd0da370e8ebd18e60e96",
+  "data/llm_variants_v01/precheck/worlds/a_03/arrays.npz": "1d5f7dd6c4d06942540552f58faf2a83c8b8ee0b7d08e26ad6dac3f1b5fe2926",
+  "data/llm_variants_v01/precheck/worlds/a_03/texts.json": "400d398180bf97261c58ad312c88981affff75cddbc9903bcc19b2dee9845ad6",
+  "data/llm_variants_v01/precheck/worlds/a_03/world_metadata.json": "c1e4f794fde316ebb96efd426d43c86d8c11c2b3919ad24320fdd2a22c041714",
+  "data/llm_variants_v01/precheck/worlds/b_01/arrays.npz": "78540099a80d58005dfe9a5b54d352d0bc651166b2a57cdce9c788ff5de9458c",
+  "data/llm_variants_v01/precheck/worlds/b_01/texts.json": "baa3e4f7e20c9b8305ea52e7549addbc09db9c5477c56d12a101c48aeaa0af90",
+  "data/llm_variants_v01/precheck/worlds/b_01/world_metadata.json": "056992035bd8b904b454dc6c73610eb931091a7ea59a7e48f4e79a995220f328",
+  "data/llm_variants_v01/precheck/worlds/b_02/arrays.npz": "ab58cc768e53edd6a014ada6c6942c271353b6ce9798482cab5576a3b83694db",
+  "data/llm_variants_v01/precheck/worlds/b_02/texts.json": "53d02c3f2488b29b73cfab9078507807c115f55b521c1e657e39c30f13319103",
+  "data/llm_variants_v01/precheck/worlds/b_02/world_metadata.json": "c1fcd091b8ca5d0e38cfab72c7916aeca5e3e1f361fc8054572a637d0d390928",
+  "data/llm_variants_v01/precheck/worlds/b_03/arrays.npz": "05dae8abf8d627dcb51e7240459e68ebd13c4f159b4e367a2e972d807f080af6",
+  "data/llm_variants_v01/precheck/worlds/b_03/texts.json": "a6c348e27b748f1154bbb5eb7b8c36bef9ccb7e057b2c73a533a1b5020466f7a",
+  "data/llm_variants_v01/precheck/worlds/b_03/world_metadata.json": "d7a37133ecd77ee965e964dac06e797380508f27ec90c25707772a67d8dbdf06",
+  "data/llm_variants_v01/precheck/worlds/manifest.json": "06d2b7c0ef227950ae51b990a5cdbe7e5474ceaaea428c9ffe1950838ba27580",
+  "evidence/llm_variants_v01/precheck/analysis/RESULT.json": "30639648cf003ac6e5cc5e78baacce473c4b7c1cd229792dcd9638ac2aa787ca",
+  "evidence/llm_variants_v01/precheck/sessions/eurollm_17b_precheck_verification.json": "b538c4ba67078698a7e94ad2403a4e2485974a5c9eeb6878011e5d9a2fd61f2a",
+  "evidence/llm_variants_v01/precheck/sessions/granite4_1b_precheck_verification.json": "21d8b5fc6715b16936b02e95bc49eeec3416a14e039724b82f0a99b86a222109",
+  "evidence/llm_variants_v01/precheck/sessions/qwen3_17b_precheck_verification.json": "8daab4f4b9c9dbab9390abc4c94f24343f196a4defce5c4c933e917f39741c3b",
+  "protocol/LLM_VARIANTS_FORMAL_DESIGN_DRAFT_v03.md": "f4c985887d30b2e0f8d1520a56dfd838325ed7d870fec21293c9bca6ddfa1e94",
+  "protocol/llm_variants_precheck_design_v01.json": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+  "protocol/llm_variants_precheck_freeze_record_v01.json": "87456139b02cd8421fa4a5c6bc52a96ba8c397cb4dd593a68338903061d71d30",
+  "protocol/llm_variants_precheck_worlds_pin_v01.json": "70902db327157c96137174234adc39f09d966d139fc0732bb89b8dd26fd6e071",
+  "scripts/analyze_llm_variants_pilot_v01.py": "c038b6a69043979f46ab811c858d6ca76d87a102f1cd3a4832c33a89cfb218b9",
+  "scripts/analyze_llm_variants_precheck_v01.py": "f5e9f7f5a497e1c2eb4f41300c04ec5d5e54ea7853d70bbea25677ca03375b59",
+  "scripts/build_intensity_wiki_colab_v01.py": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "scripts/build_llm_module_pilot_colab_v01.py": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "scripts/build_llm_variants_pilot_colab_v01.py": "b0567f636e320be5497d7ad02be77f0d4a6725b365614c6e240ae42c7050a358",
+  "scripts/build_llm_variants_precheck_colab_release_v01.py": "3a523ca7183231b976be2ec68749958aa621df28cc6bbc5bf386e7b8960174a3",
+  "scripts/build_llm_variants_precheck_colab_v01.py": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882",
+  "scripts/build_llm_variants_token_pieces_v01.py": "4a70248c33548ab7c0cd9be07feec94741090a39c7979fba6813c21a3c951b3d",
+  "scripts/build_scientific_colab_bundle_v01.py": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/freeze_llm_variants_pilot_v01.py": "400deea805e7fdea5ea751dbb070e691a76ccf204c2147ce9646e47288031913",
+  "scripts/freeze_llm_variants_precheck_v01.py": "4960ef9a1060bbf36b83378c8f104c614b45d2b9be6aa9d9a20c4d5011872327",
+  "scripts/llm_module_emulation_v01.py": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "scripts/llm_variants_answers_v01.py": "a9ae9f40e8866af0e87b3f1d25c6dcd6985c8ee2cf1efe5c812c867d4d9baf75",
+  "scripts/prepare_llm_module_worlds_v01.py": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/run_llm_module_pilot_v01.py": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "scripts/run_llm_variants_pilot_v01.py": "f0e6736b4d851f78946e54976c7cd2569dcfb3da349c8e16f045f09c075cbfec",
+  "scripts/run_llm_variants_precheck_v01.py": "670e41cabe206d11ff85649cb234b636a4dd8f9da28800fa4c209109a30673af",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/test_llm_variants_pilot_v01.py": "4d08b85dc83205fe614efa9da6e1cbda732de13aeda132e0b89ce4d70481a978",
+  "scripts/test_llm_variants_precheck_v01.py": "b3dd7b47d0e22dd7e81a142de676e474b8539034e0aa014ebf05d1f0ca31caf5",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/verify_llm_module_pilot_session_v01.py": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "scripts/verify_llm_variants_pilot_session_v01.py": "a69f4d33f4aa929323bba7d6fd375aebf476f82e97d6f3e055f75491af751c8c",
+  "scripts/verify_llm_variants_precheck_session_v01.py": "db761420351c4340edbc5e4d5e9564e6c601d8e8af5a35f133bfc23685bbcfff"
+ },
+ "base": {
+  "precheck_design": "protocol/llm_variants_precheck_design_v01.json",
+  "precheck_design_sha256": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+  "precheck_freeze_record": "protocol/llm_variants_precheck_freeze_record_v01.json",
+  "precheck_freeze_record_sha256": "87456139b02cd8421fa4a5c6bc52a96ba8c397cb4dd593a68338903061d71d30",
+  "worlds_pin": "protocol/llm_variants_precheck_worlds_pin_v01.json",
+  "worlds_pin_sha256": "70902db327157c96137174234adc39f09d966d139fc0732bb89b8dd26fd6e071",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "answers": "scripts/llm_variants_answers_v01.py",
+  "answers_sha256": "a9ae9f40e8866af0e87b3f1d25c6dcd6985c8ee2cf1efe5c812c867d4d9baf75",
+  "scorer": "scripts/score_tpami_wiki_v01.py",
+  "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "block1_scorer": "scripts/real_exposure_scoring_v01.py",
+  "block1_scorer_sha256": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "policies": "scripts/tpami_policies_v01.py",
+  "policies_sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "module_worlds": "scripts/prepare_llm_module_worlds_v01.py",
+  "module_worlds_sha256": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "emulation": "scripts/llm_module_emulation_v01.py",
+  "emulation_sha256": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "precheck_runner": "scripts/run_llm_variants_precheck_v01.py",
+  "precheck_runner_sha256": "670e41cabe206d11ff85649cb234b636a4dd8f9da28800fa4c209109a30673af",
+  "precheck_verifier": "scripts/verify_llm_variants_precheck_session_v01.py",
+  "precheck_verifier_sha256": "db761420351c4340edbc5e4d5e9564e6c601d8e8af5a35f133bfc23685bbcfff",
+  "precheck_analysis": "scripts/analyze_llm_variants_precheck_v01.py",
+  "precheck_analysis_sha256": "f5e9f7f5a497e1c2eb4f41300c04ec5d5e54ea7853d70bbea25677ca03375b59",
+  "precheck_freeze": "scripts/freeze_llm_variants_precheck_v01.py",
+  "precheck_freeze_sha256": "4960ef9a1060bbf36b83378c8f104c614b45d2b9be6aa9d9a20c4d5011872327",
+  "precheck_tests": "scripts/test_llm_variants_precheck_v01.py",
+  "precheck_tests_sha256": "b3dd7b47d0e22dd7e81a142de676e474b8539034e0aa014ebf05d1f0ca31caf5",
+  "pilot_bundle_builder": "scripts/build_llm_module_pilot_colab_v01.py",
+  "pilot_bundle_builder_sha256": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "first_bundle_builder": "scripts/build_tpami_lr_pilot_colab_v01.py",
+  "first_bundle_builder_sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "reviewed_bootstrap": "scripts/build_scientific_colab_bundle_v01.py",
+  "reviewed_bootstrap_sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "precheck_bundle_builder": "scripts/build_llm_variants_precheck_colab_v01.py",
+  "precheck_bundle_builder_sha256": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882",
+  "precheck_release_builder": "scripts/build_llm_variants_precheck_colab_release_v01.py",
+  "precheck_release_builder_sha256": "3a523ca7183231b976be2ec68749958aa621df28cc6bbc5bf386e7b8960174a3",
+  "release_code": "scripts/build_intensity_wiki_colab_v01.py",
+  "release_code_sha256": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "note": "the frozen files that the pilot calls unchanged, and the answers module of the pilot; families, revisions, weight pins and the training recipe are those of the calculation without training, which took them from the formal design of the language-model module"
+ },
+ "rules": {
+  "strong_learning_rate": {
+   "tau_ref": -0.3,
+   "control_ratio_max": 1.1,
+   "candidates": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "function": "select_learning_rate of the pilot runner of the module, unchanged",
+   "text": "per family and cell, on the three worlds of the cell: tau_rel = sum over the units exposed under Z of (s_Z - s_C) divided by the sum of s_C over the same units; control ratio of a learning rate = mean of s_C over all units divided by the smallest such mean among the learning rates up to it; a learning rate is admissible when its nine training jobs passed and its control ratio is at most 1.10; among the admissible learning rates with tau_rel < 0 the one with the smallest |ln(tau_rel / -0.30)| is selected, the smaller one in a tie; without such a learning rate the largest admissible one is selected and flagged; without an admissible one the family has no strong learning rate in the cell"
+  },
+  "support": {
+   "lambda_X_min_abs": 0.2,
+   "sibling_contrast_min_abs": 0.15,
+   "text": "a family supports a cell at a learning rate when the nine training jobs of the learning rate passed, tau < 0 in the six records (three worlds; Z, Q), |lambda_X| of Z pooled over the worlds >= 0.20 and |(sigma_sib - sigma_far)/tau| of Q pooled over the worlds >= 0.15; primary loss"
+  },
+  "stage_2": {
+   "families_min": 2,
+   "text": "a cell enters the confirmatory experiment when at least two families support it at learning rate index 0, or at least two families support it at their strong learning rate of the cell; a cell that enters is run at both; if no cell enters, E9 ends and the numbers of the calculation without training and of the pilot are reported as exploratory"
+  },
+  "predictions": {
+   "cell": "a",
+   "rate_index": 0,
+   "scale": 1,
+   "ratio_min": 0.5,
+   "ratio_max": 2.0,
+   "families_min": 2,
+   "text": "predictions of the emulation are registered for the confirmatory experiment when, in cell a at learning rate index 0, the lambda_X of the calculation without training (Z of the three worlds, displacement times 1) divided by the measured lambda_X lies in [0.5, 2] for at least two families; otherwise only the comparison of the pilot is reported"
+  },
+  "note": "the rules read the primary loss; the token classes and the accuracies are reported"
+ },
+ "learning_rates": {
+  "qwen3_17b": [
+   1e-07,
+   1e-06,
+   3e-06,
+   1e-05,
+   3e-05
+  ],
+  "eurollm_17b": [
+   1e-07,
+   1e-06,
+   3e-06,
+   1e-05,
+   3e-05
+  ],
+  "granite4_1b": [
+   3e-08,
+   3e-07,
+   1e-06,
+   3e-06,
+   1e-05
+  ]
+ },
+ "generation": {
+  "limits": {
+   "a": 160,
+   "b": 16
+  },
+  "eos_token_ids": {
+   "qwen3_17b": [
+    151643
+   ],
+   "eurollm_17b": [
+    2
+   ],
+   "granite4_1b": [
+    100257
+   ]
+  }
+ },
+ "worlds": {
+  "manifest_sha256": "06d2b7c0ef227950ae51b990a5cdbe7e5474ceaaea428c9ffe1950838ba27580",
+  "cells": {
+   "a": [
+    "a_01",
+    "a_02",
+    "a_03"
+   ],
+   "b": [
+    "b_01",
+    "b_02",
+    "b_03"
+   ]
+  }
+ },
+ "tests": {
+  "command": "python3 -m pytest -q -p no:cacheprovider --basetemp=<temporary folder> scripts/test_llm_variants_pilot_v01.py",
+  "summary": "13 passed in 24.99s",
+  "started_utc": "2026-11-27T10:23:06.771142+00:00",
+  "finished_utc": "2026-11-27T10:23:32.191574+00:00"
+ },
+ "state_at_freeze": {
+  "bundle": "none",
+  "notebooks": "none",
+  "sessions": "none",
+  "trained_models": "none",
+  "registration": "none (the pilot is not registered)"
+ },
+ "note": "Frozen before any model is trained on a variant. The runner refuses real runs unless the design equals DESIGN_SHA and requires the pinned pilot runner of the module, answers module, token-piece tables and worlds; the verifier requires the runner and itself to equal the values here."
+}

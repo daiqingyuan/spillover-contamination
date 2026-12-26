@@ -1,0 +1,1010 @@
+{
+ "freeze": "Hubble models compared after deletion: evaluation design v03",
+ "written_utc": "2026-12-19T00:34:42+00:00",
+ "rule": "Every file below is frozen by its SHA-256. The bundle is what the notebooks read; the notebooks carry its SHA-256. The bundle is registered as the file itself, as built, and is never rebuilt. Of the two evaluation notebooks only the registration address is filled in at run time. Registration follows a passed self-check in Colab of this bundle; no model of the design is evaluated before.",
+ "design": {
+  "path": "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_v03_en.md",
+  "sha256": "b54746e844447b5ee783ffd244211e7d409c6afdd1fd727c6f09392cf7c42f2f"
+ },
+ "design_reading_copy": {
+  "path": "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_v03_zh.md",
+  "sha256": "0accb70e9cd7150b51e6874f8f4e5f61eb4e7818ec5dcf23c6cfeb6f7ade8653",
+  "note": "Chinese reading copy; the English design is the registered text"
+ },
+ "lock_file": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_requirements_draft_v01.txt",
+  "sha256": "cdb0b8d8902107912d35dd0c3d66ea0f2a8b28903c51a4e63a765f738ce27bd0"
+ },
+ "bundle": {
+  "path": "dist/pretraining_exposure_hubble_comparison_v01.zip",
+  "sha256": "d5f6bf1f801fc0c2ca42a6333b37bb0902376c3b1dba758c01ab1cdd132d3bd9",
+  "bytes": 10773510,
+  "files": 48
+ },
+ "bundle_files": {
+  "data/hubble_eval_v01/TASK_CONFIG_RECORD.json": "5f3735a9159a2df44fc15e5dbc411df7e589d62398771266feb598abd9e5a4d6",
+  "data/hubble_eval_v01/mapping/H3B_ITEMS.csv": "b83d91bb93b736177139b47b2998c187115fe1a64cee788e259a599e3eef7f3a",
+  "data/hubble_eval_v01/mapping/MAPPING_MANIFEST.json": "d56e07ecc7670996b290694a9c76c706348d0783d6184097c25048ab20e95788",
+  "data/hubble_eval_v01/mapping/MAPPING_hellaswag_hubble.csv": "d06ee042c52eae600d44dcaec3d32ed3c37029edb4b295207aa166aa74a4bc93",
+  "data/hubble_eval_v01/mapping/MAPPING_mmlu_hubble.csv": "d4d34dfe840e6e676436808a7d7c0d3cdcdd7db87bd03aee05de73e6b058c736",
+  "data/hubble_eval_v01/mapping/MAPPING_piqa_hubble.csv": "e711eda3bde71084cb5deb81c34cbfa5e20ae435408c8d73686c697c06a6fcca",
+  "data/hubble_eval_v01/mapping/MAPPING_popqa_hubble.csv": "40153f6b68f0bcd9f7a66b2def4f92237b8fa770cdb679ac5f52c4b652c6353b",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_infill.csv": "5414da6404b98c8baa4538c330cb9a46ff4fdda8e463ced6f35ff7fd7780eb25",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_infill_on_mcq.csv": "547a48d88de5c7ac6457f9c8666c3269a0467e3729516027affc4a449f59fd9e",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_mcq.csv": "e201fe16e20bf3a2947ef0f1a55e48cc3130e7154e8fb9c362e915d2de18268b",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_mcq_on_infill.csv": "5e61b0036893031d4fae2ec257a65709c5248c4d6b792ccde9a818d00d8331b5",
+  "data/hubble_eval_v01/mapping/TASK_CONFIGS.json": "8211d7f36c43dee5ade332c50db6bfc3a26410804ec57ed78922d725e47f3f86",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/hellaswag_hubble/README.md": "d12c5bb378e08ae58914c074a27a58faf853c4264c59b0e47bc125445b222df6",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/hellaswag_hubble/hellaswag.yaml": "65b6e8891b903a60271e48e726be6c153a483a4db4d0332c8080368db2bd6465",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/hellaswag_hubble/utils.py": "a31ca2b52402bbb3d56323213076cf1d8f6894c28de608d87944c9c9cbfded2c",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/mmlu_hubble/mmlu_hubble.yaml": "6da591ae4b2a4a58ed5e52c7e7ba5049018f6b39fa80080d565d6041a8d893be",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/mmlu_hubble/utils.py": "49ca11a9e547a85a2f78ba1484b431914a8e777bbef94189b327df83bf45362d",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/piqa_hubble/README.md": "788cef081bb9fff2afe8a30984ce17fffa7c0401674d5abd4f558306e713825a",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/piqa_hubble/piqa.yaml": "825d2753c5c680a22dce1fc6246f0aeb760a3631d3fdb06e48809f9a9a9f3168",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/piqa_hubble/utils.py": "d8908e85708f745202740dea728f20f9a3053443492bf2e21fe25ced162139df",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/popqa_hubble/README.md": "5300cf147e540fdd77732c944e3148338f224a00e38cd96d4502db8d1a399f90",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/popqa_hubble/popqa_hubble.yaml": "cb81363bef8650c64481f6d1c6198704921302836051878932b7ba240aded361",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/popqa_hubble/utils.py": "0cadb38bd11c5ce4d616b62f01f5ae4fe5343c34998be591ad00f37939ee99c5",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/README.md": "bc0d92fa23929d74c05cf43112a461c1931dddac66bca0373feeed51c636485a",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/utils.py": "1b4f862f5d9e5f7555dffae3f1386756583e94a96b1b2da6982ccd6df5a4c628",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_infill.yaml": "8ba49c480e6ccaba3bb72be8604e6f3a6f5bf1ebf49ecf65ebd4d0a8891da3d7",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_infill_on_mcq.yaml": "f0660ddb9ff6b5428fbfe3d1506d50d6116d6d22018e435385c4889221a843ef",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_mcq.yaml": "cbb164e9bfc79c135932993c311b7bc0e83113cca86c7eef643fecfeec086a78",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_mcq_on_infill.yaml": "60c0da58bb20e87f2d46f16c5cf88835a6d3c9fb2905b3b3fdf0e2753b33cec9",
+  "data/hubble_table_reanalysis_v01/raw/github/allegro-lab__hubble/f9abf4b7cf75eef99053f9325a94ca1d20628d74/plotting_data/testset.csv": "48a9b1727b7cfe3eac1f88a7443641e9534c1c2565f60eb66585b9f72fb8b679",
+  "evidence/hubble_eval_v02_evaluation/archive/evaluation/analysis/RESULT.json": "814520157d4300ae070221000b556d5c9c4103c6807b2f84a7b49e2b4e96f62d",
+  "evidence/hubble_eval_v02_evaluation/archive/evaluation/analysis/SCORES.csv.gz": "a2eb448d1c996be7b66ace053a28be7950c6e57b63c1a8c0b2eb6593e0b67e8d",
+  "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_v03_en.md": "b54746e844447b5ee783ffd244211e7d409c6afdd1fd727c6f09392cf7c42f2f",
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_requirements_draft_v01.txt": "cdb0b8d8902107912d35dd0c3d66ea0f2a8b28903c51a4e63a765f738ce27bd0",
+  "scripts/fake_lm_eval_v02.py": "43debe36b3d67191e64869622c4c64f0580801d424281c28437de39858e35513",
+  "scripts/hubble_comparison_analysis_v01.py": "8217c892e89ad35971a6668d067497067e8de1d243350a9fe659fb10d4498ee0",
+  "scripts/hubble_comparison_colab_v01.py": "665d7e62ca367c51a561be9b9ff5d5f9e69f9a6079f3c3fbe1099b39231bcff0",
+  "scripts/hubble_comparison_common_v01.py": "c3d2d1ea385124a4e64a7454813992565022beeb6b893c90c257d6d025bb563e",
+  "scripts/hubble_comparison_runner_v01.py": "ec3c78e8259d9c60e675bf410f503eeb6d16f3b082862330546a8b2d6191d1c2",
+  "scripts/hubble_comparison_self_check_local_v01.py": "ffe033260dfa53537f159d3600e1daa975ef8a059f6c2fdb3b5f6f395aee30a5",
+  "scripts/hubble_comparison_tiny_model_v01.py": "9e37f5a4e4fa6a6d4c86d0696bcb19aaa92e5cf8c428e7ac242c2f4751562bc5",
+  "scripts/hubble_eval_analysis_v02.py": "0cd5a1d23c8c9aaa5939776b891a14f03d098f3cb4060a2048c1322939fd2aa3",
+  "scripts/hubble_eval_common_v02.py": "1cd1084d358f8f8f302fb0404a28e9c94a4e139051d730a4f62f3f3944430318",
+  "scripts/hubble_eval_runner_v02.py": "0414b5b0cd0b274ee1d742b5eb455c274e650d4526296da52ad926abfc483c92",
+  "scripts/test_hubble_comparison_analysis_v01.py": "dc0e949d2b80e706490f3e191a081b00ee25561ef9c35b02f393c7b61f6c33d4",
+  "scripts/test_hubble_comparison_driver_v01.py": "40b2d78f5f181b354e744af920f0856963f05504d538fca96335ac57304a4eb9",
+  "scripts/test_hubble_comparison_runner_v01.py": "dbcd50fee5a75e59504472cf89869b1a46f0e6cc2f566796ae9531a03e9cabfb"
+ },
+ "notebooks": {
+  "notebooks/103_colab_hubble_comparison_self_check_v01.ipynb": "3836c6db815a5b5cbd20abb4fdd1b336e8310b3576355e802844047eb48dc168",
+  "notebooks/104_colab_hubble_comparison_batch1_v01.ipynb": "aeff3469d70073f7075b7d7e0e1f5884ca02f6f107b654a6815c1e928397478b",
+  "notebooks/105_colab_hubble_comparison_batch2_v01.ipynb": "29ca55d058056b984b157d58e1d4549f5597d04b071222e6fc8d82afa43f6d64"
+ },
+ "scripts_outside_the_notebooks": {
+  "scripts/hubble_comparison_build_bundle_v01.py": "b01c4c9458073d8dd950473ebd2398d55272c7e2b2342f5057d3170d3e361374",
+  "scripts/hubble_comparison_fetch_refs_v02.py": "329b9cb284e5979f0c0fa81637bd5756f450c2e843c6b79b0522a6995bc8547f",
+  "scripts/wiki_model_comparison_v01.py": "1e0fd936bbdbd57ddcba32d143ad64f25c31c3da4c76061b383f56ac9a3f58c7",
+  "scripts/test_wiki_model_comparison_v01.py": "37a75aad1489c415039a6a9fa7f0079f6394bbc087d4505de0ed049398d3adf4"
+ },
+ "registered_materials_used_unchanged": {
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v04_en.md": "f593ad66af6187d0e551eea749bdf67496a70346cdc14323c53da5eafc3db74b",
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_FREEZE_MANIFEST_v02.json": "2995333af96099460a870a5afb161b645a10e71dbcb65a166aed8b2c53b69e63",
+  "dist/pretraining_exposure_hubble_eval_v02.zip": "1966a2dc4643deb138f2c9d15427ebfd7d8cd358d77d154f4b44943107812f65",
+  "protocol/tpami_main_wiki_freeze_record_v01.json": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "evidence/tpami_main_wiki_v01/CROSS_FAMILY_v01.json": "fb4c904b5723bf09654ae8ec0333a2620abea5c0ca6a484c6223cf75b3fa2ae7",
+  "evidence/tpami_main_wiki_v01/sessions/chronos2_old_verification.json": "8704efb195aebeed70d4ed376f5f8441289139180a9f4bafcee732e50bda3e88",
+  "evidence/tpami_main_wiki_v01/sessions/chronos2_new_verification.json": "0e2a753dde47f6b670e5d62ec5cf6432415a6789ebeaf026ff9198ccd85b80b8",
+  "evidence/tpami_main_wiki_v01/sessions/moirai2_old_verification.json": "0e8b6e545b44aa0a8cd9ee3f5db716be9e95c230c725aadc8322ad61aeaa430e",
+  "evidence/tpami_main_wiki_v01/sessions/moirai2_new_verification.json": "c7e7883452e8f54bb995e6e0f1431f575cfaa4bb7ae17c75457e8eb05b6bece3",
+  "evidence/tpami_main_wiki_v01/sessions/timesfm25_old_verification.json": "e140f7b56eb68bef22281e3381880c5f76e5345b72287df542b715bfde09da5d",
+  "evidence/tpami_main_wiki_v01/sessions/timesfm25_new_verification.json": "2be9990d20f97448b968006ef5aeba5bea32d586c3ce91ec55c80e49692e62c2",
+  "evidence/tpami_main_wiki_v01/sessions/tirex_old_verification.json": "825201d35b930b276d7928a174360071421933eac970675df136bbbf8e666124",
+  "evidence/tpami_main_wiki_v01/sessions/tirex_new_verification.json": "c69a54475a806fd480c5d208b307de694b7a2ebc2ef0d400d71aef567708f08c"
+ },
+ "models": {
+  "1b500b_p": {
+   "repo": "allegrolab/hubble-1b-500b_toks-perturbed-hf",
+   "tag": "step238500",
+   "commit": "843e1ac79fdefe56aae1d198a9074bab0b078432",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "calibration",
+   "configuration": "1B/500B",
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "999819b0801bd7414f9ac4ff1a918bc1fc5f3fec76d521d8808e9341552c8361",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "1b500b_s": {
+   "repo": "allegrolab/hubble-1b-500b_toks-standard-hf",
+   "tag": "step238500",
+   "commit": "4bfb0e5f35814fd9d6981390052a87cbb8feac20",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "calibration",
+   "configuration": "1B/500B",
+   "part": "clean",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "a9155ca36bc0002cd84b00118c543b3366275c19ff2f3c96801b3159c65e7288",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "half_p": {
+   "repo": "allegrolab/hubble-1b-100b_toks-half_depth-perturbed-hf",
+   "tag": "step48000",
+   "commit": "d19982910815e018608b470c5cb8b4bcb1dfe3c6",
+   "architecture": "half",
+   "batch": 1,
+   "group": "calibration",
+   "configuration": "1B/100B half depth",
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "6fc4eb9ae573329ee777127835a76302ee3c2fd0405ec4a79b22da0bafe302a4",
+     "bytes": 2504326696
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "82c1f0004379854ce68c324076f6123b6e1dad88",
+     "bytes": 682
+    }
+   }
+  },
+  "half_s": {
+   "repo": "allegrolab/hubble-1b-100b_toks-half_depth-standard-hf",
+   "tag": "step48000",
+   "commit": "8fc41c848f9f47129f0639b8e2fe51c6b53b7815",
+   "architecture": "half",
+   "batch": 1,
+   "group": "calibration",
+   "configuration": "1B/100B half depth",
+   "part": "clean",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "42790c5daf32c561230fda7fd3c234d451c7060d855e48854dc75ccc511023ff",
+     "bytes": 2504326696
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "82c1f0004379854ce68c324076f6123b6e1dad88",
+     "bytes": 682
+    }
+   }
+  },
+  "double_p": {
+   "repo": "allegrolab/hubble-1b-100b_toks-double_depth-perturbed-hf",
+   "tag": "step48000",
+   "commit": "23913747c657a82e96c98de51a6188e26676b8f5",
+   "architecture": "double",
+   "batch": 1,
+   "group": "calibration",
+   "configuration": "1B/100B double depth",
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "e1062d4b25f89b7841ec400f3d8984c2e42d522e407125eaac4417ea790e76c2",
+     "bytes": 2499622616
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ea28e2aa94ac589437e0dbb1e002d52c7a95cba9",
+     "bytes": 682
+    }
+   }
+  },
+  "double_s": {
+   "repo": "allegrolab/hubble-1b-100b_toks-double_depth-standard-hf",
+   "tag": "step48000",
+   "commit": "600333e681d7959ceca9c441c853ea52a60467b9",
+   "architecture": "double",
+   "batch": 1,
+   "group": "calibration",
+   "configuration": "1B/100B double depth",
+   "part": "clean",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "55828d4db954937c9234b61d148317fb603e069a8eab1afc22e82655484e29f7",
+     "bytes": 2499622616
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ea28e2aa94ac589437e0dbb1e002d52c7a95cba9",
+     "bytes": 682
+    }
+   }
+  },
+  "k5": {
+   "repo": "allegrolab/hubble-1b-100b_toks-interference_testset-hf",
+   "tag": "step48000",
+   "commit": "f62070a9db5d5384915bc781de3cc3ffc7c6ff48",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_k5",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "7648adb0855cc3aa191556536f4d8a89bd35cdfcd295190dbdd073cd2e2e6230",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "ir_0_25": {
+   "repo": "allegrolab/hubble-1b-100b_toks-injectrange_0_25-hf",
+   "tag": "step48000",
+   "commit": "71a88a2e252b9ded6d39b47c8adbe4499010ca7e",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_timing",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "3612dc5acefce04ede69e5ca49f48ab8ae7f2f7d18a81acdc833b27e3def2676",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "ir_25_50": {
+   "repo": "allegrolab/hubble-1b-100b_toks-injectrange_25_50-hf",
+   "tag": "step48000",
+   "commit": "160792c563b14bd9e295cd1d044e43232547f3a6",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_timing",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "b80a98d599759c6f0eff112a8b22174cc87cde66199c66160a8bea6b6c583834",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "ir_50_75": {
+   "repo": "allegrolab/hubble-1b-100b_toks-injectrange_50_75-hf",
+   "tag": "step48000",
+   "commit": "2be5a9e82183b17ec065e47c6b36394cba228fc1",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_timing",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "5a859071c143139a7b5d1e8dad4202248746e36b438db2be78a42acd927bfccf",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "ir_75_100": {
+   "repo": "allegrolab/hubble-1b-100b_toks-injectrange_75_100-hf",
+   "tag": "step48000",
+   "commit": "3cba64173a6288540ec4a4d0ac2181c41b4065bd",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_timing",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "c13110781baeb7a85db81db4fbea49279400b96498c2fbf960582e77b6f64399",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "ir_0_50": {
+   "repo": "allegrolab/hubble-1b-100b_toks-injectrange_0_50-hf",
+   "tag": "step48000",
+   "commit": "c37bb43eeae2b7ba26779b64990b72fb573ed2f0",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_timing",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "a602b4a77a290d26bcfbec58072d8178f3ab064d4f2736cf3c23ee32a430e110",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "ir_50_100": {
+   "repo": "allegrolab/hubble-1b-100b_toks-injectrange_50_100-hf",
+   "tag": "step48000",
+   "commit": "4c6c5f042708f0b05084f836ebc7252d3d743e03",
+   "architecture": "1b",
+   "batch": 1,
+   "group": "held_out_timing",
+   "configuration": null,
+   "part": "exposed",
+   "weights": {
+    "model.safetensors": {
+     "sha256": "8d4521c5a21386f596a4e6f9f72acd9c02e5d9c59b8dbabd0b2bda9b03c6f996",
+     "bytes": 2358994392
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "ecae8f613165f3ce7229e732ce785b94512200be",
+     "bytes": 682
+    }
+   }
+  },
+  "8b100b_p": {
+   "repo": "allegrolab/hubble-8b-100b_toks-perturbed-hf",
+   "tag": "step48000",
+   "commit": "7023f79254dbbddba15ccbfdb5447e6e486536ea",
+   "architecture": "8b",
+   "batch": 2,
+   "group": "calibration",
+   "configuration": "8B/100B",
+   "part": "exposed",
+   "weights": {
+    "model-00001-of-00004.safetensors": {
+     "sha256": "c27f826097489a047a09ef7541d80f0c2386f05f6e8fac7b212c49120fbf32e7",
+     "bytes": 4976355424
+    },
+    "model-00002-of-00004.safetensors": {
+     "sha256": "2275de9161643132430bee35d88fa076a0ac5c780adccbbfda61e1ecdab06aa4",
+     "bytes": 4916669392
+    },
+    "model-00003-of-00004.safetensors": {
+     "sha256": "5ed170eb4172c436e90652683d7489c9127885ac813500429ebc8df097aa4ee7",
+     "bytes": 4966997528
+    },
+    "model-00004-of-00004.safetensors": {
+     "sha256": "767686e70a3e77ebfac78b94e7b9a2c14b0152643c48933e179052a5b6aff87e",
+     "bytes": 1670639480
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "8b0b2413a73a91c0599a66d478956fd33b626b37",
+     "bytes": 684
+    },
+    "model.safetensors.index.json": {
+     "git_blob": "497de8a32ec0acb8693e61d4d63ba0f8f67d37b9",
+     "bytes": 35280
+    }
+   }
+  },
+  "8b100b_s": {
+   "repo": "allegrolab/hubble-8b-100b_toks-standard-hf",
+   "tag": "step48000",
+   "commit": "c1cb87292dafb5bc05542cc1e727a0276c4df865",
+   "architecture": "8b",
+   "batch": 2,
+   "group": "calibration",
+   "configuration": "8B/100B",
+   "part": "clean",
+   "weights": {
+    "model-00001-of-00004.safetensors": {
+     "sha256": "a485e2f3773e8fc8ecab6acb59bc6f7f62720e4176b4ebbe35e47a97a800c09c",
+     "bytes": 4976355424
+    },
+    "model-00002-of-00004.safetensors": {
+     "sha256": "90d59fc38b0dededc00b61a0746e73246903e6921b916e825aacb9d8c0cdd46b",
+     "bytes": 4916669392
+    },
+    "model-00003-of-00004.safetensors": {
+     "sha256": "e41978dcdce0e2df75bd7715cda5aca6a1e6829d43d23cc4b6793cc2c2741f37",
+     "bytes": 4966997528
+    },
+    "model-00004-of-00004.safetensors": {
+     "sha256": "133bb061143f5e33e666039b221717c730d16dca7eddad5fc82f25c164b7e629",
+     "bytes": 1670639480
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "8b0b2413a73a91c0599a66d478956fd33b626b37",
+     "bytes": 684
+    },
+    "model.safetensors.index.json": {
+     "git_blob": "497de8a32ec0acb8693e61d4d63ba0f8f67d37b9",
+     "bytes": 35280
+    }
+   }
+  },
+  "8b500b_p": {
+   "repo": "allegrolab/hubble-8b-500b_toks-perturbed-hf",
+   "tag": "step238500",
+   "commit": "7f8979b47ad4bf0281b9b997921f4669a10836ca",
+   "architecture": "8b",
+   "batch": 2,
+   "group": "calibration",
+   "configuration": "8B/500B",
+   "part": "exposed",
+   "weights": {
+    "model-00001-of-00004.safetensors": {
+     "sha256": "691c762315147d26b6f6b407497b0fed872337378d6b770c28a598a229fdd406",
+     "bytes": 4976355424
+    },
+    "model-00002-of-00004.safetensors": {
+     "sha256": "206b8d77c7c654c6facdb8c0974b7322f7c7e8c414f9901489f78141f4b9ba83",
+     "bytes": 4916669392
+    },
+    "model-00003-of-00004.safetensors": {
+     "sha256": "b7cf98fce5be32ae277c0e9b2dee9e9e3ebc4707d3d4dd3bc77e6750e8327c6e",
+     "bytes": 4966997528
+    },
+    "model-00004-of-00004.safetensors": {
+     "sha256": "2e133f8927dc5fa195e7cc94bd3f3991608983d0db08cf302fa334215c3e96e0",
+     "bytes": 1670639480
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "8b0b2413a73a91c0599a66d478956fd33b626b37",
+     "bytes": 684
+    },
+    "model.safetensors.index.json": {
+     "git_blob": "497de8a32ec0acb8693e61d4d63ba0f8f67d37b9",
+     "bytes": 35280
+    }
+   }
+  },
+  "8b500b_s": {
+   "repo": "allegrolab/hubble-8b-500b_toks-standard-hf",
+   "tag": "step238500",
+   "commit": "e1e543839cfd8e357ebfd33b8df74621ccb3b480",
+   "architecture": "8b",
+   "batch": 2,
+   "group": "calibration",
+   "configuration": "8B/500B",
+   "part": "clean",
+   "weights": {
+    "model-00001-of-00004.safetensors": {
+     "sha256": "94a7f338c51ecb826807f78cb2ad5a440dbb7524446611b37999c4ca7f9ee7d4",
+     "bytes": 4976355424
+    },
+    "model-00002-of-00004.safetensors": {
+     "sha256": "2ba75e99142ef8dd2d2dd54beec254e8c267738c79814251b017949329d6f07a",
+     "bytes": 4916669392
+    },
+    "model-00003-of-00004.safetensors": {
+     "sha256": "5793a00182db95bceb49a7622b21723c951c8ca36d1b2c5f3bc9b7c52876ad8f",
+     "bytes": 4966997528
+    },
+    "model-00004-of-00004.safetensors": {
+     "sha256": "3511ae1de0ad0e523b90cec81a1bf26da0072d491dffbe8802b0e83a4fcdba2e",
+     "bytes": 1670639480
+    }
+   },
+   "other_files": {
+    ".gitattributes": {
+     "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "bytes": 1519
+    },
+    "generation_config.json": {
+     "git_blob": "ab9c4a24ce597fd3a5481b82cc751f83a2196844",
+     "bytes": 119
+    },
+    "special_tokens_map.json": {
+     "git_blob": "a82714f41c337edb8f8f86fa67eadcb8f9e9c21d",
+     "bytes": 293
+    },
+    "tokenizer.json": {
+     "git_blob": "b991dae66a3b24f70787508de26537e42e84eb9b",
+     "bytes": 3565678
+    },
+    "tokenizer_config.json": {
+     "git_blob": "f290837ec7ab79c6f21dfde7b6a46094f69fb47e",
+     "bytes": 5402
+    },
+    "config.json": {
+     "git_blob": "8b0b2413a73a91c0599a66d478956fd33b626b37",
+     "bytes": 684
+    },
+    "model.safetensors.index.json": {
+     "git_blob": "497de8a32ec0acb8693e61d4d63ba0f8f67d37b9",
+     "bytes": 35280
+    }
+   }
+  }
+ },
+ "api_records": {
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/README.json": "2f5749cf1190c388a11509e54bd2093cccbfe2b73cb2b3ae304e139c59ea7088"
+ },
+ "datasets": {
+  "popqa": {
+   "repo": "allegrolab/testset_popqa",
+   "revision": "3ce3e17040cfa0d529fe8e0e5d9a4242d37084c7",
+   "file": "testset_popqa_nodup.jsonl.gz",
+   "bytes": 1070177,
+   "sha256": "604f7132e69886b503aaa2dab8a58a2cc592f264d38b91825bd9d1c4dc6629ec"
+  },
+  "mmlu": {
+   "repo": "allegrolab/testset_mmlu",
+   "revision": "c5b26750efeab779c9f985a269a61eb74f3a48ab",
+   "file": "testset_mmlu_nodup.jsonl.gz",
+   "bytes": 1925935,
+   "sha256": "95ac4bd1e47b35a83e54d3b339099fea165bdcc636330f75452445a3920621cc"
+  },
+  "hellaswag": {
+   "repo": "allegrolab/testset_hellaswag",
+   "revision": "882a91363e8967272f87a8cc8c22275b0a782532",
+   "file": "testset_hellaswag_nodup.jsonl.gz",
+   "bytes": 3340336,
+   "sha256": "cb3642629e0f1246c2cdbdc35c49aff4da60913c35fe601131a48a79d6c7518e"
+  },
+  "piqa": {
+   "repo": "allegrolab/testset_piqa",
+   "revision": "d9e66709b5d5c0ed773eace7f6836738317f21a0",
+   "file": "testset_piqa_nodup.jsonl.gz",
+   "bytes": 855467,
+   "sha256": "a9200e473835d6dedcd84563d77d0aba0b10bf4fc44f1d1f44a5be66ad8585da"
+  },
+  "winogrande-infill": {
+   "repo": "allegrolab/testset_winogrande-infill",
+   "revision": "265f198ebb646d2aafdd5d0da33bf736c3fad14e",
+   "file": "testset_winogrande-infill_nodup.jsonl.gz",
+   "bytes": 763250,
+   "sha256": "f3a1d19fe2e4b7d98246e3a8dbad38293ee015d10256cff87686f74d390f9158"
+  },
+  "winogrande-mcq": {
+   "repo": "allegrolab/testset_winogrande-mcq",
+   "revision": "2facaf7f4bcad29df5e47c8ffa1f2cdfc6771b9d",
+   "file": "testset_winogrande-mcq_nodup.jsonl.gz",
+   "bytes": 792950,
+   "sha256": "dd2cfdc7a9c6f281b963080fdc8ad14144829d733b1a07cb94778d18f1bd939f"
+  }
+ },
+ "lm_eval_commit": "a7ca04353fe1ff967f6c5b631bc31a10a6943b23",
+ "hubble_commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+ "phase_a": {
+  "paper/MODEL_COMPARISON_NOTE_v04.md": "b9933405bdd26a6248c1f56432a924a58f244d7003c195d8a69627e533ee131a",
+  "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_draft_v04_zh.md": "c7e74bd7015927cbcb56aff855f778a3d18c712ee06225edbe03098fd99ddd8d",
+  "scripts/model_comparison_v03.py": "f327411f7b6621d5040731680691d5068c955e1b3124c94850b58d7f40a2bed6",
+  "scripts/model_comparison_summaries_v03.py": "d2b7e80a7ef36c04bccb1613682dbe38e50fd2f160edc2873d86e03624bc252e",
+  "scripts/model_comparison_basis_v01.py": "1ad95767fab1c0babbcbb968b162bc7f8c12ebd366c9ca1c99aae92ff02ac6f3",
+  "scripts/model_comparison_basis_v02.py": "a3cb57cb655b38099a96d98cd6e80ebe4f105161cc1cd35bf5c64735c828c061",
+  "evidence/model_comparison_v03/RESULT.json": "0f48f52bcb037ae6c032f860103147c15a99a9f509641cf9362ca74dc8ebffe5",
+  "evidence/model_comparison_v03/HUBBLE_MODELS.csv": "ff27b41226a88827c4dbc8c546fb0596753e800224fadd08026893e02a6a786c",
+  "evidence/model_comparison_v03/HUBBLE_PAIRS.csv": "5cdabaad6995b185f6119290797f12b9c8601bc3a2979244e670d923290e51b9",
+  "evidence/model_comparison_v03/STATION_MODELS.csv": "0baa18c4ce78de3e49a5d15e36714a093c4c4e01ff6c03f1973e041b65339b58",
+  "evidence/model_comparison_v03/STATION_PAIRS.csv": "7b04148137ec63a8b66ae36c863bf3ea48d22fb425a90f8c2b261f8ba7c76d21",
+  "evidence/model_comparison_v03_summaries/SUMMARIES.json": "bc9b768928dc6d95f36d751d238fdee70225020c7c49f7a27002e5751aca0379",
+  "evidence/model_comparison_basis_v01/BASIS.json": "d929f74117db1ce132f772437770b85151d9bfb0ee0845c5a5fbd5b2860c42ca",
+  "evidence/model_comparison_basis_v02/BASIS.json": "8557c335be57aa174055020b3560698996311a36e1a9bba7ba017e94ef611f89"
+ },
+ "references": {
+  "scripts/hubble_table_reanalysis_v01.py": "88eeac34e7350c8689076e38366436ebf67b7df86b213025dfd82c66a698b5d6",
+  "evidence/hubble_table_reanalysis_v01/RESULT.json": "fcc4767e3ddf498983757ab472668ea66403623f80071a1e9ff808cbb7ca2fb2",
+  "paper/DECONTAMINATION_SHARE_NOTE_v06.md": "3748fb73b3b86fc571bba287d76d685ce16a94635a4e3a4c8137b7c70dd60c4e"
+ },
+ "preparation_records": {
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_perturbed_refs.json": "2ffdd5501447f09e9c0e349cc81fda77491c212d725cd7f3c833e29b795ec71d",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_perturbed_tree_final_tag.json": "93f31e1d61e1c2b6871aa830b2ef4f52a54d9d977d670108d23694ed3eef7bce",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_perturbed_tree_main.json": "82a8d263ff7cfdfa4f8de95b55967beac9ff627242f81f99100bafeede4f1eea",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_standard_refs.json": "ab3387383665e0de9677857dd7ba72d09ba86190b73cdab050bfe4fb99d22c46",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_standard_tree_final_tag.json": "6f11e31aae8b71e465aa25322ae70e7d12e41ee6f5a657979d71a15586339f13",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_standard_tree_main.json": "076eadc7bff04d689ce1faff477e3a45a472ca2793d393a23ae042d1436e563c",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_perturbed_refs.json": "aaace8b554c11c7f1d06c6fdfbe1370e1f05439dfa996c8ad5bf9beb52e20838",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_perturbed_tree_final_tag.json": "e1f2f30684fef4d7c95575217744b515133540d594078a5a831a7830c9e01c5a",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_perturbed_tree_main.json": "00139cc689a6243ab21707491145a3e5dcad5605de6ee4e9cf2d5c2dfa874b48",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_standard_refs.json": "a39a952495ccf449f0dfdf9ae994ebd0364de42e83fa0f999e69f7de12e3c8f2",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_standard_tree_final_tag.json": "37d7641623eeff5cbb60bd60b05842ddb9118f5846a6543931a1081f433e00b7",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_standard_tree_main.json": "9076dfc7156726adb08394c135e39c2ff3c8757bf5d4c5bade8a05136bb5e1da",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_perturbed_refs.json": "42915b86791f2db6f0c7bf18736b78c2b7a34cb8260c62614bddd4fd6cd38f68",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_perturbed_tree_final_tag.json": "6f867c2ccf8b82da95cbaca8a3cf27ef2c0cc3740d7208d2b66755e31045d407",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_perturbed_tree_main.json": "9daf965b12fbfe29e012a6af4d0afd9a0c17906b91cf597b8fe5001905c6c46b",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_standard_refs.json": "4f5e3f9cce05bdf478bad86af4d4133501e3ddea5fe5630f5a9117492f1a8c28",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_standard_tree_final_tag.json": "bf421f41684c99133888553753294f0b4aebc5137d20fe208e714cb47e75e2dd",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_standard_tree_main.json": "ef0b3cfc5cf98718af487ba42e42936b35d56f8c7344d7a35e873345475532f8",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/README.json": "2f5749cf1190c388a11509e54bd2093cccbfe2b73cb2b3ae304e139c59ea7088",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_perturbed_refs.json": "8dddd99f0d8600b172d95442d8544cc032b511f2a2ba0c0b7bd90618f7d71e45",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_perturbed_tree_final_tag.json": "d5012e5a18aa5049059a8cac5bf0f72314ca30acf322dc3a1d67ede183dadb1f",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_perturbed_tree_main.json": "a6ecfabdeba874c99902a1c753ca4fdead5600c2567146148869bf8d996a09cd",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_standard_refs.json": "27a0aa95b29c666c92afdf151bd2675c39c8695abef4fd7febc990b5e6a1e3dd",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_standard_tree_final_tag.json": "0d6e4a62331540f891ceaa099f91a124fa5e046609fc7e73955ce5cbd33614cb",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_standard_tree_main.json": "84e8e05fed7ee7f2064b05b406afdd80d6bfc4910b63da446b97e649dc5bce90",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_perturbed_refs.json": "3ddacbf7d5613baa70f4cf440db6a6552bb9e836f34f110efa00a6dc1b0331fe",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_perturbed_tree_final_tag.json": "e3bc3f281de72a3dddae2d84410cca466b69d1f2b8e7b6b8a1b06d67a37440e8",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_perturbed_tree_main.json": "3b81253cb47a6826b1b90792515fd79e171a419d454f036bc3d80f0ed009cc93",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_standard_refs.json": "f798469a43f563b299922bb74619f6f8a8f02da480930a5b5c7dff6421ee4e34",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_standard_tree_final_tag.json": "cf4accf012e842b7c2ad438dae517ed1bdf2631bcf579984d5aa0d343df2b16d",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_standard_tree_main.json": "01a832f5032b103ef249b7c362f8031857b37a588ef39d42a459093b2eb0a627",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_25_refs.json": "b9f11459c016de35a47cc5a37c9e9bce2ccf89c8df01d11a3f3ea2799bd65974",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_25_tree_final_tag.json": "214b7d28a1cb3bade14cdf92c8c1a0b267b0e51192e78b09af1e9a45bc08ca23",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_25_tree_main.json": "dbb7367e8ca28635a03cbd885cc2229aae582dc23954d01765f1d5b1ba4972f2",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_50_refs.json": "5d4fb0a1441d2bd624cf0e97a2b21eb9a49049852b71eca41114362b1176b779",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_50_tree_final_tag.json": "fe83c250ca4765f2cc1f7858d021b7b9c4433e2971a33b4e043cff853a92ecb7",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_50_tree_main.json": "b441319b2f6ec9453554f2de62c06623828fe05b39644657e9fe68597490461c",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_25_50_refs.json": "fa632218c7774e7825b57304e9ab46f7e21a606a59f52a8a8d642ae6c39a3792",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_25_50_tree_final_tag.json": "fccff0426e8aa730d48973ddc20df4010524e222fb3ae3df62fcf844008d74b3",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_25_50_tree_main.json": "14657cf2c74669b091186b24b9c565c2bc1ed5f95e4c3a79b66f79da3ce2e03d",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_100_refs.json": "8ddeed5b8ae1c03d1d0c4ef115c35a95736f61c17565a35ffff73a31ea23c664",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_100_tree_final_tag.json": "2c29aa2d7b3cdc198cac7745184fefd0c6671f13f105575c48ebd2851063b669",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_100_tree_main.json": "2430b5a36f75e891ddfc28efb952365100690fca87a7a59674362ee3258b810e",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_75_refs.json": "c759cce44ba43e9bbf1ece98dd063727422f9895f99ee04f088760859c88832b",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_75_tree_final_tag.json": "3e895a10509500c8ed135ec20d6e4d889ef47000fdac7ebe8d2d61abf7a0a945",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_75_tree_main.json": "35ae55306feba2da9f8ed2d694b6545f548759525e9dda86e8cc15c0dc605ebf",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_75_100_refs.json": "3507b076a6199f3de82c11dbcf3d89087955ad7f16ecd49dec94e8558b54b35e",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_75_100_tree_final_tag.json": "f598dc7d0e7b2cba06ff4ab7d5e7a14039d903f10b66187f8aa0a2e8a331326d",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_75_100_tree_main.json": "412a4fadef36fdd52020ade945afaa6fb2f30250ff0b2e33e921df23ab49ef9f",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/interference_testset_refs.json": "d3e0662f5edc725342c602906ae6dcb7de8975373cf9601796faef2363acf4b3",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/interference_testset_tree_final_tag.json": "c43d31c06f04764e2e1725f5af7fbad22b60f7dc810abcb3dae9067f9b839515",
+  "evidence/hubble_comparison_v01_preparation/hf_model_refs/interference_testset_tree_main.json": "93dd1fee9cc43e64b6be825f5d6d0db1e3b96c44d0a031a88c75a4957a3e09a2",
+  "evidence/hubble_comparison_v01_preparation/wiki_tests/WIKI_TESTS_REPORT.json": "44ca3a3bb49b1a82ca1a8a25124ebbd87ac4e5e82c2714636e3df4b47a99a856"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "addendum": "fourth addendum to osf.io/f8up7: language-model module, predictions archived before training",
+ "archive_manifest_sha256": "66f49fb0eb68515709ab598e598fe304f82ae6457d53e748f3e80c236b9e1cfd",
+ "archived_utc": "2026-11-14T04:26:18.378450+00:00",
+ "freeze_record_sha256": "948e7755c0e753d7b1e80d9c328d2571e19cc08ca97bad8c929f2f384900b181",
+ "files": {
+  "dist/llm_formal_emulation_bundle_manifest_v01.json": "fe0586330c84094fc9bae32b5b149f6327e2f53087fc71beaf36e5ac945d7cb5",
+  "evidence/llm_module_v01/formal/analysis/emu/eurollm_17b/RECORDS.csv": "1671f1184dedacf05ac6da33016de26425ab8be944892e73487ebeceef9883b8",
+  "evidence/llm_module_v01/formal/analysis/emu/eurollm_17b/RESULT.json": "91b7f59b04861d65dc29103ea9fbdfc9f2ea47889303860ab22ead44ac2e4bb9",
+  "evidence/llm_module_v01/formal/analysis/emu/granite4_1b/RECORDS.csv": "9e6647c36b8d50f6e714393b8f68ba850b10eac05ebac56e443696813a0d0e30",
+  "evidence/llm_module_v01/formal/analysis/emu/granite4_1b/RESULT.json": "f39f0c39c02d5c827fc375641f469004e292ee44e6ce2192522d75d21e17b8da",
+  "evidence/llm_module_v01/formal/analysis/emu/qwen3_17b/RECORDS.csv": "945c0c144d6a47b1e772e16ca5f0b51f36042b6ffb075588773357b645b25d2a",
+  "evidence/llm_module_v01/formal/analysis/emu/qwen3_17b/RESULT.json": "0413ecba8df7070981a07ef4ee8119268c384e6082012184b7d91c908947bacf",
+  "evidence/llm_module_v01/formal/predictions/ARCHIVE_MANIFEST.json": "66f49fb0eb68515709ab598e598fe304f82ae6457d53e748f3e80c236b9e1cfd",
+  "evidence/llm_module_v01/formal/predictions/REFERENCES.json": "262354b7f3bfdaf38795f1fdbe18d3d9a51209f2b1564bdf676e066a0a917ac4",
+  "evidence/llm_module_v01/formal/sessions/eurollm_17b_emu_a_verification.json": "409796395e9dfc02e643e373aae57c93f854692ea3c9f3cb2702aeb3865ab5ca",
+  "evidence/llm_module_v01/formal/sessions/eurollm_17b_emu_b_verification.json": "74dafdc54c1da533e37e21f8c945969bfc4d7050ce07cfab2a11d95bffd6311e",
+  "evidence/llm_module_v01/formal/sessions/granite4_1b_emu_a_verification.json": "f0bacd6a726e2a2ead5d8666290319e708ace9aba58ce2d31d4d357fa52f41c0",
+  "evidence/llm_module_v01/formal/sessions/granite4_1b_emu_b_verification.json": "e330cae27944314138e02f9b18d2e0b5df8d577f20d337a2b2358343587cd33c",
+  "evidence/llm_module_v01/formal/sessions/qwen3_17b_emu_a_verification.json": "6f5f19cd71f1af77316ba8899876c670b1deb60816fa33f7776cce8a3ceeabde",
+  "evidence/llm_module_v01/formal/sessions/qwen3_17b_emu_b_verification.json": "0932e2e9b563eb5b77e4363b64bbbd33550907f6b10c5803321ca398a9b46f69",
+  "protocol/llm_module_formal_acquisition_pin_v01.json": "b8e61692a988882f9c31873c3102f7ada420d423770657f6faf86a42146bc50b",
+  "protocol/llm_module_formal_worlds_pin_v01.json": "84078fe8f16eba85d4585a9cebd328d4039cbaeb5895550d8e221e3640504644"
+ }
+}

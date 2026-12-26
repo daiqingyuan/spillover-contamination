@@ -1,0 +1,105 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "c8dbbc9a9d5a512d5da4803e236f3b096eff569aa109b998970af7eac9dc1ab6",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "prevalence_rules_amendment_b_registration_record_v01",
+ "created_utc": "2026-11-24T03:29:10.010085+00:00",
+ "registration_url": "https://osf.io/5dcxg",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "thirteenth",
+ "amends": "https://osf.io/y42m7",
+ "implements": "https://osf.io/suy6g",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: amendment B to the implementation rules of the prevalence study (osf.io/y42m7), the 50% flag of comparisons by position and two computations with array operations",
+ "registered_utc": "2026-11-24T02:55:14.578474+00:00",
+ "read_back_utc": "2026-11-24T03:27:39.345000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 14,
+ "amendment_record": {
+  "path": "protocol/prevalence_rules_amendment_b_record_v01.json",
+  "sha256": "0d69436b3f3a17e870f128854176a179fb29ebf00bc4db022e4c93a3d11f4817",
+  "created_utc": "2026-11-23T22:58:15.957434+00:00"
+ },
+ "amended": {
+  "scripts/prevalence_engine_v01.py": "2648b92a0763b7fcb50c080d50dea8310357438d8b1c7a194c8b0a908bbb444c",
+  "scripts/prevalence_run_v01.py": "7e4a67494df7c1eca12d202939511a907cdaec513a5fdbb2b9b5f13166dcf5c5"
+ },
+ "files": {
+  "osf_addendum_prevalence_rules_amendment_b_v01/Prevalence_rules_amendment_b_v01.zip": "8f261e51a0e4764b94945a2878732a6e69f32fe6b5446092a202a81badf06225",
+  "osf_addendum_prevalence_rules_amendment_b_v01/README.md": "a28d60414bad8aee9808598c906a9f3a0b75b1ceb6b255a0fa20157e08025072",
+  "osf_addendum_prevalence_rules_amendment_b_v01/MANIFEST.json": "62af44fd068f4c3398e111ba117810e226868836f29f110f530a5e1ad1aad841",
+  "osf_addendum_prevalence_rules_amendment_b_v01/OSF_ADDENDUM_TEXT_en.md": "1080e10c012bd3919453eb5d743a6125ecf3930a8874f341dafb4d03798aafb6"
+ },
+ "remote_check": {
+  "files": {
+   "README.md": {
+    "sha256": "a28d60414bad8aee9808598c906a9f3a0b75b1ceb6b255a0fa20157e08025072",
+    "size": 8731,
+    "versions": 1,
+    "uploaded_utc": "2026-11-24T02:49:02.317889+00:00",
+    "path": "Archive of OSF Storage/addendum_prevalence_rules_amendment_b_v01/README.md"
+   },
+   "Prevalence_rules_amendment_b_v01.zip": {
+    "sha256": "8f261e51a0e4764b94945a2878732a6e69f32fe6b5446092a202a81badf06225",
+    "size": 98985,
+    "versions": 1,
+    "uploaded_utc": "2026-11-24T02:48:47.008692+00:00",
+    "path": "Archive of OSF Storage/addendum_prevalence_rules_amendment_b_v01/Prevalence_rules_amendment_b_v01.zip"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "90fd2f7387aa69098abcca72f8d8f02f8d216e88d4bb5968dd8302be8ae0ff27",
+    "chars": 201
+   },
+   "description": {
+    "sha256": "3aea74a37d08b436e4a61bf9053e213dfb1db81baf3b78e2a3edaf4b0d8860a7",
+    "chars": 1006
+   },
+   "summary": {
+    "sha256": "1ded402602791b43ba4610574788deecb9c1c529bf3d4526a3a9cfc9ef1f6558",
+    "chars": 3769,
+    "stored": "as prepared, without HTML entities"
+   }
+  },
+  "source": "OSF API v2 read in a browser, last request at 2026-11-24T03:27:39Z: the registrations of project b8yr7 (14: f8up7 and thirteen addenda, the newest 5dcxg), registrations/5dcxg with its responses, licence, schema, subjects and tags, and its archived files in Archive of OSF Storage/addendum_prevalence_rules_amendment_b_v01 (two files); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared there with the local values and found equal"
+ },
+ "data_access_statement": "Analyses in this plan have been conducted already. At least some of the analyses described in this analysis plan have been conducted by the authors making this a retrospective registration.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "benchmark overlap",
+   "data contamination",
+   "preregistration",
+   "pretraining exposure",
+   "time series foundation models"
+  ]
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. scripts/prevalence_run_v01.py runs only with this record, the registration records of the rules and of amendment A and the files of the record of amendment B."
+}

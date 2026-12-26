@@ -1,0 +1,121 @@
+{
+ "plan_id": "wind_analysis_plan_v01",
+ "status": "draft_not_frozen",
+ "created_date_perth": "2026-11-11",
+ "freeze_rule": "frozen together with protocol/wind_runs_design_v01.json, the wind runner, verifier and this plan's analysis script, after the formal wind worlds exist and before any wind prediction exists (protocol/wind_design_v01.json runs_amendment); any later change is a deviation reported with both versions",
+ "base_plan": {
+  "path": "protocol/tpami_analysis_plan_v01.json",
+  "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189",
+  "rule": "every item of the base plan applies per family unchanged, except where this plan states a wind change; the wind items are those that the frozen wind design lists in analysis_preregistered (protocol/wind_design_v01.json, SHA-256 892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2); the map at the end of this plan names the section that implements each of them"
+ },
+ "station_plan": {
+  "path": "protocol/tpami_domain_analysis_plan_v01.json",
+  "rule": "where this plan says 'as the station plan', the item of the frozen station plan applies with the wind inputs; its SHA-256 at the freeze of the station runs is pinned in protocol/wind_runs_freeze_record_v01.json"
+ },
+ "scope": "AEMO semi-scheduled wind stations (daily mean MW), four model families, the eight worlds of the domain analysed together as one set (no split of the worlds); layout pairs_32, 64 units per world",
+ "label": "non-blind supplementary domain: the label is written into every output file and every table of this analysis; wind results enter no confirmatory claim of the paper",
+ "confirmatory": "none",
+ "batch_sets": "one batch set, named 'all', holding the eight worlds in key order; the base plan's 'block1', 'batch2' and 'all16' do not apply",
+ "worlds_are_not_independent": "the eight worlds share most pairs and have adjacent calendars (protocol/wind_design_v01.json worlds.overlap): the item 'worlds are the independent units' of the base list does not hold here. Intervals from the world-level bootstrap describe variation over eight calendar shifts of one panel of about 32 pairs and are reported as calendar variation; pair_cluster_bootstrap is the sensitivity for variation over pairs",
+ "metrics": {
+  "scaled_mae": "primary: mean absolute error of the native median over the 16 target days divided by the unit's lag-7 scale scale_lag7_fixed_pre_context stored in the world's evaluation.npz; the frozen world builder computed it over the shared window 2025-08-26..2025-12-31, the same window in all eight worlds (written deviation from Block 1, where each world uses its own pre context)",
+  "mae": "secondary: raw MAE in MW",
+  "scaled_mae_lag1": "sensitivity: the same errors divided by the lag-1 scale scale_lag1_fixed_pre_context stored in evaluation.npz (mean absolute first difference over the shared window). The analysis reads the stored scale and does not recompute it from a world's own pre context, as the Wikipedia and station analyses do; for world_01, whose pre context is the shared window, the stored scale must equal the scale recomputed from the pre context (checked by the analysis)",
+  "scaled_mae_flag_masked": "preregistered sensitivity (flagged_target_sensitivity of the wind design), as flagged_target_masking of the station plan: the target days marked in target_flags.npz (valid days with fewer than 288 station-intervals) are left out of the unit loss for every model alike, with the station plan's handling of a unit and period without loss, of saturation_kept and of the identity residuals",
+  "scaled_mae_lowinfo_masked": "preregistered sensitivity (low-information targets): a unit and period whose 16-day target window has fewer than 4 distinct daily values (world_metadata.json low_information_targets, recorded by the leak checks) has no loss, for every model alike, and is left out of every mean that would use it, exactly as a unit and period whose 16 target days are all flagged in the flag-masked metric (same handling of saturation_kept and of the identity residuals); no screening rule changes and the sample of units stays the same"
+ },
+ "per_world_estimands": {
+  "scorer": "the frozen scorer scripts/score_tpami_wiki_v01.py, function record(), called with the wind losses; the world index passed as w is the world's local index (world_01 -> 0), which the wind world builder used for tpami_policies_v01.t_strata; the t_strata of world_metadata.json must equal t_strata(w)",
+  "controls": "C for Z, Z_complement, R, Q, L, S and T; there are no bridge policies",
+  "masks": "checked with score_tpami_wiki_v01.validate_masks",
+  "nonfinite": "as the base plan"
+ },
+ "pooling": {
+  "as_base": "ratios of means over worlds, strata weighted equally, T by its stratum rule (each stratum averaged over the worlds whose two T strata include it, using t_strata of the world's local index), half_pooled over every defined record of Z, Z_complement and R, every policy also pooled within each stratum",
+  "batch_set": "all"
+ },
+ "bootstrap": {
+  "generator": "rng = numpy.random.default_rng(numpy.random.SeedSequence([3232593668, 40])) with the master seed of the frozen wind design",
+  "draws": "draws = rng.integers(0, 8, size=(10000, 8)); index j refers to the j-th world in key order",
+  "use": "every quantity of the domain (all families, metrics, groups, scopes) uses the same draw matrix; cross-family differences use it for both families; the cross-domain tau ratio pairs it draw by draw with the Wikipedia draws",
+  "statistics_and_undefined_draws": "as the base plan",
+  "reading": "the intervals describe variation over the eight calendar shifts of one panel of pairs, not over wind stations (worlds_are_not_independent); every result file names them 'calendar variation' (bootstrap.reading, control_class.bootstrap, and the pairing text of the cross-family file)"
+ },
+ "saturation_contrasts": "the base plan's contrasts, batch set 'all'",
+ "T_unexposed_strata": "as the base plan, batch set 'all'",
+ "recovery_fractions": "as the base plan, batch set 'all'",
+ "block1_analysis": "as the station plan, batch set 'all': the frozen function block1_analysis of scripts/analyze_tpami_main_wiki_v01.py, unchanged, per family on the eight worlds, for scaled MAE (the scorer adds raw MAE) and for the lag-1 scale, both with the stored scales of metrics; worlds in which F or any of C, Z, Z_complement, R, L is nonfinite are left out and listed; the two masked metrics do not enter it",
+ "similarity_bins": {
+  "measure": "per pair, over the shared window 2025-08-26..2025-12-31 in every world (protocol/wind_design_v01.json similarity.also_reported): (1) raw daily mean MW, negative values kept, no log; (2) subtract the mean of each day of the week, the day of the week being the position modulo 7 within the shared window; (3) first differences (127 values); (4) Pearson correlation between the two members, 0 if either variance is 0. The value is a property of the pair and is the same in every world that holds the pair",
+  "source": "the analysis computes the measure from the float32 daily means of the formal acquisition (data/domains_v01/wind/acquisition/daily.npz, pinned through the worlds manifest) and requires agreement within 1e-12 with similarity_weekday_removed stored for the pair in world_metadata.json by the frozen world builder",
+  "bins_and_aggregation": "as the base plan: r < 0.3, 0.3 <= r < 0.6, r >= 0.6; unit level, pooled over all worlds, no stratum weights; T uses the units of its two exposed strata",
+  "cross_domain": "comparisons by similarity across domains use these fixed bins, not the wind strata, whose siblings are statistical pairs formed by the matching (protocol/wind_design_v01.json pairing.siblings)"
+ },
+ "exposure_mapping_covariate": "only the correlation form of the base plan (fixed bins, tertiles with edges from the inputs of the eight worlds, within-world slope; bin edges as the frozen bin_index and the tertile rule of the station plan), with the correlations between the units of a world computed by the measure of similarity_bins over the shared window, from the daily means of the formal acquisition",
+ "pair_cluster_bootstrap": {
+  "status": "sensitivity for variation over pairs (protocol/wind_design_v01.json analysis_preregistered and random_numbers key [42])",
+  "pairs": "the P = 37 pairs passing A in their strata, in the rank order of the frozen world builder (scripts/prepare_wind_worlds_v01.py, function strata, on passed_pairs.json of the formal acquisition): stratum s holds P_s pairs (9, 9, 9, 10)",
+  "generator": "rng = numpy.random.default_rng(numpy.random.SeedSequence([3232593668, 42])); for each of 10,000 draws, for s = 0, 1, 2, 3 in turn, rng.integers(0, P_s, size=P_s) over the P_s pairs of stratum s in rank order",
+  "weights": "the eight worlds are all kept, each once; a unit's weight in a draw is the number of times its pair was drawn (0 for a pair not drawn; a pair that is in no world has no effect); every within-stratum mean of the scorer becomes the weighted mean with these weights over the same units; a stratum whose units of the required group all have weight 0 is left out of the equal-weight average over strata, as a stratum without such units is in the base plan (for sigma_sib and sigma_far the rule of the scorer stays: the quantity is undefined in a world when a stratum holds no such unit at all, which does not occur in the layout pairs_32); then the world records are pooled as for the point estimate",
+  "quantities_statistics_undefined": "as spatial_bootstrap of the station plan: tau, sigma_sib, sigma_far, lambda_sib, lambda_far and (sigma_sib - sigma_far)/tau for Q, L, S, T and half_pooled, overall scope, scaled MAE; (sigma_sib - sigma_far)/tau is in each draw the pooled sigma_sib minus the pooled sigma_far, divided by the pooled tau, each pooled over the worlds whose record defines it; a draw in which one of them is undefined, or tau is 0, is dropped for that quantity and counted; interval = numpy.quantile(values, [0.025, 0.975])",
+  "point": "the point estimates are the main ones (all weights 1)"
+ },
+ "control_class": {
+  "class": "the class (wind or solar) of the control fragment in a unit's probe slot, world_metadata.json probe_control_class; both members of a pair have the same class, which is required; the class of a pair follows from the probe-slot order and from the pair's position in the [3, s, w] permutation, independently of the policy masks, so the comparison of the two classes is a randomized comparison",
+  "sensitivity": "every estimand recomputed on the pairs whose two control fragments are wind: the records of every world are recomputed with only the units of these pairs (the units of the pairs with solar controls are left out of every contrast; strata without units of the required group are left out as in the base plan), then pooled (T by its stratum columns, as in the main table) and bootstrapped with the main draws; every quantity of the main pooled table, every group, overall scope and the four strata, scaled MAE, with the unit counts; S and T are descriptive under this sensitivity, with the undefined handling of the base plan, because few of their exposed units remain",
+  "contrast": "tau and every sigma of the scorer (sigma_X, sigma_sib, sigma_far, sigma_T_near, sigma_T_far, sigma_XT_near, sigma_XT_far) computed separately over the units of the pairs with wind controls and over those with solar controls, as in sensitivity, and their difference, wind minus solar: for every group, overall scope, scaled MAE, each class pooled with the pooling rule of the main table applied to the subset records of that class (for T: by its four stratum columns from the stratum-k subset records, all four required; for the other groups: the mean over the worlds whose subset record defines the quantity); point = difference of the two pooled values; interval from the main draws in which both are defined (calendar variation); the number of dropped draws is reported; in the formal worlds no unit exposed under T in stratum 1 has a solar control (from the policy masks and probe_control_class, which do not depend on any outcome), so for group T the solar value and the difference of tau, sigma_sib, sigma_T_near and sigma_T_far are undefined and are reported as undefined; the wind value of these quantities uses the draws in which all four strata are present",
+  "counts": "the numbers of units and pairs per class, world and stratum (world_metadata.json control_class_by_stratum) are reported with both items"
+ },
+ "cross_domain": {
+  "primary": "sigma_sib - sigma_far and (sigma_sib - sigma_far)/tau for Q, L, S and T (overall scope, scaled MAE), point and interval from the wind draws",
+  "tau_ratio": "as the station plan: each family's pooled tau in the wind domain divided by its pooled tau on Wikipedia, for Z and half_pooled (overall scope, scaled MAE), the wind draw b over the Wikipedia per-draw tau of draw b (DRAWS.npz of evidence/tpami_main_wiki_v01/<family>/, batch sets all16 and batch2, both reported); the four families' RESULT.json and DRAWS.npz are pinned at the wind-run freeze, and outside the test mode only these files are used",
+  "interpretation": "tau, lambda_far and lambda_T are interpreted within a domain only (design v03 section 1.10)"
+ },
+ "cross_family": "paired differences between families, recomputed from the families' RECORDS.csv with the shared wind draws, as the base plan",
+ "diagnostics": {
+  "reserve_probe_correlation": "per world, the maximum absolute Pearson correlation between the first differences of the raw daily means (15 values) of each of the 64 probe labels of C and each of the 64 evaluation pre targets; it must reproduce probe_label_max_abs_diff_corr of the worlds manifest",
+  "similarity_measures": "the stratification similarity r, the correlation of the daily mean levels and the weekday-removed first-difference measure for every pair (world_metadata.json units)",
+  "zero_day_share": "per unit and world, the share of days at or below 0 MW in its early-history and internal-context fragments (world_metadata.json units zero_day_share), with the units above 0.1 listed; reported only, no rule changes"
+ },
+ "not_applicable": [
+  "distance_covariate (no coordinates are taken from the AEMO tables used; design v03 section 1.10 lists the distance bins for USGS and GHCN only)",
+  "spatial_bootstrap (no spatial clusters; the pair-cluster bootstrap is the sensitivity of this domain)",
+  "hemispheres (GHCN only)",
+  "control_bridge (protocol/wind_design_v01.json control_bridge: does not carry over)",
+  "cross_session_reproduction (Chronos-2 on the Wikipedia Block-1 worlds only)",
+  "the 48-unit scorer mode of layout_24_pairs (the formal worlds use pairs_32)"
+ ],
+ "integrity": "as the station plan with the wind files: the wind verifier record (scripts/verify_tpami_wind_session_v01.py) of the family's session, the wind-run freeze record, the worlds pinned by protocol/wind_runs_design_v01.json input_pins, and every job record's worlds_manifest_sha256 equal to the pin and worlds_mode formal; the manifest's layout pairs_32 and design SHA-256 equal to the frozen wind design; daily.npz and passed_pairs.json of the formal acquisition equal to the SHA-256 listed in the worlds manifest; the GPU of every job equal to the GPU of its session's verification record, one of the two models of the gpu item of the run design; outside the test mode the family's Wikipedia RESULT.json and DRAWS.npz equal to the pins of the wind-run freeze record",
+ "outputs": "evidence/tpami_domain_v01/wind/<family>/RESULT.json (with analysis_map and the label), RECORDS.csv, DRAWS.npz, BLOCK1_RECORDS.csv, BLOCK1_PAIRS.csv, BLOCK1_RECORDS_LAG1.csv, BLOCK1_PAIRS_LAG1.csv; evidence/tpami_domain_v01/wind/CROSS_FAMILY_v01.json; the analysis runs once per family. RESULT.json keeps the structure of the station results (pooled.<metric>.<group>.<scope>.all), so that the comparison with the predictions reads the same keys",
+ "analysis_script": "scripts/analyze_tpami_wind_v01.py, frozen with this plan; it uses the frozen scorer, the pure pooling helpers and block1_analysis of scripts/analyze_tpami_main_wiki_v01.py and the functions of the frozen station analysis script scripts/analyze_tpami_domain_v01.py that do not depend on the station inputs (losses, masked metrics, subset and weighted records, pooling, bins, contrasts, the tau ratio, the output writer); the station functions that check the session and the job records are used with the wind runner, the wind sources and the wind verifier in the place of the station ones; the wind items (stored scales, shared-window measure, control class, pair-cluster bootstrap draws, low-information metric, diagnostics) and a mirror of the station cross-family mode are written in the wind script. The low-information metric is computed by the station functions for the flag-masked metric with the low-information mask in the place of the flag mask; the weighted records of the pair-cluster bootstrap are those of the station spatial bootstrap with the pair in the place of the cluster and every world kept once",
+ "p_values": "none; intervals are descriptive",
+ "interpretation": "Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia. In the wind domain the two members of a pair are statistical pairs formed by a matching on the similarity r, not physical neighbours: stratum 0 holds forced weak pairs and the top stratum stages or neighbours of one wind farm, where sigma_sib can approach tau (protocol/wind_design_v01.json pairing.siblings).",
+ "replication_criteria": {
+  "source": "the reading rules of protocol/tpami_domain_analysis_plan_v01.json replication_criteria (added on 2026-11-09), whose item wind says that this plan takes them over for its supplementary, non-blind report; they change no estimand, pooling, metric or interval of this plan",
+  "unit": "one family: overall scope, scaled MAE, batch set all; the world-bootstrap interval (calendar variation) is the primary interval, with the interval of pair_cluster_bootstrap reported beside it",
+  "near_spillover": "the Wikipedia finding (near-neighbour spillover beyond the far effect) is called replicated for a family in the wind domain when the pooled (sigma_sib - sigma_far)/tau at Q is positive and its world-bootstrap 95% interval lies above 0; L, S and T are reported under the same rule as supporting items; the domain statement counts the families that meet the rule (k of 4) and reads 'replicated in all four families' (k = 4), 'replicated in k of four families' (k = 1..3) or 'not replicated' (k = 0)",
+  "cluster_check": "when the world interval lies above 0 but the pair-cluster interval includes 0, the statement adds 'under calendar resampling only'",
+  "far_spillover": "lambda_far is called consistent with Wikipedia when its world-bootstrap interval includes 0; an interval that excludes 0 is reported with its sign",
+  "audit_bias": "the audit-bias finding is called replicated for a family when the recovery fraction Ghat/tau of the half-saturation pool (Z, Z_complement and R) has a world-bootstrap interval below 1; the before/after and difference-in-differences recovery fractions are reported descriptively (direction and range)",
+  "no_new_tests": "these readings use the descriptive intervals of this plan; no p-values and no multiplicity adjustment are introduced",
+  "explaining_strength": "differences in spillover strength between the wind domain and the others are described, not tested, through (i) lambda_sib by similarity bin (similarity_bins), (ii) the distribution of pair similarity beside that of the other domains, (iii) the tau ratio of cross_domain and (iv) the control-class contrast; candidate explanations written before any wind prediction exists: statistical pairs instead of two language versions of one article or geographic neighbours, weather common to a region, the forced weak pairs of stratum 0 and the wind-farm stages of the top stratum, solar control fragments in part of the probe slots, and family-specific sensitivity",
+  "non_replication": "a family where the rule fails is reported as not replicated, with the same tables; the estimands, scope and metric are not changed after the data are seen",
+  "status_of_the_statement": "supplementary and non-blind: the wind statement is reported beside the statements of the station domains with the label of this domain and supports no confirmatory claim"
+ },
+ "map_of_analysis_preregistered": {
+  "source": "protocol/wind_design_v01.json analysis_preregistered, items 0 to 12 in its order",
+  "0_base_list_per_family_eight_worlds_one_set": "base_plan, scope, label, batch_sets, per_world_estimands, pooling, saturation_contrasts, T_unexposed_strata, recovery_fractions, block1_analysis, cross_family; the control bridge and the cross-session reproduction of the base list do not apply (not_applicable)",
+  "1_exposure_mapping_covariate": "exposure_mapping_covariate; the distance covariate does not apply",
+  "2_uncertainty": "bootstrap, worlds_are_not_independent, pair_cluster_bootstrap, cross_domain.tau_ratio",
+  "3_cross_domain_quantities": "cross_domain, similarity_bins.cross_domain",
+  "4_scale_window": "metrics.scaled_mae, metrics.scaled_mae_lag1",
+  "5_similarity_bins_and_exposure_mapping": "similarity_bins, exposure_mapping_covariate",
+  "6_probe_label_diagnostic": "diagnostics.reserve_probe_correlation",
+  "7_masked_target_days": "metrics.scaled_mae_flag_masked",
+  "8_control_class_sensitivity": "control_class.sensitivity",
+  "9_low_information_targets": "metrics.scaled_mae_lowinfo_masked",
+  "10_pair_cluster_bootstrap": "pair_cluster_bootstrap",
+  "11_control_class_contrast": "control_class.contrast",
+  "12_zero_day_diagnostic": "diagnostics.zero_day_share"
+ }
+}

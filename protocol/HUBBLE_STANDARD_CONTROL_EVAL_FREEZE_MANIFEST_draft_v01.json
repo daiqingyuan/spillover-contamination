@@ -1,0 +1,196 @@
+{
+ "freeze": "Hubble 1B/100B models and their standard control: evaluation design v03",
+ "written_utc": "2026-12-17T16:58:24+00:00",
+ "rule": "Every file below is frozen by its SHA-256. The bundle is what the notebooks read; the notebooks carry its SHA-256. Of the evaluation notebook only the registration address is filled in at run time. Registration follows a passed self-check in Colab of this bundle; no model is evaluated before.",
+ "design": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v03_en.md",
+  "sha256": "68ed155db0bd159eb86d242e0aa3d1c96e8b6dacf8ecb7a2da624bd4f5238b57"
+ },
+ "design_reading_copy": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v03_zh.md",
+  "sha256": "8c57838cad1e6c990e2d2141bc5f2edc91c99e2af84de86c55f11095d6479a66",
+  "note": "Chinese reading copy; the English design is the registered text"
+ },
+ "lock_file": {
+  "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_requirements_draft_v01.txt",
+  "sha256": "cdb0b8d8902107912d35dd0c3d66ea0f2a8b28903c51a4e63a765f738ce27bd0"
+ },
+ "bundle": {
+  "path": "dist/pretraining_exposure_hubble_eval_v01.zip",
+  "sha256": "64ec4e26938c3d6efd3abb3903c771046c29b29d989626d4d9dc3523d174803f",
+  "bytes": 10163809,
+  "files": 45
+ },
+ "bundle_files": {
+  "data/hubble_eval_v01/TASK_CONFIG_RECORD.json": "5f3735a9159a2df44fc15e5dbc411df7e589d62398771266feb598abd9e5a4d6",
+  "data/hubble_eval_v01/mapping/H3B_ITEMS.csv": "b83d91bb93b736177139b47b2998c187115fe1a64cee788e259a599e3eef7f3a",
+  "data/hubble_eval_v01/mapping/MAPPING_MANIFEST.json": "d56e07ecc7670996b290694a9c76c706348d0783d6184097c25048ab20e95788",
+  "data/hubble_eval_v01/mapping/MAPPING_hellaswag_hubble.csv": "d06ee042c52eae600d44dcaec3d32ed3c37029edb4b295207aa166aa74a4bc93",
+  "data/hubble_eval_v01/mapping/MAPPING_mmlu_hubble.csv": "d4d34dfe840e6e676436808a7d7c0d3cdcdd7db87bd03aee05de73e6b058c736",
+  "data/hubble_eval_v01/mapping/MAPPING_piqa_hubble.csv": "e711eda3bde71084cb5deb81c34cbfa5e20ae435408c8d73686c697c06a6fcca",
+  "data/hubble_eval_v01/mapping/MAPPING_popqa_hubble.csv": "40153f6b68f0bcd9f7a66b2def4f92237b8fa770cdb679ac5f52c4b652c6353b",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_infill.csv": "5414da6404b98c8baa4538c330cb9a46ff4fdda8e463ced6f35ff7fd7780eb25",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_infill_on_mcq.csv": "547a48d88de5c7ac6457f9c8666c3269a0467e3729516027affc4a449f59fd9e",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_mcq.csv": "e201fe16e20bf3a2947ef0f1a55e48cc3130e7154e8fb9c362e915d2de18268b",
+  "data/hubble_eval_v01/mapping/MAPPING_winogrande_hubble_mcq_on_infill.csv": "5e61b0036893031d4fae2ec257a65709c5248c4d6b792ccde9a818d00d8331b5",
+  "data/hubble_eval_v01/mapping/TASK_CONFIGS.json": "8211d7f36c43dee5ade332c50db6bfc3a26410804ec57ed78922d725e47f3f86",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/hellaswag_hubble/README.md": "d12c5bb378e08ae58914c074a27a58faf853c4264c59b0e47bc125445b222df6",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/hellaswag_hubble/hellaswag.yaml": "65b6e8891b903a60271e48e726be6c153a483a4db4d0332c8080368db2bd6465",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/hellaswag_hubble/utils.py": "a31ca2b52402bbb3d56323213076cf1d8f6894c28de608d87944c9c9cbfded2c",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/mmlu_hubble/mmlu_hubble.yaml": "6da591ae4b2a4a58ed5e52c7e7ba5049018f6b39fa80080d565d6041a8d893be",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/mmlu_hubble/utils.py": "49ca11a9e547a85a2f78ba1484b431914a8e777bbef94189b327df83bf45362d",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/piqa_hubble/README.md": "788cef081bb9fff2afe8a30984ce17fffa7c0401674d5abd4f558306e713825a",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/piqa_hubble/piqa.yaml": "825d2753c5c680a22dce1fc6246f0aeb760a3631d3fdb06e48809f9a9a9f3168",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/piqa_hubble/utils.py": "d8908e85708f745202740dea728f20f9a3053443492bf2e21fe25ced162139df",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/popqa_hubble/README.md": "5300cf147e540fdd77732c944e3148338f224a00e38cd96d4502db8d1a399f90",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/popqa_hubble/popqa_hubble.yaml": "cb81363bef8650c64481f6d1c6198704921302836051878932b7ba240aded361",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/popqa_hubble/utils.py": "0cadb38bd11c5ce4d616b62f01f5ae4fe5343c34998be591ad00f37939ee99c5",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/README.md": "bc0d92fa23929d74c05cf43112a461c1931dddac66bca0373feeed51c636485a",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/utils.py": "1b4f862f5d9e5f7555dffae3f1386756583e94a96b1b2da6982ccd6df5a4c628",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_infill.yaml": "8ba49c480e6ccaba3bb72be8604e6f3a6f5bf1ebf49ecf65ebd4d0a8891da3d7",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_infill_on_mcq.yaml": "f0660ddb9ff6b5428fbfe3d1506d50d6116d6d22018e435385c4889221a843ef",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_mcq.yaml": "cbb164e9bfc79c135932993c311b7bc0e83113cca86c7eef643fecfeec086a78",
+  "data/hubble_eval_v01/task_config/hubble-lm-eval-tasks/winogrande_hubble/winogrande_hubble_mcq_on_infill.yaml": "60c0da58bb20e87f2d46f16c5cf88835a6d3c9fb2905b3b3fdf0e2753b33cec9",
+  "data/hubble_table_reanalysis_v01/raw/github/allegro-lab__hubble/f9abf4b7cf75eef99053f9325a94ca1d20628d74/plotting_data/testset.csv": "48a9b1727b7cfe3eac1f88a7443641e9534c1c2565f60eb66585b9f72fb8b679",
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v03_en.md": "68ed155db0bd159eb86d242e0aa3d1c96e8b6dacf8ecb7a2da624bd4f5238b57",
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_requirements_draft_v01.txt": "cdb0b8d8902107912d35dd0c3d66ea0f2a8b28903c51a4e63a765f738ce27bd0",
+  "scripts/fake_lm_eval_v01.py": "53c0986e66577c322f62542f557b326c5d2add3821d583bb8f7d616c93d32f7e",
+  "scripts/hubble_eval_analysis_v01.py": "d1bb36e25de4768318de7d4d7e4023fdf96bcd1596ba146093d4ed51fba283fb",
+  "scripts/hubble_eval_build_mapping_v01.py": "955ae42172be81798c61ed3aac28eb2a06e411d7cf4031f0636ba2eb33ebf305",
+  "scripts/hubble_eval_colab_v01.py": "948219c29e5bbb872cbf59b306424e9681c621652adf0ba328691e21228439a8",
+  "scripts/hubble_eval_common_v01.py": "58cbb80dc570ae92bf295079bcc999987292ee4f8176b576bcba7f19416ccd58",
+  "scripts/hubble_eval_prepare_tasks_v01.py": "6d360e49e610174c73e4c7255b79896bc05d2c216243d1ad6aee256ce7966d2c",
+  "scripts/hubble_eval_runner_v01.py": "223abf13a75dd68c5d10d914398152107cf801e1ae00936727e293fe7d3beb24",
+  "scripts/hubble_eval_self_check_local_v01.py": "3d4cef50d03924513150d6e1006988cd2884c7439bb6fbaf26b9995e607b38de",
+  "scripts/hubble_eval_tiny_model_v01.py": "1a7991dba9944ba4352f28c8cdbbc98f4f98ffd901e7738207d25f40ebd81ac3",
+  "scripts/test_hubble_eval_analysis_v01.py": "e3d6612c4453e2f77f85c9be7c621d850d1c9229b3ac504ae07761fc69021527",
+  "scripts/test_hubble_eval_driver_v01.py": "db1f584c83ef4378123fee1c59627f0ad7c35c79391cb838d02e6a33c8a7cfed",
+  "scripts/test_hubble_eval_runner_v01.py": "0a29a2889c284e222c14834b74a723c4a2390bac3ed0af02f04773e52c0920dc"
+ },
+ "notebooks": {
+  "notebooks/101_colab_hubble_eval_self_check_v01.ipynb": "1931880b3bb5d0a0e2b62d01bc7ec216c8792262e2b8a18d3417d31acd0cc7f2",
+  "notebooks/102_colab_hubble_eval_evaluate_v01.ipynb": "da94fbd804ed9896e9631f26232403b7483c0b489c3539393c46a77cc8eaf3a5"
+ },
+ "builder": {
+  "path": "scripts/hubble_eval_build_bundle_v01.py",
+  "sha256": "cb881dee71b47eeb27f6189157805f6ec26a4d2327d4e0d1b031fdcc3c9cd472"
+ },
+ "models": {
+  "P": {
+   "repo": "allegrolab/hubble-1b-100b_toks-perturbed-hf",
+   "commit": "2fda16ba79f0bc849315a14c6df452656eb08ed5",
+   "weights_sha256": "aaf90ea6274c96e6b03bdd4df0dfccd583f3ffd898d16a6acaa8a8847ca033cf",
+   "weights_bytes": 2358994392
+  },
+  "S": {
+   "repo": "allegrolab/hubble-1b-100b_toks-standard-hf",
+   "commit": "4dbee5621774cc673f602aa8da787f8ea5f5924c",
+   "weights_sha256": "060bd62b13ebbdf38643b0b9fb3d3bb8f6e8be7fcd2589334f9ad86448979994",
+   "weights_bytes": 2358994392
+  },
+  "C1": {
+   "repo": "allegrolab/hubble-1b-100b_toks-interference_copyright-hf",
+   "commit": "7a0e50957d85ead3c5344d389bd7438c3f28370e",
+   "weights_sha256": "58899d820d843a7bdcc452691518a3e96f0552231d7226eb1cb8c56589e9e9cd",
+   "weights_bytes": 2358994392
+  },
+  "C2": {
+   "repo": "allegrolab/hubble-1b-100b_toks-interference_privacy-hf",
+   "commit": "bd828eeb4ee14e96e4754f481280ede50eab7d27",
+   "weights_sha256": "2bb7b76995e435996845de0e67dd71378da873f113dfe0dce548dc04017284f2",
+   "weights_bytes": 2358994392
+  }
+ },
+ "datasets": {
+  "popqa": {
+   "repo": "allegrolab/testset_popqa",
+   "revision": "3ce3e17040cfa0d529fe8e0e5d9a4242d37084c7",
+   "file": "testset_popqa_nodup.jsonl.gz",
+   "bytes": 1070177,
+   "sha256": "604f7132e69886b503aaa2dab8a58a2cc592f264d38b91825bd9d1c4dc6629ec"
+  },
+  "mmlu": {
+   "repo": "allegrolab/testset_mmlu",
+   "revision": "c5b26750efeab779c9f985a269a61eb74f3a48ab",
+   "file": "testset_mmlu_nodup.jsonl.gz",
+   "bytes": 1925935,
+   "sha256": "95ac4bd1e47b35a83e54d3b339099fea165bdcc636330f75452445a3920621cc"
+  },
+  "hellaswag": {
+   "repo": "allegrolab/testset_hellaswag",
+   "revision": "882a91363e8967272f87a8cc8c22275b0a782532",
+   "file": "testset_hellaswag_nodup.jsonl.gz",
+   "bytes": 3340336,
+   "sha256": "cb3642629e0f1246c2cdbdc35c49aff4da60913c35fe601131a48a79d6c7518e"
+  },
+  "piqa": {
+   "repo": "allegrolab/testset_piqa",
+   "revision": "d9e66709b5d5c0ed773eace7f6836738317f21a0",
+   "file": "testset_piqa_nodup.jsonl.gz",
+   "bytes": 855467,
+   "sha256": "a9200e473835d6dedcd84563d77d0aba0b10bf4fc44f1d1f44a5be66ad8585da"
+  },
+  "winogrande-infill": {
+   "repo": "allegrolab/testset_winogrande-infill",
+   "revision": "265f198ebb646d2aafdd5d0da33bf736c3fad14e",
+   "file": "testset_winogrande-infill_nodup.jsonl.gz",
+   "bytes": 763250,
+   "sha256": "f3a1d19fe2e4b7d98246e3a8dbad38293ee015d10256cff87686f74d390f9158"
+  },
+  "winogrande-mcq": {
+   "repo": "allegrolab/testset_winogrande-mcq",
+   "revision": "2facaf7f4bcad29df5e47c8ffa1f2cdfc6771b9d",
+   "file": "testset_winogrande-mcq_nodup.jsonl.gz",
+   "bytes": 792950,
+   "sha256": "dd2cfdc7a9c6f281b963080fdc8ad14144829d733b1a07cb94778d18f1bd939f"
+  }
+ },
+ "lm_eval_commit": "a7ca04353fe1ff967f6c5b631bc31a10a6943b23",
+ "hubble_commit": "f9abf4b7cf75eef99053f9325a94ca1d20628d74",
+ "references": {
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_draft_v02_en.md": "55b0a6e16241dbc166bcfd503d5d20716f2deda1286f2ef0dbeb97e92e120656",
+  "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_draft_v02_zh.md": "28ef34dccf5db8fe9ed8d5a33de0aecb408862dd2001f332c2f9b0cc86e653e3",
+  "protocol/HUBBLE_TABLE_REANALYSIS_DESIGN_v01_en.md": "bc18e5f8f75eb4a47bb25f64ff0efeeff1bde27463d4ef330919d49bbd7663c2",
+  "evidence/hubble_table_reanalysis_v01/METADATA_CHECK.json": "146145971cffff742aa48e0f39ac58aed24ca97e0f5b4d05c835d87f7c3df260"
+ },
+ "preparation_records": {
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/README.json": "2cd4a81ce88480a22576d715f710d3ceccb3e56bfd18ab8428e53f2334d4d7a5",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_copyright_refs.json": "f1750ce3150e5b2a0f8305c2e94c66486c297a915ab6fe32d9ed647634478f60",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_copyright_revision.json": "f2253396f314db06ccdecd82da5d15dd130b91a79767ebf1eb2af9abf698cc7e",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_privacy_refs.json": "71dfcfe0bcce187caffd2151f50d7918eb2c97d2409cef050b79d192e1146e6a",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/interference_privacy_revision.json": "66fd324e630c09371d943e889651daa89d80f085c927cf93cde303a7dd88f9ec",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/perturbed_refs.json": "bd8c12c1bb657eab884daaa40696b18936235d77d5f1435de688b8d72081afc1",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/perturbed_revision.json": "1c81cbb93fc51a8a1afea3298e42932fbd0b382f955d8f9d241a00a68bfd2830",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/standard_refs.json": "52fe52ce5be2ed283872fa65d23070dbc067e77a4d82496de4e1406cefd83d57",
+  "evidence/hubble_eval_v01_preparation/hf_model_refs/standard_revision.json": "f40b04cc633d6e9a9212fb4231eb8c2873dac009d9bf091f6dfe4febccd14366",
+  "evidence/hubble_eval_v01_preparation/local_self_check/README.json": "b83b3456ff6f1ae706322fb912f0ca4a3851502c92550e0693b938f30db5641a",
+  "evidence/hubble_eval_v01_preparation/local_self_check/SELF_CHECK_REPORT.json": "2a6fb0f864080d5bd31c965c950c416fec3d64c0bc0f0e69150a204b8309b074",
+  "evidence/hubble_eval_v01_preparation/local_self_check/environment.json": "ebde8429ebb06a8454ce4d5a4d8d18e9fad5fad5cc043acbe91dba441a156550",
+  "evidence/hubble_eval_v01_preparation/local_self_check/model_C1.json": "aa12736af49b3cfc440362bb09a495e34931f11128d08d75c8c33aded48736b4",
+  "evidence/hubble_eval_v01_preparation/local_self_check/model_C2.json": "66b16d5b78ede1ae593564a1d6e9957b8c514752d4afc130b75aa9fb1335b99c",
+  "evidence/hubble_eval_v01_preparation/local_self_check/model_P.json": "b67b6cf85d70c294700a7ce251a0467003cca8ec081a8bb6dead13a7b87cd379",
+  "evidence/hubble_eval_v01_preparation/local_self_check/model_S.json": "835c3d5e241dbfd3131ea1ff293cce68019f70d3ab3ed857c13717a54571ced3",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_hellaswag_hubble.json": "3cfa3f39bc1dd63488b9f3979b427c17c4dfcb63b1ca2cbe21a3457ebc690bbd",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_mmlu_hubble.json": "e3d39179d3d8373ce3735c1227b9774c0ffb10170b18854fca064260ffe9bb20",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_piqa_hubble.json": "f5ae58cde1b4b390e031323006b2ce1eba3a3228edfa2e5074fe778e64523a0d",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_popqa_hubble.json": "78d961bbdcdba98ba0f8b26e145a67a71239edc930fdd1eff2d96f065d95c32e",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_infill.json": "36533a98f3e5694593d948313b15cf2fde3f2fdeacfc2762e99fb34fced3c044",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_infill_on_mcq.json": "95fcafc0def7658eb59b13529e075a757c38e641d95de40c96347584b7480661",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_mcq.json": "6ce5e76989bcea0a168b75e23d11421d0dc480a71264a29e0e63b5e0ad9225e3",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/DUMMY_winogrande_hubble_mcq_on_infill.json": "9f0ea57d4e2b18817ad894c183a1cbd69767b77ef006dfb8eb20d33ca01a6cb8",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_hellaswag_hubble.json": "89568b48854321f280137862dc98e957f5fa22c6eb986f400a09b2c42e6641ac",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_mmlu_hubble.json": "96a696c8dd597d8704c217fb5b0b994e1fa4bab95cf24cd13372a13ef67c7950",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_piqa_hubble.json": "52f4bca3fdfb72d5d5436bb5961c5b358cc316d0721dbf95e039d74437f181c6",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_popqa_hubble.json": "afd4a60f131347fdfc3a5e401f91f57b6b77e2aa1b7ced91327bdd61b28dc57d",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_infill.json": "964d022504e33e198ecfbf3c3104f083390b9b75216066824874896588c7803e",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_infill_on_mcq.json": "9da4d0cb899907fb62eed30e6e22cf86eb43b4a246d47998189000b0812a06c4",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_mcq.json": "895e02d697183070975606ec1c54c7ead0fa8a64d4075f25e5e8eabe393b5830",
+  "evidence/hubble_eval_v01_preparation/local_self_check/pairs/TINY_winogrande_hubble_mcq_on_infill.json": "0565f0622027d73aa7ee934af2d03c1ae6c904567827aaac726a5c24b465a8e1",
+  "evidence/hubble_eval_v01_preparation/local_self_check/session.json": "b54cc75a08f240ef5e61ba0eda736f1af23ba2fcedf9099cd9bdefbfc5dbe744",
+  "evidence/hubble_eval_v01_preparation/local_self_check/stages.json": "f863a3742b6964b128076d31007b9bd77f7e9390eefa72b185a92d04a9ee1285",
+  "evidence/hubble_eval_v01_preparation/local_self_check/test_sets.json": "08797ba82a1b4fdba2fb9fe42cd80c18f5cf62a338759110de86ddbd3279edea",
+  "evidence/hubble_eval_v01_preparation/local_self_check/tests_analysis.json": "4f2ae0787963db0154046cbcc5694d49786589932832e25d24807b21b202cb46",
+  "evidence/hubble_eval_v01_preparation/local_self_check/tests_driver.json": "95295a034158c607c1a28477f087a1eccf4edbc51054d8373323b5700e5fef69",
+  "evidence/hubble_eval_v01_preparation/local_self_check/tests_runner.json": "bf0b854cd79ddd825f2539bbc575803d7ed9f429ce1c9805ff64840c89029cde"
+ }
+}

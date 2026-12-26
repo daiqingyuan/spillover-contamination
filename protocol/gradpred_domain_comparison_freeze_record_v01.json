@@ -1,0 +1,71 @@
+{
+ "record_id": "gradpred_domain_comparison_freeze_record_v01",
+ "kind": "comparison",
+ "chain": "station",
+ "created_utc": "2026-11-20T14:51:32.620912+00:00",
+ "script": {
+  "path": "scripts/analyze_gradpred_domain_v01.py",
+  "sha256": "1b5d806fa48abeb9c89bee2b2c986ea6b5ca15cebe67c176e37d020d57efa215"
+ },
+ "script_sha256": "1b5d806fa48abeb9c89bee2b2c986ea6b5ca15cebe67c176e37d020d57efa215",
+ "prediction_design_sha256": "74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c",
+ "domain_run_design_sha256": "371e866bca4c1db5d8e2838716fb28744f1115689deb957cfb08856a2adb5b52",
+ "earlier_records": {
+  "protocol/gradpred_domain_prediction_freeze_record_v01.json": "700b0a78c5ea2d67c93b07b7157e71c74b25cd1050559574951e117ce85cf9e2",
+  "protocol/usgs_freeze_record_v01.json": "e96d79f8694a6935e6628a03ad12e7da06e320d6c803ce7d3197de9ed3e40070",
+  "protocol/ghcn_freeze_record_v01.json": "4cd913f027d3b692de128ef0323295bef078cd801504061665f89ff9b6ebe67b",
+  "protocol/tpami_main_wiki_freeze_record_v01.json": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1",
+  "protocol/gradpred_wiki_freeze_record_v01.json": "154aeb93df69daf62a163f350c12ac92d4ce754c53400d93a09f309ca1054925",
+  "protocol/gradpred_wiki_amendment_a_freeze_record_v01.json": "3c162455f9d757c59682cae9c927a6d5a701b6d8ad8f6b25e7dfaacc2e8b58af",
+  "protocol/tpami_domain_runs_freeze_record_v01.json": "ec63179addefb8a7cfaaf8394a179cbd01cdbf65ff65820f326daad73f16febe"
+ },
+ "files": {
+  "scripts/analyze_tpami_domain_v01.py": "8b8271bbe3769c7867fb3dce183b0fe89cda95fbfe1bf3ed849b763b40f90f5c",
+  "scripts/analyze_tpami_main_wiki_v01.py": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/freeze_gradpred_domain_later_v01.py": "e6efb39c04aa30350d6f2fb3990b213aefd4d72dd864c8ab4404888e017c6c67",
+  "scripts/gradpred_core_v01.py": "caff6450d15f050577748fddcaa2669878ed3a9f0c36ffcbe00311bfa514886e",
+  "scripts/gradpred_core_v01a.py": "299d659a41ebf084609ec043af7ab926a264b81923470f54953a6a0875ea3c9f",
+  "scripts/gradpred_domain_criteria_v01.py": "58c98d4974105b746141e671426fd01e2aa4ba8784c305b5494d292298ff8cc3",
+  "scripts/real_exposure_scoring_v01.py": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "scripts/run_gradpred_domain_v01.py": "bd6171e08636411010c480beda7ed13149492be7daa542a7217b9d989fa77bba",
+  "scripts/run_gradpred_wiki_v01.py": "52e4163531bcf49df6c91ea9e283a4db7e97176d7132bc25fc2078ff0b65b3e4",
+  "scripts/run_tpami_domain_v01.py": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b",
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/run_tpami_main_wiki_v01.py": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08",
+  "scripts/score_gradpred_domain_v01.py": "d3465d3992c0b505e88422aa3817b7bcc1524801711e0c15abb40ca12ee2bde7",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829",
+  "scripts/station_domains_v02.py": "891a3550d596ca6c00e41bdbad52be92f7024d580aae01c000068dc928db30c5",
+  "scripts/station_second_attempt_v01.py": "c82aed64be853d42236b208bb1c5fae1dfa990a273ccdf0cdf7f75203da88f6c",
+  "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67"
+ },
+ "pinned_by_earlier_records": [
+  "scripts/analyze_tpami_domain_v01.py",
+  "scripts/analyze_tpami_main_wiki_v01.py",
+  "scripts/controlled_training_cuda_runtime.py",
+  "scripts/gradpred_core_v01.py",
+  "scripts/gradpred_core_v01a.py",
+  "scripts/gradpred_domain_criteria_v01.py",
+  "scripts/real_exposure_scoring_v01.py",
+  "scripts/run_gradpred_domain_v01.py",
+  "scripts/run_gradpred_wiki_v01.py",
+  "scripts/run_tpami_domain_v01.py",
+  "scripts/run_tpami_lr_pilot_v01b.py",
+  "scripts/run_tpami_main_wiki_v01.py",
+  "scripts/score_tpami_wiki_v01.py",
+  "scripts/station_domain_set_v01.py",
+  "scripts/station_domains_v02.py",
+  "scripts/station_second_attempt_v01.py",
+  "scripts/tpami_domain_common_v01.py",
+  "scripts/tpami_model_adapters_v01.py",
+  "scripts/tpami_policies_v01.py"
+ ],
+ "first_pinned_here": [
+  "scripts/freeze_gradpred_domain_later_v01.py",
+  "scripts/score_gradpred_domain_v01.py"
+ ],
+ "note": "Frozen before use (prediction design: freeze.later_scripts). files holds the import closure of the script (the flat modules scripts/<name>.py it can import, the runner modules included) and the inputs of its kind with their SHA-256; every file also pinned by an earlier record equals that pin, and every earlier record is older. The script refuses to run when it, a design, an earlier record or a file here differs, when the closure computed again is not pinned here, or when a module loaded in its process comes from a file of the project that is not pinned here (files matched by identity; test modules excepted only while pytest runs a test)."
+}

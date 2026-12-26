@@ -1,0 +1,29 @@
+{
+ "pin_id": "llm_variants_symbolic_worlds_pin_v02",
+ "created_utc": "2026-11-28T07:25:02.155451+00:00",
+ "materials_sha256": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546",
+ "amendment_sha256": "68b26ccad8a283be52a173116e8d0e2ab9353ca89b8defc0b6cbd19c4b6b79b0",
+ "worlds_folder": "data/llm_variants_v01/confirmatory/symbolic_worlds_v02",
+ "worlds_manifest_sha256": "94cfbf4b4a795696a5c1acbd36bca02968fb2b134c112b2f55c70b47649ac4b4",
+ "worlds": 4,
+ "source_sha256": "945055837b232bd9b56827b1e3a5aa019075f29e8ba4669d9a9df8b4439a291f",
+ "builder_sha256": "d8d22cfcb22a34070a7e2172de5625d100303f2f025b59110000bbd8ddde0dec",
+ "token_pieces_manifest_sha256": "0acf937c245117c7865dc6d3f263f2c9c61c886ad2b4945527959650cb531cd6",
+ "token_pieces_check": {
+  "qwen3_17b": {
+   "fragments": 1280,
+   "targets": 256,
+   "sequence_start_space": false
+  },
+  "eurollm_17b": {
+   "fragments": 1280,
+   "targets": 256,
+   "sequence_start_space": true
+  },
+  "granite4_1b": {
+   "fragments": 1280,
+   "targets": 256,
+   "sequence_start_space": false
+  }
+ }
+}

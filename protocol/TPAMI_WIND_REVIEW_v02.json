@@ -1,0 +1,906 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-20). The original is not part of this release; its SHA-256 is original_sha256. Internal remarks are removed or reworded. Further internal remarks and the name of another project are reworded (2026-12-23). No rule, number or conclusion is changed.",
+  "original_sha256": "bc300476819166d061c07149dbed7b9fd20cc51d28d35839fe67e6a96b73a33c",
+  "fields": [
+   "checks",
+   "environment",
+   "finding_status",
+   "inputs",
+   "scope",
+   "verdict"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "TPAMI_WIND_REVIEW_v02",
+ "created_utc": "2026-11-08T22:31:26.196931+00:00",
+ "scope": "Round 2 of the independent pre-freeze review of the AEMO wind domain (design protocol/wind_design_v01.json): status of the 18 round-1 findings with probes on the project code, independent recomputation of the re-run rehearsal and recount, a dry run of the freeze on a temporary copy, the design change 7597cfd5 -> 32c335d1, and the prior-contact check against the files of the other project.",
+ "previous_record": {
+  "file": "<review>/REVIEW_RECORD_v01.json",
+  "sha256": "d88b654f12c0eedbabfe4889e09a344216cbb533ba60fdf755208c2899160b29",
+  "project_copy": "<project>/protocol/TPAMI_WIND_REVIEW_v01.json",
+  "project_copy_equal": true
+ },
+ "environment": {
+  "network": "offline",
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "rules": [
+   "project copy and response cache read only (verified: no project file changed after round 2 started; cache SHA-256 equal to round 1)",
+   "no network; no AEMO file of an archive month after 2025-12 requested or opened (2026-10 bodies in the B1 probe are synthetic)",
+   "freeze dry run and tests only on temporary copies under <review>/round2/work (deleted afterwards)",
+   "files of the other project read as data only, never executed"
+  ]
+ },
+ "inputs": {
+  "project_files": {
+   "<project>/protocol/wind_design_v01.json": "32c335d1cdea43dc66305b37cfe8cfd04dae51997e45fa35121b58e81e79b5f1",
+   "<project>/protocol/TPAMI_WIND_REHEARSAL_2025_REPORT_v01.md": "36ec8c4cf55c6cb07012babeaf982e924e7ce203a359aea83fb0643215442f11",
+   "<project>/protocol/TPAMI_WIND_REVIEW_v01.json": "d88b654f12c0eedbabfe4889e09a344216cbb533ba60fdf755208c2899160b29",
+   "<project>/scripts/acquire_wind_v01.py": "cf7ea8aa1956eee15502b238e087f2e8f4f25ba32c1249827d36f0d03e0c9be2",
+   "<project>/scripts/prepare_wind_worlds_v01.py": "f85bd7831b8183a13fa2fa5a45cc63b828034049a0c6ebd5163d45faa06c4051",
+   "<project>/scripts/wind_freeze_v01.py": "e473f44116d101371a1598970ea98bed9ebf73562d0d4c63850760b10ad1a84a",
+   "<project>/scripts/invariance_test_wind_v01.py": "6a57dba4498257b7d7eec08e5d580304f853f42c151b231ede11524cbb2330e8",
+   "<project>/scripts/test_wind_domain_v01.py": "1eb96a54c7730a99f9e953a90ef7e40c304bc8e3486afadc479ce27ac31c18a3",
+   "<project>/scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+   "<project>/scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+   "<project>/scripts/acquire_usgs_v01.py": "60e44226e22264ce657d4de63ec0ca01f83cb7041012be5e34fd2866bce8490a",
+   "<project>/data/domains_rehearsal_v01/wind_2025_tests.log": "ae6855475cbe51ecf8e21597cb1f74620e7dbe1c204d1cf7d300c9910c3f3b59",
+   "<project>/data/domains_rehearsal_v01/wind_2025_invariance.log": "eb442024ee392def02fb5dfc70e082af53c13b960d04cdc969e99716f9bd49b2",
+   "<project>/data/domains_rehearsal_v01/wind_2025/invariance_report.json": "0ade1682fa24cacb439588a9d31a155771cb92c966ec552d1a695b1d4006764a",
+   "<project>/data/domains_rehearsal_v01/wind_2025/a_removed_report.json": "3f310e6cbd329d3b13168564e902bf9026c33308927e2a5f200368984d715d72",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/manifest.json": "93fdd5622122064511b716922cf13c9e8d976fc9b730ee71a786a4f28b31648c",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/selection_summary.json": "61a274d1ef5b78337494cd4b253d42e714b6fb9008f3c1750d9f29e694d27dd3",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/capacity/capacity_report.json": "3c77a4ac286142d356e1046365b7ef479ee08583ecbe8f1ddca673e684c45cff",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/daily.npz": "d02a8dd82f0e1ce054f38bfe64cf2e98e5cea9a63ce46ee0efe15e374226adb9",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/candidates.json": "001a69f2bcb427ac1fcea270fb55d346d4fc13c6e2ad1f115e23167cd6db944f",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/screening_log.json": "be1d09bd3cbcbce97170f5cda9d9a9ceebfb3266230d89839ae896d5ed4e082e",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/passed_pairs.json": "2c9ebde9bf0f35689e9382948c7873519c843d11c301621604eab54a72cab691",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/a_removed_pairs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/acquisition_report.json": "4447619ebb356c812628157a38be5239510ea2f7d81c20559256817bd9919d90",
+   "<project>/data/domains_rehearsal_v01/wind_2025/acquisition/acquisition_manifest.json": "277c1abf3fe884e1634edd4507eafed719c41b444aa8cf2628f80a84911d0de9",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/daily.npz": "15975ccc16b821847a39ea27347c47ee818693c2c91c556fd9fac9ad10b96840",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/candidates.json": "5890290cb584e6dbe8c7412d5f949f45956ecb0d0b5ca04bb24a4fd56006a9d2",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/screening_log.json": "76142c41cbaabafea18021507d4269ec0f85d952b94c72af9a4b7d96d2a8e3e1",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/passed_pairs.json": "9a6e8824cc7e1d8ef7a5f78360e45802ece1b58cf687882a9a81987519bcf138",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/a_removed_pairs.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/acquisition_report.json": "87ada4ba92a5959eadc52223ce8463f9faeb389555f881280f1939706c79404d",
+   "<project>/data/domains_feasibility_v01/wind_recount_2025/acquisition/acquisition_manifest.json": "5434a2d858376839721d7df8aee0ed042c3ce83330cf61b9432967064820a9a6",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_01/world_metadata.json": "aff1d8f2c3c83fb462bcbda7ffd9e60d40d743ad6056f462df6bd88ef9e38294",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_02/world_metadata.json": "6a9367e8b5da1c4a2c0ee1105a4bffd65287a76f1320c93603b6f598add5856b",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_03/world_metadata.json": "bac26d4b0e45dee12e58d6094ce2ffe08683b36cb33fe0e07d6973a7c7bbc68e",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_04/world_metadata.json": "f70e3a75e3c1223e9f8a2c2f03a8303c282ec4c603a2e5d6af4f00913af5145d",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_05/world_metadata.json": "c9dc1ebf069a0c199c10aa6d58facfe0ef2569f3da6d282ebc0ec7718ca6e3c0",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_06/world_metadata.json": "6280a2583e0d1f34b2836b8875bef0881c458b30f3f3886f2a9d6cc982421433",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_07/world_metadata.json": "ad674bd0b2e5d83c0bf4837cd5ceb51cfc219b0fddf2e63debe1a4508d7a8f40",
+   "<project>/data/domains_rehearsal_v01/wind_2025/worlds/world_08/world_metadata.json": "d128a434d4a7597528b8056b5e0d37300bdfba5dafe5db36a144e53dda9e3592"
+  },
+  "files_of_the_other_project": {
+   "<other project>/data/raw/nem/nem_manifest.jsonl": {
+    "sha256": "9e4282d9e59f2e8d1d4ebe7cce2f3b48789917f6474e1e4afdd07d4faf0525b0",
+    "equal_to_design_list": true
+   },
+   "<other project>/data/raw/nem/nem_wind_units.csv": {
+    "sha256": "da990016033594dc0871ad0efd200984b3f598bca8c9fc78fd5e69209ed7d89a",
+    "equal_to_design_list": true
+   },
+   "<other project>/data/E1_REPORT.md": {
+    "sha256": "bed48377234c1d6aaa948df3fcda0b263de9e4055edb9c6ef974f0e295c19924",
+    "equal_to_design_list": true
+   },
+   "<other project>/paper/main.tex": {
+    "sha256": "91375638e94792c6991dd7255e826e0af533a7319c6c91dc22419fe6223cc4b1",
+    "equal_to_design_list": true
+   },
+   "<other project>/paper/sections/04_methods_setup.tex": {
+    "sha256": "210d99e95a8f8f6683f6a3fc33c38324eaf65fcde7966f0ef159b2ebd364f2c2",
+    "equal_to_design_list": true
+   },
+   "<other project>/code/e1/nem_list.py": {
+    "sha256": "0a77799ef6119b1993f9f89f8b4d4171acdfd51f3774fb88da5fecac02d6e575",
+    "equal_to_design_list": true
+   },
+   "<other project>/code/e1/nem_month.py": {
+    "sha256": "f96ba5ae4800786c4aafcb2802d39016b663c40bde859b16badd134be2e0ee38",
+    "equal_to_design_list": true
+   },
+   "<other project>/code/e1/nem_pass1.py": {
+    "sha256": "de2d18d0033ff54816c68f9582482f1b709749ed0c5a8ceb646d62401a24f58e",
+    "equal_to_design_list": true
+   },
+   "<other project>/code/e1/nem_pass2.py": {
+    "sha256": "ca6e85a64009e8313dfe2d0385d0b0ec8b70c70d1a8a0d6e24ec8b5a17cb1f7c",
+    "equal_to_design_list": true
+   },
+   "<other project>/code/e1/nem_units.py": {
+    "sha256": "c42156d1890e360785e4b9f0760dc4ee4bd64f4a92a9a91ac4ac128e73410c15",
+    "equal_to_design_list": true
+   }
+  },
+  "cache": {
+   "entries": 136,
+   "all_entries_equal_round_1": true,
+   "request_log": {
+    "file": "<cache>/requests.jsonl",
+    "sha256": "71204f686571809a3df209a0174e012a9b1c6e736bbb7b0f6deec9a3cd0975c4",
+    "equal_round_1": true
+   },
+   "files_in_cache": 136,
+   "archive_months": [
+    "2020-08",
+    "2025-12"
+   ],
+   "note": "read only; no archive month after 2025-12 is in the cache or was requested; no network access"
+  }
+ },
+ "design_change_7597cfd5_to_32c335d1": {
+  "design_at_rerun": "7597cfd5c405c6f7b060c3d89ed675a195e780161fecc86d784a15126cfee487",
+  "design_now": "32c335d1cdea43dc66305b37cfe8cfd04dae51997e45fa35121b58e81e79b5f1",
+  "result": "confirmed: every difference is inside prior_contact",
+  "differences": [
+   "prior_contact.check_2026_11_08 added (method, files, confirmed, differences_from_the_statement, overlap, label)",
+   "prior_contact.check_before_freezing extended by '; done 2026-11-08: check_2026_11_08'"
+  ],
+  "outputs": "the current recount, rehearsal, capacity and invariance outputs record design 7597cfd5; the re-run of the invariance test under 32c335d1 reproduces the stored report in every field except design_sha256"
+ },
+ "checks": {
+  "phase1_rehearsal": {
+   "result": "exact agreement on every item",
+   "detail": {
+    "registration": true,
+    "screening_S1_S4": true,
+    "station_statistics_S2_S4": true,
+    "pair_statistics": "2145 of 2145 equal (r max abs diff 0.0)",
+    "degenerate_pairs": {
+     "stored": 0,
+     "recomputed": 0,
+     "equal": true
+    },
+    "greedy": {
+     "P_greedy_stored": 33,
+     "P_greedy_recomputed": 33,
+     "pairs_and_order_equal": true,
+     "r_exact": true,
+     "r_max_abs_diff": 0.0,
+     "unpaired_equal": true
+    },
+    "rule_A": {
+     "equal": true,
+     "removed_stored": 0,
+     "removed_recomputed": 0
+    },
+    "strata": {
+     "equal": true,
+     "P": 33
+    },
+    "world_pair_selection": {
+     "equal": true,
+     "r_max_abs_diff": 0.0
+    },
+    "sequences": {
+     "wind_equal": true,
+     "solar_equal": true,
+     "manifest_wind_equal": true,
+     "manifest_solar_equal": true
+    },
+    "fragment_statistics": {
+     "n_stored": 1805,
+     "n_recomputed": 1805,
+     "keys_equal": true,
+     "values_equal": true,
+     "only_recomputed": [],
+     "only_stored": []
+    },
+    "per_world_all_true": {
+     "units": true,
+     "fragments_meta": true,
+     "probe_slot_order": true,
+     "probe_strata_order": true,
+     "probe_control_class": true,
+     "control_class_by_stratum": true,
+     "fragment_counts": true,
+     "training_seed": true,
+     "t_strata": true,
+     "evaluation_keys": true,
+     "evaluation_bytes": true,
+     "target_flags": true,
+     "assignments": true,
+     "train_bytes": true,
+     "schedules": true,
+     "leak_counts": true,
+     "released_wind_fragment": true,
+     "zero_day_share": true
+    },
+    "per_world_aggregate": {
+     "units": true,
+     "fragments_meta": true,
+     "probe_slot_order": true,
+     "probe_strata_order": true,
+     "probe_control_class": true,
+     "control_class_by_stratum": true,
+     "fragment_counts": true,
+     "evaluation_bytes": true,
+     "target_flags": true,
+     "assignments": true,
+     "train_bytes": true,
+     "schedules": true,
+     "leak_counts": true,
+     "low_information_targets": true,
+     "training_seed": true,
+     "t_strata": true,
+     "diag_max": 3.3306690738754696e-16,
+     "scale_max": 0.0,
+     "unit_float_max": 0.0,
+     "released_wind_fragment": true,
+     "zero_day_share": true
+    },
+    "acquisition_manifest": {
+     "files_match": true,
+     "design_sha256": "7597cfd5c405c6f7b060c3d89ed675a195e780161fecc86d784a15126cfee487",
+     "code_sha256": "cf7ea8aa1956eee15502b238e087f2e8f4f25ba32c1249827d36f0d03e0c9be2"
+    },
+    "world_manifest": {
+     "files": true,
+     "released": true,
+     "zero_day_share": true
+    }
+   }
+  },
+  "phase1_recount": {
+   "result": "exact agreement on every item",
+   "detail": {
+    "windows_by_world_equal_design": true,
+    "calendar_equal_design": {
+     "shared": true,
+     "s1": true,
+     "availability": true,
+     "evaluation_data_range": true,
+     "pair_rule_period": true
+    },
+    "registration": {
+     "wind_equal": true,
+     "solar_equal": true,
+     "wind": 77,
+     "wind_duids": 84,
+     "solar": 108,
+     "solar_duids": 109,
+     "hybrid": [
+      "GULLRGWF",
+      "KEP",
+      "PAREP"
+     ],
+     "regions": {
+      "NSW1": 17,
+      "QLD1": 8,
+      "SA1": 25,
+      "TAS1": 3,
+      "VIC1": 24
+     }
+    },
+    "screening_S1_S4_equal": true,
+    "station_S_statistics_equal": true,
+    "pair_statistics": {
+     "n_stored": 2701,
+     "n_recomputed": 2701,
+     "equal": true
+    },
+    "acquisition_manifest_files_match": true,
+    "pass_counts": {
+     "S1": 75,
+     "S2": 76,
+     "S3": 77,
+     "S4": 75
+    },
+    "n": 74,
+    "failures": {
+     "CLRKCRWF": [
+      "S1"
+     ],
+     "GSWF1B": [
+      "S4"
+     ],
+     "WAMBOWF1": [
+      "S1",
+      "S2",
+      "S4"
+     ]
+    },
+    "degenerate": 0,
+    "greedy": {
+     "P_greedy": 37,
+     "pairs_order_equal": true,
+     "r_exact": true,
+     "r_max_abs_diff": 0.0,
+     "unpaired": [],
+     "log_fields_max_abs_diff": {
+      "lag": 0.0,
+      "level": 0.0,
+      "weekday": 0.0,
+      "share": 0.0,
+      "run": 0
+     }
+    },
+    "strata_equal_stored": true,
+    "sequences_equal_stored": {
+     "wind": true,
+     "solar": true
+    },
+    "capacity_comparison": {
+     "pairs_32": {
+      "equal": true,
+      "differences": [],
+      "n_differences": 0
+     },
+     "layout_24_pairs": {
+      "equal": true,
+      "differences": [],
+      "n_differences": 0
+     }
+    },
+    "control_class_totals_pairs_32": [
+     {
+      "stratum": 0,
+      "wind_units": 70,
+      "solar_units": 58,
+      "wind_pairs": 35,
+      "solar_pairs": 29,
+      "mixed_pairs": 0
+     },
+     {
+      "stratum": 1,
+      "wind_units": 74,
+      "solar_units": 54,
+      "wind_pairs": 37,
+      "solar_pairs": 27,
+      "mixed_pairs": 0
+     },
+     {
+      "stratum": 2,
+      "wind_units": 66,
+      "solar_units": 62,
+      "wind_pairs": 33,
+      "solar_pairs": 31,
+      "mixed_pairs": 0
+     },
+     {
+      "stratum": 3,
+      "wind_units": 72,
+      "solar_units": 56,
+      "wind_pairs": 36,
+      "solar_pairs": 28,
+      "mixed_pairs": 0
+     }
+    ],
+    "control_class_totals_equal_stored": true
+   }
+  },
+  "archive_intervals": {
+   "result": "agree",
+   "stored_below_288": {
+    "2024-09-05": [
+     279,
+     279
+    ],
+    "2024-11-19": [
+     284,
+     284
+    ],
+    "2025-03-04": [
+     287,
+     287
+    ]
+   },
+   "below_274": [],
+   "days": {
+    "rehearsal": [
+     1918,
+     1915
+    ],
+    "recount": [
+     1614,
+     1611
+    ]
+   },
+   "method": "largest station-day interval count of the recomputed daily arrays (lower bound of max_duid) and the distinct timestamps per day of round 1 (upper bound of any_duid)"
+  },
+  "n4_even_wind_count": {
+   "result": "holds",
+   "rehearsal_probe_wind_per_world": [
+    16,
+    18,
+    12,
+    18,
+    18,
+    14,
+    20,
+    14
+   ],
+   "rehearsal_solar_total": "382 of 512",
+   "recount_probe_wind_per_world": [
+    36,
+    34,
+    34,
+    36,
+    34,
+    36,
+    36,
+    36
+   ],
+   "recount_solar_total": "230 of 512",
+   "mixed_pairs": 0,
+   "released": {
+    "rehearsal": [
+     "w0 HORNSDAL3 k4",
+     "w2 STWF k4",
+     "w5 STWF k4"
+    ],
+    "recount": [
+     "w1 HORNSDAL3 k4",
+     "w2 SNOWTOWN k4"
+    ]
+   }
+  },
+  "invariance_rerun": {
+   "script": "<project>/scripts/invariance_test_wind_v01.py (6a57dba4) on <cache>, parse caches under <review>/round2/work/inv",
+   "equal_to_stored_report_except": [
+    "design_sha256"
+   ],
+   "invariant": true,
+   "perturbed_rows": 16021833,
+   "base_matches_stored_rehearsal": {
+    "selection": true,
+    "statistics": true,
+    "world_files": true,
+    "daily_values": true,
+    "report_counts": true
+   },
+   "fragment_level_only_allowed": true,
+   "presence_control_selection_changed": true,
+   "value_control": {
+    "pairs": 65,
+    "r_changed": 65
+   },
+   "statistics_identical": {
+    "formed_pair_statistics": true,
+    "fragment_statistics": true,
+    "pair_statistics": true,
+    "scales": true,
+    "stations": true
+   }
+  },
+  "s3_planted_leaks": {
+   "method": "one line of the project screening code changed to read the shared window extended by 8 post-cutoff days (2025-01-01..08); base and perturbed (key [97, 1]) rehearsal acquisitions compared with the project's invariance_test_wind_v01.verdict",
+   "results": {
+    "S2_leak": {
+     "detected": true,
+     "stations_with_changed_statistics": 4,
+     "pairs_with_changed_statistics": 0,
+     "decisions_changed": []
+    },
+    "S3_leak": {
+     "detected": true,
+     "stations_with_changed_statistics": 75,
+     "pairs_with_changed_statistics": 0,
+     "decisions_changed": []
+    },
+    "S4_leak": {
+     "detected": true,
+     "stations_with_changed_statistics": 2,
+     "pairs_with_changed_statistics": 0,
+     "decisions_changed": [
+      "BANGOWF2"
+     ]
+    },
+    "r_leak": {
+     "detected": true,
+     "stations_with_changed_statistics": 0,
+     "pairs_with_changed_statistics": 2145,
+     "decisions_changed": []
+    },
+    "S2_decision_only": {
+     "detected": false,
+     "stations_with_changed_statistics": 0,
+     "pairs_with_changed_statistics": 0,
+     "decisions_changed": []
+    },
+    "none": {
+     "detected": false,
+     "stations_with_changed_statistics": 0,
+     "pairs_with_changed_statistics": 0,
+     "decisions_changed": []
+    }
+   },
+   "note": "S2 and S3 leaks change no decision and are detected through the statistics only; the S2 count leak is detected because 4 stations have a missing or non-positive day among the 8 leaked days (perturbed daily means are always positive); a leak that changes a decision without changing any recorded statistic or decision outcome cannot be detected by any output comparison"
+  },
+  "b1_gate": {
+   "method": "project newest_month() with fake responses (synthetic 2026-10 ZIPs, no network), restarts with the same cache",
+   "results": {
+    "no_folder": {
+     "result": "not_yet_published",
+     "reason": "HTTP 404: https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_10/MMSDM_Historical_Data_SQLLoa",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "day1_unlisted": {
+     "result": "not_yet_published",
+     "reason": "unavailable after its retries: unexpected response body after retries (not recorded): https://nemweb.com.au/Data_Archive",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "day2_listed": {
+     "result": "passed",
+     "parts": [
+      1,
+      2
+     ],
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "day3_restart_after_pass": {
+     "result": "passed",
+     "parts": [
+      1,
+      2
+     ],
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "late_file02_day1": {
+     "result": "not_yet_published",
+     "reason": "the listed parts [1] hold no row on 2026-10-16, 2026-10-17, 2026-10-18, 2026-10-19, 2026-10-20 ...",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "late_file02_day2": {
+     "result": "passed",
+     "parts": [
+      1,
+      2
+     ],
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "part_list_changes": {
+     "result": "not_yet_published",
+     "reason": "the part list changed while the parts were fetched: [1] then [1, 2]",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "listed_part_404": {
+     "result": "not_yet_published",
+     "reason": "HTTP 404: https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2026/MMSDM_2026_10/MMSDM_Historical_Data_SQLLoa",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "listed_part_503": {
+     "result": "not_yet_published",
+     "reason": "unavailable after its retries: HTTP 503 after retries (not recorded): https://nemweb.com.au/Data_Archive/Wholesale_Elect",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "gap_in_parts": {
+     "result": "not_yet_published",
+     "reason": "the listed parts [1, 3] hold no row on 2026-10-11, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-15 ...",
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "file01_all_days_some_duids": {
+     "result": "passed",
+     "parts": [
+      1
+     ],
+     "listing_cached": false,
+     "failures_recorded": false
+    },
+    "get_newest_without_gate": "refused: the newest month is read only through newest_month(): https://nemweb.com.au/Data",
+    "non_formal_2026": "refused"
+   }
+  },
+  "freeze_dry_run": {
+   "method": "scripts/wind_freeze_v01.py (project code) with root = a temporary copy (37 files), source cache = <cache> (read only)",
+   "refusals": {
+    "freeze_with_changed_cache_file": {
+     "result": "refused",
+     "error": "RuntimeError: Pins differ from the recount report: https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202303010000.zip"
+    },
+    "freeze_with_republished_file": {
+     "result": "refused",
+     "error": "RuntimeError: Pins differ from the recount report: https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202303010000.zip"
+    },
+    "check_record_wrong_numpy": {
+     "result": "refused",
+     "error": "RuntimeError: numpy differs from the freeze record"
+    },
+    "refreeze_refused": {
+     "result": "refused",
+     "error": "RuntimeError: The design is not a draft: frozen_before_formal_acquisition"
+    },
+    "pre_cutoff_check_one_value_changed": {
+     "result": "refused",
+     "error": "DomainStop: the formal pre-cutoff stage differs from the recount: daily values up to the cutoff, pre-cutoff selection"
+    },
+    "pre_cutoff_check_fragment_day_changed": {
+     "result": "refused",
+     "error": "DomainStop: the formal pre-cutoff stage differs from the recount: daily values up to the cutoff"
+    },
+    "recount_daily_changed_after_freeze": {
+     "result": "refused",
+     "error": "RuntimeError: Acquisition outputs differ from their manifest: daily.npz"
+    },
+    "formal_setup_with_changed_pin": {
+     "result": "refused",
+     "error": "RuntimeError: Pinned file differs from the freeze record: 5035d47965e63d423da1ff05.bin"
+    }
+   },
+   "after_refusals": {
+    "design_unchanged": true,
+    "no_record": true,
+    "snapshot_files": 0
+   },
+   "pre_cutoff_check_identical": {
+    "result": "ok",
+    "value": "passed"
+   },
+   "check_record": {
+    "result": "ok",
+    "value": "ok"
+   },
+   "freeze": {
+    "result": "ok",
+    "error": null,
+    "cache_unchanged": true,
+    "record_keys": [
+     "code_files",
+     "created_utc",
+     "design",
+     "note",
+     "numpy_version",
+     "record_id",
+     "records",
+     "recount",
+     "rehearsal",
+     "review",
+     "runs_amendment",
+     "snapshot",
+     "solar_stations",
+     "tests_log",
+     "wind_stations"
+    ],
+    "pinned": 56,
+    "pins_equal_recount": true,
+    "pinned_files_on_disk_match": true,
+    "wind_stations": 77,
+    "solar_stations": 108,
+    "status": "frozen_before_formal_acquisition",
+    "review_pinned": {
+     "path": "protocol/TPAMI_WIND_REVIEW_v01.json",
+     "sha256": "d88b654f12c0eedbabfe4889e09a344216cbb533ba60fdf755208c2899160b29"
+    },
+    "tests_log": "data/domains_rehearsal_v01/wind_2025_tests.log",
+    "design_sha256_after": "ea1c3d3d3e7d8e30cff15c1f7e31745caa1dddb445f3444724f662b4cba854be",
+    "runs_amendment_written": true,
+    "absolute_paths_in_record": []
+   },
+   "code_files_equal_project": true,
+   "record_copy": "<review>/round2/logs/freeze_dry_run_record.json"
+  },
+  "tests": {
+   "result": "38 passed in 106.86s (0:01:46)",
+   "where": "temporary copy (89 files), pytest -p no:cacheprovider, basetemp in the review folder",
+   "code_equal_project": true
+  },
+  "n11_upload_check": {
+   "files_equal_to_design_list": true,
+   "confirmed": [
+    "141 DISPATCHLOAD monthly files 2015-01..2026-09 (nem_manifest.jsonl, 141 rows; E1_REPORT.md:22)",
+    "registration tables GENUNITS, DUALLOC, DUDETAILSUMMARY, DUDETAIL of 2026-09 (E1_REPORT.md:23)",
+    "hourly series per region for all regions, QLD1 and TAS1 excluded from the analysis (nem_pass2.py:63; E1_REPORT.md:65-66)",
+    "CAMELS-AUS v2 1980-01-01..2022-02-28 (E1_REPORT.md:24)",
+    "Test 1 = 2024-2025, Test 2 = January-September 2026; zero-shot Chronos-2, TimesFM 2.5, Moirai-2; LoRA fine-tuning of Chronos-2 on 2016-2021 (04_methods_setup.tex:16-18, 37, 50)",
+    "no wind script of this project names a file, table or intermediate output of that project (grep of scripts/*wind*)"
+   ],
+   "inaccurate": [
+    "protocol/wind_design_v01.json:1254: unit-by-hour series were computed for the 88 semi-scheduled wind DUIDs only, not for every NEM wind unit (nem_pass1.py:24; E1_REPORT.md:34; nem_wind_units.csv: 88 semi-scheduled, 22 non-scheduled)",
+    "protocol/wind_design_v01.json:1259: the overlap omits 2022 (training of ECH, MOS, MOS+ and QR on 2016-2022; climatology 2015-2022) and the 2023 selection year of every method (04_methods_setup.tex:6, 13-22, 50; E1_REPORT.md:37): all pre-cutoff data of this design (2021-08..2025-12) lie in periods that study used for training, selection or Test 1"
+   ]
+  }
+ },
+ "finding_status": [
+  {
+   "id": "B1",
+   "status": "resolved",
+   "evidence": "11 fake-response cases with restarts: listing never cached; parts cached only after a pass; late FILE02, changed part list, gap, 404 and 503 give NotYetPublished with nothing cached or recorded; reading the newest month outside the gate is refused",
+   "residual": "NEW-5"
+  },
+  {
+   "id": "S1",
+   "status": "resolved",
+   "evidence": "worlds.overlap (design:1155), calendar-variation wording (1213), pair-cluster bootstrap sensitivity with key [42] (24, 1221), purpose wording (change entry at 1348)"
+  },
+  {
+   "id": "S2",
+   "status": "resolved",
+   "evidence": "decided: 32 pairs, stratum-interleaved probe fill (key [9, w]), no k = 5 windows (decisions 1613-1623); control-class contrast preregistered (1222); reason amended; solar share unchanged and disclosed: recount 230 of 512 probe controls (45%), 54-62 of 128 per stratum, rehearsal 382 of 512"
+  },
+  {
+   "id": "S3",
+   "status": "resolved",
+   "evidence": "statistics compared (verdict); value control changes r of 65 of 65 pairs; planted S2, S3, S4 and r leaks detected, unchanged code invariant",
+   "residual": "a decision-only leak that bypasses the recorded statistics stays undetectable (inherent)"
+  },
+  {
+   "id": "S4",
+   "status": "resolved",
+   "evidence": "freeze copies pins only from the recount cache with SHA-256 equal to the recount report (changed or republished pin refused); mandatory records; invariance must have passed; pre-cutoff equality with the recount stops on one changed value; outputs checked against their manifests; formal setup refuses a changed pin"
+  },
+  {
+   "id": "S5",
+   "status": "resolved",
+   "evidence": "availability_rule states the consequence; acquisition reports archive_intervals (3 days below 288, none below 274), reproduced here"
+  },
+  {
+   "id": "S6",
+   "status": "resolved",
+   "evidence": "non-confirmatory role stated; runs_amendment (design:1225) written into the design and the freeze record at freezing (dry run: written)"
+  },
+  {
+   "id": "N1",
+   "status": "resolved",
+   "evidence": "consequence stated"
+  },
+  {
+   "id": "N2",
+   "status": "resolved",
+   "evidence": "zero_day_share per unit in world metadata, reproduced"
+  },
+  {
+   "id": "N3",
+   "status": "resolved",
+   "evidence": "S and T under (i) declared descriptive"
+  },
+  {
+   "id": "N4",
+   "status": "resolved",
+   "evidence": "odd wind count releases the last wind probe fragment; all worlds even, no mixed pair (rehearsal and recount), released fragments reproduced"
+  },
+  {
+   "id": "N5",
+   "status": "resolved",
+   "evidence": "disclosed in source.registration_snapshot"
+  },
+  {
+   "id": "N6",
+   "status": "resolved",
+   "evidence": "texts updated; invariance log explains the two calls"
+  },
+  {
+   "id": "N7",
+   "status": "resolved for the re-run outputs",
+   "evidence": "outputs record 7597cfd5",
+   "residual": "NEW-3"
+  },
+  {
+   "id": "N8",
+   "status": "resolved",
+   "evidence": "FetchError and DomainStop give a stop report (exit 5); 20 attempts with pauses up to 900 s for 2026 requests; pin check after the candidate stage"
+  },
+  {
+   "id": "N9",
+   "status": "resolved",
+   "evidence": "check_calendar in acquisition, builder and freeze"
+  },
+  {
+   "id": "N10",
+   "status": "resolved",
+   "evidence": "pairing.siblings (design:61)"
+  },
+  {
+   "id": "N11",
+   "status": "partly resolved",
+   "evidence": "check done against the final files; two statements inaccurate",
+   "residual": "NEW-2"
+  }
+ ],
+ "new_findings": [
+  {
+   "id": "NEW-1",
+   "severity": "should-fix before freezing",
+   "where": [
+    "scripts/wind_freeze_v01.py:39, 115, 168, 228"
+   ],
+   "detail": "The freeze pins one review record (default protocol/TPAMI_WIND_REVIEW_v01.json, whose verdict was not ready). pre_freeze_tasks asks for the review records.",
+   "fix": "Copy this record into the project (e.g. protocol/TPAMI_WIND_REVIEW_v02.json) and pass it with --review; it records the SHA-256 of v01. Or let the freeze pin several review records."
+  },
+  {
+   "id": "NEW-2",
+   "severity": "should-fix before freezing (text)",
+   "where": [
+    "protocol/wind_design_v01.json:1254",
+    "protocol/wind_design_v01.json:1259"
+   ],
+   "detail": "See checks.n11_upload_check.inaccurate. The label is unaffected.",
+   "fix": "Write '88 semi-scheduled wind units' and state that the pre-cutoff range lies in that study's training (2021-2022), selection (2023) and Test 1 (2024-2025) periods."
+  },
+  {
+   "id": "NEW-3",
+   "severity": "note",
+   "where": [
+    "data/domains_*/wind_*/acquisition/acquisition_report.json, worlds/manifest.json, capacity_report.json, invariance_report.json (design_sha256 7597cfd5)",
+    "scripts/wind_freeze_v01.py:128-131"
+   ],
+   "detail": "The outputs record design 7597cfd5, which is not kept in the project; the freeze does not compare it with the frozen design. The differences are confined to prior_contact (this record).",
+   "fix": "Keep the 7597cfd5 text in the project or state the design versions in the freeze record; no re-run is needed for prior_contact edits."
+  },
+  {
+   "id": "NEW-4",
+   "severity": "note",
+   "where": [
+    "protocol/wind_design_v01.json:1284-1519 (changes_after_rehearsal)",
+    "protocol/TPAMI_WIND_REHEARSAL_2025_REPORT_v01.md:201-202"
+   ],
+   "detail": "No dated change entry for the 2026-11-08 prior-contact edit; the report still says prior_contact is unchanged.",
+   "fix": "Add the entry; update the report line."
+  },
+  {
+   "id": "NEW-5",
+   "severity": "note (residual of B1)",
+   "where": [
+    "scripts/acquire_wind_v01.py:716-718",
+    "scripts/acquire_wind_v01.py:236-239, 700-701"
+   ],
+   "detail": "The gate checks that the listed parts hold a row on every day, not every DUID: a FILE01 with all days but only some DUIDs passes (probe case file01_all_days_some_duids), and the missing units would fail rule A. Unlikely: all 65 months 2020-08..2025-12 are single files. A listing body that fails valid_listing is retried for about 2.8 h per start (nothing cached).",
+   "fix": "Optional: also require rows of every candidate DUID that has rows in 2026-09."
+  },
+  {
+   "id": "NEW-6",
+   "severity": "note",
+   "where": [
+    "scripts/wind_freeze_v01.py:165",
+    "protocol/wind_design_v01.json:1227, 1233"
+   ],
+   "detail": "The tests-log path is recorded as given (an absolute path would enter the record); prior_contact names the earlier project by a home-relative folder path.",
+   "fix": "Run the freeze from the project root with a relative --tests-log; name the earlier project without a local path."
+  }
+ ],
+ "verdict": {
+  "ready_to_freeze": "yes, after NEW-1 and NEW-2 (NEW-3 and NEW-4 recommended); no re-run needed",
+  "where": "where the recount response cache is kept (<cache>: 136 responses and requests.jsonl, unchanged since round 1). Run from the project root with numpy 2.2.6: wind_freeze_v01.py --tests-log data/domains_rehearsal_v01/wind_2025_tests.log --source-cache <cache> --review <the v02 copy>. To freeze on another computer, copy <cache> with its request log and check every SHA-256 against the recount report first. The frozen design, the freeze record and data/domains_snapshot_v01/wind/raw (56 files, about 1.2 GB) must travel with the project to the formal run."
+ },
+ "not_checked": [
+  "the formal run itself (2026 files); the 48-unit scorer mode of layout_24_pairs (not written, layout not used)",
+  "max_duid recomputed by re-parsing (bounded from both sides instead)",
+  "the runs amendment (written after the formal worlds)"
+ ],
+ "code": {
+  "<review>/round2/code/aggregate.py": "84204d520e9ce5f13984a3078f36a5b49e3f18875bdeddbe8f52cdb334b04171",
+  "<review>/round2/code/build_record_v02.py": "5063bfad3ef33321fed7663b94c1f490f079102db144f56727f68dfa800d2791",
+  "<review>/round2/code/cachelib.py": "518802332787208c59c4ffe7771b5b9945f7c7ee6e687e8fc9f96d8764163174",
+  "<review>/round2/code/compare_rehearsal.py": "a3b67fd241eb7fb87c3f09e099b96a641f896eade17164eeee6e97d06122c162",
+  "<review>/round2/code/freeze_dry_run.py": "99be049d1790f52eeed54a3f46353e60e76a7776fc8e5e2dc26d4e010bbed9dc",
+  "<review>/round2/code/parse_scada.py": "02d62971d41868503bfbb23ae3c6c332a4f1d9c84664c09172b68c22d99d1166",
+  "<review>/round2/code/paths.py": "73bdcfc13336c5477a312951d150faa886be3d4a017e089d81c2cf8927aafc68",
+  "<review>/round2/code/pipeline.py": "d97490c09478a3aa18e81070be439ca5a35bb45813db74791dd1edb81da21d79",
+  "<review>/round2/code/probe_b1_gate.py": "80604a92cf0f300d2585478353d8d6e77b31f57eebc3b6dfdc35fd72f97428ec",
+  "<review>/round2/code/probe_s3_leaks.py": "3f71bd79db69be6be767e5daa1d062ad814996243134dade7d77376ca6c3d74d",
+  "<review>/round2/code/registration.py": "3d1c3f1d0ed0d4b7cd576f2db75c1856fcff24af0e60a8588d150037447a5090",
+  "<review>/round2/code/run_daily.py": "27bb6736e737bdb6c2f92656d50602bd72f7eeae631f28e1f779e092b80e6c60",
+  "<review>/round2/code/run_recount.py": "c74eca4a2ed6b28b54a6c364affd2b16fbccbda7713491c919e5dd2750678be1",
+  "<review>/round2/code/run_rehearsal.py": "13ad6d0f81f7643854ec8f8e162457f66641d33b8606275dfe12335e7142f1e8",
+  "<review>/round2/code/run_tests_copy.py": "f0b629b3c66e5c619fe336baae9b2ace86691ebbfce2d4b7abdff3c805e88091"
+ },
+ "logs": {
+  "<review>/round2/logs/compare_recount_round2.json": "4d5e5c84085e289a0d43b447e0614de1a6278cebcb4efce8f5c7f61a5f45795a",
+  "<review>/round2/logs/compare_rehearsal_round2.json": "229f6ff2f764842a1e25670bcde86c7ad35fe91ec129257dadb6704aeffa4cd1",
+  "<review>/round2/logs/freeze_dry_run.json": "0fc93e3ee6336222fe0317917f7cc3ca74fcda85405a871486b8a21f3dda596a",
+  "<review>/round2/logs/freeze_dry_run_record.json": "838246229b26eaefaa2e87cf784d7057086407a050a33d7f12b9efb6d72da085",
+  "<review>/round2/logs/invariance_rerun.log": "f6ea0e8be8c77571336b51108a3dc7853e4f4691225bab0c2d88ac90de7f2762",
+  "<review>/round2/logs/invariance_rerun_report.json": "eaa4551bc18e8cf62d9e6ca7b071de7b85e15aff094de3815d2a263fd1c77515",
+  "<review>/round2/logs/n11_upload_sha256.txt": "8a6512a364a3879c8f6def447215403e2f5469b2cfff4f74bfaa25ffd27a7207",
+  "<review>/round2/logs/probe_b1_gate.json": "834d63feb5e82c082f7bc76fc5acd3e9f967e62930efd5611fa581ff240a5a37",
+  "<review>/round2/logs/probe_s3_leaks.json": "66a3c6962847179d72d0a6efcc6827804458b5f226cdf8f4b971e3f6dd09f6b6",
+  "<review>/round2/logs/probe_s3_leaks.log": "7b1013abc3deb6de7f09de32c1b2b8d9b0aeca945fa9ce92c3623dc8a61977e5",
+  "<review>/round2/logs/run_recount_round2.log": "2784d833119563531abfd0852d556fc68c3befcc43fdd03b5effb9129e7f8f21",
+  "<review>/round2/logs/tests_copy.json": "f92df6ad47e2da1cc512d61c2513e0d00b4424f7cafda087f83a0fd83a7e0535",
+  "<review>/round2/logs/tests_copy.log": "cb66a7e6696b74c667331adbeb926ca67aaa2a0f9210eb8b76d6c8af9e896ec0"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. Decisions are given by their content and date only. Internal remarks are removed. No rule, number or conclusion is changed.",
+  "original_sha256": "10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc",
+  "fields": [
+   "decided",
+   "reason",
+   "timing"
+  ],
+  "reason": "wording of decisions; internal remark"
+ },
+ "amendment_id": "tpami_domains_gpu_amendment_v01",
+ "status": "frozen_before_any_job_of_the_three_domains",
+ "created_date_perth": "2026-11-11",
+ "applies_to": {
+  "usgs": {
+   "path": "protocol/usgs_design_v01.json",
+   "sha256": "2850c294af3a2b7521cf864cd8eab7f8365bed678ea2c248653517e46f280884",
+   "freeze_record": "protocol/usgs_freeze_record_v01.json"
+  },
+  "ghcn": {
+   "path": "protocol/ghcn_design_v01.json",
+   "sha256": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+   "freeze_record": "protocol/ghcn_freeze_record_v01.json"
+  },
+  "wind": {
+   "path": "protocol/wind_design_v01.json",
+   "sha256": "892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2",
+   "freeze_record": "protocol/wind_freeze_record_v01.json"
+  }
+ },
+ "also_changes": "the gpu item of the registered draft protocol/tpami_domain_runs_design_v01.json and of the wind run design to be written",
+ "item": {
+  "designs_say": "as the Wikipedia main grid (protocol/tpami_main_wiki_design_v01.json: recipe, frozen learning rates, sessions per family and world group, GPU, nonfinite rule)",
+  "main_grid_gpu_rule": "NVIDIA A100-SXM4-40GB for every session; driver recorded (Block 1: 580.82.07); a different driver is reported, not a stopping condition",
+  "amended_rule": "Every session of the station domains and of the wind domain runs on an NVIDIA A100-SXM4-40GB or an NVIDIA A100-SXM4-80GB. A session uses one GPU model (one Colab runtime); the model and the driver are recorded in every job record; the notebook stops when a job reports another GPU than the one checked at the start of the session. The sessions of one family and domain may run on different models of the two."
+ },
+ "reason": "The 40 GB model was often not available on Colab when the Wikipedia emulation sessions were started (2026-11-10); a runtime with the 80 GB model was then refused by the notebooks. The station domains need up to 16 training sessions and six emulation sessions; the wind domain adds further sessions.",
+ "why_the_results_do_not_depend_on_it": [
+  "The two models are the same GPU with different memory. A training job of the main grid allocated at most 4.11 GB (10^9 bytes; per family: chronos2 2.88, moirai2 0.22, timesfm25 3.43, tirex 4.11 GB), an emulation job of the rehearsal at most 20.5 GB.",
+  "No design item requires equal numbers across sessions. Inside a session, the repeat of the first training job is compared with the original and the result is reported, and the self-test of an adapter gate requires a bitwise repeat inside its own job. Across the sessions of a family and domain the analysis requires equal hashes of the initial model state; this is a hash of the loaded parameters (equal in all sessions so far, all on the 40 GB model). A different hash on the 80 GB model would stop the analysis of that family and domain and would be reported.",
+  "Every estimand is a contrast between models trained in the same session on the same world (a policy against its control).",
+  "Bit-identical results on the two models are neither assumed nor required; if the sessions of a family and domain run on both models, this is reported with the session list."
+ ],
+ "unchanged": "everything else in the three designs, the registered analysis plan and its reading rules, the recipe, the learning rates, the session structure, the nonfinite rule",
+ "wikipedia": "the Wikipedia main grid and the Wikipedia emulation sessions ran on the NVIDIA A100-SXM4-40GB only",
+ "timing": "drafted on 2026-11-11 (Perth) before any formal data of the three domains existed; the formal wind acquisition ran later that day, before this amendment was frozen. The amendment concerns the GPU model only and uses no data. Frozen on 2026-11-11 before any training, evaluation or emulation job of the three domains and before the formal acquisition of the station domains (from 2026-11-20); registered with the second OSF addendum before that date",
+ "implementation": {
+  "status": "not done yet; done in the draft domain run scripts before the domain run design is frozen, and recorded in README.md",
+  "frozen_file_not_changed": "scripts/run_tpami_lr_pilot_v01b.py holds the constant REQUIRED_GPU and compares it with the GPU name in run_adapter_job and run_chronos_job; the file stays unchanged. Every job is a separate process, so the domain runner sets that module constant at the start of every job of every kind (gate, base evaluation, training, repeat) to the GPU of the session, after checking it against the two allowed models (as scripts/run_gradpred_domain_v01.py does for its gate jobs)",
+  "files_to_change": [
+   "protocol/tpami_domain_runs_design_v01.json (gpu item)",
+   "scripts/run_tpami_domain_v01.py (allowed list; sets the constant in every job)",
+   "scripts/build_tpami_domain_colab_v01.py (allowed list and notebook text)",
+   "scripts/verify_tpami_domain_session_v01.py (GPU in the allowed list and the same in every job of the session)",
+   "scripts/analyze_tpami_domain_v01.py (GPU of a job equal to the GPU of its session)",
+   "their tests"
+  ]
+ },
+ "decided": "2026-11-10 and 2026-11-11 (range: these two models; no other GPU)",
+ "frozen_with": "protocol/gradpred_domain_prediction_freeze_record_v01.json"
+}

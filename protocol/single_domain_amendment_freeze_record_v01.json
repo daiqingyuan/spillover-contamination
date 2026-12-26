@@ -1,0 +1,25 @@
+{
+ "record_id": "single_domain_amendment_freeze_record_v01",
+ "created_utc": "2026-11-18T09:45:46.314762+00:00",
+ "files": {
+  "protocol/single_domain_amendment_v01.json": "145ba201f80b1e5b6d77cde6062d6c0a611bb84f4d5d3755bbd26e38b010c2c4",
+  "scripts/station_domain_set_v01.py": "e2660a9cb763b7d0ec78513d406a871d7217eeff93b86135bdbd92845f87a829",
+  "scripts/formal_launch_v01.py": "76f8cd89746e261b0d5e80b2dbfdb10941ce9043be951675379dfafb6446ce5b",
+  "scripts/single_domain_gate_v01.py": "14c1522f5cc0973ce1c9495c23cb216b8599ea9611bc46267019761612d6cc80"
+ },
+ "recorded": {
+  "scripts/freeze_tpami_domain_runs_v01.py": "81dedfb48001f18af304ffe5256cbcae51c5db0a04fbabfd09b4cecda174a9d2",
+  "scripts/build_gradpred_domain_colab_v01.py": "b604789d7d46306741dae7052fb5b3641a0b4d57dc65347baf0cb9829c82a744",
+  "scripts/freeze_gradpred_domain_later_v01.py": "635aa55f59c1eba68bed2bb6f965f2b7591a2993384470333b583569437a7f6f",
+  "scripts/build_tpami_domain_colab_v01.py": "4677bdd6117620ffc1eb5620becf0ad9570ad5014dafe528063a086ecf1ff964",
+  "scripts/test_single_domain_gate_v01.py": "9a8bf76ff64fa2fbb4c5e4c8982b122c650a31ba43dba24fa5ad7d1fe4d72954",
+  "scripts/test_single_domain_paths_v01.py": "4a44e983491be12060e91a13df3da5b6974421a5818d3eaedfc9b12e372d774a",
+  "scripts/test_freeze_single_domain_amendment_v01.py": "76029675bd5d9ce510a74ded518edb9065231b9d683c88bcfff72b09f3311a3f",
+  "scripts/check_single_domain_equivalence_v01.py": "9a43a02879c3852a1ea890948dc481c36f4b26d8754ad6e2c57327e30c3a0783",
+  "scripts/freeze_single_domain_amendment_v01.py": "a7e2029549a4d56c37c110e11a278de6e4083bcf420bdbeb119c5ae5d863621d",
+  "scripts/record_single_domain_registration_v01.py": "78f3e5195b37f926bb232df22e9247e374c4cc39e2ca06197d4a99a3ac8bf811",
+  "evidence/single_domain_amendment_v01/TESTS_v03.log": "c78bcf1de4940e382fcc33bebcab2b6eb4d341f552c5fdbf4ebc4ddcc925dfce",
+  "evidence/single_domain_amendment_v01/EQUIVALENCE_v02.json": "27a6bfe2d91f69220d6f0f53a1f9a9faa66899e01cc09a056e783ed97e25c55d"
+ },
+ "note": "Frozen before the OSF registration of the amendment and before any formal request of either station domain. scripts/station_domain_set_v01.py checks every file of files at each use; recorded holds the SHA-256 at the freeze of the changed scripts, the tests and their results, and a later change of one of them is reported as a deviation with both versions."
+}

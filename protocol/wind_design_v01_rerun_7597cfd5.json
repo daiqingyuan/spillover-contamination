@@ -1,0 +1,1617 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-20). The original is not part of this release; its SHA-256 is original_sha256. An internal remark is removed from the prior-contact statement. Further internal remarks and the folder name of another project are removed (2026-12-23). No rule, number or conclusion is changed.",
+  "original_sha256": "7597cfd5c405c6f7b060c3d89ed675a195e780161fecc86d784a15126cfee487",
+  "fields": [
+   "draft_note",
+   "pre_freeze_tasks",
+   "prior_contact"
+  ],
+  "reason": "internal process record"
+ },
+ "design_id": "tpami_aemo_wind_v01",
+ "status": "draft_not_frozen",
+ "created_date_perth": "2026-11-07",
+ "purpose": "Energy domain of the TPAMI expansion (option B, decided 2026-11-07): daily mean output (MW) of AEMO semi-scheduled wind stations from DISPATCH_UNIT_SCADA. Same estimands, policies, fragment layout, training and evaluation as the Wikipedia main grid, in eight worlds with non-overlapping pre targets (p = 2026-01-01 + 16w; the worlds share most pairs and adjacent calendars, worlds.overlap); the control probe slots come from wind reserve stations' calendar-aligned windows of earlier years, completed by labelled solar windows where wind windows run short (design v03 sections 1.2 and 5; decisions: fragment_pool_capacity). Every wind result is labelled a non-blind supplementary domain (prior_contact).",
+ "design_document": "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md sections 1, 5 and 6; if this JSON and v03 differ, this JSON governs once frozen",
+ "draft_note": "Draft written on 2026-11-07 without network access and without opening any data file (only the count report data/domains_feasibility_v01/wind_count_2025/wind_count_report.json was read); revised the same day to the decisions recorded in 'decisions'. It mirrors protocol/usgs_design_v01.json and protocol/ghcn_design_v01.json where the concept carries over and says so where a station rule does not; a field marked '(decisions: <item>)' implements the decision of that name.",
+ "non_blind_label": "every table, figure and number of this domain is labelled 'non-blind supplementary domain' (design v03 sections 5 and 6); wind results enter no confirmatory claim of the paper (changes_after_rehearsal 2026-11-08, review S6)",
+ "master_seed_string": "tpami_aemo_wind_v01|nem_dispatch_unit_scada_wind|option_b_greedy_pairs|2026-11-07",
+ "master_seed": 3232593668,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16); checked at run time by every script (value as in design v03 section 1.3, recomputed for this draft)",
+ "numpy_version": "2.2.6",
+ "random_numbers": {
+  "rule": "every draw is numpy.random.default_rng(numpy.random.SeedSequence([master_seed, key...])) with the keys of design v03 section 1.3; the canonical order before each permutation is written next to it",
+  "keys_used": {
+   "[3, s, w]": "stratum s, world w: permutation of the stratum's pairs (v03 section 5; the station designs use [3, s] with positions 8w..8w+7); canonical order = the stratum's pairs in rank order (strata)",
+   "[6]": "wind reserve station order: every candidate wind station (candidate_set) sorted by STATIONID string, then permuted",
+   "[8]": "new key (decisions: pv_fallback): order of the solar stations (candidate_set.solar_stations sorted by STATIONID string, then permuted); v03 gives no order for them and key 8 is not in its key table",
+   "[9, w]": "new key (changes_after_rehearsal 2026-11-08): world w's order of the strata within every round of the probe-slot order (reserves.fill_order): default_rng(SeedSequence([master_seed, 9, w])).permutation(4) of the canonical order 0, 1, 2, 3, one permutation per world used in every round; key 9 is in no key table of v03 or the other designs",
+   "[10, w]": "training seed, as Block 1",
+   "[11, w, round]": "batch order, as Block 1",
+   "20-29": "policies exactly as scripts/tpami_policies_v01.py: Z [20, w]; R [21, w]; L [22, w, s] and [23, w]; Q [24, w, s] and [25, w]; S [26, w, s] and [27, w]; T [28, w, s] and [29, w]",
+   "[40]": "cross-domain ratio bootstrap: SeedSequence([3232593668, 40]) as protocol/tpami_analysis_plan_v01.json bootstrap.cross_domain_ratio",
+   "[42]": "new key (changes_after_rehearsal 2026-11-08, review S1): pair-cluster bootstrap of analysis_preregistered: rng = default_rng(SeedSequence([master_seed, 42])); for each of 10,000 draws, for s = 0, 1, 2, 3 in turn, rng.integers(0, P_s, size=P_s) over the P_s pairs of stratum s in rank order (strata); key 42 is in no key table of v03 or the other designs (40: world bootstrap, 41: spatial bootstrap)"
+  },
+  "keys_not_used": "[5, tier] (no candidate-pair order: the pairs come from the greedy matching), [7, 1] and [7, 2] (no feasibility trial: the pre-freeze count used every station), [41] (no spatial clusters), [2] and [4] (Wikipedia only)",
+  "trailing_zeros": "SeedSequence ignores trailing zero words: [3, s, 0] draws the same stream as [3, s], [10, 0] the same as [10], and [9, 0] (world 0's probe-slot strata order) the same as [9]; no draw of this domain uses the shorter keys, so nothing collides, but tests must not assume the streams differ",
+  "perturbation_key": "the invariance test uses key [97], not a design key (as scripts/invariance_test_station_v01.py)"
+ },
+ "source": {
+  "archive": "AEMO NEMWEB MMSDM monthly archive, one DATA directory per archive month: 'https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/{y}/MMSDM_{y}_{m:02d}/MMSDM_Historical_Data_SQLLoader/DATA/' + urllib.parse.quote(file name). File names (changes_after_rehearsal 2026-11-08): 'PUBLIC_DVD_{TABLE}_{y}{m:02d}010000.zip' for the archive months up to 2024-07 (the only name under which they are published) and 'PUBLIC_ARCHIVE#{TABLE}#FILE01#{y}{m:02d}010000.zip' from 2024-08 on (the URL pattern of scripts/count_wind_candidates_v01.py; further parts of a 2026 month as in fetch_failures); both hold the same 'I' and 'D' rows (the DISPATCH_UNIT_SCADA files up to 2024-09, the DVD-named ones and the FILE01 files of 2024-08 and 2024-09, have no LASTCHANGED column; it appears from 2024-10 and is not used). The DATA listings (the directory URLs) are read for the archive-layout check of fetch_failures and, in the formal run, for the 2026 months",
+  "tables": {
+   "DISPATCH_UNIT_SCADA": "values: DUID, SETTLEMENTDATE, SCADAVALUE; one file per archive month",
+   "DUDETAILSUMMARY": "registration: DUID, STATIONID, REGIONID, SCHEDULE_TYPE, DISPATCHTYPE, START_DATE, END_DATE (VERSIONNO and LASTCHANGED where present)",
+   "DUALLOC": "DUID to GENSETID (EFFECTIVEDATE, END_DATE, VERSIONNO and LASTCHANGED where present)",
+   "GENUNITS": "GENSETID, CO2E_ENERGY_SOURCE, LASTCHANGED (no effective dates)"
+  },
+  "file_reading": "the first member of the ZIP whose name ends in .csv (case-insensitive), read as latin-1 CSV; a row whose first field is 'I' gives the column names (fields from the fifth on); rows whose first field is 'D' are data (fields from the fifth on); as table_rows() of the count script",
+  "client": "the cached client of scripts/acquire_usgs_v01.py (byte-for-byte cache keyed by URL with UTC time and SHA-256, atomic writes, generic project User-Agent, no personal contact), in a subclass for AEMO: no API-key header; a 200 body is accepted only if it is a ZIP holding a CSV with an 'I' row and at least one 'D' row (otherwise it is rejected, never cached and retried as an error); HTTP 404 handling in fetch_failures",
+  "retries": "as the station designs: HTTP 429 waits as Retry-After says (seconds or HTTP date; 60 s if absent; 30 s if under 1 s), not counted as an attempt, at most 6 hours of such waiting per request; every 5xx, network error and rejected body: exponential backoff, at most 10 attempts; then a recorded fetch failure (fetch_failures); in the formal run every request of a 2026 month (DATA listings and parts) follows the same rules with up to 20 attempts and pauses up to 900 s (about 2.8 hours of backoff), so that a NEMWEB maintenance period does not become a recorded failure (changes_after_rehearsal 2026-11-08, review N8)",
+  "registration_snapshot": "DUDETAILSUMMARY, DUALLOC and GENUNITS of the 2025-12 archive month (wind and solar station sets), pinned at freezing (URL, SHA-256, UTC time) in protocol/wind_freeze_record_v01.json and read only from that pin by the formal run (formal_mode); the recount compares the wind station set with the 77 stations of the count; disclosure (changes_after_rehearsal 2026-11-08, review N5): every one of the 22,325 DUDETAILSUMMARY rows of the 2025-12 archive, including the in-effect rows of all 193 candidate DUIDs, has LASTCHANGED 2026-01-09, so the table was rewritten after the cutoff; these are registration attributes, not output values, and LASTCHANGED, equal on every row, decides no in-effect row; in the 2024-12 snapshot of the rehearsal only 2 rows have LASTCHANGED after its cutoff, none of a candidate DUID, so the rehearsal could not exercise this"
+ },
+ "candidate_set": {
+  "in_effect_rows": "DUDETAILSUMMARY: for each DUID the rows with START_DATE <= 2025-12-31 < END_DATE (date parts, '/' read as '-'; an empty END_DATE is open), and among them the row with the largest (START_DATE, VERSIONNO as an integer, LASTCHANGED); the count script compared VERSIONNO as a string, and the recount reports whether the station set changes. Readings (changes_after_rehearsal 2026-11-08): a missing or empty VERSIONNO counts as 0 (DUDETAILSUMMARY of the 2024-12 and 2025-12 archives has no VERSIONNO column, so its rows are ordered by START_DATE and LASTCHANGED); an exact tie of (START_DATE, VERSIONNO, LASTCHANGED) takes the later row in file order, as in the count script (no in-effect DUDETAILSUMMARY row is tied in either snapshot: 728 DUIDs in 2025-12, 678 in 2024-12); comparing VERSIONNO as a string changes neither the wind nor the solar set of either snapshot",
+  "filter": "SCHEDULE_TYPE (upper case) equal to 'SEMI-SCHEDULED' and DISPATCHTYPE (upper case) equal to 'GENERATOR'; the DUID's GENSETID from DUALLOC (the row in effect on 2025-12-31, chosen as for DUDETAILSUMMARY with EFFECTIVEDATE as start, when DUALLOC has EFFECTIVEDATE; otherwise the last row of the DUID in file order); the GENUNITS row of that GENSETID with the latest LASTCHANGED (ties: the later row in file order); CO2E_ENERGY_SOURCE stripped and lower-cased equal to 'wind'. Ties (changes_after_rehearsal 2026-11-08): DUALLOC, which has EFFECTIVEDATE and VERSIONNO, lists two to five GENSETIDs for some DUIDs at the same (EFFECTIVEDATE, VERSIONNO, LASTCHANGED): 58 DUIDs in the 2025-12 archive (20 of them wind or solar candidates) and 55 in the 2024-12 archive (17 candidates); such an exact tie takes the later row in file order, as in the count script, and for no candidate DUID do the tied GENSETIDs differ in CO2E_ENERGY_SOURCE, so the wind and solar sets do not depend on the tie rule",
+  "unit": "a station (STATIONID) with the set of its candidate DUIDs fixed from this snapshot; its region is the REGIONID of its rows; all NEM regions are included (QLD1 and TAS1 are not dropped, design v03 section 5)",
+  "evaluation_candidates": "every candidate station; the requirement to be operating before 2024-10-26 is enforced only through S1 (valid data on every day from 2024-10-26); there is no registration-date test",
+  "reserve_universe": "the same candidate stations: in world w every candidate station that is not a member of one of w's pairs (including an odd remainder and members of pairs that fail A); no operating-start requirement, only valid fragment windows",
+  "solar_stations": "solar (photovoltaic) stations for the reserve sequences: DUIDs of the same snapshot that pass in_effect_rows and filter except that CO2E_ENERGY_SOURCE (stripped, lower-cased) equals the value GENUNITS uses for solar units; that value is 'Solar' (stripped and lower-cased: 'solar'; read from the GENUNITS table of the 2025-12 archive on 2026-11-08, where 147 rows carry it), giving 108 solar stations with 109 DUIDs (111 STATIONIDs before GULLRGWF, KEP and PAREP, which also hold wind candidate DUIDs, are left out); grouped by STATIONID with summed DUIDs and a fixed DUID set, like wind stations; a STATIONID that also holds wind candidate DUIDs is left out; solar stations are never evaluation units",
+  "count_at_draft": "77 stations (NSW1 17, QLD1 8, SA1 25, TAS1 3, VIC1 24)"
+ },
+ "pairing": {
+  "stations": "candidate stations passing S1-S4 (screening_rules_evaluation), sorted by STATIONID string (count: n = 74)",
+  "measure": "r = Pearson correlation of the first differences of the 128 daily means of the shared screening window 2025-08-26..2025-12-31 (127 differences) between the two stations; 0 when either variance is 0",
+  "computation": "pure Python, no third-party library (v03 section 5): the stored float32 daily means converted to Python floats; first differences; means, centred cross-products and squares summed with math.fsum; r = fsum(u*v) / sqrt(fsum(u*u) * fsum(v*v)); ties are exact float equality",
+  "excluded_station_pairs": "station pairs that are degenerate (degenerate_pair) are removed from the list before the matching (decisions: near_duplicates_and_copied_records)",
+  "greedy": "all station pairs (smaller id, larger id) sorted by r descending, ties by (smaller id, larger id) as strings ascending; walk the list and take a pair when neither station is taken yet, until no pair can be taken (greedy_pairs() of the count script); maximum-weight matching is not used",
+  "odd_remainder": "when n is odd, the station left over is a reserve candidate only",
+  "after_matching": "the formed pairs (P_greedy; count: 37) then face A (availability_rule); a pair with a member failing A is dropped whole and never re-paired; P denotes the number of pairs passing A, and strata, worlds and fallbacks use this P",
+  "members": "member 0 = the smaller STATIONID (Python string order), member 1 = the other",
+  "siblings": "the two members of a pair are siblings in the sense of sigma_sib (changes_after_rehearsal 2026-11-08, review N10): statistical pairs formed by the greedy matching on r, not physical neighbours; stratum 0 holds forced weak pairs (count: r 0.031-0.705) and the top stratum stages or neighbours of one wind farm (HORNSDAL2/HORNSDAL3 0.994), where sigma_sib can approach tau; the lag correlations of every formed pair are logged (time_alignment_rule)",
+  "not_carried_over": "mutual nearest neighbours, distance tiers, HUC grouping and the candidate-pair order with key [5] of the station designs: v03 replaces distance pairing by the greedy matching, and no coordinates are taken from the AEMO tables used here"
+ },
+ "values": {
+  "variable": "station output in MW: the sum of SCADAVALUE over the station's DUIDs per 5-minute interval; negative values are used as published",
+  "interval_present": "a DUID-interval is present when the files hold a row for that DUID and SETTLEMENTDATE whose SCADAVALUE parses as a finite float; rows repeated with the identical SCADAVALUE string count once; rows with conflicting values make that DUID-interval missing and are logged; rows of DUIDs outside the candidate wind and solar stations are ignored (decisions: aggregation_edge_cases)",
+  "station_interval": "present when every DUID of the station is present; its value is the float64 sum",
+  "timestamps": "SETTLEMENTDATE is the end of the interval, in NEM time as published (no time-zone conversion); parsed from its first 19 characters with '/' read as '-' (format %Y-%m-%d %H:%M:%S), as the count script; a timestamp not on a 5-minute boundary is logged and ignored",
+  "day": "day d holds the 288 intervals ending at d 00:05, d 00:10, ..., d+1 00:00, i.e. (d 00:00, d+1 00:00]; an interval ending at 00:00 belongs to the previous day",
+  "valid_day": "at least 274 of the 288 station-intervals present",
+  "daily_value": "arithmetic mean of the present station-intervals of a valid day, computed in float64 and stored as float32; every rule and array reads the stored float32 value (identity rules compare float32 values; correlations and MAE are computed in float64 from them)",
+  "record": "for rule A and for the positions of missing records kept by the invariance test, a day has a record when it is valid (interval presence only; values are not read)",
+  "file_assignment": "a day up to 2025-12-31 is computed only from files of archive months up to 2025-12 (if the interval ending 2026-01-01 00:00 sits only in the 2026-01 file, day 2025-12-31 has at most 287 intervals and is still valid with 274); a day from 2026-01-01 on uses every file that holds its intervals (decisions: aggregation_edge_cases)",
+  "duid_set": "fixed from the registration snapshot; in a period before one of a station's DUIDs reported, the station's intervals are missing, so its fragments from that period are invalid",
+  "requests": "DISPATCH_UNIT_SCADA monthly files 2021-08..2026-10 (63 files): 2021-08..2025-12 are pre-cutoff (wind and solar reserve fragments, screening, evaluation history; pinned at freezing), 2026-01..2026-10 post-cutoff (rule A and evaluation arrays); the earliest date used is 2021-08-26 (wind probe window k = 4 of w = 0), the latest 2026-10-08; solar fragments use 2021-10-26..2025-05-08 (background windows k = 0..2 and previous-year same-date windows); file names as in source.archive (changes_after_rehearsal 2026-11-08): 2021-08..2024-07 (36 files) under the PUBLIC_DVD_ name and 2024-08..2026-10 (27 files) under the FILE01 pattern, with any further parts of a 2026 month (fetch_failures); of the rehearsal's files 2020-08..2025-10, 48 are DVD-named and 15 FILE01 files",
+  "order_independence": "screening and assignment never depend on the order in which files are read"
+ },
+ "windows": {
+  "relative_to_p": {
+   "pre": {
+    "context": "p-128..p-1",
+    "target": "p..p+15"
+   },
+   "post_near": {
+    "context": "p-112..p+15",
+    "target": "p+16..p+31"
+   },
+   "post_far": {
+    "context": "p+25..p+152",
+    "target": "p+153..p+168"
+   },
+   "train_internal_pre_context_eval": {
+    "context": "p-144..p-17",
+    "label": "p-16..p-1"
+   },
+   "train_early_history_eval": {
+    "context": "p-432..p-305",
+    "label": "p-304..p-289"
+   },
+   "background_pool_k0": {
+    "context": "p-797..p-670",
+    "label": "p-669..p-654"
+   },
+   "note": "offsets in days; with p = 2026-05-01 every window equals Block 1 (rechecked for this draft)"
+  },
+  "worlds": "p_w = 2026-01-01 + 16w days, w = 0..7; directory world_01 is w = 0; the last post_far target is 2026-09-23..2026-10-08",
+  "calendar_aligned_fragments": "probe windows k (k = 1..4): label first day = the calendar date of p moved back k years (p is never 29 February); the fragment is the 128 consecutive calendar days before that day plus the 16 consecutive days from it (a context containing 2024-02-29 starts one calendar day later in month-day terms, e.g. w = 4, k = 2: 2023-10-30); background windows k (k = 0, 1, 2): the same rule with the label first day = the calendar date of p-669 moved back k years, k = 0 being the offset window above (decisions: background_year_shift); wind and solar fragments use the same windows",
+  "shared_screening_window": [
+   "2025-08-26",
+   "2025-12-31"
+  ],
+  "shared_screening_window_use": "w = 0's pre context; S2-S4, the pairing correlation, every similarity measure and the scales of all eight worlds use only this window (v03 section 5): for w >= 1 a world's own pre context contains post-cutoff days, including earlier worlds' targets",
+  "s1_union": [
+   [
+    "2024-10-26",
+    "2025-07-08"
+   ],
+   [
+    "2025-08-10",
+    "2025-12-31"
+   ]
+  ],
+  "availability_range": [
+   "2026-01-01",
+   "2026-10-08"
+  ],
+  "evaluation_data_range": [
+   "2024-10-26",
+   "2026-10-08"
+  ],
+  "pair_rule_period": [
+   "2024-10-26",
+   "2025-12-31"
+  ],
+  "pair_rule_period_note": "the evaluation data range through the cutoff, used by degenerate_pair and the logged lag correlations (recent window 2025-01-01..2025-12-31)",
+  "by_world": [
+   {
+    "w": 0,
+    "world_key": "world_01",
+    "p": "2026-01-01",
+    "pre_context": [
+     "2025-08-26",
+     "2025-12-31"
+    ],
+    "pre_target": [
+     "2026-01-01",
+     "2026-01-16"
+    ],
+    "post_near_context": [
+     "2025-09-11",
+     "2026-01-16"
+    ],
+    "post_near_target": [
+     "2026-01-17",
+     "2026-02-01"
+    ],
+    "post_far_context": [
+     "2026-01-26",
+     "2026-06-02"
+    ],
+    "post_far_target": [
+     "2026-06-03",
+     "2026-06-18"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-08-10",
+      "2025-12-15"
+     ],
+     "label": [
+      "2025-12-16",
+      "2025-12-31"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2024-10-26",
+      "2025-03-02"
+     ],
+     "label": [
+      "2025-03-03",
+      "2025-03-18"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2023-10-27",
+       "2024-03-02"
+      ],
+      "label": [
+       "2024-03-03",
+       "2024-03-18"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2022-10-26",
+       "2023-03-02"
+      ],
+      "label": [
+       "2023-03-03",
+       "2023-03-18"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2021-10-26",
+       "2022-03-02"
+      ],
+      "label": [
+       "2022-03-03",
+       "2022-03-18"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-08-26",
+       "2024-12-31"
+      ],
+      "label": [
+       "2025-01-01",
+       "2025-01-16"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-08-26",
+       "2023-12-31"
+      ],
+      "label": [
+       "2024-01-01",
+       "2024-01-16"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-08-26",
+       "2022-12-31"
+      ],
+      "label": [
+       "2023-01-01",
+       "2023-01-16"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-08-26",
+       "2021-12-31"
+      ],
+      "label": [
+       "2022-01-01",
+       "2022-01-16"
+      ]
+     }
+    }
+   },
+   {
+    "w": 1,
+    "world_key": "world_02",
+    "p": "2026-01-17",
+    "pre_context": [
+     "2025-09-11",
+     "2026-01-16"
+    ],
+    "pre_target": [
+     "2026-01-17",
+     "2026-02-01"
+    ],
+    "post_near_context": [
+     "2025-09-27",
+     "2026-02-01"
+    ],
+    "post_near_target": [
+     "2026-02-02",
+     "2026-02-17"
+    ],
+    "post_far_context": [
+     "2026-02-11",
+     "2026-06-18"
+    ],
+    "post_far_target": [
+     "2026-06-19",
+     "2026-07-04"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-08-26",
+      "2025-12-31"
+     ],
+     "label": [
+      "2026-01-01",
+      "2026-01-16"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2024-11-11",
+      "2025-03-18"
+     ],
+     "label": [
+      "2025-03-19",
+      "2025-04-03"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2023-11-12",
+       "2024-03-18"
+      ],
+      "label": [
+       "2024-03-19",
+       "2024-04-03"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2022-11-11",
+       "2023-03-18"
+      ],
+      "label": [
+       "2023-03-19",
+       "2023-04-03"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2021-11-11",
+       "2022-03-18"
+      ],
+      "label": [
+       "2022-03-19",
+       "2022-04-03"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-09-11",
+       "2025-01-16"
+      ],
+      "label": [
+       "2025-01-17",
+       "2025-02-01"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-09-11",
+       "2024-01-16"
+      ],
+      "label": [
+       "2024-01-17",
+       "2024-02-01"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-09-11",
+       "2023-01-16"
+      ],
+      "label": [
+       "2023-01-17",
+       "2023-02-01"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-09-11",
+       "2022-01-16"
+      ],
+      "label": [
+       "2022-01-17",
+       "2022-02-01"
+      ]
+     }
+    }
+   },
+   {
+    "w": 2,
+    "world_key": "world_03",
+    "p": "2026-02-02",
+    "pre_context": [
+     "2025-09-27",
+     "2026-02-01"
+    ],
+    "pre_target": [
+     "2026-02-02",
+     "2026-02-17"
+    ],
+    "post_near_context": [
+     "2025-10-13",
+     "2026-02-17"
+    ],
+    "post_near_target": [
+     "2026-02-18",
+     "2026-03-05"
+    ],
+    "post_far_context": [
+     "2026-02-27",
+     "2026-07-04"
+    ],
+    "post_far_target": [
+     "2026-07-05",
+     "2026-07-20"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-09-11",
+      "2026-01-16"
+     ],
+     "label": [
+      "2026-01-17",
+      "2026-02-01"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2024-11-27",
+      "2025-04-03"
+     ],
+     "label": [
+      "2025-04-04",
+      "2025-04-19"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2023-11-28",
+       "2024-04-03"
+      ],
+      "label": [
+       "2024-04-04",
+       "2024-04-19"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2022-11-27",
+       "2023-04-03"
+      ],
+      "label": [
+       "2023-04-04",
+       "2023-04-19"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2021-11-27",
+       "2022-04-03"
+      ],
+      "label": [
+       "2022-04-04",
+       "2022-04-19"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-09-27",
+       "2025-02-01"
+      ],
+      "label": [
+       "2025-02-02",
+       "2025-02-17"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-09-27",
+       "2024-02-01"
+      ],
+      "label": [
+       "2024-02-02",
+       "2024-02-17"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-09-27",
+       "2023-02-01"
+      ],
+      "label": [
+       "2023-02-02",
+       "2023-02-17"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-09-27",
+       "2022-02-01"
+      ],
+      "label": [
+       "2022-02-02",
+       "2022-02-17"
+      ]
+     }
+    }
+   },
+   {
+    "w": 3,
+    "world_key": "world_04",
+    "p": "2026-02-18",
+    "pre_context": [
+     "2025-10-13",
+     "2026-02-17"
+    ],
+    "pre_target": [
+     "2026-02-18",
+     "2026-03-05"
+    ],
+    "post_near_context": [
+     "2025-10-29",
+     "2026-03-05"
+    ],
+    "post_near_target": [
+     "2026-03-06",
+     "2026-03-21"
+    ],
+    "post_far_context": [
+     "2026-03-15",
+     "2026-07-20"
+    ],
+    "post_far_target": [
+     "2026-07-21",
+     "2026-08-05"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-09-27",
+      "2026-02-01"
+     ],
+     "label": [
+      "2026-02-02",
+      "2026-02-17"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2024-12-13",
+      "2025-04-19"
+     ],
+     "label": [
+      "2025-04-20",
+      "2025-05-05"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2023-12-14",
+       "2024-04-19"
+      ],
+      "label": [
+       "2024-04-20",
+       "2024-05-05"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2022-12-13",
+       "2023-04-19"
+      ],
+      "label": [
+       "2023-04-20",
+       "2023-05-05"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2021-12-13",
+       "2022-04-19"
+      ],
+      "label": [
+       "2022-04-20",
+       "2022-05-05"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-10-13",
+       "2025-02-17"
+      ],
+      "label": [
+       "2025-02-18",
+       "2025-03-05"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-10-13",
+       "2024-02-17"
+      ],
+      "label": [
+       "2024-02-18",
+       "2024-03-04"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-10-13",
+       "2023-02-17"
+      ],
+      "label": [
+       "2023-02-18",
+       "2023-03-05"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-10-13",
+       "2022-02-17"
+      ],
+      "label": [
+       "2022-02-18",
+       "2022-03-05"
+      ]
+     }
+    }
+   },
+   {
+    "w": 4,
+    "world_key": "world_05",
+    "p": "2026-03-06",
+    "pre_context": [
+     "2025-10-29",
+     "2026-03-05"
+    ],
+    "pre_target": [
+     "2026-03-06",
+     "2026-03-21"
+    ],
+    "post_near_context": [
+     "2025-11-14",
+     "2026-03-21"
+    ],
+    "post_near_target": [
+     "2026-03-22",
+     "2026-04-06"
+    ],
+    "post_far_context": [
+     "2026-03-31",
+     "2026-08-05"
+    ],
+    "post_far_target": [
+     "2026-08-06",
+     "2026-08-21"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-10-13",
+      "2026-02-17"
+     ],
+     "label": [
+      "2026-02-18",
+      "2026-03-05"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2024-12-29",
+      "2025-05-05"
+     ],
+     "label": [
+      "2025-05-06",
+      "2025-05-21"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2023-12-30",
+       "2024-05-05"
+      ],
+      "label": [
+       "2024-05-06",
+       "2024-05-21"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2022-12-29",
+       "2023-05-05"
+      ],
+      "label": [
+       "2023-05-06",
+       "2023-05-21"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2021-12-29",
+       "2022-05-05"
+      ],
+      "label": [
+       "2022-05-06",
+       "2022-05-21"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-10-29",
+       "2025-03-05"
+      ],
+      "label": [
+       "2025-03-06",
+       "2025-03-21"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-10-30",
+       "2024-03-05"
+      ],
+      "label": [
+       "2024-03-06",
+       "2024-03-21"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-10-29",
+       "2023-03-05"
+      ],
+      "label": [
+       "2023-03-06",
+       "2023-03-21"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-10-29",
+       "2022-03-05"
+      ],
+      "label": [
+       "2022-03-06",
+       "2022-03-21"
+      ]
+     }
+    }
+   },
+   {
+    "w": 5,
+    "world_key": "world_06",
+    "p": "2026-03-22",
+    "pre_context": [
+     "2025-11-14",
+     "2026-03-21"
+    ],
+    "pre_target": [
+     "2026-03-22",
+     "2026-04-06"
+    ],
+    "post_near_context": [
+     "2025-11-30",
+     "2026-04-06"
+    ],
+    "post_near_target": [
+     "2026-04-07",
+     "2026-04-22"
+    ],
+    "post_far_context": [
+     "2026-04-16",
+     "2026-08-21"
+    ],
+    "post_far_target": [
+     "2026-08-22",
+     "2026-09-06"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-10-29",
+      "2026-03-05"
+     ],
+     "label": [
+      "2026-03-06",
+      "2026-03-21"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2025-01-14",
+      "2025-05-21"
+     ],
+     "label": [
+      "2025-05-22",
+      "2025-06-06"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2024-01-15",
+       "2024-05-21"
+      ],
+      "label": [
+       "2024-05-22",
+       "2024-06-06"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2023-01-14",
+       "2023-05-21"
+      ],
+      "label": [
+       "2023-05-22",
+       "2023-06-06"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2022-01-14",
+       "2022-05-21"
+      ],
+      "label": [
+       "2022-05-22",
+       "2022-06-06"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-11-14",
+       "2025-03-21"
+      ],
+      "label": [
+       "2025-03-22",
+       "2025-04-06"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-11-15",
+       "2024-03-21"
+      ],
+      "label": [
+       "2024-03-22",
+       "2024-04-06"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-11-14",
+       "2023-03-21"
+      ],
+      "label": [
+       "2023-03-22",
+       "2023-04-06"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-11-14",
+       "2022-03-21"
+      ],
+      "label": [
+       "2022-03-22",
+       "2022-04-06"
+      ]
+     }
+    }
+   },
+   {
+    "w": 6,
+    "world_key": "world_07",
+    "p": "2026-04-07",
+    "pre_context": [
+     "2025-11-30",
+     "2026-04-06"
+    ],
+    "pre_target": [
+     "2026-04-07",
+     "2026-04-22"
+    ],
+    "post_near_context": [
+     "2025-12-16",
+     "2026-04-22"
+    ],
+    "post_near_target": [
+     "2026-04-23",
+     "2026-05-08"
+    ],
+    "post_far_context": [
+     "2026-05-02",
+     "2026-09-06"
+    ],
+    "post_far_target": [
+     "2026-09-07",
+     "2026-09-22"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-11-14",
+      "2026-03-21"
+     ],
+     "label": [
+      "2026-03-22",
+      "2026-04-06"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2025-01-30",
+      "2025-06-06"
+     ],
+     "label": [
+      "2025-06-07",
+      "2025-06-22"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2024-01-31",
+       "2024-06-06"
+      ],
+      "label": [
+       "2024-06-07",
+       "2024-06-22"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2023-01-30",
+       "2023-06-06"
+      ],
+      "label": [
+       "2023-06-07",
+       "2023-06-22"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2022-01-30",
+       "2022-06-06"
+      ],
+      "label": [
+       "2022-06-07",
+       "2022-06-22"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-11-30",
+       "2025-04-06"
+      ],
+      "label": [
+       "2025-04-07",
+       "2025-04-22"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-12-01",
+       "2024-04-06"
+      ],
+      "label": [
+       "2024-04-07",
+       "2024-04-22"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-11-30",
+       "2023-04-06"
+      ],
+      "label": [
+       "2023-04-07",
+       "2023-04-22"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-11-30",
+       "2022-04-06"
+      ],
+      "label": [
+       "2022-04-07",
+       "2022-04-22"
+      ]
+     }
+    }
+   },
+   {
+    "w": 7,
+    "world_key": "world_08",
+    "p": "2026-04-23",
+    "pre_context": [
+     "2025-12-16",
+     "2026-04-22"
+    ],
+    "pre_target": [
+     "2026-04-23",
+     "2026-05-08"
+    ],
+    "post_near_context": [
+     "2026-01-01",
+     "2026-05-08"
+    ],
+    "post_near_target": [
+     "2026-05-09",
+     "2026-05-24"
+    ],
+    "post_far_context": [
+     "2026-05-18",
+     "2026-09-22"
+    ],
+    "post_far_target": [
+     "2026-09-23",
+     "2026-10-08"
+    ],
+    "train_internal_pre_context_eval": {
+     "context": [
+      "2025-11-30",
+      "2026-04-06"
+     ],
+     "label": [
+      "2026-04-07",
+      "2026-04-22"
+     ]
+    },
+    "train_early_history_eval": {
+     "context": [
+      "2025-02-15",
+      "2025-06-22"
+     ],
+     "label": [
+      "2025-06-23",
+      "2025-07-08"
+     ]
+    },
+    "background_pool": {
+     "k0": {
+      "context": [
+       "2024-02-16",
+       "2024-06-22"
+      ],
+      "label": [
+       "2024-06-23",
+       "2024-07-08"
+      ]
+     },
+     "k1": {
+      "context": [
+       "2023-02-15",
+       "2023-06-22"
+      ],
+      "label": [
+       "2023-06-23",
+       "2023-07-08"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2022-02-15",
+       "2022-06-22"
+      ],
+      "label": [
+       "2022-06-23",
+       "2022-07-08"
+      ]
+     }
+    },
+    "probe_pool": {
+     "k1": {
+      "context": [
+       "2024-12-16",
+       "2025-04-22"
+      ],
+      "label": [
+       "2025-04-23",
+       "2025-05-08"
+      ]
+     },
+     "k2": {
+      "context": [
+       "2023-12-17",
+       "2024-04-22"
+      ],
+      "label": [
+       "2024-04-23",
+       "2024-05-08"
+      ]
+     },
+     "k3": {
+      "context": [
+       "2022-12-16",
+       "2023-04-22"
+      ],
+      "label": [
+       "2023-04-23",
+       "2023-05-08"
+      ]
+     },
+     "k4": {
+      "context": [
+       "2021-12-16",
+       "2022-04-22"
+      ],
+      "label": [
+       "2022-04-23",
+       "2022-05-08"
+      ]
+     }
+    }
+   }
+  ],
+  "by_world_note": "computed from the offsets and calendar rules above; wind fragments use probe_pool k1..k4 and background_pool k0..k2, solar fragments probe_pool k1 and background_pool k0..k2; code must reproduce this table exactly"
+ },
+ "screening_only_uses_data_through": "2025-12-31, the screening cutoff shared by all worlds: no screening, pairing, degenerate, copied-record, similarity, scale, reserve or fragment rule reads a value dated after this day, and days up to the cutoff are computed from pre-cutoff files only (values.file_assignment); rule A reads only whether the days 2026-01-01..2026-10-08 are valid (interval presence). Every wind reserve and solar fragment lies before the cutoff (latest day 2025-05-08)",
+ "screening_rules_evaluation": {
+  "S1": "valid on every day of 2024-10-26..2025-07-08 and 2025-08-10..2025-12-31 (400 days: the union over the eight worlds of the pre-cutoff days used by the early-history, internal-context and pre windows); the station designs' 95% overall-completeness clause does not carry over (v03 section 5 defines wind S1 as the union, which already covers 400 of the 432 days of 2024-10-26..2025-12-31)",
+  "S2": "daily mean > 0 MW on at least 90% of the days of the window (at least 116 of 128 days; decisions: s2_definition)",
+  "S3": "lag-7 seasonal-naive MAE over the window > 0",
+  "S4": "no run of 10 or more consecutive identical daily values in the window",
+  "window": "S2-S4 on the shared screening window 2025-08-26..2025-12-31 (fully valid whenever S1 holds)",
+  "order": "S1-S4 are judged per station before the matching; only stations passing all four are matched; degenerate_pair removes station pairs before the matching; A acts on the formed pairs",
+  "pair": "a formed pair passes when both members pass A (availability_rule); a pair failing A is dropped whole and never re-paired"
+ },
+ "degenerate_pair": "applied to station pairs before the matching (decisions: near_duplicates_and_copied_records): over 2024-10-26..2025-12-31, among the days on which both stations are valid, the share of days with identical non-zero daily means (float32) is >= 50%; a station pair is also degenerate when, at some lag of -3..+3 days, the two stations have identical non-zero daily means on 8 or more consecutive days of that period (a shared or copied record; a missing or zero day ends a run; tpami_domain_common_v01.longest_lagged_identical_run with nonzero_only); the screening log carries the share and the longest run for every formed pair. Stages of one wind farm with distinct SCADA records (HORNSDAL2/HORNSDAL3, r = 0.994 in the count) are not degenerate under this rule and stay eligible. Consequence (changes_after_rehearsal 2026-11-08, review N1): the rule removes station pairs before the cutoff, not stations (in the recount no station pair is degenerate); a record copied between two evaluation stations after the cutoff (in one pair or in two) would put one unit's target inside the other's exposed probe window, a fatal leak-check hit (leak_checks), and the domain stops without reselection (stop)",
+ "availability_rule": "evaluation units only: every day of 2026-01-01..2026-10-08 valid (at least 274 of 288 station-intervals present; interval presence only, values not read); applied after the matching and before stratification and assignment, independent of assignment; units removed by A are reported with their characteristics over the shared window and the S1 period against the selected units; the GHCN reporting-delay category does not carry over (the values come from monthly archive files read once, not from a daily database that fills in after the download day). Consequence (changes_after_rehearsal 2026-11-08, review S5; no rule added): a day of 2026-01-01..2026-10-08 on which the archive itself holds fewer than 274 intervals for every candidate DUID makes every unit fail A, so P = 0 and the domain stops (stop), reported as designed. The acquisition report lists, for every day below 288, the largest number of present intervals of any candidate DUID and the number of intervals in which any candidate DUID is present (archive_intervals); in 2020-08..2025-12 three days are below 288 for every candidate DUID (2024-09-05 279, 2024-11-19 284, 2025-03-04 287) and none is below 274",
+ "flagged_target_sensitivity": "preregistered sensitivity (decisions: flagged_target_sensitivity): the files used carry no quality flag; target days that are valid but have fewer than 288 station-intervals are masked from the target MAE for every model alike (target_flags.npz); the sample does not change",
+ "screening_rules_reserve": {
+  "fragment_rule": "each candidate fragment (wind or solar; probe block, background block or, under layout_24_pairs, a vacated row) needs all 144 days valid and its 128-day context passing S2-S4 (v03 section 5)",
+  "not_carried_over": "the station designs' main-reserve and bridge-reserve rules (fixed windows, 95% completeness, bridge label check) are replaced by this per-fragment rule; there is no bridge reserve (control_bridge)",
+  "members_of_pairs": "stations of pairs outside world w (including pairs that fail A) are judged by the fragment rule like every other reserve station"
+ },
+ "fetch_and_stop_rule": "does not carry over: every DUID is in the same monthly files, so all candidate stations are screened; there is no candidate order, 512-pair target, tier or 'fetched after stop'",
+ "world_count": {
+  "rule": "W = 8, fixed by option B; the station procedure that lowers W when reserves run short does not carry over: shortages lead to the fallbacks in reserves.fallbacks and otherwise to stop",
+  "local_index": "w = 0..7; directory world_01 is w = 0; every key and the T rotation use w"
+ },
+ "similarity": {
+  "stratification": "r of pairing.measure (first differences of daily mean MW over the shared screening window, 127 differences)",
+  "also_reported": "Pearson correlation of the daily mean levels over the shared window; and the weekday-removed first-difference measure of protocol/tpami_analysis_plan_v01.json similarity_bins (raw values, no log; day of the week = position modulo 7 within the shared window), computed over the shared window in every world (v03 section 5: similarity only from 2025-08-26..2025-12-31)"
+ },
+ "similarity_transform": "raw daily mean MW (negative values kept; no log1p)",
+ "strata": "the P pairs passing A are ranked by r ascending (ties by the order in which the greedy matching formed them), so that stratum 0 is the least similar as in Block 1 and the station designs (decisions: strata_rank_direction); stratum s holds ranks floor(s*P/4) .. floor((s+1)*P/4) - 1 (0-based); boundaries reported; at P = 37 (count, before A) the sizes are 9, 9, 9, 10",
+ "worlds": {
+  "rule": "for stratum s and world w: perm = numpy.random.default_rng(numpy.random.SeedSequence([master_seed, 3, s, w])).permutation(size of stratum s); the k-th pair (k = 0..7) of stratum s in world w is the pair at position perm[k] of the stratum's rank order (strata); worlds share pairs (worlds.overlap)",
+  "overlap": "the worlds are not independent replicates (changes_after_rehearsal 2026-11-08, review S1): the [3, s, w] draws take 8 pairs from each stratum of 8-10 pairs, so any two worlds share most pairs (rehearsal: 31-32 of 32, and 27 pairs are in all eight worlds; recount as if all 37 formed pairs passed A: 27-29, and 13 in all eight), and the calendars are adjacent: the pre targets of the eight worlds are disjoint 16-day blocks, but the post_near target of world w is the pre target of world w + 1 and the context windows of different worlds overlap. Intervals from the world-level bootstrap therefore describe variation over eight calendar shifts of one panel of about 32 pairs (calendar variation), not variation over wind stations; the pair-cluster bootstrap of analysis_preregistered is the sensitivity for variation over pairs",
+  "requirement": "every stratum holds at least 8 pairs (P >= 32); otherwise layout_24_pairs (reserves.fallbacks)",
+  "unit_layout": "unit 16*s + 2*k = member 0, unit 16*s + 2*k + 1 = member 1 of the k-th pair of stratum s; pair_id = 8*s + k",
+  "training_seed": "int(SeedSequence([master_seed, 10, w]).generate_state(1)[0])",
+  "schedule_seed": "SeedSequence([master_seed, 11, w, round]) as Block 1"
+ },
+ "policies": "C, Z, Z_complement, R, Q, L, S, T exactly as scripts/tpami_policies_v01.py with this master seed (keys 20-29; T rotation s1 = w mod 4, s2 = (w + 1 + (floor(w / 4) mod 2)) mod 4)",
+ "reserves": {
+  "wind_reserve_stations": "every candidate wind station sorted by STATIONID string and permuted with SeedSequence([master_seed, 6]); world w's wind reserve stations are this sequence without w's evaluation stations (64 with 32 pairs; count: 77 - 64 = 13 stations per world)",
+  "solar_stations": "candidate_set.solar_stations sorted by STATIONID string and permuted with SeedSequence([master_seed, 8]); the same sequence in every world (decisions: pv_fallback)",
+  "probe_sequence": "candidates for the probe block, in this order: (1) for k = 1, 2, 3, 4 (smaller k first) and, within k, the wind reserve stations in sequence order: the station's calendar-aligned window k (windows.by_world probe_pool); (2) the solar stations in sequence order: the solar station's previous-year same-date window (probe_pool k1)",
+  "background_sequence": "candidates for the background block, in this order: (1) for k = 0, 1, 2 (smaller k first) and, within k, the wind reserve stations in sequence order: the station's background window k (windows.by_world background_pool); (2) for k = 0, 1, 2 and, within k, the solar stations in sequence order: the solar station's background window k",
+  "acceptance": "a candidate is accepted when all 144 days are valid, its 128-day context passes S2-S4, and it shares no station-day with a wind reserve or solar fragment already accepted for the world (decisions: no_shared_station_day_scope: the rule covers all reserve and solar fragments of a world, and the evaluation units' own fragments follow the Block-1 layout); a rejected candidate is not reconsidered for that world",
+  "fill_order": "probe block first (decisions: fragment_pool_capacity): the probe slots are filled in the probe-slot order, each taking the next accepted candidate of the probe sequence. Probe-slot order (changes_after_rehearsal 2026-11-08; it replaces 'probe slots 0..63 in increasing order'): rounds k = 0..7; within a round the strata in the order default_rng(SeedSequence([master_seed, 9, w])).permutation(4) (one permutation per world, used in every round); within a stratum member 0 and then member 1 of its k-th pair (units 16s+2k and 16s+2k+1). The wind candidates come first in the probe sequence, so the wind controls go round by round to the k-th pairs of all four strata: in a world the numbers of units with a wind control differ between strata by at most 2 (one pair); within a stratum the pairs with wind controls are those at the first positions of the [3, s, w] permutation, i.e. random pairs. When the number of accepted wind probe fragments of a world is odd, the last accepted wind fragment is released (changes_after_rehearsal 2026-11-08, review N4): its slot takes the next accepted solar candidate, its station-days are freed for the rest of the fill, and it is recorded (world_metadata.json released_wind_fragment); so both members of every pair get the same control class. Then the background block: background slots 0..63 in increasing order from the background sequence (every background fragment is in every policy). A wind station's background window k = 0 overlaps its probe window k = 2 by 82 days (w = 0: 2023-10-27..2024-01-16), likewise background k = 1 with probe k = 3 and background k = 2 with probe k = 4, so a wind background window can be accepted only when the overlapping probe window of the same station was not accepted",
+  "slots": "slot i of each block is the same in all eight policies and all four families; probe slot i holds the control fragment of evaluation unit i; the probe slots are filled in the probe-slot order of fill_order, not in increasing order (changes_after_rehearsal 2026-11-08); the background and probe fragments of slot i need not come from the same station (the station designs' 'same station in both blocks' does not carry over)",
+  "labels": "every accepted fragment is recorded in world_metadata.json with class (wind or solar), block, slot, station, k and dates; solar fragments are labelled 'different-class series (solar)' there and in every report of the domain",
+  "distance": "the 100 km rule does not apply (v03 section 5; the reserve fragments are from earlier years)",
+  "reuse": "a wind station may serve every world in which it is not an evaluation unit, and a solar station every world, each with that world's windows; the station designs' second round (a reserve serving at most 2 worlds) does not carry over",
+  "fallbacks": [
+   "1: wind windows of earlier years, k = 1..4 in the probe block and k = 0..2 in the background block (part of the two sequences)",
+   "2: solar fragments after the wind candidates of each block: previous-year same-date windows in the probe block, background windows k = 0..2 in the background block (part of the two sequences; labelled different-class series)",
+   "3: layout_24_pairs for all eight worlds when P < 32, or when, with 32 pairs, any world cannot fill its probe block or its background block from the two sequences",
+   "4: stop (stop) when P < 24, or when, under layout_24_pairs, any world cannot fill its probe block, its background block or the vacated rows of blocks 1 and 2 from the two sequences"
+  ],
+  "fallback_record": "the layout used and, per world, the counts of accepted fragments by block, class and k are recorded in the manifest",
+  "capacity_note": "by the count, a world has 13 wind reserve stations with 32 pairs; under the shared-station-day rule a wind station gives at most 4 fragments (one from each of: probe k = 1; probe k = 2 or background k = 0; probe k = 3 or background k = 1; probe k = 4 or background k = 2), so at most 52 wind fragments for the 128 reserve slots; with the probe block filled first the background block is expected to consist mostly of solar windows. Pre-freeze recount (2026-11-08; scripts/acquire_wind_v01.py and scripts/prepare_wind_worlds_v01.py on the 2025-12 snapshot and the monthly files 2021-08..2025-12 only; data/domains_feasibility_v01/wind_recount_2025/), worlds built as if all 37 formed pairs passed A (strata 9, 9, 9, 10): with 32 pairs every world has 13 wind reserve stations and fills both blocks: probe block 34-36 wind fragments (k = 1: 9-11, k = 2: 9-10, k = 3: 7-9, k = 4: 7-9) and 28-30 solar previous-year windows; background block 0-3 wind and 61-64 solar fragments (solar all k = 0). Per world (probe wind/solar, background wind/solar): w0 36/28, 0/64; w1 34/30, 2/62; w2 34/30, 2/62; w3 36/28, 0/64; w4 34/30, 3/61; w5 36/28, 0/64; w6 36/28, 0/64; w7 36/28, 1/63. Pools (every acceptable candidate of a sequence): probe 34-36 wind and 83-91 solar; background after the probe fill 0-3 wind and 215-221 solar. For reference under layout_24_pairs: 29 wind reserve stations per world; probe block 64 wind (k = 1..3); background block 21-32 wind and 32-43 solar; the 32 vacated rows of blocks 1 and 2 all solar; every world filled. The recount confirms fragment_pool_capacity: no fallback beyond the decided fill order is needed with 32 pairs (rule A, which needs the 2026 files, can still lower P). These counts are those of the final fill order with the odd-count release of fill_order (changes_after_rehearsal 2026-11-08), checked with the final code on the same pre-cutoff data and re-run with it: w1 and w2 each release their last wind probe fragment (k = 4) and then accept one more wind background window; the first recount, before the release, differed only there (probe 35/29 and background 1/63 in both worlds, so the k = 4 range was 8-9, and the background pool after the probe fill held 1 wind window in both)",
+  "report": "per world: counts of accepted fragments by block, class and k; scale (lag-7 MAE), coefficient of variation, share of days with daily mean <= 0 and region (REGIONID) of the fragments' contexts, wind and solar separately, against the evaluation units over the shared window"
+ },
+ "layout_24_pairs": {
+  "trigger": "reserves.fallbacks step 3: P < 32, or a world with 32 pairs that cannot fill its probe or background block (decisions: fallback_3_layout)",
+  "worlds": "all eight worlds use this layout once it is triggered (one layout for the domain); a layout deviation, reported with every result",
+  "pairs": "the k-th pair (k = 0..5) of stratum s in world w is at position perm[k] of the same permutation SeedSequence([master_seed, 3, s, w]); every stratum needs at least 6 pairs (P >= 24)",
+  "vacated_positions": "k = 6 and 7 of every stratum: units 16*s + 12 .. 16*s + 15 (16 positions)",
+  "reserve_stations": "world w's wind reserve stations are the [6] sequence without its 48 evaluation stations",
+  "fill": "probe block: the real units in the probe-slot order of reserves.fill_order over rounds k = 0..5 (key [9, w]; changes_after_rehearsal 2026-11-08), then the vacated slots in increasing order, from the probe sequence; background sequence: background slots 0..63 in increasing order, then the vacated rows of block 1 (64 + i) and then of block 2 (128 + i), each in increasing order; a vacated row holds the same fragment in every policy and family; acceptance and labels as in reserves",
+  "masks": "the 64-position masks of scripts/tpami_policies_v01.py unchanged (keys 20-29); an exposure that falls on a vacated position has no effect (its probe slot keeps its fragment); expected saturations are unchanged, realised saturations vary by world, and strata without an exposed unit in a group are left out as in the analysis plan",
+  "evaluation_and_scoring": "the 48 real units (positions recorded in world_metadata.json); the leak checks use their targets; a 48-unit scorer mode with the realised pi per world is written and frozen only if this layout is used, before any prediction of the domain is generated"
+ },
+ "fragments": "256 per world in four blocks of 64 as Block 1: block 0 (rows 0-63) background slot i from the background sequence (wind background windows, then solar background windows); block 1 the early-history window of evaluation unit i; block 2 the internal pre-context window of unit i; block 3 probe slot i: an exposed unit's true pre window (pre context and pre target), otherwise the probe-sequence fragment of slot i (wind same-date windows of earlier years, then solar previous-year same-date windows); three presentations each, 96 steps, batch 8; under layout_24_pairs the vacated rows of blocks 1-3 hold reserve or solar fragments as described there",
+ "control_bridge": "does not carry over: design v03 section 1.2 defines the bridge for USGS, GHCN and Wikipedia batch 2 only (36 extra models per family); the wind control uses earlier years' calendar-aligned windows, so the common 2026 term enters tau, sigma_far and sigma_T as in the station domains' main design, and cross-domain comparisons use sigma_sib - sigma_far (v03 section 1.2)",
+ "leak_checks": "Block-1 byte-level 16-day window checks on the float32 arrays for every policy: no post_near or post_far target of any unit inside any fragment, and pre targets only in the exposed probe slots at offset 128; target windows with fewer than 4 distinct values (0 MW shutdown or constant spans) are recorded and do not stop the build; any other hit stops the build and is reported, without reselection; under layout_24_pairs the targets are those of the 48 real units",
+ "training": "as the Wikipedia main grid (protocol/tpami_main_wiki_design_v01.json: recipe, frozen learning rates, sessions per family and world group, GPU, nonfinite rule)",
+ "evaluation": "F plus every trained model on 64 units x 3 periods of the world's own calendar (48 units under layout_24_pairs), context 128, horizon 16, native median of each family; primary metric scaled MAE with scale_lag7_fixed_pre_context = lag-7 seasonal-naive MAE over the shared window 2025-08-26..2025-12-31, the same window for all eight worlds (written deviation from Block 1, where each world uses its own pre context; for w = 0 they coincide); secondary raw MAE",
+ "scale_window": "2025-08-26..2025-12-31 for the lag-7 scale (primary) and the lag-1 scale (sensitivity: mean absolute first difference, 'over the same pre context' in protocol/tpami_analysis_plan_v01.json metrics) in every world; this is the domain-specific scale-window item named in the scope of the analysis plan; S3 guarantees both scales are positive. Both are stored per unit in each world's evaluation.npz as scale_lag7_fixed_pre_context (primary) and scale_lag1_fixed_pre_context (sensitivity), computed over the shared window from the stored float32 daily means; the wind analysis reads these stored scales and does not recompute the lag-1 scale from a world's own pre context, as the Wikipedia analysis code does (changes_after_rehearsal 2026-11-08)",
+ "rehearsal": "before freezing (decisions: rehearsal_shift), the whole pipeline (registration snapshot with wind and solar station sets, monthly files, aggregation, S1-S4, pair rules, matching, A, strata, worlds, probe-first fragment sequences, layouts and stop rule, fragments, policies, leak checks) runs one year earlier: p_w = 2025-01-01 + 16w, screening cutoff 2024-12-31 and every window derived from the same offsets and calendar rules (shared window 2024-08-26..2024-12-31; S1 union 2023-10-27..2024-07-08 and 2024-08-10..2024-12-31; A 2025-01-01..2025-10-08), with the 2024-12 registration snapshot and the monthly files 2020-08..2025-10, all dated before the formal cutoff; outputs: pass counts per rule, n, P_greedy, P, strata bounds, per-world fragment counts by block, class and k, the layout used and the units removed by A. Ranges the design gives only for the formal calendar, derived from the same offsets (changes_after_rehearsal 2026-11-08): evaluation data range 2023-10-27..2025-10-08; pair-rule period 2023-10-27..2024-12-31 with its last 365 days 2024-01-02..2024-12-31 (2024 has 29 February) for the logged lag correlations; stop range of fetch_failures 2023-10..2025-10 (a failed file of 2020-08..2023-09 would only make its days invalid)",
+ "invariance_test": "on the rehearsal data: the SCADAVALUE of every row dated after the (shifted) cutoff day, and of every row of a file of an archive month after the cutoff month, is replaced at random by a finite number (key [97]) while every row's presence is kept; the screening decisions, formed pairs, A results, strata, worlds, layout, reserve and solar sequences, accepted fragments per slot (wind and solar) must be identical; the unperturbed rerun must equal the stored rehearsal; a negative control that makes one pre-cutoff day of a member of the first selected pair invalid must change the selection; at fragment level the perturbation may change only evaluation arrays, the internal-context fragments of worlds w >= 1 (they reach past the cutoff) and exposed probe windows. Reading (changes_after_rehearsal 2026-11-08): 'dated' is the day of the interval under values.day (the interval ending at 00:00 on the day after the cutoff belongs to the cutoff day and is not replaced); a value string that does not parse as a finite number is kept (it stays missing), and every row with the same DUID, SETTLEMENTDATE and value string gets the same replacement (identical repeated rows stay identical, conflicting rows stay conflicting), so the validity of every day is kept; only rows of candidate DUIDs are rewritten, because no other row is read; the negative control removes the rows of every DUID of member 0 of the first selected pair on the first day of the shared window. Compared as well, and required to be identical (changes_after_rehearsal 2026-11-08, review S3): the statistics behind the decisions: per station the positive days, lag-7 MAE and longest identical run of S2-S4 over the shared window; per candidate reserve or solar fragment its completeness and the same statistics of its context; r, identical non-zero share and longest lagged identical run of every station pair; the stored lag-7 and lag-1 scales of every world. Value-based negative control (key [97, 3]): the values of one shared-window day (its tenth day) of member 0 of the first selected pair are changed, presence kept; r of every station pair with that station must change",
+ "pre_freeze_count": {
+  "script": "scripts/count_wind_candidates_v01.py (SHA-256 c838d258dc77456d759b555551108aae473e06d6302a308d5e9b13a8b9e3b0e0, equal to script_sha256 in its report)",
+  "report": "data/domains_feasibility_v01/wind_count_2025/wind_count_report.json (created 2026-11-07T07:01Z; data through 2025-12-31 only: registration tables of the 2025-12 archive and DISPATCH_UNIT_SCADA 2024-10..2025-12)",
+  "results": "77 registered semi-scheduled wind stations (NSW1 17, QLD1 8, SA1 25, TAS1 3, VIC1 24); passing S1 75, S2 (provisional) 76, S3 77, S4 75; n = 74 (failures: CLRKCRWF S1; GSWF1B S4; WAMBOWF1 S1, S2, S4); P_greedy = 37 before A (an upper bound for P), no odd remainder; strata 9, 9, 9, 10; 8 pairs per stratum possible",
+  "pairs_noted": "the most similar pairs are stages or neighbours of one wind farm (HORNSDAL2/HORNSDAL3 r = 0.994, CROOKWF2/CROOKWF3 0.980, SNOWNTH/SNOWSTH 0.974); the last pairs formed are weak (CHYTWF/KEP 0.202, CATHROCK/MCINTYR 0.031)",
+  "not_yet_counted": "none left: the fragment-pool capacity per world under the decided fill order was counted by the pre-freeze recount of 2026-11-08 (reserves.capacity_note; changes_after_rehearsal 2026-11-08, review N6)",
+  "use_in_this_draft": "the count informed the S2 rule (its provisional rule), the near-duplicate rule and the fill order of the fragment sequences; no other rule was chosen from its results",
+  "replaces": "the station designs' feasibility_trial (keys [7, 1] and [7, 2] unused): every station was counted, with data through the cutoff only"
+ },
+ "analysis_preregistered": [
+  "everything listed in protocol/wiki_batch2_design_v01.json analysis_preregistered, per family, with the eight worlds of this domain analysed together as one set (no split of the worlds) and every result labelled non-blind supplementary; wind results enter no confirmatory claim of the paper (non_blind_label; changes_after_rehearsal 2026-11-08, review S6)",
+  "exposure-mapping covariate: only the correlation form of protocol/tpami_analysis_plan_v01.json exposure_mapping_covariate (fixed bins, tertiles, within-world slope), with the correlations computed over the shared window; the distance covariate does not carry over (no coordinates are taken from the AEMO tables used, and v03 section 1.10 lists the distance bins for USGS and GHCN only)",
+  "uncertainty: world-level bootstrap (eight worlds); its intervals describe variation over the eight calendar shifts of one panel of pairs (worlds.overlap), not over wind stations, and are reported as calendar variation (changes_after_rehearsal 2026-11-08, review S1); sensitivity: the pair-cluster bootstrap below; no spatial-cluster sensitivity (v03 section 1.10); the cross-domain ratio uses SeedSequence([3232593668, 40]) paired draw by draw with the Wikipedia draws (analysis plan bootstrap.cross_domain_ratio)",
+  "cross-domain quantities: sigma_sib - sigma_far and (sigma_sib - sigma_far)/tau for Q, L, S and T, and each family's tau here divided by its Wikipedia tau; comparisons by similarity across domains use the fixed bins of the weekday-removed first-difference measure (protocol/tpami_analysis_plan_v01.json similarity_bins; the similarity-bin item of this list), not the wind strata, whose siblings are statistical pairs (pairing.siblings; changes_after_rehearsal 2026-11-08, review N10)",
+  "scale window: lag-7 (primary) and lag-1 (sensitivity) scales over 2025-08-26..2025-12-31 in every world (scale_window)",
+  "similarity bins and exposure mapping on the analysis plan's weekday-removed first-difference measure over the shared window (raw MW)",
+  "diagnostic: per world, the maximum absolute correlation of first differences (raw MW, 15 values) between the labels of the 64 probe-slot fragments of C and the 64 evaluation pre targets (the analysis plan's log1p applies to Wikipedia; wind values can be negative)",
+  "sensitivity: masked target days as in flagged_target_sensitivity",
+  "sensitivity (control class; changes_after_rehearsal 2026-11-08): every estimand recomputed on the pairs whose two probe-slot control fragments are wind (world_metadata.json probe_control_class; the units of the pairs with solar controls are left out of every contrast), with the number of such pairs per world and stratum reported (world_metadata.json control_class_by_stratum); S and T are descriptive under this sensitivity, with the undefined handling of the analysis plan, because few of their exposed units remain (recount: S 1-3 of 4 per world, T 0-2 of 2; review N3)",
+  "sensitivity (low-information targets; changes_after_rehearsal 2026-11-08): unit-periods whose 16-day target window has fewer than 4 distinct daily values (0 MW or constant spans, recorded by the leak checks; world_metadata.json low_information_targets) are left out of the target MAE of every model alike; this is the treatment of zero-output spans, and no screening rule changes",
+  "sensitivity (pair-cluster bootstrap; changes_after_rehearsal 2026-11-08, review S1): in each of 10,000 draws the P pairs passing A are resampled with replacement within their strata (key [42], random_numbers); the eight worlds are all kept, and every world keeps the units of the drawn pairs it contains, each with a weight equal to the number of times its pair was drawn (a pair not drawn has weight 0); every within-stratum mean of the scorer becomes the weighted mean over the same units, a stratum whose units of the required group all have weight 0 is left out as a stratum without such units is, and the world records are pooled as for the point estimate; quantities, statistics and undefined draws as the spatial_bootstrap of protocol/tpami_domain_analysis_plan_v01.json; the point estimates are the main ones",
+  "control-class contrast (changes_after_rehearsal 2026-11-08, review S2): tau and every sigma computed separately over the units of pairs whose probe-slot controls are wind and over those whose controls are solar (both members of a pair share the class, reserves.fill_order; for tau and sigma_sib it is the class of the fragment that the exposure replaces), and their difference, wind minus solar, per family with world-level intervals; the class of a pair follows from the probe-slot order and the pair's position in the [3, s, w] permutation, independently of the policy masks (keys 20-29), so the contrast is a randomized comparison; the numbers of units per class, world and stratum are reported (world_metadata.json control_class_by_stratum)",
+  "diagnostic (changes_after_rehearsal 2026-11-08, review N2): per unit and world, the share of days at or below 0 MW in its early-history and internal-context fragments (world_metadata.json units zero_day_share; the units above 0.1 are listed in the worlds manifest); reported only, no rule changes"
+ ],
+ "runs_amendment": "the wind runs amendment (changes_after_rehearsal 2026-11-08, review S6): a wind runs design and a wind analysis plan (protocol/wind_runs_design_v01.json and protocol/wind_analysis_plan_v01.json), written like protocol/tpami_domain_runs_design_v01.json and protocol/tpami_domain_analysis_plan_v01.json of the station domains, implement training and analysis_preregistered (including the stored scales of scale_window, the sensitivities, the control-class contrast, the pair-cluster bootstrap and, if layout_24_pairs is used, its 48-unit scorer mode); they are written and frozen after the formal wind worlds exist and before any wind prediction is generated, and no wind training or evaluation job runs before that freeze. This is a freeze-time statement: scripts/wind_freeze_v01.py writes it into this design (runs_amendment_at_freezing) and into the freeze record",
+ "prior_contact": {
+  "statement": "Option B (eight worlds, each with its own non-overlapping 2026 period) was decided on 2026-11-07. Prior-contact statement (to be checked against the final files of that project before freezing): the following is compiled from the data records, as of 2026-11-01, of the author's other project (forecasting of low wind-output events). (1) AEMO: MMSDM monthly archives of DISPATCHLOAD (5-minute) from 2015-01 to 2026-09, aggregated to hourly wind capacity factors for NEM regions (NSW1, SA1 and VIC1 included; QLD1 and TAS1 excluded); unit-by-hour intermediate data were computed for the aggregation; the unit registration table of the same archive for 2026-09. The test period included 2026-01 to 2026-09 ('test 2'), with zero-shot and fine-tuned evaluations of Chronos-2, TimesFM 2.5 and Moirai-2. (2) No USGS, GHCN or Wikipedia data were used; the streamflow appendix used CAMELS-AUS v2 (1980-01 to 2022-02). (3) That study ran no 'controlled exposure / additional training followed by re-evaluation' experiment, and its results do not involve the estimands of this study. (4) Handling: all wind data of this project are downloaded anew and no file of that project is reused; the wind calendar, pairing and policy rules are generic and do not refer to that study's results. All target windows of option B fall within that study's test period, and it evaluated three of the same model families, so the wind results are labelled a non-blind supplementary domain and this is disclosed in the paper.",
+  "source": "design v03 section 6, items 1 and 2 (translated from Chinese)",
+  "label": "non-blind supplementary domain (non_blind_label)",
+  "derived_notes": "derived from this design, not part of the v03 statement: the targets of the eight worlds span 2026-01-01..2026-10-08, so all but 2026-10-01..10-08 (the end of w = 7's post_far target) lie in that test period; this design reads DISPATCH_UNIT_SCADA, a different table from that project's DISPATCHLOAD, which does not change the label",
+  "check_before_freezing": "compare the statement with the final files of that project (tables, months, regions, models, test periods) as v03 section 6 requires; any difference is written here before freezing"
+ },
+ "code_files": {
+  "status": "to be listed at freezing with their SHA-256",
+  "new": [
+   "scripts/acquire_wind_v01.py (registration snapshot, monthly files, aggregation, S1-S4, pair rules, matching, A, screening log)",
+   "scripts/prepare_wind_worlds_v01.py (strata, worlds, reserve pools and fallbacks, fragments, policies, leak checks, world files)",
+   "scripts/wind_freeze_v01.py (snapshot and file pins, freeze record, formal-mode checks)",
+   "scripts/invariance_test_wind_v01.py",
+   "scripts/report_a_removed_wind_v01.py",
+   "scripts/test_wind_domain_v01.py"
+  ],
+  "reused_unchanged": [
+   "scripts/acquire_usgs_v01.py (Client)",
+   "scripts/tpami_domain_common_v01.py (lag7_mae, longest_identical_run, longest_lagged_identical_run, lag_correlations)",
+   "scripts/tpami_policies_v01.py",
+   "scripts/tpami_wiki_worlds_v01.py (policy_fragments, schedules, training seed)",
+   "scripts/prepare_real_exposure_v01.py (exact_hits)",
+   "scripts/acquire_real_exposure_v01.py (imported by scripts/prepare_real_exposure_v01.py; changes_after_rehearsal 2026-11-08)"
+  ],
+  "reference_only": "scripts/count_wind_candidates_v01.py stays the record of the count; the formal code re-implements its parsing (VERSIONNO as an integer, duplicate rows) instead of importing it"
+ },
+ "precedence": "this JSON governs once frozen; the SHA-256 of design v03 at freezing is recorded; later changes of v03 do not apply unless an amendment says so",
+ "changes_after_rehearsal": [
+  {
+   "date_perth": "2026-11-08",
+   "change": "archive file names before 2024-08: the code requests the files of archive months up to 2024-07 under the name 'PUBLIC_DVD_<TABLE>_<YYYYMM>010000.zip' (same DATA directory, same CSV layout) and those from 2024-08 on under the pattern of source.archive ('PUBLIC_ARCHIVE#<TABLE>#FILE01#<YYYYMM>010000.zip')",
+   "reason": "the rehearsal needs the monthly files 2020-08..2025-10 (and the formal run 2021-08..2025-12); under the pattern of source.archive the months before 2024-08 do not exist (HTTP 404 for 2021-08 and 2024-07, checked 2026-11-08); the DATA listing of every month 2020-08..2024-07 names exactly one PUBLIC_DVD_DISPATCH_UNIT_SCADA file, whose 'I' and 'D' rows have the same layout (SETTLEMENTDATE, DUID, SCADAVALUE; no LASTCHANGED column). Affects source.archive, values.requests and pre_cutoff_files_pinning (36 of the 53 pre-cutoff files of the formal run, 48 of the 63 rehearsal files). The texts of source.archive ('the only access path used is the URL pattern of scripts/count_wind_candidates_v01.py') and values.requests are not edited in this draft; the independent review confirms or amends them before freezing",
+   "status": "resolved by the entry of 2026-11-08 'source.archive and values.requests state both archive file names'; the last sentence of the reason is superseded (review N6)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "probe-slot order: the probe sequence fills the probe slots in rounds k = 0..7 (layout_24_pairs: k = 0..5 for the real units, then the vacated slots in increasing order); in every round the strata in the order of the new key [9, w], within a stratum member 0 and then member 1 of its k-th pair. It replaces 'probe slots 0..63 in increasing order' in reserves.fill_order, reserves.slots and layout_24_pairs.fill; random_numbers.keys_used gains [9, w]",
+   "reason": "units are numbered by stratum (unit 16s+2k+j) and the wind candidates come first in the probe sequence, so filling the slots in increasing order gave the wind controls to the lowest strata and the solar controls to the highest; the control fragment's class, the baseline of every contrast at its slot, was confounded with the similarity stratum, which breaks the similarity-bin and exposure-mapping analyses. Units with a wind control per stratum (s0, s1, s2, s3), summed over the eight worlds: rehearsal 122, 11, 0, 0 with the increasing order and 33, 34, 29, 37 with the new order (133 of 512 probe slots wind); recount 128, 128, 28, 0 and 71, 74, 66, 73 (284 of 512). With the new order the strata of a world differ by at most one pair, and both members of a pair share the control class except the boundary pair of a world with an odd number of wind probe fragments (one pair in each of rehearsal worlds 0, 2, 5 and recount worlds 1, 2). The accepted fragments and the counts per block, class and k are unchanged. The reason given for fragment_pool_capacity ('the probe block ... stays wind') cannot hold at 32 pairs: a world has at most 52 wind fragments for its 64 probe slots (recount 34-36, rehearsal 13-20); the decision itself (32 pairs, probe block first, solar fallback) is kept"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "source.archive and values.requests state both archive file names: PUBLIC_DVD_<TABLE>_<YYYYMM>010000.zip up to 2024-07 and the FILE01 pattern from 2024-08",
+   "reason": "resolves the first entry of this list, which left these texts unchanged; the recount and the rehearsal already used both names"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "candidate_set.in_effect_rows and candidate_set.filter: a missing VERSIONNO counts as 0; an exact tie takes the later row in file order; the tie counts found are stated",
+   "reason": "DUDETAILSUMMARY of both snapshots has no VERSIONNO column, and DUALLOC has exact ties (58 DUIDs in 2025-12 with 20 candidates, 55 in 2024-12 with 17 candidates), which the rules did not cover; the code applied these readings, as the count script did, and no candidate's tied GENSETIDs differ in energy source"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "invariance_test states the reading of 'dated' (the day of the interval under values.day) and how presence is kept (unparseable values kept, rows with the same DUID, SETTLEMENTDATE and value replaced alike, only candidate-DUID rows rewritten), and the negative control used",
+   "reason": "the field did not say to which day an interval ending at 00:00 belongs, nor how repeated or unparseable rows keep their presence; the rehearsal's invariance test used this reading"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "rehearsal states the derived evaluation data range, the pair-rule period with its last 365 days, and the stop range of fetch_failures",
+   "reason": "the design gave these ranges only for the formal calendar; the rehearsal derived them from the same offsets"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "scale_window names the stored keys scale_lag7_fixed_pre_context and scale_lag1_fixed_pre_context and states that the wind analysis reads them",
+   "reason": "the Wikipedia analysis code recomputes the lag-1 scale from each world's own pre context, which differs from the shared window for w >= 1"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "code_files.reused_unchanged adds scripts/acquire_real_exposure_v01.py",
+   "reason": "scripts/prepare_real_exposure_v01.py imports it, so formal_mode must pin it (scripts/wind_freeze_v01.py lists it)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "changes_after_rehearsal_note brought up to date",
+   "reason": "it still said that no wind rehearsal had run"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "analysis_preregistered adds two sensitivity analyses: the estimands on the pairs whose two probe-slot controls are wind (pairs per world and stratum reported), and the estimands without the unit-periods whose target window has fewer than 4 distinct daily values",
+   "reason": "at 32 pairs the probe block is partly solar (recount 28-30 of 64 slots per world, rehearsal 44-51), and the rehearsal found zero-output spans that S1 does not catch, because it checks interval presence only (GSWF1A 160 days at 0 MW before the rehearsal cutoff; in the recount ELAINEWF 73, KEP 33 and WOODLWN 26 days), which give low-information target windows; no screening rule changes"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "fetch_failures, formal_acquisition_start, decisions.archive_source_and_formal_start (note) and pre_freeze_tasks (offline tests): the DATA listing of the newest month (2026-10) is never cached; every start of the formal run reads it first and records its SHA-256 and part list; the month is not yet published when the listing or a listed part gives HTTP 404 or still fails after its retries, when the listing names no DISPATCH_UNIT_SCADA FILE01, or when the listed parts together do not hold a row on every day of the month; the run then stops without caching a part and without recording a failure and may start again later; after all parts are fetched the listing is read again and the part list must be unchanged; the amendment for an unavailable month is made before any value of a 2026 file is read, because the gate opens the listed parts to check their days",
+   "reason": "review B1 (protocol/TPAMI_WIND_REVIEW_v01.json): the listing was cached on HTTP 200 even when it named no DISPATCH_UNIT_SCADA file or only some parts, so a run started on the day the 2026-10 folder appeared would never proceed, or would read the month from FILE01 alone (a failed file in the stop range, or units failing A); implemented in scripts/acquire_wind_v01.py (newest_month) with offline restart tests"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "source.retries and formal_mode: every request of a 2026 month in the formal run has up to 20 attempts with pauses up to 900 s; the pin check runs right after the candidate stage, before the 2026 files are parsed and at the end; a stop of the design or a request that fails for good writes stop_report.json",
+   "reason": "review N8: a NEMWEB 5xx or maintenance period of about 15 minutes during a 2026 request would have become a recorded failure and so a domain stop (one file serves every station); a failed first request ended the run without a stop report; the pin check ran only after all downloads and parsing"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "purpose says 'non-overlapping pre targets' instead of 'non-overlapping 2026 periods'; worlds.overlap states how far the worlds share pairs and calendars and that world-level intervals describe calendar variation; worlds.rule refers to it; analysis_preregistered describes the world-level intervals so and adds a pair-cluster bootstrap sensitivity (pairs resampled within strata, every world keeps the drawn pairs' units); random_numbers.keys_used gains [42]",
+   "reason": "review S1: every two rehearsal worlds share 31-32 of their 32 pairs and 27 pairs are in all eight; world w's post_near target is world w+1's pre target; percentile intervals over the eight worlds treat calendar shifts of one panel as independent replicates"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "decisions.fragment_pool_capacity: the reason is amended (the probe block is filled first with as many wind windows as the reserves give and solar windows after them; the trade-off with layout_24_pairs is stated); the decision itself is kept",
+   "reason": "review S2 and N6: the reason said that the probe block 'stays wind', which cannot hold at 32 pairs (recount 28-30 of 64 probe slots per world solar, rehearsal 44-51)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "analysis_preregistered adds the control-class contrast: tau and every sigma by the control class (wind or solar) of the unit's pair, the class of the fragment that the exposure replaces, and the difference wind minus solar, as a randomized comparison",
+   "reason": "review S2: tau and sigma mix 'add the own pre window' with 'remove a wind or a solar fragment' in about equal parts in the recount; the class is assigned to random positions of the [3, s, w] permutation, independently of the masks"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "invariance_test compares also the statistics behind the decisions (per station and per candidate fragment the positive days, lag-7 MAE and longest identical run; r, identical share and lagged run of every station pair; the stored scales) and adds a value-based negative control (key [97, 3]) that must change r",
+   "reason": "review S3: comparing decisions only did not detect planted leaks into S2 or S3, and the negative control changed presence, not values"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "formal_mode and pre_freeze_tasks (freeze): the freeze copies the pins from the recount's response cache and requires each SHA-256 to equal the recount report's; the recount, rehearsal, invariance and review records are mandatory freeze inputs; the formal run stops unless its candidates, daily values and selection up to the cutoff equal the pinned recount, checked before any 2026 file is parsed; the SHA-256 of daily.npz and of every other acquisition output are recorded (acquisition_manifest.json) and checked by the world builder, which in formal mode also requires the frozen acquisition code and design and the start-gate record",
+   "reason": "review S4: nothing tied the frozen formal run to the reviewed recount (pins could be fetched from the network, the records were optional inputs, no step compared the formal pre-cutoff selection with the recount, and the builder read daily.npz without a recorded hash)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "formal_mode: the acquisition, the world builder and the freeze require the calendar of the code (calendar('formal')) to equal windows.by_world and the range fields of windows",
+   "reason": "review N9: the calendar is computed in code, and only the tests compared it with the design"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "availability_rule states the consequence of an archive-wide gap day in the A period (every unit fails A, the domain stops as designed; no rule added) and that the acquisition report lists the archive-wide interval count of every day below 288; stop names both stops of this entry and of N1",
+   "reason": "review S5: three archive days of 2020-08..2025-12 lack intervals for every candidate DUID (2024-09-05 279, 2024-11-19 284, 2025-03-04 287); a day below 274 in 2026-01-01..2026-10-08 would remove every unit for an archive artefact"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "non_blind_label and analysis_preregistered: wind results enter no confirmatory claim of the paper, and the eight worlds are analysed together as one set without a split ('confirmatory' removed); the new field runs_amendment names the wind runs design and analysis plan, written and frozen after the formal wind worlds exist and before any wind prediction, as a freeze-time statement",
+   "reason": "review S6: the text called all worlds confirmatory and the domain non-blind supplementary at once, and no frozen plan implements the wind analysis items (stored lag-1 scale, sensitivities, control-class contrast, 48-unit mode)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "degenerate_pair states that the rule removes station pairs before the cutoff, not stations, and that a record copied between evaluation stations after the cutoff stops the domain through the leak check",
+   "reason": "review N1"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "analysis_preregistered adds the per-unit share of days at or below 0 MW in its history fragments as a reported diagnostic; no rule changes",
+   "reason": "review N2: zero-output histories of evaluation units are not screened (rehearsal GSWF1A 188 days at or below 0 MW in the S1 union, 160 consecutive; recount ELAINEWF 73 consecutive days)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "sensitivity (i) of analysis_preregistered (control class): S and T are descriptive, with the undefined handling of the analysis plan",
+   "reason": "review N3: under (i) S keeps 1-3 of 4 exposed units per world and T 0-2 of 2 in the recount (world 6 none)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "reserves.fill_order: when a world's number of accepted wind probe fragments is odd, the last accepted wind fragment is released (its slot takes the next accepted solar candidate, its station-days are freed), so both members of every pair share the control class; the text on the mixed boundary pair is replaced, sensitivity (i) no longer mentions it, and reserves.capacity_note states the effect on the recount counts",
+   "reason": "review N4: an odd wind count left one pair with a wind control for member 0 and a solar control for member 1 (rehearsal worlds 0, 2, 5; recount worlds 1, 2), so control class was not a pair attribute; the cost is one wind fragment in such a world"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "source.registration_snapshot discloses that the 2025-12 DUDETAILSUMMARY was rewritten after the cutoff (LASTCHANGED 2026-01-09 on every row)",
+   "reason": "review N5"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "stale texts: pre_freeze_count.not_yet_counted (the capacity is counted), the first entry of this list marked resolved, source.archive on the LASTCHANGED column (absent up to 2024-09), changes_after_rehearsal_note",
+   "reason": "review N6"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "pairing.siblings: siblings are statistical pairs of the greedy matching, not physical neighbours; analysis_preregistered: cross-domain comparisons by similarity use the fixed bins of the weekday-removed measure",
+   "reason": "review N10: stratum 0 holds forced weak pairs (recount r 0.031-0.705) and the top stratum stages of one farm (HORNSDAL2/HORNSDAL3 0.994)"
+  },
+  {
+   "date_perth": "2026-11-08",
+   "change": "decisions gains probe_fill_and_pair_count (32 pairs with the probe-slot order of key [9, w]; layout_24_pairs for every world by choice is rejected) and wind_window_years (no wind windows with k = 5; the probe sequence stays k = 1..4, then solar); the amended reason of fragment_pool_capacity refers to them",
+   "reason": "the open points of the independent review on the solar share of the probe block (S2: wind windows k = 5, the trade-off with layout_24_pairs) were decided on 2026-11-08 with the reasons given in the two items"
+  }
+ ],
+ "changes_after_rehearsal_note": "the one-year-shifted rehearsal ran on 2026-11-08 (protocol/TPAMI_WIND_REHEARSAL_2025_REPORT_v01.md); the changes it forced, the text resolutions that followed it and the changes adopted after the independent review (protocol/TPAMI_WIND_REVIEW_v01.json: B1, S1-S6, N1-N6, N8-N10) are listed in changes_after_rehearsal, each with its date; the station rehearsal lessons are mapped in station_lessons_applied",
+ "station_lessons_applied": [
+  {
+   "lesson": "copied records between co-located stations stopped the GHCN run-1 world build",
+   "source": "TPAMI_DOMAIN_REHEARSAL_2020_REPORT_v01.md section 3",
+   "applies": "yes, adapted",
+   "how": "degenerate_pair on daily means before the matching; stages of one farm with distinct records stay eligible (decisions: near_duplicates_and_copied_records)"
+  },
+  {
+   "lesson": "time-shifted pairs (morning observation day; travel time)",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 1 and second pass (1)",
+   "applies": "no",
+   "how": "time_alignment_rule: lag correlations logged, no exclusion (decisions: time_alignment_rule)"
+  },
+  {
+   "lesson": "pin the candidate snapshot at freezing; check numpy, master seed and code; refuse limiting options",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 2",
+   "applies": "yes",
+   "how": "formal_mode; registration snapshot and pre-cutoff monthly files pinned (decisions: pre_cutoff_files_pinning)"
+  },
+  {
+   "lesson": "the control bridge must change only the calendar",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 3",
+   "applies": "no",
+   "how": "control_bridge: none for wind"
+  },
+  {
+   "lesson": "fetch failures final, persisted and isolated per station",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 4 and second pass (4c)",
+   "applies": "partly",
+   "how": "fetch_failures: persisted per file; per-station isolation has no analogue because one file carries every station"
+  },
+  {
+   "lesson": "HTTP client edge cases (every 5xx, Retry-After forms, 6-hour cap, empty or wrong 200 bodies, 30 s minimum pause)",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 5 and second pass (4a), (5)",
+   "applies": "yes",
+   "how": "source.client and source.retries with ZIP and CSV validation"
+  },
+  {
+   "lesson": "GHCN download day and 72-hour window",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md second pass (4b)",
+   "applies": "replaced",
+   "how": "formal_acquisition_start (archive availability)"
+  },
+  {
+   "lesson": "no partial world folders after a failed leak check",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 6",
+   "applies": "yes",
+   "how": "world_files"
+  },
+  {
+   "lesson": "invariance test with negative control and fragment-level check",
+   "source": "TPAMI_DOMAIN_REHEARSAL_2020_REPORT_v01.md section 4; review finding 7",
+   "applies": "yes",
+   "how": "invariance_test at interval level"
+  },
+  {
+   "lesson": "a bridge shortage must not lower W",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md second pass (3)",
+   "applies": "no",
+   "how": "no bridge; W fixed at 8 (world_count)"
+  },
+  {
+   "lesson": "units removed by A compared with selected units; reporting delay",
+   "source": "TPAMI_DOMAIN_REHEARSAL_2020_REPORT_v01.md section 5",
+   "applies": "yes; reporting delay no",
+   "how": "availability_rule"
+  },
+  {
+   "lesson": "duplicate dates fail S1",
+   "source": "station designs values.duplicate_dates",
+   "applies": "adapted",
+   "how": "values.interval_present (duplicate rows; decisions: aggregation_edge_cases)"
+  },
+  {
+   "lesson": "low-information target windows recorded, not fatal",
+   "source": "station designs leak_checks",
+   "applies": "yes",
+   "how": "leak_checks (0 MW or constant spans)"
+  },
+  {
+   "lesson": "an artefact can fill the lowest similarity stratum",
+   "source": "TPAMI_DOMAIN_REVIEW_v01.md finding 1",
+   "applies": "watch",
+   "how": "the last greedy pairs are weak forced pairs (r 0.03-0.48 in the count); their lag correlations and characteristics are reported"
+  }
+ ],
+ "time_alignment_rule": "not applied as an exclusion (decisions: time_alignment_rule): every station shares one clock (NEM time, interval-ending timestamps) and one day boundary, so there is no observation-day convention, and the greedy matching maximises the same-day correlation; for every formed pair the screening log carries the lag -1, 0 and +1 correlations of first differences of the daily means over 2024-10-26..2025-12-31 and over its last 365 days (2025-01-01..2025-12-31), computed as tpami_domain_common_v01.lag_correlations",
+ "fetch_failures": "a request that still fails after the retries is recorded with its URL (failures.jsonl) and is never sent again, also after a restart; one monthly file serves every station, so the station designs' station-by-station isolation does not carry over: a failed file of 2024-10..2026-10 stops the domain (no station could pass S1 or A); a failed file of 2021-08..2024-09 makes its days invalid for every station (fragments touching them are skipped) and is reported; a file without a DISPATCH_UNIT_SCADA row on every day of its month counts as a failed file; the newest month (2026-10) follows the start gate below; a 404 for any other month is a fetch failure; a body that is not the expected ZIP and CSV is rejected and never cached; the count script requests only FILE01, and whether any month is split into further files is checked on the pre-cutoff months before freezing, when the rule for the 2026 months is written here (decisions: fetch_failures_and_archive_layout). Check (2026-11-08): the DATA directory listing of every archive month 2020-08..2025-12 names exactly one DISPATCH_UNIT_SCADA file (FILE01 from 2024-08 on; before 2024-08 the single file is named PUBLIC_DVD_DISPATCH_UNIT_SCADA_<YYYYMM>010000.zip, see changes_after_rehearsal), and every file of 2020-08..2025-12 holds a row on every day of its month. Rule for the 2026 months: before a month 2026-01..2026-10 is requested, its DATA directory listing is read (a request under the same retry and failure rules, except the 2026-10 listing, which is read first under the start gate below; formal_acquisition_start); the month's file is FILE01, and every further part the listing names (FILE02, ...) is fetched and read together with FILE01 as that month's file (rows repeated or conflicting across parts follow values.interval_present; the coverage rule applies to the parts together; a failed part is a failed file); for any other 2026 month a listing that names no DISPATCH_UNIT_SCADA file is a failed file. Start gate of the newest month (changes_after_rehearsal 2026-11-08, review B1): the 2026-10 DATA listing is never cached; every start of the formal run reads it first and records its SHA-256 and its DISPATCH_UNIT_SCADA part list (starts.jsonl of the run; newest_month_gate in the acquisition report). The month is not yet published when the listing or a listed part gives HTTP 404 or still fails after its retries, when the listing names no DISPATCH_UNIT_SCADA FILE01, or when the listed parts together do not hold a row on every day of the month (for example FILE02 not yet uploaded); the run then stops without caching a part and without recording a failure, and may start again later. Otherwise, after all parts are fetched, the listing is read again and the part list must be unchanged (a changed list also means not yet published); only then are the parts cached and the run continues. The gate reads only the days on which the parts hold rows, no value; a later start reads the listing again and reuses the parts cached by a start that passed the gate",
+ "formal_acquisition_start": "after freezing; every start first passes the start gate of the newest month (fetch_failures: the 2026-10 DATA listing, never cached, is read and recorded on every start); until the gate passes, the run stops without caching a 2026-10 part or recording a failure and is started again on a later day (changes_after_rehearsal 2026-11-08, review B1); MMSDM monthly files only; if the gate has not passed on 2027-01-31, a recorded amendment, made before any value of a 2026 file is read, decides whether to wait or to change the source (decisions: archive_source_and_formal_start)",
+ "stop": "the domain stops when P < 24 (including P = 0 after an archive-wide gap day in the A period, availability_rule); when, under layout_24_pairs, a world cannot fill its probe block, its background block or the vacated rows of blocks 1 and 2 from the wind and solar sequences; when a file of 2024-10..2026-10 cannot be fetched; or when the leak check finds a non-low-information hit (for example after a record copied between evaluation stations after the cutoff, degenerate_pair): the outcome is reported (stop_report.json), no world of the domain is trained, and no rule is changed",
+ "world_files": "every world is built in memory and passes its leak checks before any file of the domain is written",
+ "formal_mode": "the acquisition and the world builder refuse unless the design, every code file (including the frozen Block-1 and station helpers they import) and numpy 2.2.6 match protocol/wind_freeze_record_v01.json, the master-seed rule holds and the calendar of the code (calendar('formal')) equals windows.by_world and the range fields of windows (review N9); the candidate stage reads only the registration snapshot pinned at freezing, and every pre-cutoff monthly file (2021-08..2025-12) is read only from its pin (copies checked by SHA-256; decisions: pre_cutoff_files_pinning); the run refuses if any of these requests reached the network, checked right after the candidate stage, before the 2026 files are parsed and at the end (review N8); options that limit stations or months are refused; outside formal mode every script refuses any URL of an archive month after 2025-12, so that no post-cutoff file is opened before freezing. Ties to the reviewed recount (changes_after_rehearsal 2026-11-08, review S4): the freeze (scripts/wind_freeze_v01.py) copies every pin from the recount's response cache, never from the network, and requires its SHA-256 to equal the recount report's; the recount (acquisition outputs with their manifest, capacity report), the rehearsal (acquisition outputs with their manifest, worlds manifest, an invariance report showing a passed test, rule-A report) and the review record protocol/TPAMI_WIND_REVIEW_v01.json are mandatory freeze inputs, recorded with their SHA-256, and the freeze also checks the calendar; before any 2026 file is parsed, the formal run requires its candidate stations, its daily values up to the cutoff and its pre-cutoff selection (screening log: S1-S4 with their statistics, degenerate pairs, formed pairs, r of every station pair) to equal those of the pinned recount, and otherwise stops; the acquisition writes acquisition_manifest.json with the SHA-256 of daily.npz and of every other output, and the world builder reads the outputs only after checking them against it and, in formal mode, requires the manifest's code and design SHA-256 to equal the freeze record's and the start-gate record to be present. A stop of the design, or a request that fails for good, writes stop_report.json (review N8)",
+ "decisions": [
+  {
+   "item": "fragment_pool_capacity",
+   "decided": "option B: 32 pairs per world; the probe block is filled first (wind same-date windows of earlier years k = 1..4, then solar previous-year same-date windows), then the background block (wind background windows that share no station-day with accepted fragments, then solar background windows k = 0..2); solar fragments are labelled different-class series; to be confirmed by the pre-cutoff recount of the fragment-pool capacity",
+   "reason": "the probe block carries the control contrast, so it is filled first, with as many calendar-aligned wind windows as the reserves give and labelled solar windows after them (at 32 pairs at most 52 wind fragments for 64 probe slots; recount 34-36 wind and 28-30 solar per world, rehearsal 12-20 wind); the background block is identical in every policy; 32 pairs keep the saturation ladder of the other domains, whereas layout_24_pairs would give every real unit a wind control (recount reference: 64 wind probe fragments) without that ladder. Reason amended 2026-11-08 (changes_after_rehearsal, review S2): it said that the probe block 'stays wind', which cannot hold at 32 pairs; the decision itself is unchanged, and 32 pairs with wind windows k = 1..4 were confirmed on 2026-11-08 (decisions: probe_fill_and_pair_count, wind_window_years)",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "fallback_3_layout",
+   "decided": "layout_24_pairs: all eight worlds; positions k = 6, 7 of every stratum vacated; masks unchanged with void exposures on vacated positions; vacated rows of blocks 1 and 2 from the background sequence and of block 3 from the probe sequence; a 48-unit scorer mode only if the layout is used",
+   "reason": "v03 gives no positions, masks, pools or scoring; unchanged masks keep the keys and the scorer's mask checks",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "s2_definition",
+   "decided": "daily mean > 0 MW on at least 90% of the days of a 128-day window (at least 116 days)",
+   "reason": "removes series that are mostly off; the rule behind the count's n = 74; applies unchanged to every fragment context",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "near_duplicates_and_copied_records",
+   "decided": "the station designs' identity clauses on float32 daily means over 2024-10-26..2025-12-31 (identical non-zero values on >= 50% of common valid days, or on >= 8 consecutive days at a lag of -3..+3), applied to station pairs before the matching; stages of one wind farm with distinct records stay eligible",
+   "reason": "catches shared or copied records without an arbitrary similarity threshold; exclusion before the matching loses no station",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "time_alignment_rule",
+   "decided": "not applied as an exclusion; lag -1, 0 and +1 correlations over the pair-rule period and its last 365 days are logged for every formed pair",
+   "reason": "one clock and one day boundary, no observation-day convention; the station margin would mainly drop weak forced pairs that reveal little",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "strata_rank_direction",
+   "decided": "rank by r ascending; stratum 0 is the least similar",
+   "reason": "the same meaning of stratum s as in Block 1 and the station domains",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "background_year_shift",
+   "decided": "calendar years: label first day = the calendar date of p-669 moved back k years; the 128 days before it plus the 16-day label",
+   "reason": "the same earlier-year rule as the probe windows",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "no_shared_station_day_scope",
+   "decided": "the rule covers all wind reserve and solar fragments of a world; the evaluation units' own fragments follow the Block-1 layout",
+   "reason": "the literal reading contradicts the Block-1 layout (a unit's pre window and internal-context fragment share 128 days)",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "archive_source_and_formal_start",
+   "decided": "MMSDM monthly files only; the formal acquisition starts after freezing on the first day on which the 2026-10 file can be fetched; a 404 for that file stops the run without a recorded failure; if it is unavailable on 2027-01-31, a recorded amendment made before any 2026 file is opened decides whether to wait or to change the source",
+   "reason": "one source for every day; the last target day is 2026-10-08",
+   "date_perth": "2026-11-07",
+   "note_2026_11_08": "with the start gate of fetch_failures (review B1) a start opens the listed 2026-10 parts to check that they hold a row on every day of the month before the month counts as published (no value is read); the amendment for an unavailable month is therefore made before any value of a 2026 file is read (formal_acquisition_start)"
+  },
+  {
+   "item": "fetch_failures_and_archive_layout",
+   "decided": "a failed file of 2024-10..2026-10 stops the domain; a failed file of 2021-08..2024-09 makes its days invalid for every station; a file without a row on every day of its month counts as failed; a split beyond FILE01 is checked on the pre-cutoff months before freezing",
+   "reason": "one file carries every station; a partial month must not enter S1 or A",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "pre_cutoff_files_pinning",
+   "decided": "the SHA-256 of every monthly file 2021-08..2025-12 is pinned at freezing and the formal run reads only the pinned copies",
+   "reason": "screening, matching and fragment sequences depend only on frozen bytes",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "aggregation_edge_cases",
+   "decided": "identical repeated rows count once and conflicting rows make the DUID-interval missing; non-finite or unparseable values are missing; days up to 2025-12-31 come from files of months up to 2025-12 only; VERSIONNO is compared as an integer",
+   "reason": "a repeated row must not hide a missing DUID; every screening value is computable before freezing",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "pv_fallback",
+   "decided": "solar stations = semi-scheduled generating DUIDs of the same snapshot with the solar energy source, grouped by STATIONID (STATIONIDs that also hold wind candidate DUIDs left out); order by the new key [8]; previous-year same-date windows for the probe block and background windows k = 0..2 for the background block, with the same validity and S2-S4 rules",
+   "reason": "v03 names the fallback without station set, order or key; a separate key leaves the wind reserve order unchanged",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "flagged_target_sensitivity",
+   "decided": "valid target days with fewer than 288 station-intervals are masked from the target MAE for every model alike in a preregistered sensitivity",
+   "reason": "closest analogue of a flagged value; v03 preregisters this sensitivity for the new domains",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "rehearsal_shift",
+   "decided": "one year earlier: p_w = 2025-01-01 + 16w, cutoff 2024-12-31, 2024-12 snapshot, monthly files 2020-08..2025-10",
+   "reason": "the fleet and files closest to the formal run, with no 2026 value",
+   "date_perth": "2026-11-07"
+  },
+  {
+   "item": "probe_fill_and_pair_count",
+   "decided": "32 pairs per world with the stratum-interleaved probe-slot order of key [9, w] (reserves.fill_order); using layout_24_pairs for every world by choice, which would give every real unit a wind control, is rejected (layout_24_pairs stays fallback 3 of reserves.fallbacks)",
+   "reason": "keeps the unit count and the saturation ladder of the other domains; the control class falls on random pairs (the pairs at the first positions of the [3, s, w] permutation, spread over the strata round by round)",
+   "date_perth": "2026-11-08"
+  },
+  {
+   "item": "wind_window_years",
+   "decided": "no wind windows with k = 5 or earlier: the probe sequence stays the wind windows k = 1..4, then the solar previous-year windows (reserves.probe_sequence); no further pre-cutoff file is pinned for it",
+   "reason": "the control class is randomized, and the wind-only sensitivity and the control-class contrast are preregistered (analysis_preregistered)",
+   "date_perth": "2026-11-08"
+  }
+ ],
+ "pre_freeze_tasks": [
+  "read the solar value of CO2E_ENERGY_SOURCE from the 2025-12 registration tables and write it into candidate_set.solar_stations",
+  "check on the pre-cutoff months 2021-08..2025-12 that each DISPATCH_UNIT_SCADA file covers its month and whether any month is split beyond FILE01; write the rule for the 2026 months into fetch_failures",
+  "write the code (code_files)",
+  "offline tests with small fake AEMO files: registration parsing (wind and solar sets, integer VERSIONNO), interval and day rules, duplicate rows, cutoff-day file assignment, S1-S4, degenerate rule before the matching, greedy ties, ascending strata, key draws ([3, s, w], [6], [8]), probe-first fill with the shared-station-day rule and solar labels, layout_24_pairs, stop conditions, leak checks, refusal of post-cutoff URLs outside formal mode, freeze and formal-mode checks, the newest-month start gate with restarts (not listed, listed later, a late FILE02, a part list that changes), the statistics comparison and the value-based control of the invariance test, the acquisition manifest, the pre-cutoff equality with the recount and the calendar check",
+  "recount with that code on pre-cutoff files only: wind candidate set (against the count's 77), n, P_greedy, strata, and the fragment-pool capacity of every world under the decided fill order, for the worlds built as if every formed pair passed A (wind and solar counts per block; also under layout_24_pairs for reference); write the numbers into reserves.capacity_note (confirmation of fragment_pool_capacity)",
+  "rehearsal with the one-year shift (rehearsal) and the invariance test",
+  "independent review of the design, code, recount and rehearsal",
+  "check the prior-contact statement against the final files of the author's other project (v03 section 6)",
+  "freeze (scripts/wind_freeze_v01.py): copy the registration snapshot and the pre-cutoff monthly files from the recount's response cache, each equal to the SHA-256 of the recount report; record the SHA-256 of the code, design v03, the count report, the recount, rehearsal, invariance and review records and the tests log; numpy 2.2.6; the calendar check; the statement of runs_amendment",
+  "formal acquisition when formal_acquisition_start allows"
+ ]
+}

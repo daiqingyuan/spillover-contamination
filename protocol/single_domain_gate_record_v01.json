@@ -1,0 +1,180 @@
+{
+ "record_id": "single_domain_gate_record_v01",
+ "created_utc": "2026-11-20T01:41:26.464523+00:00",
+ "case": "C",
+ "reasons": [
+  "usgs: a leak-check stop is case C in this version (unexpected hits, missing planned exposures or both)"
+ ],
+ "b0": {
+  "order": [],
+  "records": []
+ },
+ "launch": {
+  "created_utc": "2026-11-19T17:49:40.105825+00:00"
+ },
+ "launch_record_sha256": "994fe9c06b7001a6a45639dc1f28a8cf1fa5a5420f7d77eefa1d0b2ce05c0c76",
+ "registration": {
+  "url": "https://osf.io/fgmcu",
+  "effective_utc": "2026-11-18T10:05:13.451000+00:00",
+  "verified_utc": "2026-11-18T10:28:34.776847+00:00"
+ },
+ "registration_sha256": "9beda4a174412b5296c79b1e119fce7ce60d9c87760b72dc75cc23bd557ddef4",
+ "amendment_freeze_record_sha256": "a922dedea96364f8704fd3b2ce38a3f36a81ef10f56f3c1c2a5d6697866ba24b",
+ "gate_script_sha256": "14c1522f5cc0973ce1c9495c23cb216b8599ea9611bc46267019761612d6cc80",
+ "domains": {
+  "usgs": {
+   "acquisition": "data/domains_v01/usgs/acquisition",
+   "worlds_folder": "data/domains_v01/usgs/worlds",
+   "built": false,
+   "first_request_record_utc": "2026-11-19T17:59:42.333822+00:00",
+   "integrity": {
+    "report": {
+     "mode": "formal",
+     "started_utc": "2026-11-19T18:25:14.121786+00:00",
+     "finished_utc": "2026-11-19T18:27:15.822042+00:00",
+     "candidate_pairs": 2578,
+     "screened": 1276,
+     "passed": 512,
+     "exhausted": false
+    },
+    "failures": {},
+    "failures_of_other_types": [],
+    "cache": {
+     "bodies": 501,
+     "bytes": 299009375,
+     "digest": "4250db680a1fb4e08bca09467d5772b1d1ea25fca3ba72e086d5547a412def63",
+     "without_record": [],
+     "records_without_body": [],
+     "differ_from_record": [],
+     "part_files": [],
+     "malformed_lines": 0
+    }
+   },
+   "stop": null,
+   "counts": {
+    "candidate_pairs": 2578,
+    "screened": 1276,
+    "passed": 512,
+    "fetch_failed_pairs": 0,
+    "fetched_after_stop": 4,
+    "W_initial": 16,
+    "records_complete": false
+   },
+   "failure_records": 0,
+   "reserve_station_failures": [],
+   "replay": {
+    "domain": "usgs",
+    "mode": "formal",
+    "outcome": "stopped",
+    "message": "Leak check failed (C, world 6)",
+    "error_type": "RuntimeError",
+    "seconds": 2.6,
+    "served_from_cache": 156,
+    "recorded_failures_met": 0,
+    "history": [
+     {
+      "W": 16,
+      "filled": [
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64,
+       64
+      ],
+      "bridge_dropped": [],
+      "reserve_station_fetch_failures": []
+     }
+    ],
+    "new_station_failures": []
+   }
+  },
+  "ghcn": {
+   "acquisition": "data/domains_v01/ghcn/acquisition",
+   "worlds_folder": "data/domains_v01/ghcn/worlds",
+   "built": false,
+   "first_request_record_utc": "2026-11-19T17:49:42.878197+00:00",
+   "integrity": {
+    "report": {
+     "mode": "formal",
+     "started_utc": "2026-11-20T01:24:05.296153+00:00",
+     "finished_utc": "2026-11-20T01:33:33.894104+00:00",
+     "candidate_pairs": 2922,
+     "screened": 2922,
+     "passed": 69,
+     "exhausted": true
+    },
+    "failures": {},
+    "failures_of_other_types": [],
+    "cache": {
+     "bodies": 588,
+     "bytes": 275337505,
+     "digest": "f9feb2da589905e9a1e91aa4ffb954b01bbaa9703475350dfc7712b52c922b9e",
+     "without_record": [],
+     "records_without_body": [],
+     "differ_from_record": [],
+     "part_files": [],
+     "malformed_lines": 0
+    }
+   },
+   "stop": [
+    "fewer_than_8_worlds",
+    "candidates"
+   ],
+   "counts": {
+    "candidate_pairs": 2922,
+    "screened": 2922,
+    "passed": 69,
+    "fetch_failed_pairs": 0,
+    "fetched_after_stop": 0,
+    "W_initial": 2,
+    "records_complete": true
+   },
+   "failure_records": 0,
+   "reserve_station_failures": [],
+   "replay": {
+    "domain": "ghcn",
+    "mode": "formal",
+    "outcome": "stopped",
+    "message": "Fewer than 8 worlds can be filled: the domain stops (no rule is changed)",
+    "error_type": "RuntimeError",
+    "seconds": 0.0,
+    "served_from_cache": 0,
+    "recorded_failures_met": 0,
+    "history": [],
+    "new_station_failures": []
+   }
+  }
+ },
+ "tolerated": [],
+ "evidence": {
+  "data/domains_v01/usgs/acquisition/acquisition_report.json": "6895afd8bb693f451aa55855252d0ae4031d7d860d2c0137797f247b0a20f350",
+  "data/domains_v01/usgs/acquisition/candidates.json": "375fce2615ab32d54fe977694532c5ad70a27c982c6284276efdf91528ea8ff0",
+  "data/domains_v01/usgs/acquisition/screening_log.json": "42c5bb8ba4e54af437fa54d23393a5a14e6055b2820383171e8d476a72d3649d",
+  "data/domains_v01/usgs/acquisition/passed_pairs.json": "e7397843e4e2c0dff3fea046779d23621aaed6c11bc6147bf99c48f587dc0f01",
+  "data/domains_v01/usgs/acquisition/raw/requests.jsonl": "e783bc5eee2995acf2d4cebdf39498a577916be03cc467c9c07eb7b7075bcb01",
+  "data/domains_v01/usgs/acquisition/raw/errors.jsonl": "ef84c1c771d8c61d16fd097266fc55b44ba7ef02c5381295de5d793ef1d9e61f",
+  "data/domains_v01/ghcn/acquisition/acquisition_report.json": "c20877ffddecfc4d638a422f7b428474d674b89330fbc459e3eb72dd02d78e6e",
+  "data/domains_v01/ghcn/acquisition/candidates.json": "6853469b3fb9a2051d7b6eea075fa71f05f47c9629913eb852dba09066c7ceee",
+  "data/domains_v01/ghcn/acquisition/screening_log.json": "b0bb0786cb15cd2055f25c27fc8eb0afb6b7991013f6d3a78e4986985e19735d",
+  "data/domains_v01/ghcn/acquisition/passed_pairs.json": "ce3327f33edc7899978ca5a30726b01b6a2fabff6e1e499b78a464392cede557",
+  "data/domains_v01/ghcn/acquisition/raw/requests.jsonl": "b8d2bdff0bba4eebdc5b86b19544096d28f4d9eed41f64ac6eb64d81e5ea989e",
+  "data/domains_v01/ghcn/acquisition/raw/errors.jsonl": "8d077d8be4c0a3c36f365f29abc5dd71e55fafe6750e91f5f67bda9cc3bd5224",
+  "data/domains_v01/ghcn/acquisition/raw/formal_start.json": "80f92f6842de2e0e0c89cdde567de7ea2a857a3e72c060140811836d3175a7be",
+  "data/domains_v01/formal_launch_v01.json": "994fe9c06b7001a6a45639dc1f28a8cf1fa5a5420f7d77eefa1d0b2ce05c0c76",
+  "data/domains_v01/formal_launches_v01.jsonl": "f6f20dc9e26257420e3091aec045621303fccaa7570b17d1378ab6ed48cb78c8"
+ },
+ "numpy_version": "2.2.6",
+ "python_version": "3.10.12",
+ "note": "Case C of protocol/single_domain_amendment_v01.json (reasons above): no station-domain run is frozen under the amendment, and every later step that asks which station domains continue refuses. A continuation would be a separate decision, reported as a deviation together with this record."
+}

@@ -1,0 +1,91 @@
+{
+ "design_id": "wind_runs_design_v01",
+ "status": "draft_not_frozen",
+ "created_date_perth": "2026-11-11",
+ "purpose": "Runs of the four model families on the eight formal worlds of the wind domain (AEMO semi-scheduled wind stations, daily mean output in MW), with the same training, evaluation, session and integrity procedure as the frozen Wikipedia main grid (protocol/tpami_main_wiki_design_v01.json) and as the station domains (protocol/tpami_domain_runs_design_v01.json). This is the wind runs design required by protocol/wind_design_v01.json (runs_amendment); it implements the item training of that design. Only the world loader and the session list differ from the station runs: the loader reads the wind worlds written by scripts/prepare_wind_worlds_v01.py in formal mode and checks every file against the pinned manifest. No scores are computed by the runner.",
+ "non_blind_label": "every table, figure and number of this domain is labelled 'non-blind supplementary domain'; wind results enter no confirmatory claim of the paper (protocol/wind_design_v01.json non_blind_label and prior_contact)",
+ "domains": {
+  "wind": {
+   "design": "protocol/wind_design_v01.json",
+   "design_sha256": "892f49e3b57a8bcb0f7c418e3a68808072ac4cc5e83f9af7e1a39b39c5fef1d2",
+   "freeze_record": "protocol/wind_freeze_record_v01.json",
+   "freeze_record_sha256": "6caf837274f5c5514351afff48c949cc562ad0144a0e8057f230e858e99a27c9",
+   "acquisition": "data/domains_v01/wind/acquisition",
+   "worlds": "data/domains_v01/wind/worlds"
+  }
+ },
+ "state_when_written": {
+  "worlds": "the formal acquisition ran and the eight formal worlds were built on 2026-11-11 by the frozen code (worlds manifest created 2026-11-11T06:10:43.573587+00:00, SHA-256 cc0d26f2d35987fe1b7a5908f65bced775b34ba319351b8986775c90118137fb): W = 8 (world_01..world_08, local index w = 0..7), layout pairs_32, P = 37 pairs passing A in strata of 9, 9, 9 and 10 pairs, no leak-check hit that stops the build",
+  "read_for_this_draft": "the worlds manifest, the metadata of world_01 and the shapes of its arrays, the number and the field names of the passed pairs and the shape of the daily values of the acquisition: inputs only (strata, control classes, fragment counts, low-information targets, shares of zero days). Input checks were computed on the arrays without displaying any value: for world_01 the pre context equals the daily means of the shared window and both stored scales equal the scales recomputed from it; in all eight worlds the stored weekday-removed measure of every pair equals the measure recomputed from the daily means (largest difference below 1e-15), both members of every pair have the same control class, the T strata equal t_strata of the local index, and every one of the 37 pairs is in at least one world",
+  "outcomes": "no wind forecast of any kind exists: no training, evaluation or emulation job of the wind domain has run"
+ },
+ "world_construction": "scripts/prepare_wind_worlds_v01.py in formal mode under the frozen wind design; the manifest lists every world file with its SHA-256 and the SHA-256 of the acquisition files it was built from",
+ "layout": "pairs_32: 64 evaluation units per world (32 pairs, 8 per stratum). The fallback layout_24_pairs of the wind design was not triggered, so its 48-unit scorer mode is not used; the runner and the analysis refuse a manifest whose layout is not pairs_32",
+ "input_pins": {
+  "wind": null,
+  "rule": "filled when this design is frozen: {\"manifest_sha256\": SHA-256 of data/domains_v01/wind/worlds/manifest.json, \"world_metadata_sha256\": {world: SHA-256 of <world>/world_metadata.json}, \"acquisition_sha256\": {\"daily.npz\": ..., \"passed_pairs.json\": ...} as listed in the worlds manifest (daily means over the shared window and the rank order of the pairs, read by the wind analysis)}; the manifest lists every world file, so the metadata pins are redundant (kept: the runner checks each metadata file against them)"
+ },
+ "families": [
+  "chronos2",
+  "timesfm25",
+  "moirai2",
+  "tirex"
+ ],
+ "learning_rates": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06,
+  "moirai2": 1e-05,
+  "tirex": 1e-05
+ },
+ "learning_rate_source": "protocol/tpami_main_wiki_design_v01.json learning_rates; the same rates in every domain (design v03 section 1.11)",
+ "training": "identical to protocol/tpami_main_wiki_design_v01.json training (96 optimizer steps, batch 8, three presentations of each of the 256 fragments, AdamW without fusion, weight decay 0, betas (0.9, 0.999), eps 1e-8, gradient clipping 1.0, linear decay without warmup, FP32); the world training seed and the policy schedules come from the frozen wind world files",
+ "evaluation": "identical to protocol/tpami_main_wiki_design_v01.json evaluation: base model F and every trained model on the 64 units x 3 periods (pre, post_near, post_far) of the world's own calendar, context 128, horizon 16, native median of each family",
+ "policies": {
+  "every_world": [
+   "C",
+   "Z",
+   "Z_complement",
+   "R",
+   "Q",
+   "L",
+   "S",
+   "T"
+  ],
+  "bridge": "none: the control bridge does not carry over to the wind domain (protocol/wind_design_v01.json control_bridge)"
+ },
+ "sessions": {
+  "definition": "one session per family: <family>_wind_a holds world_01..world_08 (W = 8, so there is no second group)",
+  "order": "the adapter gate of the session's family (new families) and the Chronos-2 two-update gate (every session), then F for every world, then for each world in ascending order the policies C, Z, Z_complement, R, Q, L, S, T, then one repeat of the session's first training job",
+  "jobs_per_session": "gate (new families only) + 8 base evaluations + 64 trainings + 1 repeat: 74 jobs for timesfm25, moirai2 and tirex, 73 for chronos2",
+  "runner": "scripts/run_tpami_wind_v01.py, written and frozen with this design: the job order, record fields and checks of the station runner scripts/run_tpami_domain_v01.py with the wind world loader; it reuses the pilot execution code (scripts/run_tpami_lr_pilot_v01b.py) unchanged",
+  "notebooks": "one Colab notebook per session from scripts/build_tpami_wind_colab_v01.py (the main-grid builder with these changes only: the wind runner, the wind world folder, the session list, the two GPU models of the gpu item, and the wind prediction archive manifest of predictions_before_training among the bundled files); notebooks 62 to 65 (60 and 61 are the wind emulation sessions); run and export names start with tpami_wind_<session>_",
+  "estimate": "from the training times of the main grid on the A100: about 4.6 hours for chronos2, 0.7 for timesfm25, 0.4 for moirai2 and 4.6 for tirex, about 10 A100 hours in four sessions"
+ },
+ "gpu": "NVIDIA A100-SXM4-40GB or NVIDIA A100-SXM4-80GB for every session (protocol/tpami_domains_gpu_amendment_v01.json, SHA-256 10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc, frozen on 2026-11-11 before any job of the domains; it names the wind run design). A session uses one GPU model (one Colab runtime); the model and the driver are recorded in every job record; the notebook stops when a job reports another GPU than the one checked at the start of the session; the sessions of the four families may run on different models of the two, which the analysis reports per session. Implementation as in the station runs: the execution code scripts/run_tpami_lr_pilot_v01b.py is unchanged and the runner sets its GPU constant at the start of every job to the GPU of the session after checking it against the two models; the verifier requires one of the two models and the same model in every job record of the session; the analysis requires every job record to name the GPU of its session's verification record. Driver recorded; a different driver is reported, not a stopping condition",
+ "predictions_before_training": {
+  "design": "protocol/gradpred_domain_prediction_design_v01.json (SHA-256 74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c), item wind: the same procedure before any wind training, reported as supplementary and non-confirmatory; wind is not part of any statement of that design",
+  "emulation": "sessions fast3_wind (moirai2, timesfm25, chronos2; world_01..world_08) and tirex_wind_a (world_01..world_08), with the input checks before the first GPU job. They are run by a separate runner file, scripts/run_gradpred_wind_v01.py, written and frozen with this design: it calls the emulation code of the frozen runner scripts/run_gradpred_domain_v01.py (gates, direct emulation, records, input checks) unchanged and supplies the wind world loaders; the frozen file is not edited. For the duration of a call the wind runner takes the place of the station runner as the module through which the frozen code reads the worlds (the two have the same loader interface; a test compares the names the frozen code uses with the names the wind runner offers), and the frozen module is restored afterwards. Every job record names the frozen emulation runner (runner_sha256), the wind runner (domain_runner_sha256), this design (domain_run_design_sha256) and the wind emulation runner file (wind_emulation_runner_sha256), and carries the label of the domain. Estimate from the station rehearsal: about 0.8 A100 hours for fast3_wind and 2.7 for tirex_wind_a",
+  "later_scripts": "as for the station domains (protocol/gradpred_domain_prediction_design_v01.json freeze.later_scripts): the bundle builder of the wind emulation sessions (notebooks 60 and 61), the prediction scoring and the comparison of the wind domain are written after the corresponding station scripts exist, as wind variants of them or as the same scripts with the wind inputs, and each is frozen with its own record before it is used (the scoring before any emulated wind forecast is scored, the comparison before the wind archive manifest is registered)",
+  "archive": "evidence/gradpred_domain_v01/wind/: the job folders of all emulation attempts, PREDICTIONS.json, REFERENCES.json and ARCHIVE_MANIFEST.json, with the completeness and choice rules of the prediction design",
+  "registration": "ARCHIVE_MANIFEST.json, PREDICTIONS.json and REFERENCES.json of the wind domain are registered on OSF by the author before the first wind training session, together with the station manifests when both are ready at the same time, otherwise in a registration of their own",
+  "bundle": "the wind training bundle holds evidence/gradpred_domain_v01/wind/ARCHIVE_MANIFEST.json; the builder refuses to build without it; the bundle is built after that registration. Every training session records the SHA-256 of the bundle, which commits to the manifest",
+  "exports": "no export of a wind training session is opened before that registration",
+  "comparison": "predicted quantities, references and comparison as in the prediction design, computed with the same frozen functions (scripts/gradpred_domain_criteria_v01.py) from the wind predictions and the results of the wind analysis (evidence/tpami_domain_v01/wind/<family>/RESULT.json). The result is reported with the label of this domain as a supplementary, non-blind and non-confirmatory item; it enters no statement about the predictor, which rests on the two station domains. The eight worlds share most pairs, so the world-bootstrap intervals used by these functions describe calendar variation (protocol/wind_design_v01.json worlds.overlap); this is stated with the result",
+  "role": "the predictions enter no estimand, pooling rule or reading rule of protocol/wind_analysis_plan_v01.json"
+ },
+ "order": [
+  "this design, the wind analysis plan and their scripts are frozen (freeze) after the run design of the station domains is frozen, because the wind analysis script imports functions of the frozen station analysis script, and before any wind prediction is generated",
+  "the second OSF addendum, which registers the GPU amendment and the prediction design, took effect on 2026-11-11, before any wind job (registration https://osf.io/hkcs6, registered 2026-11-11T08:04:23 UTC, archived and approved the same day, under embargo until 2028-11-30)",
+  "input checks and emulation sessions of the wind domain",
+  "wind prediction archive written, hashed and registered on OSF",
+  "wind training bundle built; training sessions",
+  "verification of every session and the analysis under protocol/wind_analysis_plan_v01.json"
+ ],
+ "failure_policy": "identical to protocol/tpami_main_wiki_design_v01.json failure_policy (non-finite new-family training job: status nonfinite, session continues, the job's estimands undefined for that family and world; any other failure stops the session; no rerun, reseeding or reordering without a written amendment)",
+ "weights_saved": false,
+ "integrity": "identical to the main grid: per job intended batch hashes, initial and final state SHA-256, prediction file and array hashes, environment; Drive mirroring with read-back after every job; export in parts; local verification of every session with scripts/verify_tpami_wind_session_v01.py (the checks of the station verifier's formal path; no test mode); an independent recomputation of the records and pooled values of every family",
+ "analysis": "protocol/wind_analysis_plan_v01.json: the frozen Wikipedia analysis plan protocol/tpami_analysis_plan_v01.json applied to the wind domain with the items of analysis_preregistered of protocol/wind_design_v01.json; computed once per family by a frozen analysis script after the session of that family is verified",
+ "dry_run": "before the freeze, the runner job lists and loaders, the builder, the verifier and the analysis are exercised on the 2025 rehearsal worlds (data/domains_rehearsal_v01/wind_2025/worlds) in the test mode of the runner; no rehearsal prediction enters any analysis. No GPU rehearsal session is planned for wind: the notebook and the execution code are those of the station sessions, and only the world loader differs",
+ "freeze": "after the formal wind worlds exist and before any wind prediction is generated (protocol/wind_design_v01.json runs_amendment): input_pins filled; this design, the runner, the builder, the verifier, the wind analysis plan and its analysis script, the wind emulation runner and their tests frozen together in protocol/wind_runs_freeze_record_v01.json with their SHA-256 by scripts/freeze_tpami_wind_runs_v01.py, which stops unless the station runs are frozen, the wind worlds equal their manifest and no folder of wind predictions or wind results exists; that record also pins the frozen station files that the wind scripts import and the SHA-256 of each family's Wikipedia RESULT.json and DRAWS.npz (evidence/tpami_main_wiki_v01/<family>/, inputs of the cross-domain tau ratio), and the freeze stops if any of them is missing. No wind training, evaluation or emulation job runs before that freeze; the training bundle is not built at this freeze (predictions_before_training)",
+ "interpretation": "Learning rates of the new families are chosen so that their exposure effect on Wikipedia reserve pages matches Chronos-2. The size of each family's tau on Wikipedia in the main grid, and its sign, therefore follow largely from this choice and are not reported as findings. Comparisons across families use lambda_sib, lambda_far, the recovery fractions, and the ratio of a family's tau in a new domain to its tau on Wikipedia. Wind is a non-blind supplementary domain: its results are reported beside those of the station domains and support no confirmatory claim."
+}

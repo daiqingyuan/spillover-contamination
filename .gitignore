@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.egg-info/
+build/
+.venv/
+venv/
+# outputs of the reproduction tools
+/outputs/
+software/spillcheck_v01/reproduce/out/
+# records, data and results are deposited in the Zenodo archive; the leading slash limits each folder to the top of the
+# repository (software/spillcheck_v01/src/spillcheck/data/ holds the margin tables of SpillCheck and is tracked)
+/data/
+/evidence/
+/dist/
+/dist_rehearsal/
+/RESULTS_MANIFEST.sha256
+/paper/STATION_VALUES_v01.json
+/paper/jmlr_v01/figures/*.pdf
+/paper/jmlr_v01/figures/*.png
+/paper/jmlr_v01/figures/*.xlsx

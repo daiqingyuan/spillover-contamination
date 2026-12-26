@@ -1,0 +1,46 @@
+{
+ "data/llm_module_v01/formal/acquisition/manifest.json": {
+  "sha256": "7bda9ffc010b7966624ccbb3264a9bb3661681128e89736a1dff5b3e0672dfc6",
+  "reason": "manifest of the formal acquisition (accepted pairs and background pages); kept with the project; pinned by protocol/llm_module_formal_acquisition_pin_v01.json"
+ },
+ "data/llm_module_v01/formal/acquisition/report.json": {
+  "sha256": "0fc9d1335281563583d42d4929e38f74ed7a3b58e60b65f74249a7bba15056db",
+  "reason": "report of the formal acquisition; kept with the project; pinned by protocol/llm_module_formal_acquisition_pin_v01.json"
+ },
+ "data/llm_module_v01/formal/similarity_v01.json": {
+  "sha256": "c29330f617abbd02226eaad395a6e6933a77111302eaccb22410aab202ca8e2a",
+  "reason": "similarity of the two language versions of every accepted pair; kept with the project; pinned by protocol/llm_module_formal_worlds_pin_v01.json"
+ },
+ "data/llm_module_v01/formal/worlds/manifest.json": {
+  "sha256": "d8710a98c9dd71b235ff6ffad4d416c1fa94ad165ce1ec0f66c1580138e1ebd6",
+  "reason": "manifest of the 16 formal worlds; kept with the project; pinned by protocol/llm_module_formal_worlds_pin_v01.json and named by the archive manifest"
+ },
+ "dist/pretraining_exposure_llm_formal_emulation_v01.zip": {
+  "sha256": "905266116cf47c5589f8d836f6350b196e87d7cac114578c10895a94e4939f29",
+  "reason": "bundle of the emulation sessions (contains the formal worlds); kept with the project; its manifest is included"
+ },
+ "evidence/llm_module_v01/formal/exports/qwen3_17b_emu_a/llm_formal_qwen3_17b_emu_a_results.tar.xz.part00": {
+  "sha256": "0be999ad87fc4b4f321b280de2bc1e7b6e73c32000bd3cf9bbbb3254783da911",
+  "reason": "export of the session as written by the notebook (the results of every job); kept with the project; the SHA-256 of every job result is in the verification record"
+ },
+ "evidence/llm_module_v01/formal/exports/qwen3_17b_emu_b/llm_formal_qwen3_17b_emu_b_results.tar.xz.part00": {
+  "sha256": "0592d66a2c4dccb66eda197e9a84c998959d59a32c71c0947aa8bfc83c1cef83",
+  "reason": "export of the session as written by the notebook (the results of every job); kept with the project; the SHA-256 of every job result is in the verification record"
+ },
+ "evidence/llm_module_v01/formal/exports/eurollm_17b_emu_a/llm_formal_eurollm_17b_emu_a_results.tar.xz.part00": {
+  "sha256": "ba24c9390fa0106b8633eaccd8cedf88fa3f3faf55f62877e23bbf4be8a5338f",
+  "reason": "export of the session as written by the notebook (the results of every job); kept with the project; the SHA-256 of every job result is in the verification record"
+ },
+ "evidence/llm_module_v01/formal/exports/eurollm_17b_emu_b/llm_formal_eurollm_17b_emu_b_results.tar.xz.part00": {
+  "sha256": "a341e6f557eb4f5c16e1f47dd57203c449113648eac4725baef9d9da4078e9f0",
+  "reason": "export of the session as written by the notebook (the results of every job); kept with the project; the SHA-256 of every job result is in the verification record"
+ },
+ "evidence/llm_module_v01/formal/exports/granite4_1b_emu_a/llm_formal_granite4_1b_emu_a_results.tar.xz.part00": {
+  "sha256": "91737608253e876a0de189dd5c4dc0a81c7ad86aa97aabec5804efab37ec407f",
+  "reason": "export of the session as written by the notebook (the results of every job); kept with the project; the SHA-256 of every job result is in the verification record"
+ },
+ "evidence/llm_module_v01/formal/exports/granite4_1b_emu_b/llm_formal_granite4_1b_emu_b_results.tar.xz.part00": {
+  "sha256": "417af7f511c964ea5fcf8c7dd28693532ad621d07d119bd57bd6d723f86dd214",
+  "reason": "export of the session as written by the notebook (the results of every job); kept with the project; the SHA-256 of every job result is in the verification record"
+ }
+}

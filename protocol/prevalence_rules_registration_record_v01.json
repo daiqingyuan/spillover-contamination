@@ -1,0 +1,108 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "381c8ae3b383fa01a5ac13facd310beb6e0dcfd24487b7f28bf1e90f5654b620",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "prevalence_rules_registration_record_v01",
+ "created_utc": "2026-11-23T17:34:12.452157+00:00",
+ "registration_url": "https://osf.io/9e4ng",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "eleventh",
+ "implements": "https://osf.io/suy6g",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: implementation rules for the series-level classification of the prevalence study (osf.io/suy6g) and a comparison with documented leakage labels",
+ "registered_utc": "2026-11-23T17:29:18.866966+00:00",
+ "read_back_utc": "2026-11-23T17:33:00+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 12,
+ "freeze_record": {
+  "path": "protocol/prevalence_rules_freeze_record_v01.json",
+  "sha256": "3c74961ed699cfdb31d34c74e929707be366f0df20c45cca0f15c65c5ea30f54",
+  "created_utc": "2026-11-23T17:15:54.343113+00:00"
+ },
+ "frozen": {
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01.md": "192c155092a8dcb141241d81e0ce131abcde5b284d2c6a45238ea1b25e45c55d",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01_en.md": "e6a35213e7f4dccfe315dd262b92b5d1556cb8bfd75e042342876898e912f4b0",
+  "scripts/prevalence_rules_v01.py": "59097f45ea40c8c213436f1113a2026346836f75d727d89425be5cf41ff5cd53",
+  "scripts/prevalence_engine_v01.py": "7a45c8bd3d2661d41667a0777709d46994d180b15fb5911b130c27817f82b0e8",
+  "scripts/prevalence_inputs_v01.py": "230122c0cc30a63d4a68ccb3f7eeb953ac42120d0ab3bf0ceeeaaa9ebd36bb86",
+  "scripts/prevalence_run_v01.py": "80133d38ef69f88c784bb154e33178f9d928dda0232da4404e2440cba5c7d928"
+ },
+ "files": {
+  "osf_addendum_prevalence_rules_v01/Prevalence_rules_v01.zip": "87b1917f3f036d354651427dcd8ca850d726301f049fe2b0a1b4bf9ee2c8ba29",
+  "osf_addendum_prevalence_rules_v01/README.md": "cfcc241c6c2ec3997cb900ec3177b7617ff88f75bbf3c2d1ad6ea5ac0b0926b8",
+  "osf_addendum_prevalence_rules_v01/MANIFEST.json": "67d4c17bf406aafcba1274fb2a5ce7fed01a750f8f89da0e643dd686ab80d2c9",
+  "osf_addendum_prevalence_rules_v01/OSF_ADDENDUM_TEXT_en.md": "654fc025f65433c02c71cca5c56ef78845da9f62818593c2a117d463e95718d6"
+ },
+ "remote_check": {
+  "files": {
+   "Prevalence_rules_v01.zip": {
+    "sha256": "87b1917f3f036d354651427dcd8ca850d726301f049fe2b0a1b4bf9ee2c8ba29",
+    "size": 98429,
+    "versions": 1,
+    "uploaded_utc": "2026-11-23T17:24:29.795779+00:00",
+    "path": "Archive of OSF Storage/addendum_prevalence_rules_v01/Prevalence_rules_v01.zip"
+   },
+   "README.md": {
+    "sha256": "cfcc241c6c2ec3997cb900ec3177b7617ff88f75bbf3c2d1ad6ea5ac0b0926b8",
+    "size": 10790,
+    "versions": 1,
+    "uploaded_utc": "2026-11-23T17:24:45.526578+00:00",
+    "path": "Archive of OSF Storage/addendum_prevalence_rules_v01/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "a8691a04d2d5bfb1464e696f881efe56eaf9e187118ba22c578ba05eb919f358",
+    "chars": 182
+   },
+   "description": {
+    "sha256": "22770f453ffd0a752057982c278f6aa8a696318b4a9714d1c9f1c1bc08d454c5",
+    "chars": 828
+   },
+   "summary": {
+    "sha256": "30ae18b9dd1b36668cc501cd70ed7a154a271046e71693dbe5ca96742612a658",
+    "chars": 6109,
+    "stored": "with one HTML entity (&gt; for >), 6,112 characters; equal after decoding"
+   }
+  },
+  "source": "OSF API v2 read in a browser between about 17:30 and 17:33 UTC: the registrations of project b8yr7, registrations/9e4ng with its responses, licence, schema and subjects, and its archived files; the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared there with the local values and found equal"
+ },
+ "data_access_statement": "Authors have observed the data. The authors cannot certify meeting any of the levels above given prior access and observation of the data relevant to this analysis plan.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "benchmark overlap",
+   "data contamination",
+   "preregistration",
+   "pretraining exposure",
+   "time series foundation models"
+  ]
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. scripts/prevalence_run_v01.py runs only with this record and the frozen files."
+}

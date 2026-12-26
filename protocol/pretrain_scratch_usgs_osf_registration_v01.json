@@ -1,0 +1,145 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "4c29954536c690f04ed4a4ef131a705f79bf02170c0e8383eea1d529777dddd4",
+  "fields": [
+   "remote_check"
+  ],
+  "reason": "internal process record"
+ },
+ "record_id": "pretrain_scratch_usgs_osf_registration_v01",
+ "created_utc": "2026-11-27T09:31:17.749750+00:00",
+ "registration_url": "https://osf.io/x5uw2",
+ "project_url": "https://osf.io/b8yr7",
+ "addendum_to": "https://osf.io/f8up7",
+ "addendum": "twentieth",
+ "registration_type": "Open-Ended Registration",
+ "title": "Addendum to registration osf.io/f8up7: control pretrained from scratch in the streamflow domain (E8), design, pilot rule, readings and code frozen before training",
+ "registered_utc": "2026-11-27T09:27:17.486509+00:00",
+ "read_back_utc": "2026-11-27T09:30:32.094000+00:00",
+ "embargo_end": "2028-11-30",
+ "state_when_read": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "embargoed": true,
+  "pending_registration_approval": false,
+  "pending_embargo_approval": false,
+  "pending_embargo_termination_approval": false,
+  "pending_withdrawal": false,
+  "withdrawn": false,
+  "archiving": false,
+  "public": false
+ },
+ "registrations_in_project": 21,
+ "freeze_record_sha256": "5343664e574be38d405c1637cc05932428a5f331a7b91e142c4dfb01ddbd07e6",
+ "design_sha256": "c9dc3f9c0a90dde1b05bf61232b55365dfdb7ecbeebe763f938235a34951f553",
+ "freeze_record": {
+  "path": "protocol/pretrain_scratch_usgs_freeze_record_v01.json",
+  "sha256": "5343664e574be38d405c1637cc05932428a5f331a7b91e142c4dfb01ddbd07e6",
+  "created_utc": "2026-11-27T04:32:04.971834+00:00",
+  "design": {
+   "path": "protocol/pretrain_scratch_usgs_design_v01.json",
+   "sha256": "c9dc3f9c0a90dde1b05bf61232b55365dfdb7ecbeebe763f938235a34951f553"
+  },
+  "world_pack": {
+   "path": "data/controlled/pretrain_scratch_usgs_v01",
+   "worlds_sha256": "19de8da0e884ae995630c3421d0155fd0807b21079a3e16404aa215a998fd419",
+   "manifest_sha256": "f7c2ffd7340cd6cdddb51591ffa11c85e2c9a334aae0911041cfb974c7d05b58",
+   "sources": {
+    "worlds": {
+     "path": "data/domains_v02/usgs/worlds/manifest.json",
+     "sha256": "fbbe510cfec598ff6b24b74317cf1ed123e71206f92008e5329c84c9ac7ce035"
+    },
+    "same_date": {
+     "path": "data/domains_v02/usgs/same_date_v01/manifest.json",
+     "sha256": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9"
+    }
+   },
+   "arrays_equal_to_the_rebuilt_material": 135
+  }
+ },
+ "files": {
+  "osf_addendum_pretrain_scratch_usgs_v01/Pretrain_scratch_usgs_addendum_v01.zip": "b6e3325b43a88452ed558d61605dff612bffdac0531b5a967be20d9b87039993",
+  "osf_addendum_pretrain_scratch_usgs_v01/README.md": "dfc420d78bf20d8e9c707e96f37d9be6386fb7152fbc206709735e3542e3d081",
+  "osf_addendum_pretrain_scratch_usgs_v01/MANIFEST.json": "e176e3404185a170f09147bb7e4fd6ea219b8945a97d4b15002c06e700f786bf",
+  "osf_addendum_pretrain_scratch_usgs_v01/OSF_ADDENDUM_TEXT_en.md": "7dd99d5fcbd43c01f47d9b04d628ceff0be1279f916bf76d8dd4e3e6e79a7200"
+ },
+ "remote_check": {
+  "files": {
+   "Pretrain_scratch_usgs_addendum_v01.zip": {
+    "sha256": "b6e3325b43a88452ed558d61605dff612bffdac0531b5a967be20d9b87039993",
+    "size": 123655,
+    "versions": 1,
+    "uploaded_utc": "2026-11-27T09:16:41.978217+00:00",
+    "path": "Archive of OSF Storage/addendum_pretrain_scratch_usgs_v01/Pretrain_scratch_usgs_addendum_v01.zip"
+   },
+   "README.md": {
+    "sha256": "dfc420d78bf20d8e9c707e96f37d9be6386fb7152fbc206709735e3542e3d081",
+    "size": 14760,
+    "versions": 1,
+    "uploaded_utc": "2026-11-27T09:17:02.243618+00:00",
+    "path": "Archive of OSF Storage/addendum_pretrain_scratch_usgs_v01/README.md"
+   }
+  },
+  "text": {
+   "title": {
+    "sha256": "40fba3f61e2f1c211131c2fac96ed31447765e504483ed3125f5404e4076f6ec",
+    "chars": 162
+   },
+   "description": {
+    "sha256": "07f5706f6c00a5369d52e241f470abbcf368c35df9ab69277f9e334c0d46db53",
+    "chars": 1037
+   },
+   "summary": {
+    "sha256": "d30a76307be654ccb2532fb5fe842bbf1c1a03d3b523a34027f0a42df7b1f381",
+    "chars": 6589,
+    "stored": "with the two '<' of the prepared text as the HTML entity &lt; (6,595 characters, SHA-256 f26b1c5a61b9626e2cad0737f8d53743b7be2dca30ab74ecc475df9dad4e9755); sha256 and chars are those of the stored text with the entities resolved, as the registration page shows it"
+   }
+  },
+  "registrations": [
+   "f8up7",
+   "dyg8e",
+   "hkcs6",
+   "gfn5z",
+   "twqfg",
+   "2pk5x",
+   "fgmcu",
+   "suy6g",
+   "bm6k2",
+   "btqaw",
+   "2eqj4",
+   "9e4ng",
+   "y42m7",
+   "5dcxg",
+   "urhs2",
+   "sqxjg",
+   "vsk3w",
+   "ej7da",
+   "x5wv8",
+   "bmzn6",
+   "x5uw2"
+  ],
+  "source": "OSF API v2 read in a browser, last request at 2026-11-27T09:30:32Z: the registrations of project b8yr7 (21: f8up7 and twenty addenda, the newest x5uw2), registrations/x5uw2 with its responses, licence, schema, provider, subjects and tags, and its archived files in Archive of OSF Storage/addendum_pretrain_scratch_usgs_v01 (two files) with their versions (one each); the SHA-256 that OSF reports for the two archived files and the SHA-256 of the registered title, description and summary were compared with the local values. The API returns the two '<' of the summary as the HTML entity &lt;; the summary was compared after resolving the entities, as for the registration fgmcu."
+ },
+ "data_access_statement": "Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.",
+ "metadata": {
+  "license": "CC-By Attribution 4.0 International",
+  "schema": "Open-Ended Registration",
+  "schema_version": 4,
+  "provider": "osf",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "data contamination",
+   "preregistration",
+   "pretraining exposure",
+   "spillover",
+   "time series foundation models"
+  ]
+ },
+ "note": "read_back_utc is the time at which the registration was read back from the OSF API as approved and embargoed, with no approval or withdrawal pending and archiving finished. The archived files were not downloaded: the comparison rests on the SHA-256 that OSF reports for them. The registered title, description and summary are the prepared texts. No bundle of a formal stage existed and no session of the study had run when this record was written."
+}

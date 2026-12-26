@@ -1,0 +1,677 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The last field, the report of an internal check of wording, is removed; every pin of the manifest is unchanged. No rule, number or conclusion is changed.",
+  "original_sha256": "543e071a374c1ae839fc472280fd6654aaf8b709095e792aff1fc186738965a7",
+  "fields": [],
+  "reason": "internal process record"
+ },
+ "addendum": "twenty-fourth",
+ "title": "Addendum to registration osf.io/f8up7: Hubble models compared after deletion, with margin rules tested prospectively on held-out models; design, code and frozen materials registered before any of the 17 models was evaluated",
+ "description": "Twenty-fourth addendum to registration https://osf.io/f8up7 of this project. Earlier addenda, in this order: https://osf.io/dyg8e, https://osf.io/hkcs6, https://osf.io/gfn5z, https://osf.io/twqfg, https://osf.io/2pk5x, https://osf.io/fgmcu, https://osf.io/suy6g, https://osf.io/bm6k2, https://osf.io/btqaw, https://osf.io/2eqj4, https://osf.io/9e4ng, https://osf.io/y42m7, https://osf.io/5dcxg, https://osf.io/urhs2, https://osf.io/sqxjg, https://osf.io/vsk3w, https://osf.io/ej7da, https://osf.io/x5wv8, https://osf.io/bmzn6, https://osf.io/x5uw2, https://osf.io/p9rxs, https://osf.io/c457r and, as the twenty-third, https://osf.io/c9y82. It registers, before any of the models is evaluated, the design, the code and the frozen materials of an evaluation of 17 further public Hubble models (arXiv:2510.19811) in the environment of the twenty-third addendum. Item by item and with paired resampling intervals, it re-analyses comparisons of models after the inserted items are deleted, checks five findings read post hoc from the public table, and tests prospectively, on held-out models, three margin rules with which an evaluator who sees only gaps after deletion can declare orders of models.",
+ "summary_paragraphs": 5,
+ "zip": {
+  "name": "Hubble_comparison_eval_addendum_v01.zip",
+  "bytes": 10767040,
+  "sha256": "047047214c60851ea098beba1fff1bf938c8084aa9649e2efc472ae872d23d2e",
+  "members": [
+   {
+    "path": "protocol/HUBBLE_COMPARISON_EVAL_FREEZE_MANIFEST_v01.json",
+    "role": "the freeze manifest: the SHA-256 of every frozen file and the pins of the 17 models",
+    "bytes": 46620,
+    "sha256": "bb6d125c10bce491e5fff14032ffafc45f4e0b5af83db5ff130f93e812249fd1"
+   },
+   {
+    "path": "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_v03_en.md",
+    "role": "the design, the registered text",
+    "bytes": 40608,
+    "sha256": "b54746e844447b5ee783ffd244211e7d409c6afdd1fd727c6f09392cf7c42f2f"
+   },
+   {
+    "path": "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_v03_zh.md",
+    "role": "the Chinese reading copy of the design",
+    "bytes": 36538,
+    "sha256": "0accb70e9cd7150b51e6874f8f4e5f61eb4e7818ec5dcf23c6cfeb6f7ade8653"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_requirements_draft_v01.txt",
+    "role": "the lock file of the environment, that of the twenty-third addendum",
+    "bytes": 2546,
+    "sha256": "cdb0b8d8902107912d35dd0c3d66ea0f2a8b28903c51a4e63a765f738ce27bd0"
+   },
+   {
+    "path": "notebooks/103_colab_hubble_comparison_self_check_v01.ipynb",
+    "role": "the self-check notebook",
+    "bytes": 6925,
+    "sha256": "3836c6db815a5b5cbd20abb4fdd1b336e8310b3576355e802844047eb48dc168"
+   },
+   {
+    "path": "notebooks/104_colab_hubble_comparison_batch1_v01.ipynb",
+    "role": "the evaluation notebook of batch 1, the 13 models of 1B parameters; only the registration address is filled in at run time",
+    "bytes": 7862,
+    "sha256": "aeff3469d70073f7075b7d7e0e1f5884ca02f6f107b654a6815c1e928397478b"
+   },
+   {
+    "path": "notebooks/105_colab_hubble_comparison_batch2_v01.ipynb",
+    "role": "the evaluation notebook of batch 2, the four models of 8B parameters; only the registration address is filled in at run time",
+    "bytes": 7839,
+    "sha256": "29ca55d058056b984b157d58e1d4549f5597d04b071222e6fc8d82afa43f6d64"
+   },
+   {
+    "path": "scripts/hubble_comparison_build_bundle_v01.py",
+    "role": "the script that built the bundle, the notebooks and the freeze manifest",
+    "bytes": 21608,
+    "sha256": "b01c4c9458073d8dd950473ebd2398d55272c7e2b2342f5057d3170d3e361374"
+   },
+   {
+    "path": "scripts/hubble_comparison_fetch_refs_v02.py",
+    "role": "the script that wrote the records of the Hugging Face API",
+    "bytes": 6373,
+    "sha256": "329b9cb284e5979f0c0fa81637bd5756f450c2e843c6b79b0522a6995bc8547f"
+   },
+   {
+    "path": "scripts/wiki_model_comparison_v01.py",
+    "role": "the Wikipedia comparison of section 12, run once after registration on the stored predictions",
+    "bytes": 22328,
+    "sha256": "1e0fd936bbdbd57ddcba32d143ad64f25c31c3da4c76061b383f56ac9a3f58c7"
+   },
+   {
+    "path": "scripts/test_wiki_model_comparison_v01.py",
+    "role": "the tests of the Wikipedia comparison",
+    "bytes": 23209,
+    "sha256": "37a75aad1489c415039a6a9fa7f0079f6394bbc087d4505de0ed049398d3adf4"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_DESIGN_v04_en.md",
+    "role": "a material of the twenty-third addendum (https://osf.io/c9y82), used unchanged: its design, freeze manifest or bundle",
+    "bytes": 34069,
+    "sha256": "f593ad66af6187d0e551eea749bdf67496a70346cdc14323c53da5eafc3db74b"
+   },
+   {
+    "path": "protocol/HUBBLE_STANDARD_CONTROL_EVAL_FREEZE_MANIFEST_v02.json",
+    "role": "a material of the twenty-third addendum (https://osf.io/c9y82), used unchanged: its design, freeze manifest or bundle",
+    "bytes": 32830,
+    "sha256": "2995333af96099460a870a5afb161b645a10e71dbcb65a166aed8b2c53b69e63"
+   },
+   {
+    "path": "dist/pretraining_exposure_hubble_eval_v02.zip",
+    "role": "a material of the twenty-third addendum (https://osf.io/c9y82), used unchanged: its design, freeze manifest or bundle",
+    "bytes": 10171478,
+    "sha256": "1966a2dc4643deb138f2c9d15427ebfd7d8cd358d77d154f4b44943107812f65"
+   },
+   {
+    "path": "protocol/tpami_main_wiki_freeze_record_v01.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 3366,
+    "sha256": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1"
+   },
+   {
+    "path": "scripts/analyze_tpami_main_wiki_v01.py",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 53538,
+    "sha256": "959bc14e2056c280099182cc83d035be9dc8ed6587fbb9aabb8b3079b07053d3"
+   },
+   {
+    "path": "scripts/score_tpami_wiki_v01.py",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 8015,
+    "sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92"
+   },
+   {
+    "path": "scripts/run_tpami_main_wiki_v01.py",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 9085,
+    "sha256": "7f274a1679bede14931478447a02dbfdf634e59341c5bf0264def7d04757fd08"
+   },
+   {
+    "path": "scripts/run_tpami_lr_pilot_v01b.py",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 24179,
+    "sha256": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161"
+   },
+   {
+    "path": "scripts/real_exposure_scoring_v01.py",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 16584,
+    "sha256": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57"
+   },
+   {
+    "path": "scripts/tpami_policies_v01.py",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 3335,
+    "sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/CROSS_FAMILY_v01.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 405444,
+    "sha256": "fb4c904b5723bf09654ae8ec0333a2620abea5c0ca6a484c6223cf75b3fa2ae7"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/chronos2_old_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1068,
+    "sha256": "8704efb195aebeed70d4ed376f5f8441289139180a9f4bafcee732e50bda3e88"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/chronos2_new_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1068,
+    "sha256": "0e2a753dde47f6b670e5d62ec5cf6432415a6789ebeaf026ff9198ccd85b80b8"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/moirai2_old_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1065,
+    "sha256": "0e8b6e545b44aa0a8cd9ee3f5db716be9e95c230c725aadc8322ad61aeaa430e"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/moirai2_new_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1065,
+    "sha256": "c7e7883452e8f54bb995e6e0f1431f575cfaa4bb7ae17c75457e8eb05b6bece3"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/timesfm25_old_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1071,
+    "sha256": "e140f7b56eb68bef22281e3381880c5f76e5345b72287df542b715bfde09da5d"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/timesfm25_new_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1071,
+    "sha256": "2be9990d20f97448b968006ef5aeba5bea32d586c3ce91ec55c80e49692e62c2"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/tirex_old_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1059,
+    "sha256": "825201d35b930b276d7928a174360071421933eac970675df136bbbf8e666124"
+   },
+   {
+    "path": "evidence/tpami_main_wiki_v01/sessions/tirex_new_verification.json",
+    "role": "a material of the frozen reading of the Wikipedia main grid (section 12), used unchanged: the reading, a module, its freeze record, the cross-family record or a session record",
+    "bytes": 1059,
+    "sha256": "c69a54475a806fd480c5d208b307de694b7a2ebc2ef0d400d71aef567708f08c"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/README.json",
+    "role": "the summary of the records of the Hugging Face API of section 2.2",
+    "bytes": 35901,
+    "sha256": "2f5749cf1190c388a11509e54bd2093cccbfe2b73cb2b3ae304e139c59ea7088"
+   },
+   {
+    "path": "paper/MODEL_COMPARISON_NOTE_v04.md",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 25685,
+    "sha256": "b9933405bdd26a6248c1f56432a924a58f244d7003c195d8a69627e533ee131a"
+   },
+   {
+    "path": "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_draft_v04_zh.md",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 23397,
+    "sha256": "c7e74bd7015927cbcb56aff855f778a3d18c712ee06225edbe03098fd99ddd8d"
+   },
+   {
+    "path": "scripts/model_comparison_v03.py",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 32467,
+    "sha256": "f327411f7b6621d5040731680691d5068c955e1b3124c94850b58d7f40a2bed6"
+   },
+   {
+    "path": "scripts/model_comparison_summaries_v03.py",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 19064,
+    "sha256": "d2b7e80a7ef36c04bccb1613682dbe38e50fd2f160edc2873d86e03624bc252e"
+   },
+   {
+    "path": "scripts/model_comparison_basis_v01.py",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 11371,
+    "sha256": "1ad95767fab1c0babbcbb968b162bc7f8c12ebd366c9ca1c99aae92ff02ac6f3"
+   },
+   {
+    "path": "scripts/model_comparison_basis_v02.py",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 17000,
+    "sha256": "a3cb57cb655b38099a96d98cd6e80ebe4f105161cc1cd35bf5c64735c828c061"
+   },
+   {
+    "path": "evidence/model_comparison_v03/RESULT.json",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 25176,
+    "sha256": "0f48f52bcb037ae6c032f860103147c15a99a9f509641cf9362ca74dc8ebffe5"
+   },
+   {
+    "path": "evidence/model_comparison_v03/HUBBLE_MODELS.csv",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 15803,
+    "sha256": "ff27b41226a88827c4dbc8c546fb0596753e800224fadd08026893e02a6a786c"
+   },
+   {
+    "path": "evidence/model_comparison_v03/HUBBLE_PAIRS.csv",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 36969,
+    "sha256": "5cdabaad6995b185f6119290797f12b9c8601bc3a2979244e670d923290e51b9"
+   },
+   {
+    "path": "evidence/model_comparison_v03/STATION_MODELS.csv",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 72295,
+    "sha256": "0baa18c4ce78de3e49a5d15e36714a093c4c4e01ff6c03f1973e041b65339b58"
+   },
+   {
+    "path": "evidence/model_comparison_v03/STATION_PAIRS.csv",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 241494,
+    "sha256": "7b04148137ec63a8b66ae36c863bf3ea48d22fb425a90f8c2b261f8ba7c76d21"
+   },
+   {
+    "path": "evidence/model_comparison_v03_summaries/SUMMARIES.json",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 297588,
+    "sha256": "bc9b768928dc6d95f36d751d238fdee70225020c7c49f7a27002e5751aca0379"
+   },
+   {
+    "path": "evidence/model_comparison_basis_v01/BASIS.json",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 49337,
+    "sha256": "d929f74117db1ce132f772437770b85151d9bfb0ee0845c5a5fbd5b2860c42ca"
+   },
+   {
+    "path": "evidence/model_comparison_basis_v02/BASIS.json",
+    "role": "a material of phase A that the design refers to",
+    "bytes": 48938,
+    "sha256": "8557c335be57aa174055020b3560698996311a36e1a9bba7ba017e94ef611f89"
+   },
+   {
+    "path": "scripts/hubble_table_reanalysis_v01.py",
+    "role": "a file that sections 2.3 and 8 of the design cite",
+    "bytes": 18965,
+    "sha256": "88eeac34e7350c8689076e38366436ebf67b7df86b213025dfd82c66a698b5d6"
+   },
+   {
+    "path": "evidence/hubble_table_reanalysis_v01/RESULT.json",
+    "role": "a file that sections 2.3 and 8 of the design cite",
+    "bytes": 475541,
+    "sha256": "fcc4767e3ddf498983757ab472668ea66403623f80071a1e9ff808cbb7ca2fb2"
+   },
+   {
+    "path": "paper/DECONTAMINATION_SHARE_NOTE_v06.md",
+    "role": "a file that sections 2.3 and 8 of the design cite",
+    "bytes": 21691,
+    "sha256": "3748fb73b3b86fc571bba287d76d685ce16a94635a4e3a4c8137b7c70dd60c4e"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/colab_self_check_v01/SELF_CHECK_PASSED_d5f6bf1f801fc0c2.json",
+    "role": "a record of the self-check in Colab on 2026-12-19, copied unchanged from the storage of the notebook",
+    "bytes": 397,
+    "sha256": "201eda0446a903c01d05a6ebaf4ef3c065f12727081c0eecacc1de36d7e73c24"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/colab_self_check_v01/sessions/hubble_comparison_self_check_20261219T003821_446648Z_35e8/SELF_CHECK_REPORT.json",
+    "role": "a record of the self-check in Colab on 2026-12-19, copied unchanged from the storage of the notebook",
+    "bytes": 16928,
+    "sha256": "013b0a0797bfd67bed0cd754fcb0e0fb0f07dbc1e28a6fa969f4863bd7991812"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/colab_self_check_v01/sessions/hubble_comparison_self_check_20261219T003821_446648Z_35e8/self_check_progress.json",
+    "role": "a record of the self-check in Colab on 2026-12-19, copied unchanged from the storage of the notebook",
+    "bytes": 14516,
+    "sha256": "d3bcb44edbd6458fce09f6ad7b9629af581fffe9d284ce1abd6294c6921468ca"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_perturbed_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 13814,
+    "sha256": "2ffdd5501447f09e9c0e349cc81fda77491c212d725cd7f3c833e29b795ec71d"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_perturbed_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "93f31e1d61e1c2b6871aa830b2ef4f52a54d9d977d670108d23694ed3eef7bce"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_perturbed_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "82a8d263ff7cfdfa4f8de95b55967beac9ff627242f81f99100bafeede4f1eea"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_standard_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 13814,
+    "sha256": "ab3387383665e0de9677857dd7ba72d09ba86190b73cdab050bfe4fb99d22c46"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_standard_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "6f11e31aae8b71e465aa25322ae70e7d12e41ee6f5a657979d71a15586339f13"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/1b500b_standard_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "076eadc7bff04d689ce1faff477e3a45a472ca2793d393a23ae042d1436e563c"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_perturbed_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 3400,
+    "sha256": "aaace8b554c11c7f1d06c6fdfbe1370e1f05439dfa996c8ad5bf9beb52e20838"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_perturbed_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2020,
+    "sha256": "e1f2f30684fef4d7c95575217744b515133540d594078a5a831a7830c9e01c5a"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_perturbed_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2117,
+    "sha256": "00139cc689a6243ab21707491145a3e5dcad5605de6ee4e9cf2d5c2dfa874b48"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_standard_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 3400,
+    "sha256": "a39a952495ccf449f0dfdf9ae994ebd0364de42e83fa0f999e69f7de12e3c8f2"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_standard_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2020,
+    "sha256": "37d7641623eeff5cbb60bd60b05842ddb9118f5846a6543931a1081f433e00b7"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b100b_standard_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2117,
+    "sha256": "9076dfc7156726adb08394c135e39c2ff3c8757bf5d4c5bade8a05136bb5e1da"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_perturbed_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 13814,
+    "sha256": "42915b86791f2db6f0c7bf18736b78c2b7a34cb8260c62614bddd4fd6cd38f68"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_perturbed_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2020,
+    "sha256": "6f867c2ccf8b82da95cbaca8a3cf27ef2c0cc3740d7208d2b66755e31045d407"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_perturbed_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2117,
+    "sha256": "9daf965b12fbfe29e012a6af4d0afd9a0c17906b91cf597b8fe5001905c6c46b"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_standard_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 13814,
+    "sha256": "4f5e3f9cce05bdf478bad86af4d4133501e3ddea5fe5630f5a9117492f1a8c28"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_standard_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2020,
+    "sha256": "bf421f41684c99133888553753294f0b4aebc5137d20fe208e714cb47e75e2dd"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/8b500b_standard_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2117,
+    "sha256": "ef0b3cfc5cf98718af487ba42e42936b35d56f8c7344d7a35e873345475532f8"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_perturbed_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 242,
+    "sha256": "8dddd99f0d8600b172d95442d8544cc032b511f2a2ba0c0b7bd90618f7d71e45"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_perturbed_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "d5012e5a18aa5049059a8cac5bf0f72314ca30acf322dc3a1d67ede183dadb1f"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_perturbed_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "a6ecfabdeba874c99902a1c753ca4fdead5600c2567146148869bf8d996a09cd"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_standard_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 242,
+    "sha256": "27a0aa95b29c666c92afdf151bd2675c39c8695abef4fd7febc990b5e6a1e3dd"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_standard_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "0d6e4a62331540f891ceaa099f91a124fa5e046609fc7e73955ce5cbd33614cb"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/double_depth_standard_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "84e8e05fed7ee7f2064b05b406afdd80d6bfc4910b63da446b97e649dc5bce90"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_perturbed_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 242,
+    "sha256": "3ddacbf7d5613baa70f4cf440db6a6552bb9e836f34f110efa00a6dc1b0331fe"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_perturbed_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "e3bc3f281de72a3dddae2d84410cca466b69d1f2b8e7b6b8a1b06d67a37440e8"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_perturbed_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "3b81253cb47a6826b1b90792515fd79e171a419d454f036bc3d80f0ed009cc93"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_standard_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 242,
+    "sha256": "f798469a43f563b299922bb74619f6f8a8f02da480930a5b5c7dff6421ee4e34"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_standard_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "cf4accf012e842b7c2ad438dae517ed1bdf2631bcf579984d5aa0d343df2b16d"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/half_depth_standard_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "01a832f5032b103ef249b7c362f8031857b37a588ef39d42a459093b2eb0a627"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_25_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2794,
+    "sha256": "b9f11459c016de35a47cc5a37c9e9bce2ccf89c8df01d11a3f3ea2799bd65974"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_25_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "214b7d28a1cb3bade14cdf92c8c1a0b267b0e51192e78b09af1e9a45bc08ca23"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_25_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "dbb7367e8ca28635a03cbd885cc2229aae582dc23954d01765f1d5b1ba4972f2"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_50_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2794,
+    "sha256": "5d4fb0a1441d2bd624cf0e97a2b21eb9a49049852b71eca41114362b1176b779"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_50_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "fe83c250ca4765f2cc1f7858d021b7b9c4433e2971a33b4e043cff853a92ecb7"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_0_50_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "b441319b2f6ec9453554f2de62c06623828fe05b39644657e9fe68597490461c"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_25_50_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2275,
+    "sha256": "fa632218c7774e7825b57304e9ab46f7e21a606a59f52a8a8d642ae6c39a3792"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_25_50_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "fccff0426e8aa730d48973ddc20df4010524e222fb3ae3df62fcf844008d74b3"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_25_50_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "14657cf2c74669b091186b24b9c565c2bc1ed5f95e4c3a79b66f79da3ce2e03d"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_100_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 2794,
+    "sha256": "8ddeed5b8ae1c03d1d0c4ef115c35a95736f61c17565a35ffff73a31ea23c664"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_100_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "2c29aa2d7b3cdc198cac7745184fefd0c6671f13f105575c48ebd2851063b669"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_100_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "2430b5a36f75e891ddfc28efb952365100690fca87a7a59674362ee3258b810e"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_75_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1633,
+    "sha256": "c759cce44ba43e9bbf1ece98dd063727422f9895f99ee04f088760859c88832b"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_75_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "3e895a10509500c8ed135ec20d6e4d889ef47000fdac7ebe8d2d61abf7a0a945"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_50_75_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "35ae55306feba2da9f8ed2d694b6545f548759525e9dda86e8cc15c0dc605ebf"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_75_100_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 991,
+    "sha256": "3507b076a6199f3de82c11dbcf3d89087955ad7f16ecd49dec94e8558b54b35e"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_75_100_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "f598dc7d0e7b2cba06ff4ab7d5e7a14039d903f10b66187f8aa0a2e8a331326d"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/injectrange_75_100_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "412a4fadef36fdd52020ade945afaa6fb2f30250ff0b2e33e921df23ab49ef9f"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/interference_testset_refs.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 242,
+    "sha256": "d3e0662f5edc725342c602906ae6dcb7de8975373cf9601796faef2363acf4b3"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/interference_testset_tree_final_tag.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 932,
+    "sha256": "c43d31c06f04764e2e1725f5af7fbad22b60f7dc810abcb3dae9067f9b839515"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/hf_model_refs/interference_testset_tree_main.json",
+    "role": "a record of the Hugging Face API of 2026-12-18 for one model: its refs, its file tree at the pinned commit or at main",
+    "bytes": 1029,
+    "sha256": "93dd1fee9cc43e64b6be825f5d6d0db1e3b96c44d0a031a88c75a4957a3e09a2"
+   },
+   {
+    "path": "evidence/hubble_comparison_v01_preparation/wiki_tests/WIKI_TESTS_REPORT.json",
+    "role": "the report of the tests of the Wikipedia comparison, run on the project machine with the station predictions on 2026-12-19",
+    "bytes": 1479,
+    "sha256": "44ca3a3bb49b1a82ca1a8a25124ebbd87ac4e5e82c2714636e3df4b47a99a856"
+   },
+   {
+    "path": "data/hubble_table_reanalysis_v01/raw/github/allegro-lab__hubble/f9abf4b7cf75eef99053f9325a94ca1d20628d74/LICENSE",
+    "role": "the licence of github.com/allegro-lab/hubble at commit f9abf4b7cf75eef99053f9325a94ca1d20628d74 (Apache License 2.0)",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "path": "scripts/build_osf_addendum_hubble_comparison_eval_v01.py",
+    "role": "the script that built this package",
+    "bytes": 33157,
+    "sha256": "ac18018c6c7d67ed8bec396ff646c055bac734c88c13cd7d00c8836339762ed9"
+   }
+  ]
+ },
+ "bundle_uploaded_beside": {
+  "path": "dist/pretraining_exposure_hubble_comparison_v01.zip",
+  "bytes": 10773510,
+  "sha256": "d5f6bf1f801fc0c2ca42a6333b37bb0902376c3b1dba758c01ab1cdd132d3bd9"
+ },
+ "texts_sha256": {
+  "README.md": "332368a0d952e268ec48d86d2c75c2f13d850374d8b4deae5cc4e3b65f6e90f9",
+  "OSF_ADDENDUM_TEXT_en.md": "61f6e226bc8062fa93c9812490cd3a2d630305b75c87a3799cffc42aaed9cb5c"
+ },
+ "text_sha256": {
+  "title": "0dc6aa6b0667b59db37ff00962aa62c5cc52bbfd64cf94ded1aee03f82c0fa5e",
+  "description": "38a6024131ec5a9ca3c813a9ca67922f08bb533e228392dfdaae3ca70a22b83b",
+  "summary": "d48b56f154e0ec24c518ff7d42bd49eed7302313ef37c85c05af20a5672f0817"
+ },
+ "lengths": {
+  "title": 223,
+  "description": 1194,
+  "summary": 9247
+ },
+ "freeze_manifest": {
+  "path": "protocol/HUBBLE_COMPARISON_EVAL_FREEZE_MANIFEST_v01.json",
+  "sha256": "bb6d125c10bce491e5fff14032ffafc45f4e0b5af83db5ff130f93e812249fd1"
+ },
+ "colab_self_check": {
+  "run": "hubble_comparison_self_check_20261219T003821_446648Z_35e8",
+  "marker_sha256": "201eda0446a903c01d05a6ebaf4ef3c065f12727081c0eecacc1de36d7e73c24",
+  "report_sha256": "013b0a0797bfd67bed0cd754fcb0e0fb0f07dbc1e28a6fa969f4863bd7991812"
+ }
+}

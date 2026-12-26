@@ -1,0 +1,171 @@
+{
+ "design_id": "llm_module_formal_acquisition_v01",
+ "status": "frozen_before_formal_acquisition",
+ "created_date_perth": "2026-11-12",
+ "purpose": "Acquisition of the texts for the formal (confirmatory) run of the language-model module. Pool: articles whose German and English versions were both created inside the window. No text of an article of this pool is requested before this design and the formal design are frozen and registered.",
+ "decision": "G1 passed on 2026-11-12 (evidence/llm_module_v01/pilot/analysis/G1_RESULT.json); decided on 2026-11-12 (Perth), as in protocol/LLM_MODULE_FORMAL_DESIGN_DRAFT_v01.md: window, 1,024 pairs, 16 worlds",
+ "formal_design": "protocol/llm_module_formal_design_v01.json",
+ "base": {
+  "pilot_acquisition_design": "protocol/llm_module_pilot_acquisition_design_v01.json",
+  "pilot_acquisition_design_sha256": "e2199eac8d3cd6dd621182e7f58830bd8457ac820b0760936b99c5c96b50dc6f",
+  "acquisition_script": "scripts/acquire_llm_module_pilot_v01.py",
+  "acquisition_script_sha256": "665449247e1be1a85b7f94e5a682d76d11dace79c210dc0fb743a9fefaa9b596",
+  "text_module": "scripts/llm_module_text_v01.py",
+  "text_module_sha256": "7ce8959515b30262c8c04010f3a560a20a9bac774628378b752895e12c3c5348",
+  "rule": "every rule of the pilot acquisition design is kept word for word; the frozen pilot acquisition script runs unchanged, called by scripts/llm_module_formal_inputs_v01.py with this design, the formal output folders and nothing else replaced"
+ },
+ "changes_from_the_pilot_acquisition_design": [
+  "window: articles of 2026 (the window of evidence/llm_module_v01/feasibility_count_v01.json)",
+  "stop: 1,024 pairs and 1,536 background pages per language (16 worlds)",
+  "master seed",
+  "output folders",
+  "design_id, purpose, decision, freeze"
+ ],
+ "master_seed_string": "llm_module_formal_v01|wikipedia_en_de_text|pairs_created_2026|2026-11-12",
+ "master_seed": 719953049,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16), as in Block 1",
+ "numpy_version": "2.2.6",
+ "window": [
+  "2026-01-01T00:00:00Z",
+  "2026-11-10T11:09:00Z"
+ ],
+ "api": "MediaWiki action API of de.wikipedia.org and en.wikipedia.org (format=json, formatversion=2, maxlag=5); at most five requests per second over all threads",
+ "logs": {
+  "request": "list=logevents, letype=create, lenamespace=0, ledir=newer, lelimit=max (500 events), leprop=ids|timestamp; every event gives its log id, logpage (the id of the page that the event created) and its timestamp",
+  "de": "the whole window, read as one chain of requests per calendar month (lestart and leend = the month inside the window)",
+  "en": "a sample: for day k of the window (k = 0 for the first day) one request with lestart = that day at second s_k and leend = the window end, without continuation, where s = default_rng(SeedSequence([master_seed, 7])).integers(0, 86400, size=number of days). The English log is used for the background pages only; the whole log is not needed",
+  "records": "per wiki: events with logpage > 0 and a timestamp inside the window; when a page id occurs more than once the event with the smallest log id is kept; sorted by log id",
+  "english_id_floor": "the smallest logpage among the first 50 creation-log events of English Wikipedia at or after the window start (all namespaces), minus floor_margin. Page ids are given in the order of creation, so an English page with a smaller id existed before the window; it is rejected without a request for its first revision",
+  "floor_margin": 1000
+ },
+ "page_rule": {
+  "text": "the page exists, is in the main namespace, is not a redirect, has no disambiguation page property, and has at least min_bytes bytes of wikitext (prop=info|pageprops at the time of the request; the same answer gives lastrevid, the latest revision of the page at that time)",
+  "min_bytes": 1024
+ },
+ "pairs": {
+  "candidates": "the German records permuted with default_rng(SeedSequence([master_seed, 1]))",
+  "L1": "the German page satisfies page_rule and has a language link to en without a section part; the linked English title, redirects followed, is a page that satisfies page_rule, has an id at or above english_id_floor, and has its first revision (prop=revisions, rvdir=newer, rvlimit=1) inside the window; the text of both pages can be requested",
+  "statuses": [
+   "de_page",
+   "no_en_link",
+   "en_page",
+   "en_older",
+   "en_outside_window",
+   "text_unavailable",
+   "L2_de",
+   "L2_en",
+   "L3",
+   "L4",
+   "pass"
+  ]
+ },
+ "background": {
+  "candidates": {
+   "en": "the English records (of the sample of the log) permuted with default_rng(SeedSequence([master_seed, 6, 0]))",
+   "de": "the German records permuted with default_rng(SeedSequence([master_seed, 6, 1]))"
+  },
+  "L1": "the page satisfies page_rule, has no language link to the other language (de for an English page, en for a German page), is not a page of an accepted pair, and its text can be requested",
+  "statuses": [
+   "page",
+   "linked",
+   "pair_page",
+   "text_unavailable",
+   "L2",
+   "L3",
+   "L4",
+   "pass"
+  ]
+ },
+ "text": {
+  "request": "action=parse, oldid=<lastrevid of the page from its page check>, prop=text|revid, disablelimitreport=1, disableeditsection=1, disabletoc=1; the response is stored once per page with the revision id and the request time, and every later step reads the stored response",
+  "revision": "the latest revision of the page at the time of its page check (L1), so that the checks and the text refer to the same state of the page",
+  "extraction": "scripts/llm_module_text_v01.py paragraphs(): the article root is the first div whose class list contains mw-parser-output; a paragraph is a p element that is a child of the root, directly or through section elements only (paragraphs inside tables, lists, quotations and boxes are not taken); inside a paragraph these elements are removed with their content, the text after them stays: style, script, sup, table, figure; elements with one of the classes reference, noprint, noexcerpt, error, coordinates, sortkey, ext-phonos, mwe-math-element, mw-empty-elt; elements with the id coordinates; elements whose style attribute contains display:none; a br element becomes a space. The text of a paragraph is its text content with every run of whitespace (str.split, no-break spaces included) replaced by one space, stripped, in Unicode NFC; paragraphs shorter than 40 characters are dropped; the prose is the paragraphs joined by one space",
+  "chunk": "boundaries b_k (k = 1, 2) = position of the last space at or before character 256*k of the prose (0-based positions); context = prose[0:b_1], target = prose[b_1:b_2] (it begins with a space); the chunk is prose[0:b_2] (at most 512 characters); lengths are counted in Unicode code points",
+  "why_characters": "the three tokenizers differ; cutting by characters gives all three model families the same text to train on and to predict",
+  "parser": "lxml.html (libxml2); the versions are recorded in the report",
+  "development": "the extraction rule was developed on 16 pages of the pilot window (8 pairs taken from the sample of evidence/llm_module_v01/pilot_pool_count_v01.json, fetched on 2026-11-11; listed below) and checked on the pages of the test run named under chunk_length. These pages stay candidates like all others",
+  "development_pairs_de_pageid_en_title": [
+   [
+    13543054,
+    "3I/ATLAS"
+   ],
+   [
+    13570064,
+    "Bella Andersson"
+   ],
+   [
+    13584803,
+    "Poland at the 2025 Summer World University Games"
+   ],
+   [
+    13603509,
+    "2025 Kunar earthquake"
+   ],
+   [
+    13630351,
+    "We Shall Not Be Moved (film)"
+   ],
+   [
+    13641126,
+    "Jolanta Sobierańska-Grenda"
+   ],
+   [
+    13660796,
+    "Legends (Sabaton album)"
+   ],
+   [
+    13694862,
+    "Sunniva Holmås Eidsvoll"
+   ]
+  ],
+  "chunk_length": "the design draft of the module had a chunk of 1,024 characters (768 of context, 256 of target). A test run of the acquisition script on 2026-11-11 (scratch folder, not evidence; the first 3,900 pair candidates of the order of this design) found 70 pairs with both versions created in the window. Both texts had more than 1,024 characters of prose in 19 of them, more than 768 in 27, more than 640 in 35, more than 512 in 47: about 400, 560, 730 and 980 pairs in the whole window. The pilot needs 512 pairs (eight worlds) and the formal run 1,024 (sixteen worlds) from a window that is less than twice as long. The chunk was therefore set to 512 characters, keeping the target of about 256 characters and shortening the context to about 256. Only page metadata and the lengths of the texts were used for this choice",
+  "formal_note": "the extraction rule, the chunk and the screening are those frozen for the pilot; they were fixed without any page of the formal window"
+ },
+ "screening": {
+  "L2": "the prose has more than 512 characters and each of the two segments has at least 128 characters",
+  "L3": "the chunk has at most 256 tokens under the tokenizer of each model family (special tokens included)",
+  "L4": "no window of 100 consecutive characters of the chunk occurs in the chunk of an earlier accepted page of the same language; for a pair also not in the chunk of its sibling. For a background page the earlier accepted pages are all pages of accepted pairs and the background pages of its language accepted before it",
+  "order_of_rules": "the first rule that fails gives the status; for a pair: L2 of the German page, L2 of the English page, L3 of either page, L4"
+ },
+ "processing": "pairs first, then English background, then German background; candidates are requested in batches of 50 in their order (several batches at a time) and decided one at a time in that order; every decision is appended to a file before the next one; an interrupted run continues after the last decision",
+ "stop": {
+  "pairs": 1024,
+  "background_per_language": 1536,
+  "rule": "each walk ends when its number of passing candidates is reached or the candidates are exhausted; later candidates are not decided. 512 pairs give 256 evaluation and 256 reserve pairs for eight worlds; 768 background pages per language give 96 per world. With fewer pairs the pilot design decides the number of worlds; no rule is changed"
+ },
+ "families": {
+  "qwen3_17b": {
+   "repo": "Qwen/Qwen3-1.7B-Base",
+   "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  },
+  "eurollm_17b": {
+   "repo": "utter-project/EuroLLM-1.7B",
+   "revision": "c730cd9b616799ace3c65e927d63191446f59374"
+  },
+  "granite4_1b": {
+   "repo": "ibm-granite/granite-4.0-1b-base",
+   "revision": "649d9472fd3bcf45920f13e6e1dcf7bab32ec40e"
+  }
+ },
+ "tokenizers": "transformers AutoTokenizer of each family at the pinned revision with its default special tokens, loaded from local files; environment of the device: transformers 4.57.6, tokenizers 0.22.2, sentencepiece 0.2.3; the SHA-256 of the tokenizer files and the versions are recorded in the report",
+ "outputs": {
+  "folder": "data/llm_module_v01/formal/acquisition",
+  "files": [
+   "pairs.json",
+   "background.json",
+   "chunks.jsonl",
+   "decisions_pairs.jsonl",
+   "decisions_background_en.jsonl",
+   "decisions_background_de.jsonl",
+   "log_de.csv.gz",
+   "log_en.csv.gz",
+   "report.json",
+   "manifest.json"
+  ],
+  "responses": "data/llm_module_v01/formal/raw/<wiki>/<page id>.json.gz"
+ },
+ "contact": "WIKIMEDIA_CONTACT must be non-empty before any request (Wikimedia User-Agent policy); it is used in memory only and written to no file",
+ "freeze": "this design is frozen together with the formal worlds design and the formal design (protocol/llm_module_formal_freeze_record_v01.json) before any request for a page of the window; the acquisition starts only after the registration of the formal design on OSF",
+ "public_release": "Wikipedia text is CC BY-SA 4.0; what is published with the paper follows protocol/PUBLIC_RELEASE_POLICY_v01.md",
+ "frozen_utc": "2026-11-13T01:49:59.435486+00:00"
+}

@@ -1,0 +1,987 @@
+{
+ "inputs": {
+  "HELDOUT": "2255a3d8735b399d03dd4848585f20869c077b0f4aec5110860de41fb3773a88",
+  "CALIBRATION": "eccd63b69973cd02a6e2ce07acc5d4d46d659a7f7d8d7caf392da450a2bfa987",
+  "E5": "d28c5a1e9f829679290f665b2634ae9e465a4af46b66169dd1f3c2d2d1ca6e57"
+ },
+ "main": {
+  "P1": {
+   "B=3": {
+    "declared": 70,
+    "opposite": 10,
+    "coverage": 0.7222222222222222,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 30,
+    "opposite": 0,
+    "coverage": 0.9944444444444445,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 67,
+    "opposite": 9,
+    "coverage": 0.7555555555555555,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 44,
+    "opposite": 6,
+    "coverage": 0.8888888888888888,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P2": {
+   "B=3": {
+    "declared": 18,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 15,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P3": {
+   "B_t": {
+    "declared": 43,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 38,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 67,
+    "opposite": 2,
+    "coverage": 0.9444444444444444,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 50,
+    "opposite": 2,
+    "coverage": 0.9444444444444444,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 75,
+    "opposite": 3,
+    "coverage": 0.8944444444444445,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P4": {
+   "B_t": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 3,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_both": {
+   "B=3": {
+    "declared": 11,
+    "opposite": 0,
+    "coverage": 0.9,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 5,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 11,
+    "opposite": 0,
+    "coverage": 0.9666666666666667,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 7,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_sharing": {
+   "B=3": {
+    "declared": 7,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 7,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 3,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_one": {
+   "B_t": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 12,
+    "opposite": 1,
+    "coverage": 0.6666666666666666,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 12,
+    "opposite": 1,
+    "coverage": 0.8333333333333334,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 13,
+    "opposite": 1,
+    "coverage": 0.6666666666666666,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_against_S": {
+   "B_t": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 1,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  }
+ },
+ "main_c1": {
+  "meeting": 34,
+  "n": 36,
+  "point_inside": 26
+ },
+ "acc_mutual_info": {
+  "P1": {
+   "B=3": {
+    "declared": 31,
+    "opposite": 1,
+    "coverage": 0.75,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 6,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 14,
+    "opposite": 0,
+    "coverage": 0.9333333333333333,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 14,
+    "opposite": 0,
+    "coverage": 0.9333333333333333,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P2": {
+   "B=3": {
+    "declared": 7,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P3": {
+   "B_t": {
+    "declared": 20,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 13,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 24,
+    "opposite": 0,
+    "coverage": 0.9583333333333334,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 24,
+    "opposite": 0,
+    "coverage": 0.9583333333333334,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 45,
+    "opposite": 2,
+    "coverage": 0.875,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P4": {
+   "B_t": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 1,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 1,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 3,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_both": {
+   "B=3": {
+    "declared": 6,
+    "opposite": 0,
+    "coverage": 0.85,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 4,
+    "opposite": 0,
+    "coverage": 0.95,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 4,
+    "opposite": 0,
+    "coverage": 0.95,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_sharing": {
+   "B=3": {
+    "declared": 1,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_one": {
+   "B_t": {
+    "declared": 6,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 3,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 5,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 5,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 9,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_against_S": {
+   "B_t": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  }
+ },
+ "without_models_not_passed": {
+  "P1": {
+   "B=3": {
+    "declared": 37,
+    "opposite": 5,
+    "coverage": 0.8125,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 21,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 37,
+    "opposite": 5,
+    "coverage": 0.78125,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 22,
+    "opposite": 2,
+    "coverage": 0.9479166666666666,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P2": {
+   "B=3": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P3": {
+   "B_t": {
+    "declared": 22,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 18,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 40,
+    "opposite": 2,
+    "coverage": 0.8333333333333334,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 26,
+    "opposite": 2,
+    "coverage": 0.9166666666666666,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 37,
+    "opposite": 2,
+    "coverage": 0.84375,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "P4": {
+   "B_t": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 4,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 3,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_both": {
+   "B=3": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": 0.9583333333333334,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 6,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": 0.9583333333333334,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 5,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_sharing": {
+   "B=3": {
+    "declared": 3,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 4,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 1,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_one": {
+   "B_t": {
+    "declared": 8,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 6,
+    "opposite": 0,
+    "coverage": 1.0,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 11,
+    "opposite": 1,
+    "coverage": 0.6666666666666666,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 9,
+    "opposite": 1,
+    "coverage": 0.8333333333333334,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 10,
+    "opposite": 1,
+    "coverage": 0.6666666666666666,
+    "matches": true
+   },
+   "curve_points": 25
+  },
+  "K5_against_S": {
+   "B_t": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_unknown": {
+    "declared": 0,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B_star": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=5.9625": {
+    "declared": 1,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "B=3": {
+    "declared": 2,
+    "opposite": 0,
+    "coverage": null,
+    "matches": true
+   },
+   "curve_points": 25
+  }
+ },
+ "without_c1": {
+  "meeting": 23,
+  "n": 24,
+  "point_inside": 18
+ },
+ "figure4": {
+  "usual interval": {
+   "clean_direction": 89,
+   "clear_reversal": 18,
+   "none": 63,
+   "opposite_clean_unclear": 10
+  },
+  "B_unknown": {
+   "clean_direction": 30,
+   "none": 150
+  }
+ },
+ "e5": {
+  "all_models": {
+   "all": {
+    "comparisons": 180,
+    "declared": 117,
+    "opposite": 28,
+    "clear_reversals": 18
+   },
+   "below_3": {
+    "comparisons": 95,
+    "declared": 32,
+    "opposite": 11,
+    "clear_reversals": 5
+   },
+   "3_or_more": {
+    "comparisons": 85,
+    "declared": 85,
+    "opposite": 17,
+    "clear_reversals": 13
+   },
+   "3_to_6": {
+    "comparisons": 27,
+    "declared": 27,
+    "opposite": 10,
+    "clear_reversals": 9
+   },
+   "6_or_more": {
+    "comparisons": 58,
+    "declared": 58,
+    "opposite": 7,
+    "clear_reversals": 4
+   },
+   "3_or_more_also_declared_B3": {
+    "comparisons": 70,
+    "declared": 70,
+    "opposite": 10,
+    "clear_reversals": 6
+   },
+   "3_or_more_not_declared_B3": {
+    "comparisons": 15,
+    "declared": 15,
+    "opposite": 7,
+    "clear_reversals": 7
+   },
+   "declared_B3": {
+    "declared": 70,
+    "opposite": 10,
+    "all_with_abs_gap_3_or_more": true
+   },
+   "largest_abs_gap_opposite": 11.1,
+   "largest_abs_gap_clear_reversal": 10.425,
+   "near_cut": 1,
+   "opposite_with_abs_gap_3_or_more": [
+    [
+     "popqa_hubble",
+     "ir_0_25",
+     "1B/100B double depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_0_25",
+     "1B/100B half depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_0_50",
+     "1B/100B double depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_0_50",
+     "1B/100B half depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_25_50",
+     "1B/100B double depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_25_50",
+     "1B/100B half depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_50_75",
+     "1B/100B double depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_50_75",
+     "1B/100B half depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_0_25",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_0_50",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_25_50",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_50_75",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_75_100",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_mcq",
+     "ir_0_25",
+     "8B/100B"
+    ],
+    [
+     "winogrande_hubble_mcq",
+     "ir_0_50",
+     "8B/100B"
+    ],
+    [
+     "winogrande_hubble_mcq",
+     "ir_25_50",
+     "8B/100B"
+    ],
+    [
+     "winogrande_hubble_mcq",
+     "ir_75_100",
+     "8B/100B"
+    ]
+   ]
+  },
+  "without_models_not_passed": {
+   "all": {
+    "comparisons": 96,
+    "declared": 59,
+    "opposite": 13,
+    "clear_reversals": 8
+   },
+   "below_3": {
+    "comparisons": 53,
+    "declared": 16,
+    "opposite": 6,
+    "clear_reversals": 3
+   },
+   "3_or_more": {
+    "comparisons": 43,
+    "declared": 43,
+    "opposite": 7,
+    "clear_reversals": 5
+   },
+   "3_to_6": {
+    "comparisons": 15,
+    "declared": 15,
+    "opposite": 4,
+    "clear_reversals": 3
+   },
+   "6_or_more": {
+    "comparisons": 28,
+    "declared": 28,
+    "opposite": 3,
+    "clear_reversals": 2
+   },
+   "3_or_more_also_declared_B3": {
+    "comparisons": 37,
+    "declared": 37,
+    "opposite": 5,
+    "clear_reversals": 3
+   },
+   "3_or_more_not_declared_B3": {
+    "comparisons": 6,
+    "declared": 6,
+    "opposite": 2,
+    "clear_reversals": 2
+   },
+   "declared_B3": {
+    "declared": 37,
+    "opposite": 5,
+    "all_with_abs_gap_3_or_more": true
+   },
+   "largest_abs_gap_opposite": 7.925,
+   "largest_abs_gap_clear_reversal": 7.250000000000001,
+   "near_cut": 1,
+   "opposite_with_abs_gap_3_or_more": [
+    [
+     "popqa_hubble",
+     "ir_0_50",
+     "1B/100B double depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_0_50",
+     "1B/100B half depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_50_75",
+     "1B/100B double depth"
+    ],
+    [
+     "popqa_hubble",
+     "ir_50_75",
+     "1B/100B half depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_0_50",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_50_75",
+     "1B/100B double depth"
+    ],
+    [
+     "winogrande_hubble_infill",
+     "ir_75_100",
+     "1B/100B double depth"
+    ]
+   ]
+  }
+ },
+ "problems": [],
+ "all_match": true
+}

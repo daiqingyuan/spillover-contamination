@@ -1,0 +1,16 @@
+{
+ "numbers": 12978,
+ "exact": 12978,
+ "max_abs_difference": 0.0,
+ "problems": [],
+ "judgements": 432,
+ "judgement_differences": [],
+ "all_match": true,
+ "inputs": {
+  "HELDOUT": "2255a3d8735b399d03dd4848585f20869c077b0f4aec5110860de41fb3773a88",
+  "CALIBRATION": "eccd63b69973cd02a6e2ce07acc5d4d46d659a7f7d8d7caf392da450a2bfa987",
+  "ARCHIVE": "ac734c139d35f253c156ae210c52ee76f7a6cc623fa0732cd4668da17d91b819",
+  "REGISTERED_SCORES": "a2eb448d1c996be7b66ace053a28be7950c6e57b63c1a8c0b2eb6593e0b67e8d",
+  "MAPPING_MANIFEST": "d56e07ecc7670996b290694a9c76c706348d0783d6184097c25048ab20e95788"
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The name of another project of the author is removed. No rule, number or conclusion is changed.",
+  "original_sha256": "6930ea556b74789b8dc83c0b205c5047378edd2dbfb66cfecf250461814095a4",
+  "fields": [
+   "prior_contact"
+  ],
+  "reason": "internal process record"
+ },
+ "design_id": "tpami_ghcn_v01",
+ "status": "frozen_before_formal_acquisition",
+ "created_date_perth": "2026-11-07",
+ "purpose": "Climate domain of the TPAMI expansion: GHCN-Daily maximum temperature (TMAX). Same estimands, policies, fragment layout, training and evaluation as the Wikipedia main grid; the control probe slots come from reserve stations' previous-year windows (design v03 section 1.2), with a same-date control bridge on four worlds.",
+ "design_document": "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md sections 1 and 3; if this JSON and v03 differ, this JSON governs once frozen",
+ "master_seed_string": "tpami_ghcn_v01|ghcnd_tmax|mutual_nn_global|2026-11-07",
+ "master_seed": 1475126061,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16); checked at run time by every script",
+ "numpy_version": "2.2.6",
+ "random_numbers": "every draw is numpy.random.default_rng(numpy.random.SeedSequence([master_seed, key...])) with the keys of design v03 section 1.3; the canonical order before each permutation is written next to it",
+ "source": {
+  "station_files": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt and ghcnd-inventory.txt (fetched at freezing; SHA-256 and UTC time recorded); the GHCN-Daily version string (ghcnd-version.txt) is recorded with every acquisition",
+  "values": "NCEI Access Data Service, dataset daily-summaries, dataTypes TMAX, units metric, includeAttributes true, format csv (STATION, DATE, TMAX, TMAX_ATTRIBUTES = MFLAG,QFLAG,SFLAG,OBS-TIME), one request per batch of at most 10 stations (5 consecutive candidate pairs)",
+  "client": "HTTPS GET with a generic project User-Agent (no personal contact); responses are cached byte for byte with the request URL, UTC time and SHA-256 and never re-requested; no key",
+  "retries": "HTTP 429: wait as the Retry-After header says (60 s if absent), not counted as an attempt, at most 6 hours of such waiting per request; 5xx and network errors: exponential backoff, at most 10 attempts; then the stations of the request are recorded as fetch failures (fail screening) and are never requested again",
+  "download_day": "the formal acquisition starts on 2026-11-20 (Perth; refused on any other day) and must finish within 72 hours of its first start (start time persisted, reused after a restart and by the world builder's reserve requests); a request not completed by then is a fetch failure; actual start and end times are recorded"
+ },
+ "candidate_set": {
+  "series": "ghcnd-inventory lines with element TMAX, first year <= 2023 and last year >= 2026",
+  "station": "a ghcnd-stations entry with latitude and longitude; a station with more than one TMAX inventory line is excluded",
+  "coordinates": "published latitude and longitude of ghcnd-stations"
+ },
+ "pairing": {
+  "rule": "over all candidate stations (no grouping), each station's nearest neighbour by haversine distance (R = 6371.0088 km, published coordinates; ties to the lexicographically smaller station id); a pair is formed when two stations are each other's nearest neighbour",
+  "tiers": "tier 1: distance <= 50 km; tier 2: 50 km < distance <= 100 km (bounds inclusive as written); longer pairs are not candidates",
+  "canonical_order": "pairs sorted by (smaller id, larger id) as strings",
+  "order": "tier 1 permuted with SeedSequence([master_seed, 5, 1]), followed by tier 2 permuted with SeedSequence([master_seed, 5, 2])",
+  "members": "member 0 = lexicographically smaller GHCN station id, member 1 = the other"
+ },
+ "values": {
+  "variable": "daily maximum temperature TMAX in degrees Celsius (0.1 resolution) as published",
+  "record": "a date has a record when the TMAX field is non-empty",
+  "flags": "only a non-empty QFLAG marks a value as flagged; MFLAG and SFLAG are stored and not used; in the S rules a flagged value counts as missing; A ignores flags",
+  "requests": "evaluation candidates: 2024-01-01..2026-10-31; reserves: 2024-01-01..2026-05-16; screening and assignment follow the logical candidate order, never the physical request order",
+  "duplicate_dates": "two rows of a station for the same date make that member fail S1"
+ },
+ "windows": {
+  "data_range": [
+   "2024-01-01",
+   "2026-10-31"
+  ],
+  "pre_context": [
+   "2025-12-24",
+   "2026-04-30"
+  ],
+  "pre_target": [
+   "2026-05-01",
+   "2026-05-16"
+  ],
+  "post_near_context": [
+   "2026-01-09",
+   "2026-05-16"
+  ],
+  "post_near_target": [
+   "2026-05-17",
+   "2026-06-01"
+  ],
+  "post_far_context": [
+   "2026-05-26",
+   "2026-09-30"
+  ],
+  "post_far_target": [
+   "2026-10-01",
+   "2026-10-16"
+  ],
+  "train_background_reserve": {
+   "context": [
+    "2024-02-24",
+    "2024-06-30"
+   ],
+   "label": [
+    "2024-07-01",
+    "2024-07-16"
+   ]
+  },
+  "train_early_history_eval": {
+   "context": [
+    "2025-02-23",
+    "2025-06-30"
+   ],
+   "label": [
+    "2025-07-01",
+    "2025-07-16"
+   ]
+  },
+  "train_internal_pre_context_eval": {
+   "context": [
+    "2025-12-08",
+    "2026-04-14"
+   ],
+   "label": [
+    "2026-04-15",
+    "2026-04-30"
+   ]
+  },
+  "train_probe_slot_previous_year": {
+   "context": [
+    "2024-12-24",
+    "2025-04-30"
+   ],
+   "label": [
+    "2025-05-01",
+    "2025-05-16"
+   ]
+  },
+  "train_probe_slot_same_date_bridge": {
+   "context": [
+    "2025-12-24",
+    "2026-04-30"
+   ],
+   "label": [
+    "2026-05-01",
+    "2026-05-16"
+   ]
+  },
+  "note": "identical to Block 1 except that the probe slot of a non-exposed unit in C holds its reserve station's previous-year window"
+ },
+ "screening_only_uses_data_through": "2026-04-30: no screening, degenerate, copied, time-alignment or similarity rule reads a value after this date; rule A (evaluation units) and the bridge-reserve label check (2026-05-01..05-16) read only whether a record exists. Values up to the cutoff are taken as published on the download day (later revisions of provisional values or quality control before the download are included as published)",
+ "screening_rules_evaluation": {
+  "S1": "records on every date of 2025-02-23..2025-07-16 and 2025-12-08..2026-04-30, and on at least 95% of the dates of 2024-01-01..2026-04-30",
+  "S2": "covered by S4 (no separate rule)",
+  "S3": "lag-7 seasonal naive MAE over pre_context > 0",
+  "S4": "no run of 10 or more consecutive identical values in pre_context",
+  "pair": "a pair passes when both members pass S1-S4, the pair is neither degenerate (degenerate_pair) nor time-shifted (time_alignment_rule), and both members pass A; a pair failing any rule is dropped as a whole and never re-paired"
+ },
+ "degenerate_pair": "over 2024-01-01..2026-04-30, among the days on which both members have unflagged records, the share of days with identical values (0.0 included) is >= 50%; a pair is also degenerate when, at some lag of -3..+3 days, its members have identical values on 8 or more consecutive days of the same period (a shared or copied record, such as a cooperative observer's morning reading of a neighbouring station's maximum; a missing value ends a run); screening logs carry the longest such run",
+ "availability_rule": "evaluation units only: a record on every date of 2026-05-01..2026-10-16 (existence only; values, qualifiers and approval status not read); applied before stratification and assignment; units removed by A are reported with their pre-period characteristics against the selected units; delayed reporting: units removed by A whose missing target dates all fall on or after 2026-10-06 (45 days before the download day) are reported separately as possibly removed by reporting delay",
+ "flagged_target_sensitivity": "preregistered sensitivity: target days with a non-empty QFLAG are masked from the target MAE for every model alike; the sample does not change",
+ "screening_rules_reserve": {
+  "main_reserve": "S1: records on every date of 2024-02-24..2024-07-16 and 2024-12-24..2025-05-16, and on at least 95% of the dates of 2024-01-01..2026-04-30; S2-S4 on 2024-12-24..2025-04-30",
+  "bridge_reserve": "S1: records on every date of 2025-12-24..2026-04-30; S2-S4 on 2025-12-24..2026-04-30; a record on every date of 2026-05-01..2026-05-16 (existence only)",
+  "members_of_candidate_pairs": "a member of a candidate pair that is not an evaluation unit is judged by these reserve rules when considered as a reserve"
+ },
+ "fetch_and_stop_rule": "screen candidate pairs in their order (tier 1, then tier 2) as soon as their values are in; stop when 512 pairs have passed or the candidates are exhausted; pairs whose values arrived in the same physical batch after the stopping pair are recorded as 'fetched after stop' and treated as not fetched (reserve tier 3)",
+ "world_count": {
+  "procedure": [
+   "W = min(16, floor(passed pairs / 32))",
+   "take the first 32W passed pairs in screening order; stratify; build worlds; assign main reserves",
+   "if any world cannot be filled with 64 main reserves, W = W - 1 and repeat from the second step",
+   "if W < 8 the domain stops and is reported; no rule is changed"
+  ],
+  "local_index": "w = 0..W-1; directory world_01 is w = 0; every key and the T rotation use w"
+ },
+ "similarity": {
+  "stratification": "Pearson correlation of first differences of TMAX between the two members over pre_context (127 differences; 0 if either variance is 0)",
+  "also_reported": "Pearson correlation of TMAX levels over pre_context; and the weekday-removed first-difference measure of protocol/tpami_analysis_plan_v01.json for the cross-domain bins (raw values, no log)"
+ },
+ "strata": "quartiles of the stratification measure over the 32W evaluation pairs (ties by screening order); boundaries reported",
+ "worlds": {
+  "rule": "within each stratum permute its 8W pairs with SeedSequence([master_seed, 3, stratum]); world w gets positions 8w..8w+7",
+  "unit_layout": "unit 16*s + 2*k = member 0, unit 16*s + 2*k + 1 = member 1 of the k-th pair of stratum s",
+  "training_seed": "int(SeedSequence([master_seed, 10, w]).generate_state(1)[0])",
+  "schedule_seed": "SeedSequence([master_seed, 11, w, round]) as Block 1"
+ },
+ "policies": "C, Z, Z_complement, R, Q, L, S, T exactly as scripts/tpami_policies_v01.py with this master seed (keys 20-29; T rotation s1 = w mod 4, s2 = (w + 1 + (floor(w / 4) mod 2)) mod 4)",
+ "reserves": {
+  "candidates": "every station passing the candidate_set rules, sorted by GHCN station id string and permuted with SeedSequence([master_seed, 6]); tier 1: stations in no candidate pair; tier 2: members of screened pairs that are not evaluation units (failed pairs, and passed pairs beyond the first 32W), in screening order; tier 3: members of candidate pairs never screened (including 'fetched after stop'), in candidate order",
+  "main_assignment": "worlds 0..W-1 in turn; each takes the next candidate (tier 1, then 2, then 3) that is not yet assigned, is not an evaluation unit of any world, and passes the main-reserve rules; slot i holds the i-th reserve taken by the world; its background and probe fragments come from the same station's two non-overlapping windows; the slot is the same in all policies and families; added after the review of the rehearsal: a candidate is eligible for world w only if it lies 100 km or more (haversine) from every evaluation unit of w, and, for w = 0..3, only if it also passes the bridge-reserve rules (a candidate failing them stays eligible for worlds 4..W-1); a candidate whose request failed during the evaluation screening is not a reserve candidate",
+  "reuse": "if candidates run out, each reserve may serve at most 2 worlds: a second round in the same world order and candidate order; if still short, W is reduced (world_count)",
+  "bridge_assignment": "replaced after the review of the rehearsal: the bridge reserves of worlds 0..3 are the world's own main reserves (same stations, same slots), so C_sd differs from C only in the calendar of the 64 probe-slot windows; if a bridge world cannot be filled with reserves that also pass the bridge rules, that world loses its bridge (it is filled like worlds 4..W-1 and recorded), and W is never reduced for the bridge; the main reserves of bridge worlds pass stricter rules than those of other worlds (in the rehearsal 20% of the reserves used by worlds 4..15 would fail the bridge rules); reported",
+  "report": "scale, coefficient of variation and hemisphere and 5-degree cell distribution of reserves against evaluation units in the pre period"
+ },
+ "fragments": "256 per world in four blocks of 64 as Block 1 (background from the slot's reserve station 2024-02-24..2024-07-16; early history and internal pre context of evaluation unit i; probe slot: exposed units their true pre window, otherwise the reserve station's previous-year window); three presentations each, 96 steps, batch 8",
+ "control_bridge": {
+  "worlds": "w = 0..3",
+  "policies": {
+   "C_sd": "C with the 64 probe slots replaced by the bridge reserves' same-date windows (context 2025-12-24..2026-04-30, label 2026-05-01..05-16); other blocks unchanged",
+   "Z_sd": "Z mask on the C_sd fragments (exposed units hold their true pre windows)",
+   "Q_sd": "Q mask on the C_sd fragments"
+  },
+  "report": "protocol/tpami_analysis_plan_v01.json control_bridge (same-date minus previous-year control)"
+ },
+ "leak_checks": "Block-1 byte-level 16-day window checks for every policy including the bridge; target windows with fewer than 4 distinct values (constant spans) are recorded and do not stop the build; any other hit stops the build and is reported, without reselection",
+ "training": "as the Wikipedia main grid (protocol/tpami_main_wiki_design_v01.json: recipe, frozen learning rates, sessions per family and world group, GPU, nonfinite rule)",
+ "evaluation": "F plus every trained model on 64 units x 3 periods, context 128, horizon 16, native median of each family; primary metric scaled MAE with the frozen lag-7 pre-context scale, secondary raw MAE",
+ "rehearsal_2020": "before freezing, the whole pipeline (inventory rule first year <= 2017 and last year >= 2020, pairing, fetching, screening, A, stratification, worlds, reserves, fragments) runs with every date of this design shifted back by 2191 days (2026-05-01 becomes 2020-05-01; window lengths unchanged; data 2018-01-01..2020-10-31)",
+ "invariance_test": "on the rehearsal data: every value and every QFLAG dated after the (shifted) screening cutoff, and every MFLAG and SFLAG, are replaced at random while the positions of missing records are kept (QFLAGs up to the cutoff enter S and stay); the screening decisions, selected units, strata, worlds and main and bridge reserves must be identical",
+ "feasibility_trial": "before freezing, only values through 2026-04-30 are requested: 200 candidate pairs drawn from the candidate order with SeedSequence([master_seed, 7, 1]) and 200 reserve candidates drawn from the tier-1 reserve stations (stations in no candidate pair, sorted by id) with SeedSequence([master_seed, 7, 2]); pairs are judged by the evaluation S rules and the degenerate rule, reserve candidates by the main-reserve S rules; only the pass rate of each rule is recorded; the trial responses are not reused, and the sampled pairs keep their places in the candidate order; afterwards only two actions are allowed: confirm the use of tier 2, or stop the domain if W < 8 is expected",
+ "analysis_preregistered": [
+  "everything listed in protocol/wiki_batch2_design_v01.json analysis_preregistered, per family, with all worlds of this domain confirmatory",
+  "exposure-mapping distance covariate: for each far unit the haversine distance to the nearest exposed non-sibling unit of its world, bins < 100, 100-300, 300-1000, >= 1000 km; sigma_far per bin divided by the pooled tau",
+  "spatial sensitivity bootstrap: worlds x 5-degree latitude-longitude grid cells, both resampled with replacement, 10,000 draws, key [41]",
+  "northern and southern hemisphere reported separately",
+  "cross-domain quantities: sigma_sib - sigma_far and (sigma_sib - sigma_far)/tau for Q, L, S and T, and each family's tau here divided by its Wikipedia tau (paired draws, protocol/tpami_analysis_plan_v01.json bootstrap.cross_domain_ratio)"
+ ],
+ "prior_contact": "none: the author's earlier project used no GHCN data (design v03 section 6)",
+ "code_files": {
+  "scripts/acquire_usgs_v01.py": "60e44226e22264ce657d4de63ec0ca01f83cb7041012be5e34fd2866bce8490a",
+  "scripts/acquire_ghcn_v01.py": "2d6dc40735b2df16b3b8b68d3030e18a1ec8147c98c1a98ca3f727559d4013c4",
+  "scripts/tpami_domain_common_v01.py": "7e72b5f0f7caeb0bbe5bddcf039cce1b236586084e67f2b656c9c5bcd39d39bc",
+  "scripts/prepare_station_worlds_v01.py": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8",
+  "scripts/invariance_test_station_v01.py": "2450112121b41ab605b460062b113fe85e1e9ed0869a97b208fbcc60f0cb78c2",
+  "scripts/report_a_removed_v01.py": "62d26e591c0f3cbba9e7f6b29bbaace036335fc8ce791b6371d0e8fbf3d38420",
+  "scripts/station_freeze_v01.py": "3242a3dd41a883c2ee7315684a97e8188e948f0a5c7c6eaef8486fc9ad5edd3f",
+  "scripts/test_station_domains_v01.py": "0775118fff4952ba119cb9bfbf54273aa7af26daf9507f56a71adb36f8b1a134",
+  "scripts/test_prepare_station_worlds_v01.py": "fce830c6fa4a250fb0b4ddecb442bc145c19091662bc6be62bcdcb5313e0fabf",
+  "scripts/test_acquire_ghcn_v01.py": "e327084c2967c91507e979f9c5195006a83b045fcbc92db992c3ca0260a9a64f",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "scripts/tpami_wiki_worlds_v01.py": "72569b7d4ef2ce5a94e5dbbab9be276353c682dbbb6594f8cfd21c8ba8a5992a",
+  "scripts/prepare_real_exposure_v01.py": "a0b7220c7eb692e38dc1e30159c610a24c003f1445d19491f507537baee6aa3a",
+  "scripts/acquire_real_exposure_v01.py": "97298f7ea50b60a7f2122f598895e1683edb393db7430baa323acc3a106502b6"
+ },
+ "precedence": "this JSON governs once frozen; the SHA-256 of design v03 at freezing is recorded",
+ "changes_after_rehearsal": [
+  {
+   "date_perth": "2026-11-07",
+   "change": "copied-record clause added to degenerate_pair",
+   "reason": "In the GHCN 2020 rehearsal the Block-1 leak check stopped the world build (Z_complement and Q in world 5; Z_complement in world 8; Z_complement and R in world 14): an exposed member's true pre window contained its sibling's pre-target window one day earlier. The three pairs were cooperative stations paired with an automated station 0.8-3.5 km away whose values they repeat one day later (identical at lag 1 on 32-92% of days). Among the 512 rehearsal pairs, every pair with an identical run of 16 or more days after the cutoff (4) already had one of 26-77 days before it, and no pair whose longest run before the cutoff was under 5 days had one after it. The clause uses only data through the screening cutoff; 23 of the 512 rehearsal pairs (4.5%) meet it. The same rule is applied to the USGS domain with non-zero values."
+  },
+  {
+   "date_perth": "2026-11-07",
+   "change": "time_alignment_rule added; main reserves 100 km from the units; bridge reserves = main reserves of worlds 0..3; fetch-failure handling; text clarifications",
+   "reason": "independent pre-freeze review (protocol/TPAMI_DOMAIN_REVIEW_v01.md): GHCN pairs of a morning cooperative reading and a neighbour correlate about 0 on the same day and about 0.9 one day apart (105 of 512 rehearsal pairs, all in the lowest similarity stratum; USGS 48 of 512 above the margin); the earlier bridge reserves were other stations than the main reserves, so the bridge mixed calendar with station identity; failed requests were retried on restart and whole batches were lost"
+  },
+  {
+   "date_perth": "2026-11-07",
+   "change": "second review: recent-window alignment check, empty bodies rejected, minimum 429 pause, persistent download window and station failures, bridge fallback, builder formal checks, unpinned GHCN version file",
+   "reason": "second pass of the independent review (protocol/TPAMI_DOMAIN_REVIEW_v01.md): a GHCN pair whose observation time changed shortly before the cutoff passed the long-window rule (gap -0.04 over the period, 0.75 over the last 128 days); a transient empty 200 response would have been cached as data; a past Retry-After date gave a zero pause; a bridge shortage reduced W"
+  },
+  {
+   "date_perth": "2026-11-07",
+   "change": "wording only, after rehearsal run 4: personal reference in prior_contact replaced by neutral wording",
+   "reason": "editorial; no screening, pairing, world, reserve or analysis rule changed (the rehearsal and invariance reports record the previous SHA-256)",
+   "previous_sha256": "0b213b0ab0130d8171df680a9e3ae7afc459199c196a89e73affe6257cdbdac1"
+  }
+ ],
+ "time_alignment_rule": "over the screening period 2024-01-01..2026-04-30 and, separately, over its last 365 days (2025-05-01..2026-04-30), with the same transform as the similarity measure, a pair is dropped as a time-shifted record when in either window the Pearson correlation of the members' first differences one day apart (lag -1 or +1) exceeds the same-day correlation by more than 0.1 (about three standard errors over the long window; pairs unrelated at every lag are not dropped by chance; the recent window catches a change of observation time shortly before the cutoff); screening logs carry the correlations of both windows",
+ "fetch_failures": "a request that still fails after the retries is recorded with its URL in the cache folder (failures.jsonl) and is never sent again, also after a restart; a failed reserve request for a batch is repeated station by station so that only the failing station is lost; a 200 response that is not the expected CSV is rejected and never cached; every 5xx status is retried; a Retry-After header may be seconds or an HTTP date; a request rate-limited for more than 6 hours is a fetch failure; an empty or header-only response is rejected like an error page; a Retry-After under 1 s (for example a date already past) waits 30 s; a station whose station-by-station reserve request failed is recorded (station_failures.json) and excluded from the reserve sequence of every later attempt and restart",
+ "stop": "if fewer than 8 worlds can be filled, or the leak check finds a non-low-information hit, the domain stops: the outcome is reported, no world of that domain is trained, and no rule is changed",
+ "world_files": "every world is built in memory and passes its leak checks before any file of the domain is written",
+ "formal_mode": "the acquisition and the world builder refuse unless the design, every code file (including the frozen Block-1 helpers the builder imports) and numpy match protocol/ghcn_freeze_record_v01.json; the candidate stage reads only the snapshot pinned at freezing and the run refuses right after that stage if any candidate-stage request reached the network; --limit-pairs is refused; ghcnd-version.txt is fetched and recorded by the run, not pinned",
+ "frozen_utc": "2026-11-07T11:38:43.788901+00:00",
+ "records_at_freezing": {
+  "protocol/TPAMI_DOMAIN_DESIGN_DRAFT_v03.md": "5a70992327642f7551052fdbf09a81d78d19e9ab6b57f8925af1dd62e67f0667",
+  "protocol/TPAMI_DOMAIN_REHEARSAL_2020_REPORT_v01.md": "ee8832191480552db371ea7a03c57c592295d43a3e902ecbf73465c570aec817",
+  "protocol/TPAMI_DOMAIN_REVIEW_v01.md": "ab5a8e60e7ec59593135b72acbbafa5fec558e3bcdf52924a51631433232cb63"
+ },
+ "candidate_snapshot": {
+  "folder": "data/domains_snapshot_v01/ghcn",
+  "responses": 2,
+  "candidate_stations": 10202
+ }
+}

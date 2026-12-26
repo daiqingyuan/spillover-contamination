@@ -1,0 +1,284 @@
+{
+ "record_id": "blind_families_freeze_record_v02",
+ "created_utc": "2026-12-21T13:58:31.294979+00:00",
+ "status": "frozen_before_the_pilot_and_before_any_new_family_on_a_formal_world",
+ "design": {
+  "path": "protocol/blind_families_design_v02.json",
+  "sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d"
+ },
+ "runner": {
+  "path": "scripts/run_blind_families_v02.py",
+  "sha256": "aa92f36b1fc4ff7ad76b0bf35ff5d1911c94d0a64d19ad29623c5f54674dcac0"
+ },
+ "analysis": {
+  "path": "scripts/blind_families_analysis_v02.py",
+  "sha256": "00ddcf13f38c6ce0bab227a0747aecb31d035962494fee1268b5a6383750386e"
+ },
+ "files": {
+  "scripts/run_blind_families_v02.py": "aa92f36b1fc4ff7ad76b0bf35ff5d1911c94d0a64d19ad29623c5f54674dcac0",
+  "scripts/blind_families_analysis_v02.py": "00ddcf13f38c6ce0bab227a0747aecb31d035962494fee1268b5a6383750386e",
+  "scripts/blind_families_adapters_v02.py": "1e1a291acdcc0311f41cc67ab9c8c1eb206afb028fea4d4b914ff6fd40e78ed4",
+  "scripts/build_blind_families_colab_v02.py": "3a1a20af5edc34df6acc11ab137a07ceaf92ab1c9b528a09126297c75ce4afae",
+  "scripts/blind_families_recompute_v02.py": "245ca578dc92da19c1b91381181bf9ec37af8a3baec5d3afd658c3c155c9ab4e",
+  "scripts/test_blind_families_analysis_v02.py": "29b11ec947f4cd48b0925e91d448810d6f11e368857904e9dd6ff2120be204cd",
+  "scripts/verify_blind_families_session_v02.py": "5b78323e14b52db1d124aa397ad16163ecd8611e9a3c7eb0ac8de8b1f801e2dd",
+  "scripts/analyze_blind_families_pilot_v02.py": "59daf8ca041dafe6984bbc631d82758b13fab682267598b11e6c7dacbb9707fe",
+  "scripts/collect_blind_families_cpu_gates_v02.py": "0ab781dab92f49adcc08f83ef34ad6d19307471514b9c46e2ae49cd2e637b462",
+  "scripts/build_osf_addendum_blind_families_stage1_v02.py": "d1a08d8941d482f32b25acdc32c2313e084a82194b0cac15db62dc8f32de3963",
+  "scripts/blind_families_margins_v01.py": "e4aaf50fcff28776f79ff7e7b33dcd0122a4ec4062575c4e17efd91fcb9372c2",
+  "scripts/freeze_blind_families_v02.py": "9f6bb2778193da51163d039f9efcb2f0828bdf0c1e23b9d9f618d9394b4e546e",
+  "protocol/BLIND_FAMILIES_DESIGN_v02_zh.md": "021dc23de8b5dc6c55a5aee876f3717dde99075896ccbd7f563c6c3fce43f66c",
+  "evidence/blind_families_v01/BLIND_MARGINS_v01.json": "5f4a12fc4efe6dfb77b21c9a9f6a3da40f945e28c676a6c6b10d58a20369809f",
+  "evidence/blind_families_v02/ENGINEERING_GATES_CPU_v02.json": "f285de42a1391685ce628db68fe007a972ec4c5f3dbb127057434cfb737b45af",
+  "dist/blind_families_pilot_v02.zip": "9eb85cd581b439a422efd6cece217544869606e1860e7bc29068e6fbd96bcbc9",
+  "dist/blind_families_pilot_bundle_manifest_v02.json": "5522e4bede34cb38ba2cba1585402ac312c508c7b641cebe904392d04af347de",
+  "dist/START_HERE_BLIND_FAMILIES_PILOT_v02.txt": "07a976cf98f2d92f62c536de5bb5ac2d311042af824cd557fa22fb5e4e221867",
+  "notebooks/100_colab_blind_families_pilot_v02.ipynb": "7f7c7b609e6375c3caab6a846a4c5161c12ab6c9cdb831dc149d5451de22c3f7",
+  "evidence/blind_families_v02/replay_calibration_v02/STAGE1_DECLARATIONS.json": "10a9d76aab86f6f3c603b20d0f91303f1c6719508c3b289e9a5b98acab712a08",
+  "evidence/blind_families_v02/replay_calibration_v02/STAGE1_SEAL.json": "a0d32205e46c6f23c64cdd583e394eaf171413b5d92ffdf0defd098a5069a867",
+  "evidence/blind_families_v02/replay_calibration_v02/S1_COMPARISONS.csv": "c0f3d888f06d3b02d3f2b6b25376d3eb04f4a87641f0e8f95836e1de0c850d5f",
+  "evidence/blind_families_v02/replay_calibration_v02/S2_COMPARISONS.csv": "734f4b546e77caa0297880d2747c6de4e7fdffd5080f33f1582a05730f538432",
+  "evidence/blind_families_v02/replay_calibration_v02/S3_COMPARISONS.csv": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+  "evidence/blind_families_v02/replay_calibration_v02/FAMILY_SPILLOVERS.csv": "46e9192ed73a3736c95e71893c4a6af4e28739074b0c1518d16b8e74873bb2f9",
+  "evidence/blind_families_v02/replay_calibration_v02/STAGE2_RESULT.json": "2058069f1777ac399fc61ac7ec9424bb24f1e5a7b2a72c1d189a5f5e1098f704",
+  "evidence/blind_families_v02/replay_calibration_v02/REPLAY_RESULT.json": "434adc971840687026555b7d99974b7be409f34be2fbadfd2661ec88d991af84",
+  "evidence/blind_families_v02/replay_calibration_v02/RECOMPUTATION.json": "de2c8b9758db1e7d470b74b2a078edf9d0117ff0ebaaad97216fbc1939f173b4"
+ },
+ "frozen_files_used_unchanged": {
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/run_tpami_domain_v01.py": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/model_comparison_v03.py": "f327411f7b6621d5040731680691d5068c955e1b3124c94850b58d7f40a2bed6",
+  "scripts/analyze_tpami_lr_pilot_v01b.py": "ab82e20fcac504f7ed1890322617a4f50d66b935e4a1198bb32f367e2d91c10c",
+  "notebooks/44_colab_tpami_domain_moirai2_usgs_a_v01.ipynb": "cee0e72147660dced7a64b2380bb502f184943a7e6e77a2895dc0c46cbda8930",
+  "protocol/tpami_domains_gpu_amendment_v01.json": "10e8c7075f42c97f537362ec62f7e3731ba9e31cf94e563fabc648e89be1e2bc",
+  "protocol/tpami_domain_runs_freeze_record_v01.json": "ec63179addefb8a7cfaaf8394a179cbd01cdbf65ff65820f326daad73f16febe"
+ },
+ "margins": {
+  "path": "evidence/blind_families_v01/BLIND_MARGINS_v01.json",
+  "sha256": "5f4a12fc4efe6dfb77b21c9a9f6a3da40f945e28c676a6c6b10d58a20369809f",
+  "script": "scripts/blind_families_margins_v01.py",
+  "script_sha256": "e4aaf50fcff28776f79ff7e7b33dcd0122a4ec4062575c4e17efd91fcb9372c2",
+  "input": {
+   "path": "evidence/model_comparison_v03/STATION_MODELS.csv",
+   "sha256": "0baa18c4ce78de3e49a5d15e36714a093c4c4e01ff6c03f1973e041b65339b58"
+  },
+  "rule": "r_minus = min(0, min_k sigma_k), r_plus = max(0, max_k sigma_k) over the four calibration families; B_unk = r_plus - r_minus; B_t = max(-r_minus, r_plus)",
+  "never_recomputed": true
+ },
+ "candidates": [
+  "timemoe",
+  "timer",
+  "flowstate",
+  "t0gamma"
+ ],
+ "pins": {
+  "timemoe": {
+   "repo": "Maple728/TimeMoE-50M",
+   "revision": "446753ee48ff3726d0606a81d0092d54acee995e",
+   "package": "transformers==4.40.1",
+   "license": "Apache-2.0"
+  },
+  "timer": {
+   "repo": "thuml/timer-base-84m",
+   "revision": "70077a71acce1b4c00d98332fcaabc694255d8e5",
+   "package": "transformers==4.40.1",
+   "license": "Apache-2.0"
+  },
+  "flowstate": {
+   "repo": "ibm-granite/granite-timeseries-flowstate-r1",
+   "revision": "b80e0f1b1c2d90edebe3d4f243ad046a3f935daa",
+   "package": "granite-tsfm==0.3.12 installed with --no-deps",
+   "license": "Apache-2.0"
+  },
+  "t0gamma": {
+   "repo": "theforecastingcompany/t0-gamma",
+   "revision": "fef67abad3eed4f227c7b536a6e8ee4e9ab1080d",
+   "package": "tfc-t0==0.6.1",
+   "license": "Apache-2.0"
+  }
+ },
+ "cpu_gates": {
+  "path": "evidence/blind_families_v02/ENGINEERING_GATES_CPU_v02.json",
+  "sha256": "f285de42a1391685ce628db68fe007a972ec4c5f3dbb127057434cfb737b45af",
+  "created_utc": "2026-12-21T13:47:52.428434+00:00",
+  "passed": {
+   "timemoe": true,
+   "timer": true,
+   "flowstate": true,
+   "t0gamma": true
+  }
+ },
+ "replay": {
+  "folder": "evidence/blind_families_v02/replay_calibration_v02",
+  "values_compared": 1200,
+  "largest_absolute_difference": 2.7755575615628914e-17,
+  "recomputation_values_and_flags": 8160,
+  "recomputation_summary_values": 1118,
+  "recomputation_largest_absolute_difference": 1.7763568394002505e-15,
+  "exact_ties": 170,
+  "counts_of_the_calibration_families": {
+   "S1": {
+    "plain": {
+     "declared": 48,
+     "covered": 57,
+     "opposite": 4,
+     "clear_reversals": 0
+    },
+    "margin": {
+     "declared": 27,
+     "covered": 72,
+     "opposite": 0,
+     "clear_reversals": 0
+    }
+   },
+   "S2": {
+    "plain": {
+     "declared": 100,
+     "covered": 82,
+     "opposite": 11,
+     "clear_reversals": 6
+    },
+    "margin": {
+     "declared": 55,
+     "covered": 144,
+     "opposite": 0,
+     "clear_reversals": 0
+    }
+   }
+  },
+  "in_sample_counts": {
+   "values_compared": 1200,
+   "S1": {
+    "plain": {
+     "declared": 48,
+     "opposite": 4,
+     "covered": 57,
+     "clearly_correct": 44
+    },
+    "margin": {
+     "declared": 27,
+     "opposite": 0,
+     "covered": 72,
+     "clearly_correct": 27
+    }
+   },
+   "S2": {
+    "plain": {
+     "declared": 100,
+     "opposite": 11,
+     "covered": 82,
+     "clearly_correct": 79
+    },
+    "margin": {
+     "declared": 55,
+     "opposite": 0,
+     "covered": 144,
+     "clearly_correct": 55
+    }
+   },
+   "equal_number_opposite": {
+    "S1": {
+     "pooled": {
+      "number": 27,
+      "range_margin": 0,
+      "largest_tolerances": 1
+     },
+     "ghcn": {
+      "number": 17,
+      "range_margin": 0,
+      "largest_tolerances": 0
+     },
+     "usgs": {
+      "number": 10,
+      "range_margin": 0,
+      "largest_tolerances": 0
+     }
+    },
+    "S2": {
+     "pooled": {
+      "number": 55,
+      "range_margin": 0,
+      "largest_tolerances": 3
+     },
+     "ghcn": {
+      "number": 35,
+      "range_margin": 0,
+      "largest_tolerances": 2
+     },
+     "usgs": {
+      "number": 20,
+      "range_margin": 0,
+      "largest_tolerances": 0
+     }
+    }
+   },
+   "pairs_with_an_opposite_declaration_of_the_plain_interval": {
+    "S1": {
+     "pairs": 6,
+     "with_one": 1
+    },
+    "S2": {
+     "pairs": 12,
+     "with_one": 5
+    }
+   },
+   "given_up_by_the_margin": {
+    "S1": {
+     "number": 21,
+     "opposite": 4,
+     "clearly_correct": 17
+    },
+    "S2": {
+     "number": 45,
+     "opposite": 11,
+     "clearly_correct": 24
+    }
+   }
+  },
+  "note": "in-sample: these families set the margins; the counts are no evidence for the margins"
+ },
+ "pilot_bundle": {
+  "zip": "dist/blind_families_pilot_v02.zip",
+  "sha256": "9eb85cd581b439a422efd6cece217544869606e1860e7bc29068e6fbd96bcbc9",
+  "bytes": 487375,
+  "files": 21,
+  "notebook": "notebooks/100_colab_blind_families_pilot_v02.ipynb",
+  "sessions": [
+   "pilot"
+  ]
+ },
+ "tests": {
+  "command": "python3 -I -B scripts/test_blind_families_analysis_v02.py SCRATCH",
+  "summary": "all tests passed"
+ },
+ "supersedes": {
+  "design": "protocol/blind_families_design_v01.json",
+  "sha256": "a8e6f0ad3b8125d64a751d8670f51ee02ba9c5765d42c7d8f8655c1d0c384b68",
+  "freeze_record": "protocol/blind_families_freeze_record_v01.json",
+  "freeze_record_sha256": "6b7fc18be8ead3a2402dd3cb03c44a265f97f24aa45f3a9d1e7fdf29f95efd0d",
+  "note": "design v01 was frozen on 2026-12-21 and withdrawn on the same day after a review, before any registration; no pilot or formal job ran under it (its bundles were rehearsed on CPU, as listed under known_before_registration) and its files stay as they are. The margins, the candidates, the training and evaluation, the pilot rule, the comparison sets and the three lines are unchanged.",
+  "changes": [
+   "the statements on the calibration-size bounds are corrected (judgement.calibration_size_reference)",
+   "the denominators of the three lines are stated one by one, with the case of no declaration (judgement.denominators)",
+   "a verdict needs judged comparisons of at least three new families in each of the two domains (judgement.minimum)",
+   "failure levels and the relations between them replace the reading on failures inside the range (analysis.relations, analysis.levels)",
+   "the sealed stage-1 file is registered before stage 2 (analysis.stage1_registration)",
+   "equal-number lists are added as a descriptive comparison (analysis.equal_number)",
+   "counts by pair of families and by family, the declarations the margin gives up, and each family left out in turn are added (analysis.descriptive)",
+   "the screen of the learning-rate rule is stated as a sign condition (pilot.not_eligible)",
+   "a t0-gamma forecast in which the released code replaced values is treated as non-finite (adapters.replaced_values)",
+   "the independent recomputation compares every column and every summary value (analysis.independent_recomputation)",
+   "the rule for the repeat of a formal session is stated for non-finite jobs (formal.repeat), and the score clearly_correct is added (analysis.scores)",
+   "a record that leaves a session out names its kind (formal.sessions_left_out)"
+  ]
+ },
+ "state_at_freeze": {
+  "pilot": "not run",
+  "selection_record": "none",
+  "formal_sessions": "none: no new family was trained or evaluated on a formal world",
+  "formal_bundles": "not built: they are built after the pilot analysis wrote the selection record",
+  "analysis_output": "none"
+ },
+ "note": "Frozen before the learning-rate pilot. The runner refuses real jobs unless the design equals DESIGN_SHA; the bundle builder, the session verifier and the pilot analysis read that constant from the runner; the analysis refuses its formal stages unless the design file and the selection record name the same design. The session verifier, the pilot analysis, the builder of the formal bundles and the formal stages of the analysis require the scripts to equal this record. The formal bundles and their notebooks are built by the pinned builder from the selection record and the pinned worlds. Stage 2 of the analysis requires the record of the registration of the sealed stage-1 file."
+}

@@ -1,0 +1,18 @@
+[project]
+name = "pretraining-exposure-audit"
+version = "0.1.0"
+description = "Data provenance and feasibility checks for a time-series pretraining exposure audit"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pyarrow>=18,<24",
+  "fsspec[http]>=2025.3",
+  "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+inference = [
+    "chronos-forecasting==2.3.2",
+]
+
+[tool.uv]
+package = false

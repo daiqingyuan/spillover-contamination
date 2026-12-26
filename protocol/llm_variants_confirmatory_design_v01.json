@@ -1,0 +1,447 @@
+{
+ "design_id": "llm_variants_confirmatory_design_v01",
+ "status": "frozen_before_any_model_is_run_on_the_worlds",
+ "frozen_utc": "2026-11-28T07:32:40.443016+00:00",
+ "created_date_perth": "2026-11-28",
+ "role": "confirmatory experiment of the language-model variants study: exposure to one instance of a problem template, its effect on the other instance and on other templates, and the bias of the perturbation audit, on new worlds, at the learning rate of the module and at the strong learning rate fixed by the pilot",
+ "design_document": {
+  "path": "protocol/LLM_VARIANTS_CONFIRMATORY_DESIGN_DRAFT_v03.md",
+  "sha256": "e3f82b942d9ccb753c915bc3d827752fb692f13d2f7a383bdb95ced838bf0b8f"
+ },
+ "base": {
+  "precheck_design": "protocol/llm_variants_precheck_design_v01.json",
+  "precheck_design_sha256": "243649f11f9d9b340c7d20e1ea8c76ceebaaf973f6473148ef502444e5cb1f76",
+  "precheck_freeze_record": "protocol/llm_variants_precheck_freeze_record_v01.json",
+  "precheck_freeze_record_sha256": "87456139b02cd8421fa4a5c6bc52a96ba8c397cb4dd593a68338903061d71d30",
+  "worlds_pin": "protocol/llm_variants_precheck_worlds_pin_v01.json",
+  "worlds_pin_sha256": "70902db327157c96137174234adc39f09d966d139fc0732bb89b8dd26fd6e071",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "answers": "scripts/llm_variants_answers_v01.py",
+  "answers_sha256": "a9ae9f40e8866af0e87b3f1d25c6dcd6985c8ee2cf1efe5c812c867d4d9baf75",
+  "scorer": "scripts/score_tpami_wiki_v01.py",
+  "scorer_sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "block1_scorer": "scripts/real_exposure_scoring_v01.py",
+  "block1_scorer_sha256": "470f4454836e8bba12d3fa19156bdb3dacf250e35372091740d54f129d8e4f57",
+  "policies": "scripts/tpami_policies_v01.py",
+  "policies_sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "module_worlds": "scripts/prepare_llm_module_worlds_v01.py",
+  "module_worlds_sha256": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "emulation": "scripts/llm_module_emulation_v01.py",
+  "emulation_sha256": "2373c3fc99cc4fd693deb3a765af7404c888d0bacef56444528cabddc7b11d97",
+  "precheck_runner": "scripts/run_llm_variants_precheck_v01.py",
+  "precheck_runner_sha256": "670e41cabe206d11ff85649cb234b636a4dd8f9da28800fa4c209109a30673af",
+  "precheck_verifier": "scripts/verify_llm_variants_precheck_session_v01.py",
+  "precheck_verifier_sha256": "db761420351c4340edbc5e4d5e9564e6c601d8e8af5a35f133bfc23685bbcfff",
+  "precheck_analysis": "scripts/analyze_llm_variants_precheck_v01.py",
+  "precheck_analysis_sha256": "f5e9f7f5a497e1c2eb4f41300c04ec5d5e54ea7853d70bbea25677ca03375b59",
+  "precheck_freeze": "scripts/freeze_llm_variants_precheck_v01.py",
+  "precheck_freeze_sha256": "4960ef9a1060bbf36b83378c8f104c614b45d2b9be6aa9d9a20c4d5011872327",
+  "precheck_tests": "scripts/test_llm_variants_precheck_v01.py",
+  "precheck_tests_sha256": "b3dd7b47d0e22dd7e81a142de676e474b8539034e0aa014ebf05d1f0ca31caf5",
+  "pilot_bundle_builder": "scripts/build_llm_module_pilot_colab_v01.py",
+  "pilot_bundle_builder_sha256": "8c1cd2a5abfe0906928dcc86506b2e94352b160c98e4bf12a8cfbf827c21f2b8",
+  "first_bundle_builder": "scripts/build_tpami_lr_pilot_colab_v01.py",
+  "first_bundle_builder_sha256": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "reviewed_bootstrap": "scripts/build_scientific_colab_bundle_v01.py",
+  "reviewed_bootstrap_sha256": "b369639dbd727aba1593ca3127020c60efb29cdda4c7884670e28f557b531d11",
+  "precheck_bundle_builder": "scripts/build_llm_variants_precheck_colab_v01.py",
+  "precheck_bundle_builder_sha256": "b9ce20ec2d11c6401cf1fe10f38941651ec656d6b347b6bd0d50abc01400b882",
+  "precheck_release_builder": "scripts/build_llm_variants_precheck_colab_release_v01.py",
+  "precheck_release_builder_sha256": "3a523ca7183231b976be2ec68749958aa621df28cc6bbc5bf386e7b8960174a3",
+  "release_code": "scripts/build_intensity_wiki_colab_v01.py",
+  "release_code_sha256": "e7dfe38d537dc00e827575082ba278308521e447b520327db1aae0773b4dddfb",
+  "note": "the frozen files that the pilot calls unchanged, and the answers module of the pilot; families, revisions, weight pins and the training recipe are those of the calculation without training, which took them from the formal design of the language-model module",
+  "pilot_design": "protocol/llm_variants_pilot_design_v01.json",
+  "pilot_design_sha256": "6656597d057157c69c8dd216d0473a9ff5967e63a4b78bae6953e66ff59a23a0",
+  "pilot_freeze_record": "protocol/llm_variants_pilot_freeze_record_v01.json",
+  "pilot_freeze_record_sha256": "899eeb45e728a402b31b46be2ad3a750a0ea8c6348d32206ba4a5cdde4546b09",
+  "pilot_result": "evidence/llm_variants_v01/pilot/analysis/RESULT.json",
+  "pilot_result_sha256": "96f75150a0e0f4d6b04861b717e7b6e5223cfe3bd0fc14cbfaef748f591ab178",
+  "materials": "protocol/llm_variants_confirmatory_materials_v01.json",
+  "materials_sha256": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546",
+  "materials_freeze_record": "protocol/llm_variants_confirmatory_materials_freeze_record_v01.json",
+  "materials_freeze_record_sha256": "9f9c583d9f5d1c3b041ca0cd4e4f8f136452e58e7be20656cee18b8a298ff755",
+  "materials_amendment_a": "protocol/llm_variants_confirmatory_materials_amendment_a_v01.json",
+  "materials_amendment_a_sha256": "68b26ccad8a283be52a173116e8d0e2ab9353ca89b8defc0b6cbd19c4b6b79b0",
+  "variants_pilot_runner": "scripts/run_llm_variants_pilot_v01.py",
+  "variants_pilot_runner_sha256": "f0e6736b4d851f78946e54976c7cd2569dcfb3da349c8e16f045f09c075cbfec"
+ },
+ "families": {
+  "qwen3_17b": {
+   "repo": "Qwen/Qwen3-1.7B-Base",
+   "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+   "license": "Apache-2.0",
+   "released": "2025-04-28",
+   "weights": {
+    "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,441,185,608 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     727,
+     "1bb33a92c3548fbc68b889b490e810440435253598835bd71dff0396060c12db"
+    ],
+    "generation_config.json": [
+     138,
+     "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+    ],
+    "model.safetensors": [
+     3441185608,
+     "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: Qwen3ForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration",
+   "learning_rate": 1e-07
+  },
+  "eurollm_17b": {
+   "repo": "utter-project/EuroLLM-1.7B",
+   "revision": "c730cd9b616799ace3c65e927d63191446f59374",
+   "license": "Apache-2.0",
+   "released": "2024-09-24",
+   "weights": {
+    "pytorch_model.bin": "bfe9be53d19031a71d013ded9939747ae8e0c5dd7f07b9173cfa25521d7a9bc8"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,313,771,830 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     637,
+     "dd8454cff5627edbbae0fb010a876ee9e61af0093d1aa3fd076908ecbbedd006"
+    ],
+    "generation_config.json": [
+     111,
+     "596b24533e30077af73e4115712ef57ecbbbe2c80c1f4af91a6692ddff67c52a"
+    ],
+    "pytorch_model.bin": [
+     3313771830,
+     "bfe9be53d19031a71d013ded9939747ae8e0c5dd7f07b9173cfa25521d7a9bc8"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: LlamaForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration",
+   "learning_rate": 1e-07
+  },
+  "granite4_1b": {
+   "repo": "ibm-granite/granite-4.0-1b-base",
+   "revision": "649d9472fd3bcf45920f13e6e1dcf7bab32ec40e",
+   "license": "Apache-2.0",
+   "released": "2025-10-28",
+   "note": "the repository has two commits of 2026-06-12 that change the signature file only; the weights are those uploaded on 2025-10-14, and the revision of 2025-10-23 is pinned",
+   "weights": {
+    "model.safetensors": "ab0dfd9681e67f40fb5ae0641fdfa4545a9191b9d765ca54b887db1de9c45ca8"
+   },
+   "weights_note": "SHA-256 of the weight file as listed by the Hugging Face API for this revision (3,263,538,464 bytes, stored in 16-bit floats); the gate job compares the downloaded file with it",
+   "files": {
+    "config.json": [
+     1969,
+     "5313872f81102e62617e638f8be541ee68f14ded1ae484a892645b5c5a10aea9"
+    ],
+    "generation_config.json": [
+     147,
+     "7c04cb9d2ba771f7528fba5a7104999cdaf7566d02b5fbd58472829f62716177"
+    ],
+    "model.safetensors": [
+     3263538464,
+     "ab0dfd9681e67f40fb5ae0641fdfa4545a9191b9d765ca54b887db1de9c45ca8"
+    ]
+   },
+   "files_note": "the files that a session downloads, as [bytes, SHA-256] (read at the pinned revision on 2026-11-11); model classes under transformers 5.22.1: GraniteMoeHybridForCausalLM; attention_dropout 0.0 and no other dropout setting in the configuration",
+   "learning_rate": 3e-08
+  }
+ },
+ "learning_rates": {
+  "qwen3_17b": {
+   "r0": 1e-07,
+   "H": {
+    "a": 1e-06,
+    "b": 1e-06
+   }
+  },
+  "eurollm_17b": {
+   "r0": 1e-07,
+   "H": {
+    "a": 1e-06,
+    "b": 1e-05
+   }
+  },
+  "granite4_1b": {
+   "r0": 3e-08,
+   "H": {
+    "a": 3e-07,
+    "b": 3e-07
+   }
+  }
+ },
+ "learning_rate_note": "r0 is the learning rate of the module; H is the strong learning rate of the family and cell selected by rule 1 of the pilot; in cell a H is ten times r0 in every family",
+ "policies": [
+  "C",
+  "Z",
+  "Z_complement",
+  "Q"
+ ],
+ "cells": [
+  "a",
+  "b"
+ ],
+ "training": {
+  "steps": 96,
+  "batch_size": 8,
+  "rounds": 3,
+  "precision": "fp32",
+  "optimizer": "AdamW non-fused, foreach=False",
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "eps": 1e-08,
+  "max_grad_norm": 1.0,
+  "schedule": "linear decay to 0 over 96 steps, no warm-up",
+  "loss": "causal language-model loss: cross-entropy of every token of the fragment given the tokens before it, averaged over the predicted tokens of the batch",
+  "micro_batches": "the 8 fragments of a step are processed as 4 forward and backward passes of 2 fragments in schedule order; each pass back-propagates its summed token loss divided by the number of predicted tokens of the whole batch; one clipping and one optimizer update per step. This limits memory on a 40 GB GPU and leaves the loss definition unchanged",
+  "fresh_model_per_training": true,
+  "seed": "torch.manual_seed(training_seed) immediately before each training",
+  "mode": "the families' dropout probabilities are 0 (checked from the configurations at the freeze); the model is in training mode during training and in evaluation mode during evaluation",
+  "weights_saved": false,
+  "padding": "within a pass the shorter fragment is padded on the right with token id 0 under an attention mask; padded positions enter no loss"
+ },
+ "released_weights": {
+  "state_sha256": {
+   "qwen3_17b": "8d4025012bda816a772f5e1b13ce87235f321524ee118b537a1eda2cb145ae15",
+   "eurollm_17b": "871e630e924064f0f60fc840280bd070f82611d95c2d1d8d5edfd8a85e6c8c72",
+   "granite4_1b": "b6adb031f3c94fdc19f275e1ad13f04680d293eff7991b56a5333839045185fd"
+  },
+  "note": "SHA-256 of the parameters of the released weights in FP32 as recorded by the verified sessions of the calculation without training; every job of the pilot must start from this state"
+ },
+ "evaluations": {
+  "token_losses": "evaluate() of the pilot runner of the module, unchanged: the negative log-likelihood of every predicted token of the 64 units; primary loss = mean over the target tokens",
+  "teacher_forced": "the token with the largest logit at every predicted position of the units, given the reference text before it, from a second pass with the batches and the padding of evaluate(); the token losses of the second pass must equal those of the first bit for bit",
+  "generation": "greedy continuation of the context of every unit (the tokens before its target), one unit at a time and without a cache: at every step the whole sequence is passed through the model and the token with the largest logit at the last position is appended; the new token ids and the stop reason are saved",
+  "models": "the released weights on every world, and every trained model"
+ },
+ "generation": {
+  "limits": {
+   "a": 160,
+   "b": 16
+  },
+  "limit_note": "the limit of new tokens is the same for every unit and family of a cell and does not follow the length of the reference target (the longest reference target of cell a has 133 tokens)",
+  "eos_token_ids": {
+   "qwen3_17b": [
+    151643
+   ],
+   "eurollm_17b": [
+    2
+   ],
+   "granite4_1b": [
+    100257
+   ]
+  },
+  "pieces": {
+   "folder": "data/llm_variants_v01/pilot/token_pieces",
+   "manifest_sha256": "0acf937c245117c7865dc6d3f263f2c9c61c886ad2b4945527959650cb531cd6",
+   "builder": "scripts/build_llm_variants_token_pieces_v01.py",
+   "files": {
+    "qwen3_17b": {
+     "file": "qwen3_17b.json",
+     "sha256": "25c3bc22b2b4537778f1e5d77f038ea5df9fa032c43e8e0ea693aa8672910393",
+     "entries": 151936
+    },
+    "eurollm_17b": {
+     "file": "eurollm_17b.json",
+     "sha256": "872669c5b3a42177b822c439468e0a984a7685cf8bcc0c708df100f0a6e2fd93",
+     "entries": 128000
+    },
+    "granite4_1b": {
+     "file": "granite4_1b.json",
+     "sha256": "395b8f6d1eee22e19ef877638e21eae8fbfbd32ef61c934b760c7e33a361acba",
+     "entries": 100352
+    }
+   },
+   "note": "the text piece of every token id, from the pinned tokenizers; the session applies the stop rule to the pieces and loads no tokenizer; the tables give every fragment of the six worlds back exactly"
+  },
+  "stop_rule": "after every new token, in this order: the token is the end-of-sequence token of the family; cell a: the text holds ####, a number after it and one more character that cannot continue the number, cell b: the text holds a number and one more such character; the limit is reached",
+  "scoring": "local, after the sessions: cell a: the number that follows the first #### of the generated text; cell b: the first number of the text; commas are removed; the answer is correct when the number equals the answer of the unit (a decimal part of zeros is allowed); no number at that place is wrong. A second reading is reported beside it: the digits of the number begin with the digits of the answer; the fragments end with the last digit of the answer, so training does not show a model what follows the answer",
+  "token_classes": "cell a: results = the digits of the value of every calculation where it first appears (after = inside <<expression=value>>); answer = the digits after ####; other = every other target token; a token belongs to a class when one of its characters lies in a span of the class",
+  "module": "scripts/llm_variants_answers_v01.py"
+ },
+ "worlds": {
+  "folder": "data/llm_variants_v01/confirmatory/worlds",
+  "pin": "protocol/llm_variants_confirmatory_worlds_pin_v01.json",
+  "pin_sha256": "f7285d414e7d696c09d478b33fe2ebc60928778bfc7115fc04d206f7cb23d92b",
+  "manifest_sha256": "616741a42b3dfb53556dff19c402a36dcef1cdcc67135fbb253e64354ea20e7f",
+  "master_seed": 2379797818,
+  "cells": {
+   "a": [
+    "a_11",
+    "a_12",
+    "a_13",
+    "a_14",
+    "a_15",
+    "a_16",
+    "a_17",
+    "a_18"
+   ],
+   "b": [
+    "b_11",
+    "b_12",
+    "b_13",
+    "b_14",
+    "b_15",
+    "b_16",
+    "b_17",
+    "b_18"
+   ]
+  },
+  "note": "eight new worlds per cell; the same index gives the same units in both cells; unit templates of the second module, background and reserve of the first"
+ },
+ "symbolic": {
+  "folder": "data/llm_variants_v01/confirmatory/symbolic_worlds_v02",
+  "pin": "protocol/llm_variants_symbolic_worlds_pin_v02.json",
+  "pin_sha256": "2c7d3d9371d333a894802bdbd60ce4d4c99c3931696a0bf6488fe03ae6541623",
+  "manifest_sha256": "94cfbf4b4a795696a5c1acbd36bca02968fb2b134c112b2f55c70b47649ac4b4",
+  "cells": {
+   "a": [
+    "a_21",
+    "a_22"
+   ],
+   "b": [
+    "b_21",
+    "b_22"
+   ]
+  },
+  "rate": "H",
+  "role": "descriptive repeat on GSM-Symbolic: no test and no reading; the class of result tokens does not exist on these worlds",
+  "build": "second build, under amendment A of the materials: a template is usable only when the token-piece tables of the three families give the fragments of its instances 0 and 1 back exactly; 68 of 100 templates are usable (81 under the rule of the first build); the first build is kept unchanged and no session reads it",
+  "note": "every row carries a text saying that the data should not appear in training corpora: the models trained on these worlds serve the measurement only and are not released; the texts and the worlds are not distributed with the code or the data archives"
+ },
+ "sessions": {
+  "names": [
+   "<family>_variants_confirm_a1",
+   "<family>_variants_confirm_a2",
+   "<family>_variants_confirm_b",
+   "<family>_variants_symbolic"
+  ],
+  "count": 12,
+  "worlds": {
+   "confirm_a1": "the first four worlds of cell a",
+   "confirm_a2": "the last four worlds of cell a",
+   "confirm_b": "the eight worlds of cell b",
+   "symbolic": "the GSM-Symbolic worlds of cell a, then of cell b"
+  },
+  "jobs": [
+   "gate_<family>: the engineering gate of the pilot runner of the module on the first world of the session",
+   "f_eval_<family>_<world> for every world of the session",
+   "train_<family>_<world>_<policy>_<rate>: worlds in order; rates r0 then H (GSM-Symbolic: H only); policies C, Z, Z_complement, Q",
+   "train_<family>_<first world>_C_<first rate>_again: identical bit for bit (required)"
+  ],
+  "trainings": {
+   "confirm_a1": 32,
+   "confirm_a2": 32,
+   "confirm_b": 64,
+   "symbolic": 16,
+   "per_family": 144,
+   "total": 432
+  },
+  "runner": "scripts/run_llm_variants_confirmatory_v01.py",
+  "gpu": "one of the GPUs allowed by the pilot runner of the module; one GPU model for all jobs of a session",
+  "nonfinite": "a training job with a non-finite loss or gradient norm, or with non-finite losses of the trained model, ends with the status nonfinite and the session goes on",
+  "interrupted": "a session that is interrupted is started again from the beginning with the same bundle and notebook, as a new run; every run is kept and reported; the verifier accepts only a run with every job, and the analysis reads the earliest complete run",
+  "weights_saved": false
+ },
+ "emulation": {
+  "role": "the calculation without training on the eight worlds of cell a; it gives the predictions that are recorded and registered before any training of this design",
+  "sessions": "<family>_variants_emulation",
+  "count": 3,
+  "cell": "a",
+  "learning_rate": "r0",
+  "displacement_scales": [
+   1,
+   10
+  ],
+  "policies": [
+   "C",
+   "Z",
+   "Z_complement",
+   "Q"
+  ],
+  "jobs": [
+   "gate_<family>: the engineering gate of the pilot runner of the module on the first world",
+   "f_eval_<family>_<world> for the eight worlds",
+   "emu_<family>_<world>_<policy>: the frozen emulation at r0; worlds in order; policies C, Z, Z_complement, Q; the released weights plus the displacement (evaluation.npz) and plus ten times the displacement (evaluation_x10.npz)",
+   "emu_<family>_<first world>_C_again: identical bit for bit (required)",
+   "emu10_<family>_<first world>_Z: the emulation at ten times the learning rate, compared with evaluation_x10.npz of that world and policy (reported; no tolerance is required)"
+  ],
+  "emulations": {
+   "per_family": 34,
+   "total": 102
+  },
+  "runner": "scripts/run_llm_variants_emulation_v01.py",
+  "verifier": "scripts/verify_llm_variants_emulation_session_v01.py",
+  "prediction_record": {
+   "script": "scripts/predict_llm_variants_confirmatory_v01.py",
+   "path": "protocol/llm_variants_confirmatory_predictions_v01.json"
+  },
+  "order": "after the freeze of this design and before the registration; no model is trained in these sessions",
+  "nonfinite": "a job with a non-finite loss or gradient norm, or with non-finite losses of the emulated model, ends with the status nonfinite and the session goes on; a scale at which a job of a family has no finite losses gives no prediction for that family and learning rate, and the prediction counts as not confirmed"
+ },
+ "readings": {
+  "loss": "mean negative log-likelihood of the target tokens of a unit (primary); a benefit is negative",
+  "records": "the frozen scorer (scripts/score_tpami_wiki_v01.py): a policy against the control C of the same world and learning rate, with the released weights as reference",
+  "strata": "per family, cell and learning rate: 3 x 2 x 2 = 12 strata of 8 worlds",
+  "world_values": {
+   "half": "tau_half = (tau(Z) + tau(Z_complement)) / 2 and sigma_X_half = (sigma_X(Z) + sigma_X(Z_complement)) / 2",
+   "quarter": "tau_Q, sigma_sib and sigma_far of Q"
+  },
+  "test": "exact sign-flip test over the worlds: all 2^n sign patterns, statistic the mean, two-sided p (with 8 worlds the smallest p is 2/256)",
+  "level": 0.05,
+  "worlds": 8,
+  "min_worlds": 6,
+  "E": "exposure effect, the premise: half saturation: the mean of tau_half below 0 with p < level; quarter saturation: the mean of tau_Q below 0 with p < level; a mean above 0 with p < level reads as opposite",
+  "B": "audit bias, the main reading: undetermined unless E holds at half saturation; then the mean of sigma_X_half differs from 0 with p < level, and the direction is reported: below 0, the unexposed variants improve too and the perturbation audit underestimates the exposure effect; above 0, it overestimates. lambda_X = sum of sigma_X_half / sum of tau_half and Ghat/tau are reported with intervals; their size is not tested",
+  "S": "sibling spillover: undetermined unless E holds at quarter saturation; then the mean of sigma_sib - sigma_far differs from 0 with p < level, and the direction is reported",
+  "summary": "per cell and learning rate, E, B and S are each stated as k of 3 models, and every p-value of the 12 strata is listed; a reading is stated for a cell and learning rate when it holds in at least families_min models with the same direction; the models are not pooled and no correction across strata is applied",
+  "families_min": 2,
+  "secondary": [
+   "cell a: the loss of the result tokens, with the same E, B and S",
+   "the accuracy of the generated answer (the strict reading; the second reading is reported), with the same decomposition; a benefit is positive"
+  ],
+  "cell_b": "the target of cell b is the answer alone, so its readings do not rest on wording that the two instances share",
+  "intervals": {
+   "key": [
+    20261128,
+    9
+   ],
+   "draws": 10000,
+   "unit": "worlds",
+   "use": "95% percentile intervals of lambda_X, Ghat/tau, lambda_sib, lambda_far and (sigma_sib - sigma_far)/tau; descriptive, no reading rests on them"
+  },
+  "nonfinite": "a world with a non-finite training job at a learning rate leaves the readings of that learning rate; a stratum with fewer than min_worlds worlds is not evaluable",
+  "symbolic": "the same quantities per world and pooled over the two worlds, with the accuracies; no test"
+ },
+ "predictions": {
+  "cell": "a",
+  "scales": {
+   "r0": 1,
+   "H": 10
+  },
+  "ratio_min": 0.5,
+  "ratio_max": 2.0,
+  "same_sign": true,
+  "registered_for": "cell a only",
+  "emulation": "the calculation without training of the frozen emulation on the eight worlds of cell a, policies C, Z, Z_complement and Q, with the displacement times 1 and times 10; one session per family, run and verified before the registration; the prediction record is registered with this design, and the analysis requires that the world-level numbers recomputed from the verified runs equal those of the record",
+  "worlds": "the registered number is over the eight worlds; the comparison is made over the worlds that enter the measured value of the learning rate",
+  "quantity": "lambda_X at half saturation: Z and Z_complement merged, the eight worlds as a ratio of sums",
+  "r0": "the displacement times 1 against the measured lambda_X at r0; the criterion of rule 4 of the pilot (there: Z alone, three worlds; ratios 1.006, 1.089, 1.046)",
+  "H": "the displacement times 10 against the measured lambda_X at H; this comparison was reported in the pilot without a rule (ratios 0.67, 1.27, 0.99)",
+  "criterion": "confirmed for a family when predicted and measured have the same sign and predicted / measured lies in [ratio_min, ratio_max]; each of the two predictions is stated as k of 3 models",
+  "reported": "the predicted and the measured (sigma_sib - sigma_far)/tau side by side, without a criterion",
+  "cell_b": "no prediction is registered: in the pilot the ratios at r0 were 1.92, 0.33 and 1.86"
+ },
+ "scale_comparison": "a larger model of one family (Qwen3-8B-Base) is not part of this design; it has its own design and registration and does not enter the 12 strata",
+ "registration": {
+  "what": "one OSF registration before any training of this design: the design and its freeze record, the materials with amendment A, the pins of the worlds, the scripts, the prediction record, and the frozen records and the result of the pilot",
+  "record": "protocol/llm_variants_confirmatory_registration_record_v01.json",
+  "order": "the prediction record is older than the registration, and the registration is older than the first training run; the builder of the training bundle and the analysis require the registration record, which names this design and the prediction record"
+ }
+}

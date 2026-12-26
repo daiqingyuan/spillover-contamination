@@ -1,0 +1,113 @@
+{
+ "design_id": "llm_module_formal_worlds_v01",
+ "status": "frozen_before_formal_acquisition",
+ "created_date_perth": "2026-11-12",
+ "purpose": "World construction for the formal run of the language-model module: from the accepted pairs and background pages of the formal acquisition to the worlds that the emulation and the training read.",
+ "formal_design": "protocol/llm_module_formal_design_v01.json",
+ "base": {
+  "pilot_worlds_design": "protocol/llm_module_pilot_worlds_design_v01.json",
+  "pilot_worlds_design_sha256": "955999806f7391346c36198abe3f4ab55b014675f745e620242e3c975308aced",
+  "similarity_script": "scripts/compute_llm_module_similarity_v01.py",
+  "similarity_script_sha256": "adb3ccbb4f6e4d9853216769c7e5d1c65189ecaa4c87df15486b7d1953e98897",
+  "world_builder": "scripts/prepare_llm_module_worlds_v01.py",
+  "world_builder_sha256": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "policies": "scripts/tpami_policies_v01.py",
+  "policies_sha256": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67",
+  "rule": "every rule of the pilot worlds design is kept; the frozen similarity script and world builder run unchanged, called by scripts/llm_module_formal_inputs_v01.py with this design, the formal folders, the limits of worlds_from_pairs and the world keys world_01.. in the place of pilot_01.."
+ },
+ "master_seed_string": "llm_module_formal_v01|wikipedia_en_de_text|pairs_created_2026|2026-11-12",
+ "master_seed": 719953049,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16), as in Block 1",
+ "numpy_version": "2.2.6",
+ "acquisition": {
+  "design": "protocol/llm_module_formal_acquisition_design_v01.json",
+  "design_sha256": "0f93deb19186d224ef9b679199175a09c0407583e6de697e97a639af5315fb7f",
+  "folder": "data/llm_module_v01/formal/acquisition",
+  "rule": "the acquisition must have been made with the frozen formal acquisition design and outside its test mode; its manifest is the one of protocol/llm_module_formal_acquisition_pin_v01.json (design_sha256 is filled when the designs are frozen)"
+ },
+ "worlds_from_pairs": "W = min(16, floor(accepted pairs / 64)); with W below 8 the formal run stops and is reported",
+ "split": "the first 64*W accepted pairs in the order of pairs.json, permuted with default_rng(SeedSequence([master_seed, 2])); the first half are evaluation pairs, the second half reserve pairs",
+ "similarity": {
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2, revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42 (Apache-2.0): transformer with mean pooling over the tokens (attention mask), at most 128 word pieces; vectors normalised to length 1; float32 on CPU",
+  "computed_by": "scripts/compute_llm_module_similarity_v01.py, for every accepted pair of the acquisition (the split is not needed); one text at a time without padding, so that the value of a text does not depend on the other texts. The result file data/llm_module_v01/pilot/similarity_v01.json names the acquisition manifest, the SHA-256 of the model files and the environment of the computation; the world builder reads the values from it. The computation needs the acquisition files and the model only and can be repeated on any machine",
+  "segments": "the context and the target of each chunk are embedded separately (leading space removed)",
+  "stratification": "target coverage of a pair = mean of (larger cosine between the English target and the two German segments) and (larger cosine between the German target and the two English segments)",
+  "also_reported": "the cosine between the two targets",
+  "strata": "quartiles of the stratification measure over the evaluation pairs, ties broken by the order of pairs.json; stratum 0 = lowest",
+  "inputs_only": "computed from text; the three model families are not used",
+  "fixed_bins": {
+   "edges": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+   ],
+   "bins": "target coverage < 0.5, [0.5, 0.6), [0.6, 0.7), [0.7, 0.8), >= 0.8",
+   "basis": "set on 2026-11-12 from the target coverage of the 512 pilot pairs (data/llm_module_v01/pilot/similarity_v01.json: 110, 122, 135, 84, 61 pairs in the five bins); inputs only, no model result; not changed afterwards"
+  }
+ },
+ "worlds": {
+  "count": "W (16 when 1,024 pairs were accepted)",
+  "keys": "world_01 .. world_W",
+  "rule": "within stratum s permute its pairs with default_rng(SeedSequence([master_seed, 3, s])); world w (0-based) gets positions 8w..8w+7",
+  "unit_layout": "unit 16*s + 2*k = English version, 16*s + 2*k + 1 = German version of the k-th pair of stratum s; pair_id = 8*s + k (as Block 1)",
+  "reserve_rule": "permute the reserve pairs with default_rng(SeedSequence([master_seed, 4])); world w gets pairs 32w..32w+31; the reserve page of probe slot i is member (i % 2) of reserve pair i // 2 (0 = English, 1 = German), so its language is that of unit i",
+  "background_rule": "per language permute the first 96*W accepted background pages (order of background.json) with default_rng(SeedSequence([master_seed, 5, language])) (language 0 = en, 1 = de); world w gets positions 96w..96w+95; fragment 2j is the j-th English and fragment 2j+1 the j-th German background page of the world",
+  "training_seed": "int(SeedSequence([master_seed, 10, w]).generate_state(1)[0])",
+  "schedule": "scripts/tpami_wiki_worlds_v01.py schedule_batches(master_seed, w): three rounds of 32 batches of 8 fragment ids, key [master_seed, 11, w, round] (as Block 1)"
+ },
+ "fragments": {
+  "count": 256,
+  "blocks": [
+   {
+    "ids": [
+     0,
+     192
+    ],
+    "kind": "background",
+    "source": "background pages of the world (single-language articles of the pool window), 96 English and 96 German; the same in every policy"
+   },
+   {
+    "ids": [
+     192,
+     256
+    ],
+    "kind": "probe_slot",
+    "source": "slot i belongs to unit i: when the unit is exposed, its own chunk; otherwise the chunk of the reserve page of slot i (sham exposure)"
+   }
+  ],
+  "text": "a fragment is the chunk (context and target); the same string that is evaluated",
+  "difference_from_the_time_series_worlds": "there the earlier history of every unit is in the training data of every policy and exposure adds the target window; text has no earlier history, so exposure is the presence of the whole chunk and the control holds no text of any evaluation unit"
+ },
+ "policies": {
+  "rule": "scripts/tpami_policies_v01.py masks(master_seed, w), unchanged (C, Z, Z_complement, R, Q, L, S, T)"
+ },
+ "families": {
+  "qwen3_17b": {
+   "repo": "Qwen/Qwen3-1.7B-Base",
+   "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  },
+  "eurollm_17b": {
+   "repo": "utter-project/EuroLLM-1.7B",
+   "revision": "c730cd9b616799ace3c65e927d63191446f59374"
+  },
+  "granite4_1b": {
+   "repo": "ibm-granite/granite-4.0-1b-base",
+   "revision": "649d9472fd3bcf45920f13e6e1dcf7bab32ec40e"
+  }
+ },
+ "tokenization": "done once when the worlds are built, on the device, with each family's own tokenizer at the pinned revision and its default special tokens (the environment and the SHA-256 of the tokenizer files are in the worlds manifest); the world files hold the token ids of every fragment for every family, and for every unit the index of its first target token: the first token whose character span starts at or after the boundary b_1. The sessions read these arrays and do not tokenize",
+ "leak_checks": [
+  "the control fragments hold no chunk of an evaluation unit",
+  "in every policy the chunk of a unit that is not exposed is not among the fragments",
+  "L4 over all chunks of a world",
+  "no page is used in two worlds or twice in a world"
+ ],
+ "outputs": {
+  "similarity": "data/llm_module_v01/formal/similarity_v01.json",
+  "worlds": "data/llm_module_v01/formal/worlds (per world world_metadata.json, texts.json, arrays.npz; manifest.json)"
+ },
+ "freeze": "frozen together with the formal acquisition design and the formal design, before the formal acquisition; the acquisition manifest is pinned afterwards in protocol/llm_module_formal_acquisition_pin_v01.json and the worlds manifest in protocol/llm_module_formal_worlds_pin_v01.json, each written once; the designs are not changed",
+ "public_release": "Wikipedia text is CC BY-SA 4.0; the project keeps page ids, revision ids and the cached responses; what is published with the paper follows protocol/PUBLIC_RELEASE_POLICY_v01.md",
+ "frozen_utc": "2026-11-13T01:49:59.435486+00:00"
+}

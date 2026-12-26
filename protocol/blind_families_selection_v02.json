@@ -1,0 +1,33 @@
+{
+ "record_id": "blind_families_selection_v02",
+ "status": "selected",
+ "created_utc": "2026-12-22T02:30:19.027397+00:00",
+ "design_sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d",
+ "pilot_result": {
+  "path": "evidence/blind_families_v02/PILOT_RESULT_v02.json",
+  "sha256": "9a39949022e74b047044a2ba701a1764f38e8dd543fa08d902fabdb4f75a3c9d"
+ },
+ "selected": [
+  {
+   "family": "timemoe",
+   "learning_rate": 1e-06,
+   "tau_rel": -0.0074859111283178585
+  },
+  {
+   "family": "timer",
+   "learning_rate": 1e-06,
+   "tau_rel": -0.0058844083277084505
+  },
+  {
+   "family": "flowstate",
+   "learning_rate": 3e-06,
+   "tau_rel": -0.015092146290967418
+  },
+  {
+   "family": "t0gamma",
+   "learning_rate": 1e-06,
+   "tau_rel": -0.019068621031809736
+  }
+ ],
+ "not_selected": {}
+}

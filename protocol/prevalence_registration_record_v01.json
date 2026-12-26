@@ -1,0 +1,35 @@
+{
+ "record_id": "prevalence_registration_record_v01",
+ "url": "https://osf.io/suy6g",
+ "registered_utc": "2026-11-18T16:19:39.419846+00:00",
+ "effective_utc": "2026-11-18T16:27:28.004000+00:00",
+ "embargo_end": "2028-11-30",
+ "freeze_record": {
+  "path": "protocol/prevalence_design_freeze_record_v01.json",
+  "sha256": "c1ede4daea3f5acaa6d95a9ff4ce46dba0d41fbaca2c3be39df97f1dc00a27ab",
+  "created_utc": "2026-11-18T15:54:58.372450+00:00"
+ },
+ "files": {
+  "osf_addendum_prevalence_v01/Prevalence_design_v01.zip": "c5035eea35579516b1881c399edc3089e8866916de4397e8a94dd9e431608e89",
+  "osf_addendum_prevalence_v01/README.md": "6c16fa26c74af092ba938dddab3451f3a4751dd182d5ba3fb0539d7fe380aa4b",
+  "protocol/prevalence_design_freeze_record_v01.json": "c1ede4daea3f5acaa6d95a9ff4ce46dba0d41fbaca2c3be39df97f1dc00a27ab",
+  "protocol/prevalence_design_v01.json": "e15e051539c3c766d2f0b7c0f4ef06812bb9906d97a22bfdfb65e5931af30d39",
+  "scripts/prevalence_classify_v01.py": "e9e15df5a086fb1bd46dfc118494b6262020d3fad3a7d7b54969cd65b793df56",
+  "protocol/PREVALENCE_DESIGN_DRAFT_v06.md": "6b78c7689e81d364c6654becb90556f250d5ab061324c167a56a1b9b52488275"
+ },
+ "remote_check": {
+  "verified_utc": "2026-11-18T16:28:39.746486+00:00",
+  "files": {
+   "osf_addendum_prevalence_v01/Prevalence_design_v01.zip": "c5035eea35579516b1881c399edc3089e8866916de4397e8a94dd9e431608e89",
+   "osf_addendum_prevalence_v01/README.md": "6c16fa26c74af092ba938dddab3451f3a4751dd182d5ba3fb0539d7fe380aa4b",
+   "protocol/prevalence_design_freeze_record_v01.json": "c1ede4daea3f5acaa6d95a9ff4ce46dba0d41fbaca2c3be39df97f1dc00a27ab",
+   "protocol/prevalence_design_v01.json": "e15e051539c3c766d2f0b7c0f4ef06812bb9906d97a22bfdfb65e5931af30d39",
+   "scripts/prevalence_classify_v01.py": "e9e15df5a086fb1bd46dfc118494b6262020d3fad3a7d7b54969cd65b793df56",
+   "protocol/PREVALENCE_DESIGN_DRAFT_v06.md": "6b78c7689e81d364c6654becb90556f250d5ab061324c167a56a1b9b52488275"
+  },
+  "source": "Prevalence_design_v01.zip and README.md downloaded from the archive of the OSF registration; the freeze record, the design, the classification script and the Chinese text read from that zip"
+ },
+ "second_coder": "determined on 2026-11-18, before the registration; anonymous in the registration and in the public records",
+ "lists": "Corpus descriptions, training records and benchmark lists may be opened from the time of this record on; none of data/prevalence_v01, evidence/prevalence_v01 existed when it was written.",
+ "note": "effective_utc is the time at which the registration was read back from OSF as approved, with no approval or withdrawal pending and archiving finished. The collection of lists checks this record and verify_frozen() before it starts."
+}

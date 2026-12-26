@@ -1,0 +1,110 @@
+{
+ "design_id": "prevalence_v01",
+ "status": "frozen_before_any_corpus_or_benchmark_list_opened",
+ "created_perth": "2026-11-18",
+ "revised_perth": "2026-11-18 (draft v06 of the document)",
+ "document": "protocol/PREVALENCE_DESIGN_DRAFT_v06.md",
+ "questions": [
+  "Share of evaluation series of common time-series benchmarks whose original source is in the pretraining corpora of public foundation models, split into the same series inside or outside its evaluation window, siblings only, and undetermined at series level.",
+  "Distribution of the similarity between evaluation series and their most similar corpus sibling.",
+  "Projected residual inflation of evaluations restricted to unseen series, in units of the total effect tau of exposure on exposed targets, under scenarios built from the stratum-wise sibling spillover ratios measured in this study (a projection, not a measurement)."
+ ],
+ "scope": {
+  "models": [
+   "Chronos-2",
+   "TimesFM 2.5",
+   "Moirai-2",
+   "TiRex"
+  ],
+  "model_rule": "A model is included when its training corpus is publicly described; sources in this order: technical report, model card, dataset card. Models whose corpus is not described are listed with that reason.",
+  "benchmarks": [
+   "GIFT-Eval (test split)",
+   "fev-bench",
+   "Chronos Benchmark II"
+  ],
+  "benchmark_rule": "The three comprehensive benchmarks used in the Chronos-2 technical report. Every dataset and series of each benchmark is counted; none is selected after the lists are seen."
+ },
+ "categories": {
+  "order": "decided in this order for one evaluation series and one model; exclusive",
+  "U": "undetermined source: the corpus description does not allow deciding whether the series' original source is included (a source missing from the correspondence table is U)",
+  "N": "none: the source is documented as absent",
+  "D": "dataset level only: the source is in the corpus and no series-level list holds any of its series",
+  "X": "target overlap: a corpus series of the same identity exists and X is its only possible time class",
+  "E": "strictly earlier: a corpus series of the same identity exists and E is its only possible time class",
+  "F": "later without overlap: a corpus series of the same identity exists and F is its only possible time class",
+  "T": "time undetermined: a corpus series of the same identity exists and two or more time classes are possible; reported with its possible classes and its observed class",
+  "I": "undetermined at series level: the lists hold series of the source, none is the same series, and a corpus series of undetermined identity (identity conflicts included) exists or the lists are not complete for the source; reported with the time classes the series could have if present: the union over the candidate series of undetermined identity when the lists are complete, every class when they are not",
+  "S": "sibling only: the lists are complete for the source and every series they hold is confirmed to be a different series",
+  "copies": "the possible time classes of a present series combine its confirmed copies (present for sure), the corpus series of undetermined identity (each may or may not be this series) and, when the lists are not complete for the source, copies they may leave out (any class); X, E and F are determined classes and give the lower bounds"
+ },
+ "definitions": {
+  "original_source": "The provider, the measured variable and the collection network of a dataset. Different releases, splits and re-packagings of the same source are the same source.",
+  "evidence_level": "How far the corpus is shown to hold the material, four levels: 'source' (the documentation lists the original source), 'release' (the documented releases include the release that holds this evaluation series), 'series' (a series-level list holds the series; for S its siblings; for I series of the source), 'trained' (a training record holds a copy of the series; for S of a sibling). D: source or release; X, E, F, T, S: series or trained; I: series; U and N carry none. Kept apart: source_basis, how the source status was found ('documented' in the technical report, model card or dataset card, or inferred from 'metadata'), and for X, E, F and T whether the same series was identified by identifier or by values.",
+  "same_series": "Identity of an evaluation series and a corpus series of the same source, in three states. Both identifiers usable and equal: same. Both usable and different: different (entity evidence), unless the values are identical; then the evidence conflicts, and the pair is different only when the source confirms two entities (distinct_entities), otherwise undetermined with the mark identity conflict: kept out of every determined count and listed for the coders (a renumbering confirmed by the source is unified in the identifiers at coding). At most one identifier usable: same when the values are identical, otherwise undetermined. Disagreeing values never establish a different series (a revision, a unit conversion or a time shift of the same series disagrees as well): when at least 128 valid common timestamps exist and fewer than half of them agree, the pair carries the flag values_diverge, used only in the pre-specified sensitivity analysis. Only confirmed different series are siblings.",
+  "variable_class": "'extensive' for non-negative counts, flows and volumes (page views, discharge, electricity use, sales); 'other' otherwise (temperature, prices, rates); coded in the correspondence table",
+  "sibling_flag": "Independent of the category: 'yes' when the lists hold a confirmed different series of the same source; 'no' when the source is absent, or the lists are complete and hold neither a different series nor a series of undetermined identity; 'unknown' otherwise (D, U, incomplete lists, series of undetermined identity). Series of undetermined identity are never siblings.",
+  "target_windows": "the test windows of the series in the benchmark's split configuration at the frozen version, each from its first to its last forecast timestamp; the union of the windows is used, never the span from the first window to the last",
+  "identifiers": "Sources, releases and series carry the source's own canonical identifiers (strings), checkable against the source's registry; a series identifier names the site or page together with the variable and its statistic (discharge and gage height of one site are two series); renumberings recorded by the source are written as the current identifier; an identifier the coders cannot map is left empty, and corpus-internal running numbers are not canonical. Pairs of canonical identifiers the source confirms to be distinct entities are listed under distinct_entities. Identifiers are normalised by Unicode NFKC, case folding and removal of every character that is not a letter or digit of any script; an empty result is not usable.",
+  "source_coding": "Per source and model: status (present, absent, undetermined); whether a series-level list (a public series list or a training record) lists series of the source; whether those lists are complete for the source (the public list or public data is the whole content of the source in the corpus; samples, summaries or partial files are not complete; undecidable completeness is coded as not complete).",
+  "copies": "Every corpus copy carries all its coverage records, each counted and none replacing another: its own data (the timestamps with a valid reading, or else its list of timestamps; complete unless stated otherwise), a metadata coverage record, and the coverage of its training record (the model provider's public list of the series or files used in training). Each points or continuous record states whether it is the copy's complete content or a seen subset; a continuous record names its step; for a copy known from a training record only, the coders state whether the record is the copy's whole content.",
+  "trained_time": "Documented class of each training record: X when a timestamp it establishes (listed, on the continuous grid, or the start or end of a range) lies in a target window; T for a range whose inside meets a window, and for a record without time; else E when all its timestamps precede the earliest window, F otherwise. Combined over the series' own copies: X if one is X, else T if one is T, else E if all are E, else F; none without a record; I when only corpus series of undetermined identity have records; T when those records would change the class. The timestamps a training record establishes also enter the category, because trained material is in the corpus.",
+  "value_agreement": "|a - b| <= half the coarser published precision + 2 x the floating-point spacing at the larger magnitude; the second term absorbs the representation only; timestamps are compared after parsing, whatever their written form.",
+  "coverage": "Records and the timestamps they establish: own data (the timestamps with a valid reading); points (the listed timestamps); continuous (every timestamp of its step from start to end, the end on the step grid; steps of seconds, minutes, hours, days and weeks are fixed intervals, months, quarters and years follow the calendar keeping the day of the month, month ends staying month ends); range, start and end only (the start and the end; nothing outside them, the inside unknown); unknown (none). A complete record lists the copy's whole content.",
+  "valid_reading": "a finite real number; None, NaN, infinities and booleans are not readings, and a timestamp without a valid reading is neither a common timestamp nor a present timestamp of a copy",
+  "identical_by_values": "at least 128 common timestamps with a valid reading on both sides; agreement on at least 99% of them; at least 16 distinct agreeing values at the coarser precision, counted on each side and taking the smaller count, so the order of the two series does not matter",
+  "possible_classes": "Of one copy: X only, when an established timestamp lies in a target window; otherwise, with a complete record, E when every timestamp precedes the earliest window and F otherwise; without one, E when no established timestamp reaches the start of the earliest window, F when one does or no range bounds the copy, X when the common extent of the ranges meets a window or no range bounds the copy. Of a present series: X when any copy can be X; E when every confirmed copy can be E; F when every confirmed copy can avoid X and some copy can be F (copies of undetermined identity and copies left out of incomplete lists may be absent). Of an I series: the union over its candidates of undetermined identity when the lists are complete, every class when they are not.",
+  "observed_class": "from the present timestamps of the confirmed copies alone: X when one lies in a window, E when all precede the earliest window, F otherwise, T without any",
+  "contradictions": "Every timestamp established by any record of a copy must belong to the timestamps of every complete record of that copy and lie within the start and end of every range record; otherwise the records contradict each other and the script refuses, naming the record and the timestamp.",
+  "coding_checks": "Types first, with the source and the field named: statuses and source bases from their lists; series_listed, series_list_complete and the completeness flags true or false only; identifiers strings or empty; releases lists of strings; distinct_entities pairs of two different usable identifiers. Then consistency: a complete list without any series of the source; corpus series of a source coded absent or undetermined, or without a series-level list; a complete flag without a series-level list; two source names equal after normalisation; a malformed training record; contradicting records of one copy."
+ },
+ "statistics": {
+  "counts": "per benchmark x model: N_total, the count of every category, the confirmed members (X + E + F + T), the series undetermined at series level (I), the series with an identity conflict, the series with a computable similarity, the observed classes among T, and the distribution of the training-record time (X, E, F, T, I, none)",
+  "bounds": {
+   "X": "[X / N_total, series for which X is possible / N_total]",
+   "E": "[E / N_total, series for which E is possible / N_total]",
+   "F": "[F / N_total, series for which F is possible / N_total]",
+   "possible": "X, E and F themselves; T and I by their possible classes; D and U every class; the upper bound is the range the evidence allows",
+   "S": "[S / N_total, (S + I + D + U) / N_total]",
+   "source_overlap": "[(X + E + F + T + I + S + D) / N_total, (X + E + F + T + I + S + D + U) / N_total]",
+   "sibling_any": "[yes / N_total, (yes + unknown) / N_total]",
+   "sibling_among_present": "[yes / members, (yes + unknown) / members] over the confirmed members X, E, F and T; undefined without members"
+  },
+  "weights": "by series, and by dataset with equal weights: the share within each dataset, then the mean over the datasets where the share is defined, reported with the number of those datasets; the share among confirmed members is averaged over the datasets that have members; the per-dataset values are output as well",
+  "similarity_distribution": "daily series with a forecast origin: the highest frozen daily similarity to a sibling per evaluation series, in the strata r < 0.3, 0.3 <= r < 0.6, r >= 0.6; other series: descriptive similarity, reported apart",
+  "consistency": "sibling flags, possible classes, observed classes and training-record times must agree with the categories (S yes, N no, D and U unknown, I never no; possible classes: X, E and F only themselves, T at least two, I at least one, S and N none, D and U all; no training-record time for S, D, N and U); the script refuses otherwise",
+  "thresholds": "128 common timestamps, 99% agreement and 16 distinct values are operational thresholds; the 50% agreement is a flag for the sensitivity analysis only (decisions of 2026-11-18, final)",
+  "sensitivity_identity": "pre-specified and reported next to the main analysis: corpus series flagged values_diverge counted as different series, every category, share and sibling flag recomputed; identity conflicts are not relaxed and wait for the coders' check against the source"
+ },
+ "similarity": {
+  "transform": "log1p after clipping at 0 for the variable class 'extensive' (as the frozen USGS rule; page views are non-negative), raw values for 'other' (as GHCN)",
+  "daily_frozen": "daily series: at the forecast origin of the earliest test window (its first forecast timestamp; one origin per series), the 128 consecutive days before the origin (origin - 128 days ... origin - 1 day), both series with a valid reading on every one of them (otherwise not computed); after the transform, minus the mean of each position modulo 7 within the window; the 127 first differences, centred and scaled to unit norm (a zero vector when the variance is 0); r is their dot product. This is the measure of this study's daily worlds (analyze_tpami_main_wiki_v01.unit_vectors, analyze_tpami_domain_v01.unit_vectors), checked against those functions in the tests. sibling_similarity() takes the most similar sibling among those with a computable r and marks whether some siblings could not be computed",
+  "descriptive": "every other frequency: seasonal means removed by position over the common timestamps with a valid reading on both sides (daily: day of week; hourly: hour of week; 5, 10, 15 and 30 minutes: slot of day; monthly: month; quarterly: quarter; weekly and others: none); first differences; Pearson correlation, 0 when a variance is 0; at least 128 differences. Descriptive only; no projection uses it"
+ },
+ "projection": {
+  "unit": "mean over series of the residual effect as a share of the total effect tau of exposure on exposed targets; a positive lambda_sib is an effect in the direction of the exposure effect, a negative one in the opposite direction; signs are kept and may offset in the mean; the interval is the mean of the lower ends and the mean of the upper ends, the range implied by the coefficient intervals",
+  "scenarios": "one scenario per measurement that produced lambda_sib, labelled by domain, model family, training policy and batch; never combined; lambda_sib per similarity stratum as a signed interval; a stratum without a coefficient is not projectable; a scenario without any coefficient is not projected",
+  "series": "daily evaluation series only; the stratum and the partial-sibling mark of each series from sibling_similarity() at the origin of its earliest test window; series of other frequencies are counted apart; X, E, F and T are in the corpus and do not enter",
+  "main": "confirmed unseen daily series: N contributes 0; S contributes the interval of the stratum of its most similar sibling, taken among the siblings whose similarity can be computed; an S without any computable sibling or whose stratum has no coefficient is counted as not projectable and left out of the mean; reported: confirmed unseen (S + N), projected, S not projectable, projected S with some siblings not computable, interval; table note: conditional on the highest computable similarity",
+  "sensitivity": "reported apart: I, D and U treated as unseen as well, and siblings without a computable similarity allowed for: N 0; an S with some siblings not computable the hull of the intervals of its stratum and every higher stratum (its true highest similarity can only be higher); other projected S their interval; each S not projectable [lowest lower end, highest upper end]; each I, D and U [min(0, lowest lower end), max(0, highest upper end)]; computed only when every stratum has a coefficient, otherwise the counts and the reason",
+  "assumptions_stated": [
+   "spillover ratios transfer across daily domains within a similarity stratum",
+   "one exposed sibling (the most similar) per series; additivity over several siblings is not assumed",
+   "exposure strength comparable to this study's",
+   "I, D and U are treated as unseen in the sensitivity scenario only"
+  ]
+ },
+ "code": {
+  "script": "scripts/prevalence_classify_v01.py (normalisation, identity in three states with identity conflicts and the divergence flag, valid readings, coverage records on their step grids, contradictions, possible classes, categories, evidence levels, training-record time, sibling flag, strict coding checks, bounds and dataset weighting, projection, frozen daily similarity at the earliest origin, sibling similarity, descriptive similarity)",
+  "tests": "scripts/test_prevalence_classify_v01.py, fictitious lists only (61 tests; log evidence/prevalence_design_v01/TESTS_v06.log): every category including I and T from incomplete lists, possible and observed classes, the classes of I, normalisation, identity in three states, identity conflicts and source confirmation, the divergence flag, valid readings, symmetry under the order of the two series, the tolerance at large magnitudes, every record counted and contradictions refused (a continuous record against complete points, a reading on the target day against a complete list), step grids, training records per copy and the training-record time with the ends of ranges, the identity sensitivity analysis, the evidence levels and the release per series, strict coding checks, the sibling flag and its denominators, bounds from possible classes and equal dataset weights, projection denominators, signs and missing siblings, the similarity at the earliest origin, the frozen daily similarity against the frozen analyses, the descriptive similarity, and the counterexamples of the reviews of drafts v03, v04 and v05",
+  "review_cases": "scripts/prevalence_review_cases_v01.py runs the counterexamples of the three reviews on the draft-v05 copy and on the current script; outputs evidence/prevalence_design_v01/REVIEW_CASES_v06.json; reverting any fix of draft v06 makes the corresponding tests fail"
+ },
+ "process": [
+  "Test the script on fictitious lists; freeze this design, the script and its tests; register on OSF before any corpus or benchmark list is opened.",
+  "Collect the corpus descriptions, the training records and the benchmark dataset and series lists; keep the original files and their SHA-256.",
+  "Correspondence of datasets to sources, canonical identifiers, the distinct entities confirmed by the sources, list completeness, the completeness and steps of the coverage records and the variable class coded twice: independently by two coders, the second named before registration; every disagreement and every identity conflict is checked and its resolution recorded with its basis.",
+  "Series-level classification and similarity by the frozen script; an implementation may first select candidate copies by identifier and coverage, with results equal to the pairwise rules, checked on fictitious lists; results recomputed independently.",
+  "Lists, correspondence tables, scripts and results are published."
+ ],
+ "access_note": "2026-11-18: while the chronos-forecasting code was checked for the from-scratch pretraining study, an evaluation-results file of that repository (scripts/evaluation/results/chronos-bolt-small-zero-shot.csv) showed the names of ten Chronos Benchmark II datasets. No corpus list was opened and no overlap was counted. The definitions of the first draft were written before this; the revisions of the same day (drafts v02 to v06) were written after it, use none of these names and target no particular dataset.",
+ "frozen_utc": "2026-11-18T15:54:58.372450+00:00"
+}

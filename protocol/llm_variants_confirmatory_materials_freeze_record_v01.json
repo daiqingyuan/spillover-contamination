@@ -1,0 +1,66 @@
+{
+ "record_id": "llm_variants_confirmatory_materials_freeze_record_v01",
+ "created_utc": "2026-11-28T06:44:45.858157+00:00",
+ "materials": {
+  "path": "protocol/llm_variants_confirmatory_materials_v01.json",
+  "sha256": "fe15f0920b141a2e6accbae0b0288cc207cdebb9a562c7bbabcfd626908af546"
+ },
+ "files": {
+  "data/llm_variants_v01/gsm8k/test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "data/llm_variants_v01/gsm8k/train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "data/llm_variants_v01/gsm_symbolic/LICENSE-CC-BY-NC-ND-4.0.md": "e43bf419611d42cbebfa3d658f24168e5d6d0c75e1c80b2dc593e5f601599902",
+  "data/llm_variants_v01/gsm_symbolic/README.md": "6b457a1e3aca588973c0ba97e617be343e438e02af8ace1abdcf9047bce8470a",
+  "data/llm_variants_v01/gsm_symbolic/acquisition_record_v01.json": "f79eb8bfc7462b2d34d646c5f539f7c759d8e7b4ecf11de3c49caf01a74b5a7e",
+  "data/llm_variants_v01/gsm_symbolic/main/test.jsonl": "945055837b232bd9b56827b1e3a5aa019075f29e8ba4669d9a9df8b4439a291f",
+  "evidence/llm_variants_v01/confirmatory/templates_comparison_v02.json": "2efa82b5d5c7654809f40c02573191b1859c6d15143e85b1b6ee22a61700a943",
+  "protocol/LLM_VARIANTS_TEMPLATES_REVIEW_v04.md": "7790b493a1fac8aa91084c6ea35d85b05baa9d5f755bbce42e0233fb0286612a",
+  "scripts/acquire_llm_variants_gsm_symbolic_v01.py": "addd52287e3675e6c1d1b9fb43cca997a6e2cf366ffb6749e42308ca9a4a7139",
+  "scripts/check_llm_variants_templates_v01.py": "d7cd10f240fe5691169732ecc7f100782c95d6aeda8ce29fa59b177deb21008a",
+  "scripts/check_llm_variants_templates_v02.py": "dfda55ebf795ce9d07f3aebd9c6d4ee6fa0b064c4c6e3c91dd639fc51d368eee",
+  "scripts/freeze_llm_variants_confirmatory_materials_v01.py": "78856d28930a1309e03ce15375c6d2dba8ee164094ec5972884913598183623e",
+  "scripts/llm_variants_answers_v01.py": "a9ae9f40e8866af0e87b3f1d25c6dcd6985c8ee2cf1efe5c812c867d4d9baf75",
+  "scripts/llm_variants_templates_v01.py": "6cca7c2def1e2ef392e3aef24731d7d3bd739e09fc8acc49f0a028b74575421a",
+  "scripts/llm_variants_templates_v02.py": "0bd7b04268533095f6f9f54a7d1427693a7e4e3ec4cffd2a809e415c570a614d",
+  "scripts/prepare_llm_module_worlds_v01.py": "be586a14b91354a9af8797a49baa2333b6b53d5e00e7575bcfa710b7b3f5f20f",
+  "scripts/prepare_llm_variants_confirmatory_worlds_v01.py": "3534a29a78d65e2394a5f2ad609c19cca666c55111ee350f1ced7ec267b50acd",
+  "scripts/prepare_llm_variants_symbolic_worlds_v01.py": "f57f242846ec52e041505e98f2ec856b50ee24a331213ec576287002ab7a9485",
+  "scripts/prepare_llm_variants_worlds_v01.py": "87b99e071f7f6a8d5fec59cd11d34a7ab1a0b4063a253cbe33930eca19b83e39",
+  "scripts/test_llm_variants_templates_v02.py": "66be3e66d1eec9db75612c3ff723b6db7bbbaabd0fd2a224ea07555f3401ac8c",
+  "scripts/tpami_policies_v01.py": "b2d5339872c4268190fb4d9cb13647c2e3e5bdefa81a2ea3d851877942a6bb67"
+ },
+ "comparison": {
+  "gsm8k_questions": 8792,
+  "templates": 256,
+  "largest_share_with_gsm8k": 0.2273,
+  "longest_run_with_gsm8k": 8,
+  "largest_share_with_another_template": 0.2381,
+  "longest_run_with_another_template": 8,
+  "all_passed": true
+ },
+ "templates": {
+  "sha256": "0bd7b04268533095f6f9f54a7d1427693a7e4e3ec4cffd2a809e415c570a614d",
+  "count": 256
+ },
+ "symbolic": {
+  "usable_templates": 81,
+  "left_out": {
+   "fragment over the limits of the module": 15,
+   "same answer in instances 0 and 1": 4,
+   "target of cell a over the limit of the generation": 11
+  }
+ },
+ "tests": {
+  "command": "python3 -m pytest -q -p no:cacheprovider --basetemp=<temporary folder> scripts/test_llm_variants_templates_v02.py",
+  "summary": "6 passed in 0.39s",
+  "started_utc": "2026-11-28T06:44:43.830642+00:00",
+  "finished_utc": "2026-11-28T06:44:44.325357+00:00"
+ },
+ "state_at_freeze": {
+  "worlds": "none",
+  "pins": "none",
+  "design_of_the_experiment": "not frozen",
+  "sessions": "none",
+  "registration": "none"
+ },
+ "note": "Frozen before any world of the confirmatory experiment is built. The builders refuse a build outside the test mode unless the materials file equals MATERIALS_SHA and the templates are those of the materials file."
+}

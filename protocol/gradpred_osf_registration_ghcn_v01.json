@@ -1,0 +1,17 @@
+{
+ "url": "https://osf.io/btqaw",
+ "registered_utc": "2026-11-20T17:11:18.607248+00:00",
+ "domains": {
+  "ghcn": {
+   "files": {
+    "ARCHIVE_MANIFEST.json": "fbcbf64d1a33fe88933863f705fdf5a8b4f4331607f927584da749d8f035e418",
+    "PREDICTIONS.json": "f81d0d657fccb87c03fc5a4e1ad7c39dc48dede484a63a0b71d696b35362d522",
+    "REFERENCES.json": "92793aa27ec3db8fd6b23ba14a7a242217c3b933f73f9bb6b1480a15abe0368d"
+   }
+  }
+ },
+ "second_attempt_admission_record": {
+  "path": "protocol/station_second_attempt_admission_ghcn_v01.json",
+  "sha256": "379ed2c3f19454bcb12b13b721898d3a4b50f0d393eb2ff29a5604e0b835464f"
+ }
+}

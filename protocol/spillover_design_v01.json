@@ -1,0 +1,523 @@
+{
+  "public_redaction": {
+    "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The field workflow_reference, a reference to a third-party library of research procedures, is removed. No rule, number or conclusion is changed.",
+    "original_sha256": "a6ea71f7df2c047e07a519b9f55da741103cef911c029ffeb779804de55994b0",
+    "fields": [
+      "workflow_reference"
+    ],
+    "reason": "citation of a third-party library of research procedures"
+  },
+  "schema_version": 1,
+  "design_id": "spillover_stress_v01",
+  "status_at_freeze": "before_new_world_generation_or_model_results",
+  "created_utc": "2026-11-05T06:04:03.129256+00:00",
+  "cohort_role": "prospective_factorial_spillover_stress",
+  "independent_validation_design": true,
+  "development_only": false,
+  "statistical_confirmation_claimed": false,
+  "master_seed": 2026110508,
+  "numpy_version": "2.5.4",
+  "independent_base_worlds": 8,
+  "training_cells": 16,
+  "factorial_cells": 32,
+  "parts": 2,
+  "worlds": [
+    {
+      "world_key": "world_01",
+      "world_id": "spillover_stress_v01_world_01",
+      "base_world": "base_01",
+      "part_id": 1,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 1519820387,
+      "training_seed": 3589826870,
+      "arm_order": [
+        "E_complement",
+        "E_random",
+        "C",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_01"
+    },
+    {
+      "world_key": "world_02",
+      "world_id": "spillover_stress_v01_world_02",
+      "base_world": "base_01",
+      "part_id": 1,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 1519820387,
+      "training_seed": 3589826870,
+      "arm_order": [
+        "E_random",
+        "E_original",
+        "E_complement",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_02"
+    },
+    {
+      "world_key": "world_03",
+      "world_id": "spillover_stress_v01_world_03",
+      "base_world": "base_02",
+      "part_id": 1,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 1344917294,
+      "training_seed": 2432423151,
+      "arm_order": [
+        "E_original",
+        "C",
+        "E_random",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_03"
+    },
+    {
+      "world_key": "world_04",
+      "world_id": "spillover_stress_v01_world_04",
+      "base_world": "base_02",
+      "part_id": 1,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 1344917294,
+      "training_seed": 2432423151,
+      "arm_order": [
+        "C",
+        "E_complement",
+        "E_original",
+        "E_random"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_04"
+    },
+    {
+      "world_key": "world_05",
+      "world_id": "spillover_stress_v01_world_05",
+      "base_world": "base_03",
+      "part_id": 1,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 1677101642,
+      "training_seed": 2086119665,
+      "arm_order": [
+        "C",
+        "E_complement",
+        "E_original",
+        "E_random"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_05"
+    },
+    {
+      "world_key": "world_06",
+      "world_id": "spillover_stress_v01_world_06",
+      "base_world": "base_03",
+      "part_id": 1,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 1677101642,
+      "training_seed": 2086119665,
+      "arm_order": [
+        "E_original",
+        "C",
+        "E_random",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_06"
+    },
+    {
+      "world_key": "world_07",
+      "world_id": "spillover_stress_v01_world_07",
+      "base_world": "base_04",
+      "part_id": 1,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 415625859,
+      "training_seed": 952088173,
+      "arm_order": [
+        "E_random",
+        "E_original",
+        "E_complement",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_07"
+    },
+    {
+      "world_key": "world_08",
+      "world_id": "spillover_stress_v01_world_08",
+      "base_world": "base_04",
+      "part_id": 1,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 415625859,
+      "training_seed": 952088173,
+      "arm_order": [
+        "E_complement",
+        "E_random",
+        "C",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_08"
+    },
+    {
+      "world_key": "world_09",
+      "world_id": "spillover_stress_v01_world_09",
+      "base_world": "base_05",
+      "part_id": 2,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 4088703903,
+      "training_seed": 3348212111,
+      "arm_order": [
+        "C",
+        "E_complement",
+        "E_random",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_09"
+    },
+    {
+      "world_key": "world_10",
+      "world_id": "spillover_stress_v01_world_10",
+      "base_world": "base_05",
+      "part_id": 2,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 4088703903,
+      "training_seed": 3348212111,
+      "arm_order": [
+        "E_random",
+        "C",
+        "E_original",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_10"
+    },
+    {
+      "world_key": "world_11",
+      "world_id": "spillover_stress_v01_world_11",
+      "base_world": "base_06",
+      "part_id": 2,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 225832250,
+      "training_seed": 3773737625,
+      "arm_order": [
+        "E_random",
+        "C",
+        "E_original",
+        "E_complement"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_11"
+    },
+    {
+      "world_key": "world_12",
+      "world_id": "spillover_stress_v01_world_12",
+      "base_world": "base_06",
+      "part_id": 2,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 225832250,
+      "training_seed": 3773737625,
+      "arm_order": [
+        "C",
+        "E_complement",
+        "E_random",
+        "E_original"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_12"
+    },
+    {
+      "world_key": "world_13",
+      "world_id": "spillover_stress_v01_world_13",
+      "base_world": "base_07",
+      "part_id": 2,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 891939777,
+      "training_seed": 12484938,
+      "arm_order": [
+        "E_complement",
+        "E_original",
+        "C",
+        "E_random"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_13"
+    },
+    {
+      "world_key": "world_14",
+      "world_id": "spillover_stress_v01_world_14",
+      "base_world": "base_07",
+      "part_id": 2,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 891939777,
+      "training_seed": 12484938,
+      "arm_order": [
+        "E_original",
+        "E_random",
+        "E_complement",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_14"
+    },
+    {
+      "world_key": "world_15",
+      "world_id": "spillover_stress_v01_world_15",
+      "base_world": "base_08",
+      "part_id": 2,
+      "group_level": 0,
+      "group_correlation": 0.0,
+      "data_seed": 1779879707,
+      "training_seed": 3226123742,
+      "arm_order": [
+        "E_original",
+        "E_random",
+        "E_complement",
+        "C"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_15"
+    },
+    {
+      "world_key": "world_16",
+      "world_id": "spillover_stress_v01_world_16",
+      "base_world": "base_08",
+      "part_id": 2,
+      "group_level": 1,
+      "group_correlation": 0.95,
+      "data_seed": 1779879707,
+      "training_seed": 3226123742,
+      "arm_order": [
+        "E_complement",
+        "E_original",
+        "C",
+        "E_random"
+      ],
+      "dataset_dir": "data/controlled/spillover_stress_v01/world_16"
+    }
+  ],
+  "part_orders": {
+    "1": [
+      "world_02",
+      "world_05",
+      "world_07",
+      "world_04",
+      "world_08",
+      "world_01",
+      "world_03",
+      "world_06"
+    ],
+    "2": [
+      "world_14",
+      "world_16",
+      "world_11",
+      "world_10",
+      "world_12",
+      "world_09",
+      "world_15",
+      "world_13"
+    ]
+  },
+  "excluded_prior_seeds": [
+    20261104,
+    20261105,
+    73190421,
+    96342678,
+    147068000,
+    188443259,
+    335793119,
+    502295343,
+    518164608,
+    561722604,
+    683891002,
+    918229254,
+    1095710817,
+    1162006756,
+    1324764861,
+    1389789174,
+    1393552261,
+    1399021731,
+    1692946210,
+    1901366067,
+    1969112143,
+    2026110501,
+    2026110502,
+    2131508753,
+    2266297760,
+    2441440411,
+    2623008560,
+    2817679341,
+    2951739156,
+    3211028931,
+    3679892936,
+    3872872832,
+    3895369059,
+    4144592288,
+    4146859930,
+    4186063771,
+    4204891691
+  ],
+  "model": {
+    "id": "autogluon/chronos-2-synth",
+    "revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "expected_initial_state_sha256": "8ef35054319c8002c037b7f4bcdc93f7f3d08b998a6714ab8a61867e22d548a8",
+    "artifacts": {
+      "config.json": {
+        "sha256": "01fd2b164b1ea49588624d369c37fcd67acfc12735c1082d79f5ec14a4d7cf37",
+        "bytes": 971
+      },
+      "model.safetensors": {
+        "sha256": "920a3344726a8026c9335d38ae1a2bfa9b7d659c1b8fe0b0af8d5f775863422e",
+        "bytes": 475963368
+      }
+    }
+  },
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "factors": {
+    "G": {
+      "values": [
+        0.0,
+        0.95
+      ],
+      "meaning": "Correlation of canonical and sham Gaussian innovations between fixed twins; latent parameters shared at both levels"
+    },
+    "T": {
+      "values": [
+        0.0,
+        0.95
+      ],
+      "meaning": "Correlation of pre and held-out post window innovations; T changes evaluation only, never training"
+    }
+  },
+  "generator": {
+    "paired_units": 32,
+    "units": 64,
+    "families": [
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "window_length": 144,
+    "context_length": 128,
+    "horizon": 16,
+    "window_model": "Separated 144-point synthetic windows with stationary AR innovations; not a continuous series",
+    "parameter_draw_order": [
+      "mean U20,60",
+      "sigma U.5,2",
+      "ar_rho U.1,.85",
+      "amplitude U2,8 with ar1 zero",
+      "phase U0,2pi"
+    ],
+    "group_noise": "sqrt(G)*common_pair + sqrt(1-G)*individual; both standard Gaussian",
+    "temporal_noise": "T*pre_noise + sqrt(1-T*T)*fresh_post_noise including stationary initial draw",
+    "post_drift": "level_shift +8*sigma, variance_shift sigma*4, same deterministic weekly phase at both T levels",
+    "randomization": "Each original/random policy independently flips one fair coin per fixed twin pair. Each policy exposes exactly one twin, 8 of 16 per family. Do not reject overlap."
+  },
+  "analysis": {
+    "independent_unit": "One base world; G cells, T conditions, families, units and policies are dependent within it",
+    "primary": "D_HH = mean over 8 base worlds of b_complement^2-b_random^2 at G=.95,T=.95, scaled MAE",
+    "finite_target": "Each pair own realized finite own-exposed pre effect; different pairs have different finite references",
+    "cross_activation": "K_G = sqrt(mean over three E policies of cross_pre_effect^2). A_G=mean_base(K_G(highG)-K_G(lowG)); pre is shared over T.",
+    "time_activation": "K_T = sqrt(mean over three E policies of own_post_effect^2). A_T=mean_base,group(K_T(highT)-K_T(lowT)).",
+    "interpretation_gate": "Both A_G>0 and A_T>0 required to label realized stronger spillover. Otherwise pressure_not_activated, not robust_success.",
+    "direction": "D_HH<0 lower error; D_HH==0 tie; D_HH>0 higher error. Exact float64 signs, no epsilon.",
+    "secondary": [
+      "raw MAE",
+      "four cells D/RMSE/MAE",
+      "all base worlds and four families",
+      "G,T,interaction contrasts in squared bias",
+      "cross_pre/own_post/cross_post decomposition",
+      "finite reference differences",
+      "sign and zero counts",
+      "absolute remainder bound"
+    ],
+    "bound": "abs(b_comp)<=mean_pair(abs(cross_pre)+abs(own_post)+abs(cross_post)); algebraic, not an outcome-fitted or novel guarantee",
+    "confidence_intervals": false,
+    "p_values": false,
+    "power_calculated": false,
+    "effect_based_stop": false,
+    "outcome_selection": false,
+    "final_scoring": "All 16 training cells / both parts validated before final factorial comparisons; each part exports only per-cell scores after all 8 local completions. No partial final conclusion.",
+    "old_worlds_pooled": 0,
+    "previous_batch_direct_comparison": false
+  },
+  "totals": {
+    "trained_models": 64,
+    "optimizer_updates": 6144,
+    "evaluation_models": 80,
+    "evaluation_forwards": 1920,
+    "prediction_shape_per_model": [
+      3,
+      64,
+      16
+    ],
+    "canonical_pre_windows": 6144,
+    "canonical_pre_labels": 98304,
+    "weight_bytes": 30461655552
+  },
+  "hardware": {
+    "allowed": [
+      "NVIDIA A100-SXM4-40GB",
+      "NVIDIA A100-SXM4-80GB"
+    ],
+    "same_exact_gpu_both_parts_required": true,
+    "preferred": "NVIDIA A100-SXM4-80GB"
+  },
+  "limitations": [
+    "8 base worlds is a fixed mechanism panel, not power-guaranteed confirmation",
+    "New paired-window DGP and paired randomization, not literal replication of previous generator",
+    "Near-recurrence is intentional stress, not exact post-label training exposure",
+    "Training access required, not historical black-box pretraining contamination",
+    "Single Synth checkpoint, external validity unresolved"
+  ],
+  "frozen_source_files": {
+    "scripts/prepare_spillover_stress_v01.py": {
+      "bytes": 8441,
+      "sha256": "6c40e828105e6e98cbf8c44331b804454b936617f59a0587e8c73972d117178e"
+    },
+    "scripts/prepare_confirmation_policy_v01.py": {
+      "bytes": 10113,
+      "sha256": "2c9cae52f23073fc4a582a3bb519ec520610c40a69c70b12f7abac01ae5c800e"
+    },
+    "scripts/prepare_complement_policy_v01.py": {
+      "bytes": 11119,
+      "sha256": "ad42d90577a17055d96962a574579717f1fd3406311a2ecfe3de057faae2b1f5"
+    },
+    "scripts/prepare_controlled_exposure.py": {
+      "bytes": 11103,
+      "sha256": "222c33296db3dc215da3b1a80cda67580c4f1719421fcae9477bf9ba25c6f3a2"
+    }
+  }
+}

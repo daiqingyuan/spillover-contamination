@@ -1,0 +1,243 @@
+{
+ "protocol_id": "auditor_methods_evaluation_v02",
+ "status": "frozen_before_station_gradpred_values",
+ "date": "2026-11-18",
+ "title": "Evaluation of the auditor methods A-D on the TPAMI time-series units",
+ "lock": {
+  "rule": "Policies, formulas, thresholds, holdouts, readings, seeds and test versions are fixed before anyone views any station-domain GradPred value. Nothing of this protocol changes after the freeze.",
+  "local_freeze": "before the formal station acquisition (scheduled for 2026-11-20); the freeze record holds the actual UTC time and the SHA-256 of this protocol, the evaluation script, the tests, the test log and the boundary-case outputs",
+  "machine_check_at_freeze": "no formal launch record, no formal station acquisition or worlds (data/domains_v01/usgs, data/domains_v01/ghcn), no station GradPred output (evidence/gradpred_domain_v01), no station analysis output (evidence/tpami_domain_v01/usgs, evidence/tpami_domain_v01/ghcn), no unit table (data/auditor_units_v02) and no evaluation output (evidence/auditor_methods_v02); the test log lists the tested files as they are, reports a passing run only (no failure, error or skip) and names the boundary-case outputs with the SHA-256 they have",
+  "registration": "registered on OSF with the station prediction archive; the registration states the local freeze time and the OSF registration time separately",
+  "station_run_freeze": "the station-run freeze (scripts/freeze_tpami_domain_runs_v01.py), after the world build, fills one line of scripts/analyze_tpami_domain_v01.py: PLAN_SHA = None becomes PLAN_SHA = '<plan SHA-256>'  # frozen domain plan. This protocol pins that script as a template (its SHA-256 with the PLAN_SHA line in the draft form). While no station-run freeze record exists the draft line is required. Once the record exists the filled line is required: its hash equals the plan SHA-256 of the record, the plan file has that hash, the record's analysis_script_sha256 is the file as it is, and the file with the line put back equals the template. Any other change, before or after the station-run freeze, and the draft line next to an existing record, are refused"
+ },
+ "sources": {
+  "methods": "design v02 section 7 (methods A-D)",
+  "propositions": "framework v03: proposition 3 (complementary design removes the background term of the group comparison), proposition 4 (ratio-type sensitivity interval; lambda is not calibrated on the experiments it is evaluated on)",
+  "draft": "protocol/AUDITOR_METHODS_EVALUATION_DRAFT_v05.md (Chinese text of this protocol)"
+ },
+ "decisions_2026_11_18": [
+  "Whole-domain holdout is primary. The USGS and GHCN folds are confirmatory and reported separately; the Wikipedia fold is exploratory. With one continuing station domain the confirmatory statement reads: calibrated on Wikipedia only, evaluated on one new station domain.",
+  "The unit-pooled audit (model family x domain, pooling independently trained worlds) is primary; the per-world audit is secondary. The four families are resampled jointly over the same worlds.",
+  "C and D use policy Z (one training, half saturation) as primary and Q as secondary; Z, Z_complement and R pooled form a descriptive multiple-trainings supplement.",
+  "Calibration pooled across model families is primary; same-family calibration is a sensitivity analysis. Leave-one-family-out answers transfer to a new model family.",
+  "Operating thresholds: B r < 0.3 and at least 8 controls per world; C at least 2 directly supporting calibration units per needed bin; D refuses at lambda_hi >= 0.5; degradation tolerance 0.05; a D reading needs at least 3 of 4 families answering.",
+  "C and D assume beta_G negligible: D is the correction under that assumption, C the sensitivity interval under it, its coverage measured by this evaluation. Neither uses the held-out beta_G; the true beta_G enters only the after-scoring error decomposition.",
+  "Numerator and denominator are transferred separately with the count weights of section methods.C; this transfer is the method under evaluation. Under Z there is no far term.",
+  "B compares exposed units and controls on the same strata with the same stratum weights; a world without a control in a stratum does not answer; R is not a B policy.",
+  "Bin support: 16 exposed and 16 sibling units per bin, counted per calibration unit over all its records; no minimum on the held-out side.",
+  "A judgment that rests on a world-bootstrap interval needs at least 2 distinct worlds.",
+  "When D refuses, no D estimate, error or error interval is reported.",
+  "When the true effect is exactly 0, ratios, relative errors and relative widths are undefined; estimates on the loss scale, absolute errors and coverage are reported; every other unit is evaluated.",
+  "Wind and the language-model module are non-blind descriptive supplements; their loaders are written after the freeze. The language-model module has no stated mapping to the three correlation bins and the 0.3 threshold, so B and the similarity transfer of C and D are not applicable there.",
+  "Errors are reported signed (estimate - truth, on the loss scale), absolute (the size of the signed error) and relative; the D error decomposition is signed.",
+  "When a pooled denominator is 0 (also when world effects of opposite sign cancel), the ratio, the relative errors and every interval of them are undefined.",
+  "A formal load requires the sidecar to list exactly the sessions of the hash-checked RESULT.json (names, paths, SHA-256).",
+  "The freeze requires a test log that reports a passing run and names the boundary-case outputs with their SHA-256.",
+  "The station analysis script is pinned as a template, so the station-run freeze can fill its PLAN_SHA line (lock.station_run_freeze).",
+  "A station-run freeze record next to a station analysis script with the draft PLAN_SHA line is refused."
+ ],
+ "units": {
+  "definition": "model family x domain",
+  "families": [
+   "chronos2",
+   "timesfm25",
+   "moirai2",
+   "tirex"
+  ],
+  "domains": {
+   "wikipedia": "16 worlds",
+   "usgs": "W worlds, 8 <= W <= 16",
+   "ghcn": "W worlds, 8 <= W <= 16"
+  },
+  "world": "64 units in 4 strata of 16; pairs (2k, 2k+1) within a stratum",
+  "exposed_per_world": {
+   "Z": 32,
+   "Z_complement": 32,
+   "R": 32,
+   "Q": 16,
+   "L": 8,
+   "S": 4
+  }
+ },
+ "domain_set": {
+  "rule": "from the single-domain gate record (scripts/station_domain_set_v01.py)",
+  "amendment_not_in_force": [
+   "wikipedia",
+   "usgs",
+   "ghcn"
+  ],
+  "case_A_or_not_applicable": [
+   "wikipedia",
+   "usgs",
+   "ghcn"
+  ],
+  "case_B": [
+   "wikipedia",
+   "<the continuing station domain>"
+  ],
+  "case_C_or_both_stopped": [
+   "wikipedia"
+  ],
+  "case_C_or_both_stopped_reading": "no confirmatory fold; every result descriptive",
+  "missing_or_failing_gate_record_when_in_force": "the evaluation does not run"
+ },
+ "holdouts": {
+  "primary": "whole domain: the four family units of one domain held out, calibrated on every unit of the other domains; station folds confirmatory, the Wikipedia fold exploratory",
+  "secondary": {
+   "unit": "one unit held out, calibrated on all other units",
+   "family": "the units of one family held out, calibrated on the other three families in every domain",
+   "same_family": "one unit held out, calibrated on the same family in the other domains (sensitivity)"
+  },
+  "supplements": {
+   "wind": "non-blind; held out with calibration on every time-series unit; all methods; descriptive",
+   "language_model_module": "non-blind; A and the no-similarity baselines of C and D only; B and the similarity transfer of C and D not applicable (five target-coverage bins, no stated mapping to the correlation bins or the 0.3 threshold); descriptive"
+  }
+ },
+ "metric": "scaled MAE (frozen lag-7 scale), overall scope, pre period; lower is better, exposure gains are negative",
+ "visibility": {
+  "auditor_sees": [
+   "losses of the policy models Z, Z_complement, R, Q, L, S",
+   "losses of the reference model F",
+   "exposure masks, sibling pairs, strata",
+   "the similarity matrix from the frozen similarity measure",
+   "every result of the calibration units"
+  ],
+  "auditor_does_not_see": [
+   "losses of the control model C",
+   "tau, sigma_X, sigma_sib, sigma_far, lambda and beta_G of the held-out unit",
+   "any other result of the held-out unit, the GradPred predictions included"
+  ],
+  "method_A": "also sees the second training M(1 - z); needs neither F nor calibration"
+ },
+ "data": {
+  "unit_table": "per world: pre-period scaled MAE of F, C and the six policy models (64 units), the six masks, the strata, the 64 x 64 similarity matrix and the 32 pair similarities",
+  "extraction": "scripts/evaluate_auditor_methods_v02.py --extract, after the freeze, with the frozen script; the steps of the frozen analysis scripts (analyze_tpami_main_wiki_v01 for Wikipedia, analyze_tpami_domain_v01 for the stations) from the verified session exports",
+  "check": "every record quantity of every world and policy (tau, sigma_X, Ghat, beta_G, sigma_sib, sigma_far, group counts) equals the unit's RECORDS.csv within relative 1e-12, and a record is defined exactly when F, C and the policy model have finite losses",
+  "written_once": "data/auditor_units_v02/<domain>/<family>.npz with a JSON sidecar naming the SHA-256 of the table, RESULT.json, RECORDS.csv, each session verification record and the extracting script",
+  "reload": "the evaluation recomputes every SHA-256 named by the sidecar, requires the sidecar to list exactly the sessions of the analysis RESULT.json (session names, paths and SHA-256 of the verification records), and requires the extracting script to be the frozen script",
+  "included_worlds": "a policy enters the evaluation in a world when F, C and the policy model all have finite losses (their training jobs completed); a unit without any included world in a policy group is not evaluable there and counts as refusing"
+ },
+ "notation": {
+  "group_mean": "g(x, S): within each stratum the mean of x over the units of S, then the mean over the 4 strata (frozen scorer score_tpami_wiki_v01)",
+  "sets": "E exposed; U unexposed; sibling = unexposed with an exposed twin; far = unexposed with an unexposed twin",
+  "auditor": "D_i = Y_i - F_i; Ghat = g(D, E) - g(D, U)",
+  "truth": "delta_i = Y_i - Y0_i (Y0: losses of C); tau = g(delta, E); sigma_X = g(delta, U); Phi_i = Y0_i - F_i; beta_G = g(Phi, E) - g(Phi, U)",
+  "identity": "Ghat - beta_G = tau - sigma_X = (1 - lambda_X) tau, lambda_X = sigma_X / tau; checked for every record"
+ },
+ "pooling": "a record is one training (policy) in one world; a unit-pooled quantity is the mean over the unit's records of the policy group, a ratio is a ratio of pooled means (frozen pooled_point and pooled_draws); Z and Q have one record per world, the three pooled policies three",
+ "similarity_bins": {
+  "bins": [
+   "r<0.3",
+   "0.3<=r<0.6",
+   "r>=0.6"
+  ],
+  "r": "frozen pair similarity: Pearson correlation of the first differences after the transform (Wikipedia log1p; USGS log1p after clipping at 0; GHCN raw values) and removal of the weekday means over the 128-day pre context",
+  "unit_bin": "the bin of the unit's pair"
+ },
+ "methods": {
+  "A": {
+   "who": "model developer able to train twice",
+   "estimate": "per world Ghat_pair = (1/2)[g(Y_Z - Y_Zc, E) - g(Y_Z - Y_Zc, U)], groups by the Z mask, no F",
+   "truth": "tau_pair = (tau_Z + tau_Zc) / 2; identity Ghat_pair - tau_pair = -(sigma_X,Z + sigma_X,Zc) / 2 checked per world",
+   "baseline": "Ghat_Z of the single training (needs F), target tau_Z",
+   "metrics": "recovery Ghat_pair / tau_pair (unit-pooled, world-bootstrap interval); worlds where Ghat_pair and tau_pair have the same sign (a world with tau_pair = 0 has no sign and does not agree); per-world absolute and relative errors (over the pooled |tau_pair|, the baseline over the pooled |tau_Z|); interval of the difference of mean absolute relative errors",
+   "refusal": "none"
+  },
+  "B": {
+   "who": "any auditor",
+   "controls": "far units whose largest similarity to an exposed unit of the same world is below 0.3 (the frozen far covariate)",
+   "estimate": "per world Ghat_B = g(D, E) - g(D, K) over the 4 strata with equal weights",
+   "world_refusal": "fewer than 8 controls, or a stratum without a control",
+   "unit": "pooled over the answering worlds; the truth and the baseline over the same worlds; the unit refuses when 2 x answering worlds < included worlds",
+   "policies": {
+    "primary": "Q",
+    "secondary": [
+     "L",
+     "S"
+    ],
+    "not_applicable": [
+     "Z",
+     "Z_complement",
+     "R"
+    ]
+   },
+   "baseline": "Ghat (all unexposed units)",
+   "metrics": "absolute errors; relative errors (Ghat_B - tau)/|tau| and (Ghat - tau)/|tau|; world-bootstrap interval of |error_B| - |error_baseline| when at least 2 worlds answer; per-world errors over the pooled |tau|",
+   "reduces_bias": "B answers, both relative errors are defined, |error_B| < |error_baseline|, and the upper end of the interval is below 0; with fewer than 2 answering worlds the interval reading is not evaluable and the family does not count"
+  },
+  "C": {
+   "who": "black-box auditor",
+   "assumption": "beta_G negligible, so tau = Ghat / (1 - lambda_X)",
+   "step_1": "Ghat (unit-pooled) and its 95% world-bootstrap interval [g_lo, g_hi]",
+   "step_2": "calibration unit c, same policy group, all its records, unit-level means without stratum weights (the frozen bins report): tau_b,c mean delta of its exposed units in bin b; s_b,c of its sibling units in bin b; f_c of all its far units. Held-out counts over all its records: nE_b, nS_b, nF. lambda-hat_c = [(sum_b nS_b s_b,c + nF f_c) / (sum_b nS_b + nF)] / [sum_b nE_b tau_b,c / sum_b nE_b], sums over the needed bins (nE_b > 0); nS_b = nE_b; no far term when nF = 0 (Z, R, the three pooled policies)",
+   "step_3": "c directly supports bin b with at least 16 exposed and 16 sibling units in that bin over all its records; lambda-hat_c is computed for the units that support every needed bin (and have far units when a far term is needed); lambda_lo, lambda_hi = min, max",
+   "step_4": "interval = min and max of g / (1 - lambda) over the four corners of [g_lo, g_hi] x [lambda_lo, lambda_hi]",
+   "refusal": "a needed bin directly supported by fewer than 2 calibration units; fewer than 2 calibration units with a transferred ratio; lambda_hi >= 1; fewer than 2 distinct worlds (unit-pooled)",
+   "policy_groups": {
+    "primary": "Z",
+    "secondary": "Q",
+    "supplement": "Z, Z_complement and R pooled (multiple trainings)",
+    "not_evaluated": "T"
+   },
+   "baselines": {
+    "a": "[g_lo, g_hi] (lambda = 0)",
+    "b": "lambda range = min, max of the pooled lambda_X of the calibration units of the same group (at least 2, max < 1)"
+   },
+   "metrics": "coverage of tau (defined also when tau = 0); relative width (upper - lower)/|tau|; refusals; coverage with refusals counted as misses"
+  },
+  "D": {
+   "who": "black-box auditor",
+   "assumption": "as C; the held-out beta_G is not used",
+   "estimate": "tau-hat_D = Ghat / (1 - lambda-bar), lambda-bar = mean of the lambda-hat_c of C step 3",
+   "refusal": "C refuses; lambda_hi >= 0.5; unit-pooled only: the world-bootstrap interval of Ghat contains 0",
+   "refused_output": "no estimate, no error and no error interval; the reasons, the calibration range and the baselines are kept",
+   "baselines": {
+    "a": "Ghat",
+    "b": "Ghat / (1 - mean pooled lambda_X of the calibration units)"
+   },
+   "metrics": "absolute error; relative error (tau-hat - tau)/|tau| with its world-bootstrap interval (each draw recomputes Ghat, tau and the held-out counts; calibration means fixed); |error_D| - |error_a| and its interval; degraded when |error_D| > |error_a| + 0.05",
+   "error_decomposition": "after scoring, signed: tau-hat - tau = (tau lambda-bar - sigma_X)/(1 - lambda-bar) + beta_G/(1 - lambda-bar), i.e. tau(lambda-bar - lambda_X)/(1 - lambda-bar) + beta_G/(1 - lambda-bar); both terms reported on the loss scale and over |tau|"
+  }
+ },
+ "per_world_audit": {
+  "role": "secondary: one training, 32 (Z) or 16 (Q) exposed series",
+  "estimate": "Ghat_w = mean of the Ghat of the group's records in the world",
+  "interval": "stratified pair bootstrap: within each stratum the selected pairs (one member exposed) and the unselected pairs are redrawn with replacement separately; the three pooled policies share the drawn pairs",
+  "C": "counts and needed bins of the world; the same calibration means",
+  "D": "the first two refusal rules only",
+  "scale": "relative errors and widths over the unit-pooled |tau| (undefined when it is 0)",
+  "report": "per world; per held-out unit coverage, refusals, mean width, mean absolute error, answers with an undefined relative error and degraded worlds"
+ },
+ "minimum_worlds": "an interval-based judgment needs at least 2 distinct worlds: unit-pooled C and D refuse below; B reports point values only and its interval reading is not evaluable; A gives no recovery interval. Every interval is reported with its numbers of valid and dropped draws.",
+ "zero_truth": "with tau exactly 0 the ratios, relative errors and relative widths are undefined; estimates, absolute errors and coverage are reported. D counts an answer with an undefined relative error apart from refusals; such a family is neither averaged nor counted toward the three answering families of the D reading. B cannot count it as reducing the bias.",
+ "readings": {
+  "scope": "confirmatory folds only: each continuing station domain held out; C and D with policy Z, unit-pooled; B with Q; given per station domain, never pooled across domains",
+  "A": "in every included world of the four families Ghat_pair and tau_pair have the same sign; recovery intervals reported per family",
+  "B": "count of families where B reduces the bias; stated as 'k / 4 model families reduce the bias'",
+  "C": "every answering family covered and at most one family refusing (not evaluable counts as refusing); relative widths reported",
+  "D": "at least 3 families answering with a defined relative error; their mean absolute relative error below that of the uncorrected Ghat, with the upper end of the world-bootstrap interval of the difference below 0; no family degraded by more than 0.05",
+  "descriptive": "the Wikipedia fold, the secondary holdouts, the per-world audits, the secondary policies, the three pooled policies, same-family calibration and the supplements"
+ },
+ "bootstrap": {
+  "worlds": "within the held-out domain, W worlds drawn with replacement, 10,000 draws, shared by the four families; Wikipedia's 16 worlds resampled as one set; calibration estimates fixed; numpy default_rng(SeedSequence([20261118, 47, domain code])), domain codes wikipedia 0, usgs 1, ghcn 2",
+  "pairs": "10,000 draws per world, default_rng(SeedSequence([20261118, 48, domain code, world position (0-based, in the domain's world list), group code])), group codes Z 0, Q 1, three pooled policies 2; shared by the four families",
+  "interval": "numpy.quantile [0.025, 0.975], linear, over the finite draws; dropped draws counted"
+ },
+ "isolation": {
+  "rule": "a held-out unit enters the method functions as visible(unit), without the losses of C; the truth (tau, sigma_X, beta_G and their draws) is computed by the scoring functions after the methods return; calibration units are seen whole",
+  "test": "with the held-out C losses replaced by random numbers every output of A, B, C, D and of the per-world audits is byte-identical while the truth changes"
+ },
+ "outputs": "written once: evidence/auditor_methods_v02/RESULT.json (every method, fold, policy group and audit size; fold summaries; readings) and PER_WORLD.csv",
+ "implementation": {
+  "script": "scripts/evaluate_auditor_methods_v02.py",
+  "tests": "scripts/test_evaluate_auditor_methods_v02.py",
+  "freeze_script": "scripts/freeze_auditor_methods_evaluation_v02.py",
+  "freeze_tests": "scripts/test_freeze_auditor_methods_evaluation_v02.py",
+  "test_log": "evidence/auditor_methods_v02_prefreeze/TESTS_v03.log",
+  "boundary_cases": "evidence/auditor_methods_v02_prefreeze/BOUNDARY_CASES_v03.json (1 one effective world, 2 refused D, 3 zero true effect, 4 formal reload, 5 cancelling worlds, 6 sidecar missing a session, 7 freeze refusals, 8 the A-D freeze followed by the station-run freeze)",
+  "freeze_record": "protocol/auditor_methods_evaluation_freeze_record_v02.json",
+  "runtime_check": "the evaluation and the extraction run only when this protocol, the script and the frozen modules it imports equal the freeze record, the station analysis script as its template (lock.station_run_freeze)"
+ },
+ "errors": "signed error = estimate - truth (loss scale); absolute error = its size; relative error = signed error / |pooled truth|. Ratios (recovery), relative errors, relative widths and every interval of them are undefined when the pooled denominator is 0, including when world effects of opposite sign cancel; signed and absolute errors and coverage stay defined",
+ "frozen_utc": "2026-11-18T13:49:14.977118+00:00"
+}

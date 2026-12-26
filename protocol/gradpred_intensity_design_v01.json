@@ -1,0 +1,253 @@
+{
+ "design_id": "gradpred_intensity_v01",
+ "status": "frozen_before_any_emulation_of_the_study",
+ "created_date_perth": "2026-11-25",
+ "role": "Experiment E1 of protocol/NEW_EXPERIMENTS_PLAN_v01.md (working draft in Chinese: protocol/EMULATION_STRENGTH_DESIGN_DRAFT_v01.md). Post hoc test of the frozen-gradient emulation under stronger and weaker exposure: the exposure-intensity study (protocol/intensity_wiki_design_v01.json, OSF 2pk5x) trained and analysed TimesFM 2.5 and Chronos-2 under seven conditions on the 16 Wikipedia worlds of the main grid; this design emulates the same conditions and compares. The measured values are known (evidence/intensity_wiki_v01/analysis/<family>/RESULT.json); no emulated value of any condition exists when this design is frozen.",
+ "question": "Under which exposure strengths does the first-order emulation (every gradient taken at the released parameters, the training recipe replayed on them) reproduce the measured exposure effect tau and spillover ratio lambda_X, and where does it fail?",
+ "base": {
+  "intensity_design": {
+   "path": "protocol/intensity_wiki_design_v01.json",
+   "sha256": "254d0563b1e9162e20338e25b237d830b0d722f6c0705220bafd0399658f94df"
+  },
+  "intensity_freeze_record": {
+   "path": "protocol/intensity_wiki_freeze_record_v01.json",
+   "sha256": "96d724c229efabbb1909a58e2d3f06853ef8eee03e1980b66526fa29a4ce7640"
+  },
+  "intensity_analysis_freeze_record": {
+   "path": "protocol/intensity_wiki_analysis_freeze_record_v01.json",
+   "sha256": "81cef8810e73b883a833fcd5066c0d575974e7595a150f9218e8b3310ee49702"
+  },
+  "intensity_inputs_manifest": {
+   "path": "data/controlled/intensity_wiki_v01/manifest.json",
+   "sha256": "707925c8fed3ae5d889a90d6e2b095f90e66b837531aa377833c5f92f2047ffe"
+  },
+  "intensity_results": {
+   "chronos2": {
+    "path": "evidence/intensity_wiki_v01/analysis/chronos2/RESULT.json",
+    "sha256": "a618a57ae8b1dce7eef15338b62befbc4fb18c152349651b47b64de39f2f361a"
+   },
+   "timesfm25": {
+    "path": "evidence/intensity_wiki_v01/analysis/timesfm25/RESULT.json",
+    "sha256": "655050e7b9ce35de770adcf7bd8b2bc86b54c5f6e2b4b20cb76005611ac05a5b"
+   }
+  },
+  "emulation_design": {
+   "path": "protocol/gradpred_wiki_design_v01.json",
+   "sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136"
+  },
+  "emulation_amendment_a": {
+   "path": "protocol/gradpred_wiki_design_v01_amendment_a.json",
+   "sha256": "3da85dd5a17654c107c747940fe0149deb328225f682a6fe4c801bbd679a824a"
+  },
+  "station_prediction_design": {
+   "path": "protocol/gradpred_domain_prediction_design_v01.json",
+   "sha256": "74424c9e7ca45edb4ab53ee0f59f0f0d3aad18fcdbdfb16fb73ba20295f3a39c"
+  },
+  "step0_reference": {
+   "path": "protocol/gradpred_intensity_step0_reference_v01.json",
+   "sha256": "e1bab92dd1c48d2ee00e5860607ce16d1291dcb61bd1f5552c9f36ca29be5471",
+   "script": "scripts/extract_intensity_step0_v01.py"
+  },
+  "analysis_plan": {
+   "path": "protocol/tpami_analysis_plan_v01.json",
+   "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189"
+  }
+ },
+ "families": [
+  "chronos2",
+  "timesfm25"
+ ],
+ "base_state_sha256": {
+  "chronos2": "f0bbb6385210732175906dc4b13db750cb061fef068b60f388f43241d0ec762e",
+  "timesfm25": "23fcb01eb45d9bd597a84fb8d5a84f5aa76b8ba8994dc66af6b8c8d0365cbbbc"
+ },
+ "worlds": [
+  "world_01",
+  "world_02",
+  "world_03",
+  "world_04",
+  "world_05",
+  "world_06",
+  "world_07",
+  "world_08",
+  "world_09",
+  "world_10",
+  "world_11",
+  "world_12",
+  "world_13",
+  "world_14",
+  "world_15",
+  "world_16"
+ ],
+ "policies": [
+  "Z",
+  "Z_complement"
+ ],
+ "conditions": {
+  "B": {
+   "label": "baseline (main grid)",
+   "control_input_set": "B",
+   "input_set": "B",
+   "steps": 96,
+   "learning_rate_factor": 1,
+   "true_window_presentations": 3,
+   "renumbering": "none",
+   "core_rounds": 3
+  },
+  "LP": {
+   "label": "learning rate x 10",
+   "control_input_set": "B",
+   "input_set": "B",
+   "steps": 96,
+   "learning_rate_factor": 10,
+   "true_window_presentations": 3,
+   "renumbering": "none",
+   "core_rounds": 3
+  },
+  "LM": {
+   "label": "learning rate x 0.1",
+   "control_input_set": "B",
+   "input_set": "B",
+   "steps": 96,
+   "learning_rate_factor": 0.1,
+   "true_window_presentations": 3,
+   "renumbering": "none",
+   "core_rounds": 3
+  },
+  "A1": {
+   "label": "true window presented once",
+   "control_input_set": "B",
+   "input_set": "A1",
+   "steps": 96,
+   "learning_rate_factor": 1,
+   "true_window_presentations": 1,
+   "renumbering": "copies of the probe slots in rounds 0 and 2",
+   "core_rounds": 1
+  },
+  "A9": {
+   "label": "probe slots presented nine times",
+   "control_input_set": "A9",
+   "input_set": "A9",
+   "steps": 144,
+   "learning_rate_factor": 1,
+   "true_window_presentations": 9,
+   "renumbering": "none",
+   "core_rounds": 9
+  },
+  "D": {
+   "label": "diluted: 768 further background fragments per round",
+   "control_input_set": "D",
+   "input_set": "D",
+   "steps": 384,
+   "learning_rate_factor": 1,
+   "true_window_presentations": 3,
+   "renumbering": "probe slots moved to 960..1023",
+   "core_rounds": 3
+  },
+  "D1": {
+   "label": "diluted and true window presented once",
+   "control_input_set": "D",
+   "input_set": "D1",
+   "steps": 384,
+   "learning_rate_factor": 1,
+   "true_window_presentations": 1,
+   "renumbering": "copies of the probe slots in rounds 0 and 2; probe slots moved to 1024..1087",
+   "core_rounds": 1
+  }
+ },
+ "learning_rates": {
+  "B": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "LP": {
+   "chronos2": 1e-05,
+   "timesfm25": 1e-05
+  },
+  "LM": {
+   "chronos2": 1e-07,
+   "timesfm25": 1e-07
+  },
+  "A1": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "A9": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "D": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  },
+  "D1": {
+   "chronos2": 1e-06,
+   "timesfm25": 1e-06
+  }
+ },
+ "emulation": {
+  "core": "scripts/gradpred_core_v01a.emulate_world_direct, called unchanged: the gradient of the actual batch of every policy at the released parameters, in evaluation mode, in FP32; the recipe of the main grid replayed on them (AdamW without weight decay, betas (0.9, 0.999), eps 1e-8, gradient clipping at 1.0, linear decay to zero without warm-up over the steps of the condition, batch 8); the emulated model is the released model plus the displacement of the replay; its median forecasts (official forecast path of the family) on the 64 units x 3 periods are saved with those of the released model F, the emulated control C and the emulated Z and Z_complement",
+  "inputs": "scripts/gradpred_intensity_inputs_v01.py: the control fragments, batches and round numbers of the condition's control input set (data/controlled/intensity_wiki_v01, every file checked against its manifest by scripts/run_intensity_wiki_v01.load_policy), renumbered as the module states; the true pre windows and the masks of Z and Z_complement are those of the main-grid world (scripts/run_gradpred_wiki_v01.world_inputs), and the masks must equal probe_slot_exposed of the condition's schedules",
+  "input_check": "before any model is loaded, for the control and for Z and Z_complement and every step: the rows the core differentiates equal the rows of the policy's own training inputs at its own batches (verify_control, verify_policy); a job refuses inputs that fail it. Checked on all 16 worlds and seven conditions on 2026-11-25 before this design was frozen (224 policy inputs)",
+  "learning_rate": "the learning rate of the condition (learning_rates); LP and LM replay the batches and gradients of B with ten times and a tenth of the rate",
+  "replay_state_bytes": 15032385536,
+  "equivalence": {
+   "required_for": [
+    "chronos2"
+   ],
+   "tolerance": 1e-05,
+   "rule": "as protocol/gradpred_wiki_design_v01.json emulation.equivalence, on the 192 evaluation contexts of the world"
+  },
+  "step0": {
+   "gated_families": [
+    "timesfm25"
+   ],
+   "tolerance": 0.001,
+   "rule": "before the replay, the loss and the gradient norm of the first renumbered control batch at the released parameters against the values the intensity training job of the condition's control logged at step 0 (protocol/gradpred_intensity_step0_reference_v01.json; A1 against B, D1 against D): relative difference at most the tolerance for TimesFM 2.5; for Chronos-2, which trains with dropout and logs only the clipped norm, the loss ratio is recorded and not gated (as the main-grid emulation)"
+  },
+  "seed": "the training seed of the main-grid world (python, numpy, torch), as the main-grid emulation",
+  "not_modelled": [
+   "the change of the gradients along the training trajectory",
+   "training-mode behaviour such as dropout (Chronos-2 trains with dropout 0.1)"
+  ]
+ },
+ "sessions": {
+  "definition": "chronos2_a (world_01..08), chronos2_b (world_09..16), timesfm25_a (world_01..08), timesfm25_b (world_09..16)",
+  "jobs": "TimesFM 2.5: the adapter gate of the main grid first (scripts/run_tpami_lr_pilot_v01b.run_adapter_job); the notebook runs the Chronos-2 two-update gate of the main grid. Then one job per world and condition, worlds in ascending order, conditions in the order B, LP, LM, A1, A9, D, D1",
+  "runner": "scripts/run_gradpred_intensity_v01.py",
+  "notebooks": "scripts/build_gradpred_intensity_colab_v01.py: the bundle and notebook machinery of the main-grid emulation (scripts/build_tpami_lr_pilot_colab_v01.py with the patches of scripts/build_gradpred_wiki_colab_v01.py, written out with this study's names), the runner of this design, the frozen inputs of the main grid and of the intensity study",
+  "gpu": "NVIDIA A100-SXM4-40GB or NVIDIA A100-SXM4-80GB, one model per session, recorded in every job record",
+  "failure_policy": "a job that fails stops the session with its record kept; no rerun, reseeding or reordering without a written amendment; a session that already started its jobs is not run again without one"
+ },
+ "analysis": {
+  "script": "scripts/analyze_gradpred_intensity_v01.py, run once after every session is exported and verified (hashes of the export, job list, job records, arrays, base state, equivalence and step-0 records)",
+  "measured": "the trained models of the intensity study, read from its verified run copies as scripts/analyze_intensity_wiki_v01.py reads them; per condition: the released model F, the control of the condition (design of the intensity study: A1 uses the control of B, D1 that of D) and the models of Z and Z_complement",
+  "emulated": "the emulated forecasts of this study: F, C, Z and Z_complement of the job of the condition, except that the control of A1 is the emulated C of B and the control of D1 the emulated C of D (the control of the condition in the intensity study); the emulated C of the A1 and D1 jobs must equal those of B and D up to 1e-6 relative to the largest absolute forecast, and the difference is reported",
+  "scoring": "the frozen scoring and pooling of the main grid, as scripts/analyze_intensity_wiki_v01.py applies them: scaled MAE with the frozen lag-7 scale (primary), all units, records of Z and Z_complement pooled over the 16 worlds (ratio of means), the 10,000 world-bootstrap draws of the analysis plan; for each condition the measured and the emulated tau, lambda_X and recovery_G",
+  "comparisons": {
+   "r_tau": "emulated tau / measured tau",
+   "d_lambda": "emulated lambda_X - measured lambda_X",
+   "d_G": "emulated recovery_G - measured recovery_G (equal to -d_lambda for the two policies pooled together; the largest deviation from this identity is reported)",
+   "intervals": "paired: in every draw both sides are pooled over the same resampled worlds; descriptive"
+  },
+  "readings": {
+   "applies_to": "point estimates of r_tau and d_lambda, primary loss, all units, per family and condition",
+   "accurate": "r_tau inside [0.8, 1.25] and |d_lambda| <= 0.05",
+   "inaccurate": "r_tau outside [0.67, 1.5] or |d_lambda| > 0.10",
+   "intermediate": "every other case",
+   "summary": "per family the conditions under each reading"
+  },
+  "descriptive": [
+   "lambda_X per similarity stratum, emulated and measured (four cells per condition)",
+   "the displacement norm of the emulated models of each condition, relative to that of B",
+   "the base forecasts of the jobs of a world against each other, and the emulated controls of A1 and D1 against those of B and D",
+   "the step-0 records and the equivalence records"
+  ],
+  "p_values": null
+ },
+ "stated_before_the_runs": "First order: the emulation is expected to read accurate under B, LM, A1, D and D1, where the weights move as little as in the main grid or less, and to read intermediate or inaccurate under LP (the displacement about ten times that of B) and possibly under A9. These expectations are for comparison; they decide nothing.",
+ "what_is_known": "The measured values of every condition (Supplementary Table 2 of the manuscript; readings of the intensity study: lambda_X stable or undetermined in every condition, with the point estimate of lambda_X under LP above that of B). The main-grid emulation of B for these two families (development, evidence/gradpred_wiki_v01). No emulation of A1, A9, D, D1, LP or LM.",
+ "interpretation": "A reading of accurate in a condition says that the first-order emulation reproduces tau and lambda_X at that exposure strength on these worlds; inaccurate says that the change of the gradients along the trajectory matters there. The study concerns continued training of these two families at these strengths; it is post hoc, and the manuscript says so.",
+ "registration": "an OSF addendum under the exposure-intensity registration (2pk5x) with this design, its freeze record and the SHA-256 of the frozen scripts, before the first session",
+ "frozen_utc": "2026-11-25T02:00:57.267837+00:00"
+}

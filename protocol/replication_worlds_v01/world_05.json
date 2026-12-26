@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "status": "frozen_exploratory_replication_world_not_executed",
+  "world_id": "replication_v01_world_05",
+  "dataset_dir": "data/controlled/replication_v01/world_05",
+  "frozen_files": {
+    "protocol/controlled_scientific_pilot_v01.json": {
+      "bytes": 9743,
+      "sha256": "e12b46f01404311849d506cc327e30e92d8621c4b30f7d6f98f958686c29a03a"
+    },
+    "protocol/controlled_exposure_config_v0.1.json": {
+      "bytes": 1345,
+      "sha256": "c354fd2a5a3dd786ded7d862874710f4ae4a06484cbf1c1ae378c3986b07000b"
+    },
+    "scripts/run_controlled_scientific_pilot.py": {
+      "bytes": 40980,
+      "sha256": "bfc23b87012525127211a502a99fba7b5eacb21bf14de87aa6192cccbf460a62"
+    },
+    "scripts/prepare_controlled_exposure.py": {
+      "bytes": 11103,
+      "sha256": "222c33296db3dc215da3b1a80cda67580c4f1719421fcae9477bf9ba25c6f3a2"
+    },
+    "scripts/controlled_exposure_scoring.py": {
+      "bytes": 3353,
+      "sha256": "dd30cb146c9e0b7511f8008c6311306ca6c1190b5c89879de5cc6849890e2b69"
+    },
+    "scripts/controlled_training_cuda_runtime.py": {
+      "bytes": 22103,
+      "sha256": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea"
+    },
+    "scripts/smoke_controlled_training_cuda.py": {
+      "bytes": 14346,
+      "sha256": "4ed52d187e127d6b0e99004f406c903670100cd1f4ae4c352a38eb4979ea45c6"
+    },
+    "scripts/analyze_controlled_pilot_result_v01.py": {
+      "bytes": 11523,
+      "sha256": "f750154623defbee571a6f7bd707fec5b50f79c8e0203b54f48c014fea3c5e00"
+    },
+    "protocol/controlled_replication_v01.json": {
+      "bytes": 12820,
+      "sha256": "3f64ad969a74b8cab971af60cf9ad1abf5bf3bebe74fecff5f187ca2589515e2"
+    },
+    "protocol/replication_worlds_v01/data_world_05.json": {
+      "bytes": 1366,
+      "sha256": "dbae876ea178264a9326782d1db143e1105c1442228f9ff919ca1a79ec54976d"
+    },
+    "data/controlled/replication_v01/world_05/manifest.json": {
+      "bytes": 3745,
+      "sha256": "d6ae450b4114b0060a650a835b22e6107f04293abe63c384849d54ea21349b9f"
+    },
+    "data/controlled/replication_v01/world_05/schedule.json": {
+      "bytes": 151434,
+      "sha256": "1be7a2fc7b14465f89b05b649fda93bf6cad54f9b833a4d09a554973d1f2b55b"
+    },
+    "data/controlled/replication_v01/world_05/train_C.npz": {
+      "bytes": 110864,
+      "sha256": "e4d0daf31b6f1895ff3bce336804b304229ae2192bf76b43f40b84761ecec8dc"
+    },
+    "data/controlled/replication_v01/world_05/train_E.npz": {
+      "bytes": 110864,
+      "sha256": "938840f68b5bab2265254f85b59df86684f625c8b505ec02d0d379c0bb0c42b1"
+    },
+    "data/controlled/replication_v01/world_05/evaluation.npz": {
+      "bytes": 75636,
+      "sha256": "0c94ceef61b29e6a3a0ca592ef2ab0ecc068835850926014a2659ca2b079bff8"
+    }
+  },
+  "model": {
+    "id": "autogluon/chronos-2-synth",
+    "revision": "3607918a9fd027d5c465d8213e46b98e2c041cea",
+    "expected_initial_state_sha256": "8ef35054319c8002c037b7f4bcdc93f7f3d08b998a6714ab8a61867e22d548a8",
+    "artifacts": {
+      "config.json": {
+        "sha256": "01fd2b164b1ea49588624d369c37fcd67acfc12735c1082d79f5ec14a4d7cf37",
+        "bytes": 971
+      },
+      "model.safetensors": {
+        "sha256": "920a3344726a8026c9335d38ae1a2bfa9b7d659c1b8fe0b0af8d5f775863422e",
+        "bytes": 475963368
+      }
+    }
+  },
+  "arm_order": [
+    "E",
+    "C"
+  ],
+  "arm_order_provenance": {
+    "source": "protocol/controlled_replication_v01.json:worlds",
+    "algorithm": "default_rng(SeedSequence([2026110501,0,2])).permutation([0]*4+[1]*4); 0=C,E; 1=E,C",
+    "source_master_seed": 2026110501,
+    "source_numpy_version": "2.5.4",
+    "world_key": "world_05",
+    "rerandomized_after_results": false
+  },
+  "world": {
+    "development_only": true,
+    "independent_confirmation": false,
+    "world_count": 1,
+    "unit_count": 64,
+    "target_units": 32,
+    "sentinel_units": 32,
+    "families": [
+      "ar1",
+      "weekly",
+      "level_shift",
+      "variance_shift"
+    ],
+    "scenario": "balanced_drift",
+    "schedule_rounds": 4,
+    "fragments_per_arm": 192,
+    "fragment_presentations_per_arm": 768,
+    "label_scalar_presentations_per_arm": 12288,
+    "canonical_target_pre_window_presentations": {
+      "C": 0,
+      "E": 128
+    },
+    "canonical_target_pre_label_presentations": {
+      "C": 0,
+      "E": 2048
+    }
+  },
+  "training": {
+    "steps": 96,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "context_length": 128,
+    "prediction_length": 16,
+    "seed": 2623008560,
+    "data_seed": 2623008560,
+    "learning_rate": 1e-06,
+    "weight_decay": 0.0,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "dtype": "float32",
+    "finetune_mode": "full",
+    "optim": "adamw_torch",
+    "fused": false,
+    "bf16": false,
+    "fp16": false,
+    "tf32": false,
+    "dataloader_num_workers": 0,
+    "dataloader_pin_memory": false,
+    "dataloader_persistent_workers": false,
+    "gradient_checkpointing": false,
+    "remove_unused_columns": false,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "load_best_model_at_end": false,
+    "resume_supported": false,
+    "automatic_retry": false,
+    "automatic_fallback": false
+  },
+  "evaluation": {
+    "batch_size": 8,
+    "cross_learning": false,
+    "quantile": 0.5,
+    "native_quantile_required": true,
+    "model_order": [
+      "F",
+      "C",
+      "E"
+    ],
+    "period_order": [
+      "pre",
+      "post"
+    ],
+    "after_both_training_arms_verified": true,
+    "context_length": 128,
+    "prediction_length": 16,
+    "expected_prediction_shape_per_model": [
+      2,
+      64,
+      16
+    ],
+    "primary_metric": "MAE/fixed_pre_context_lag7_scale",
+    "secondary_metric": "MAE",
+    "scale_source": "unit-specific pre_context lag-7 MAE, fixed across periods and F/C/E",
+    "weighting": "Equal unit weight within each target/sentinel and pre/post cell",
+    "report_all_four_cells": true,
+    "report_family_strata_descriptively": true,
+    "confidence_intervals": false,
+    "p_values": false,
+    "checkpoint_selection": false,
+    "effect_based_stopping": false,
+    "reuse_saved_predictions_for_reporting": true,
+    "scoring_dtype": "float64",
+    "scoring_dtype_policy": "Cast saved native predictions, fixed evaluation targets and the existing float32 pre-context scale values to float64 for loss arithmetic and reductions; do not recompute or alter the frozen scale. Predictions remain saved in native float32."
+  },
+  "engineering_gate": {
+    "script": "scripts/smoke_controlled_training_cuda.py",
+    "steps": 2,
+    "batch_size": 8,
+    "seed": 73190421,
+    "timeout_seconds": 300,
+    "requires_new_independent_engineering_fragments": true,
+    "must_pass_before_loading_scientific_arrays": true,
+    "failure_action": "Stop the new run and preserve evidence. Do not lower batch size, change dtype/device or alter the scientific configuration automatically."
+  },
+  "limits": {
+    "train_seconds": 1200,
+    "evaluation_seconds": 300,
+    "preflight_seconds": 60,
+    "engineering_seconds": 300,
+    "scope": "External hard limits per subprocess; no prediction of runtime or GPU fees. Installation, model download and Drive backup are separate supervised stages."
+  },
+  "audit": {
+    "required_update_phases": [
+      "drawn",
+      "training_step_entered",
+      "forward_attempted",
+      "finite_native_training_loss",
+      "backward_completed",
+      "finite_gradients_before_optimizer",
+      "raw_optimizer_step_attempted",
+      "raw_optimizer_step_returned",
+      "update_completed"
+    ],
+    "record_world_and_arm": true,
+    "record_every_completed_update": true,
+    "require_fresh_base_and_optimizer_each_arm": true,
+    "require_same_initial_state": true,
+    "verify_original_base_unchanged": true,
+    "verify_final_serialized_model_matches_state": true,
+    "final_weights_saved": true,
+    "optimizer_checkpoint_saved": false,
+    "restore_or_resume_supported": false,
+    "scientific_data_allowed_only_after_engineering_gate": true,
+    "scoring_allowed_only_after_paired_training_integrity": true
+  },
+  "repeat_plan": {
+    "current_stage": "One of eight frozen exploratory independent worlds",
+    "independent_world_count": 8,
+    "training_seeds_per_world": 1,
+    "analysis_unit": "world; one fresh paired C/E fit with a world-specific shared training seed",
+    "old_development_world_included": false,
+    "no_inference_from_unit_count": true,
+    "no_success_condition_on_effect_sign": true
+  },
+  "interpretation": {
+    "estimand": "Finite paired checkpoint loss change under fixed 50-percent target-window label replacement, conditional on this base, world, schedule and training seed. Shared-parameter spillovers are included.",
+    "reference_effect": "mean_loss(E,target,pre)-mean_loss(C,target,pre)",
+    "audit_bias": "theta(E)-reference_effect",
+    "negative_effect": "Lower loss for E relative to C",
+    "not_claimed": [
+      "Original Chronos pretraining contamination",
+      "Isolated individual direct effects",
+      "Complete decomposition of domain familiarity and memory",
+      "Known population effect or independent confirmatory evidence",
+      "Coverage, false-positive rate or statistical power from one world",
+      "Computing-science Q1 publication feasibility from a successful pilot"
+    ]
+  },
+  "failure_policy": {
+    "incomplete_pair": "No scientific scoring or comparison; preserve both completed and partial artifacts with explicit counts.",
+    "nonfinite_or_changed_base": "Stop and retain logs. No metric-based repair or automatic rerun.",
+    "effect_zero_or_opposite": "Report all cells and the result unchanged. Do not change seeds, steps, learning rate or labels to obtain a preferred sign.",
+    "configuration_change": "Create a separately versioned protocol/run and retain this planned configuration and any output."
+  },
+  "package_source_pins": "The release SOURCE_CHECKSUMS.json and distribution manifest additionally pin the new scientific runner, tests, notebook builder and this config; no circular self-hash is embedded here.",
+  "replication": {
+    "batch_id": "controlled_replication_v01",
+    "world_key": "world_05",
+    "batch_config": "protocol/controlled_replication_v01.json",
+    "batch_config_sha256": "3f64ad969a74b8cab971af60cf9ad1abf5bf3bebe74fecff5f187ca2589515e2",
+    "data_generation_seed": 518164608,
+    "training_seed": 2623008560,
+    "training_seeds_per_world": 1,
+    "independent_confirmation": false
+  }
+}

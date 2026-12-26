@@ -1,0 +1,45 @@
+{
+ "addendum": "twenty-sixth addendum to osf.io/f8up7: sealed stage-1 declarations of the station blind test",
+ "this_addendum": 26,
+ "addenda_between": [],
+ "osf_folder": "addendum_blind_families_stage1_v02",
+ "zip": {
+  "name": "Blind_families_stage1_addendum_v02.zip",
+  "sha256": "9a5736f56c4e42890f62e16bae42e30796c897142835d5717cee6995f76c44c5",
+  "bytes": 100061,
+  "members": 3
+ },
+ "stage1_sha256": "c85b6b03815fede631a4d809bcaa3348164d3431ad74527db03cf249060448f9",
+ "sealed_utc": "2026-12-22T12:31:43.865236+00:00",
+ "design_sha256": "49b7a0c0880228621744cd4c13df54484a61aa45838f36d76498a75c1fb0917d",
+ "numbers": {
+  "comparisons": 72,
+  "judged": 72,
+  "plain": 65,
+  "margin": 59,
+  "lists": {
+   "pooled": 59,
+   "ghcn": 31,
+   "usgs": 28
+  },
+  "families": [
+   "timemoe",
+   "timer",
+   "flowstate",
+   "t0gamma"
+  ],
+  "verified": 16,
+  "left_out": 0,
+  "files": 1719,
+  "sealed_utc": "2026-12-22T12:31:43.865236+00:00"
+ },
+ "texts_sha256": {
+  "README.md": "afe4d64738bb9359a8dd06b33e53dd248aab9945d039c4fd71f5649c1a516f88",
+  "OSF_ADDENDUM_TEXT_en.md": "435e417f7e1d70dc2c9ced6a0c5b94e592d6549384ec9bc4bebb968b7f229098"
+ },
+ "files": {
+  "STAGE1_DECLARATIONS.json": "c85b6b03815fede631a4d809bcaa3348164d3431ad74527db03cf249060448f9",
+  "STAGE1_SEAL.json": "5cdce36b038551b556be0f356905f43a712297b8a132beef758c878d7858ad75",
+  "scripts/build_osf_addendum_blind_families_stage1_v02.py": "d1a08d8941d482f32b25acdc32c2313e084a82194b0cac15db62dc8f32de3963"
+ }
+}

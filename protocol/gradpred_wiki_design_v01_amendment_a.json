@@ -1,0 +1,152 @@
+{
+ "amendment_id": "gradpred_wiki_design_v01_amendment_a",
+ "to": "protocol/gradpred_wiki_design_v01.json",
+ "design_sha256": "a180cd880e3679aa18866b42a65f15cf0002a197c6c0c1280ddde765c872f136",
+ "status": "frozen_before_any_amended_job_and_before_any_score",
+ "created_date_perth": "2026-11-10",
+ "summary": "TiRex only: the gradient of every policy batch is taken directly from the actual batch instead of being composed from one-series gradients; the composition becomes a recorded diagnostic. Sessions tirex_a1 and tirex_a2 replace the session tirex. The recipe, the forecasts, the scoring, the two criteria and the fast3 session are unchanged.",
+ "reason": {
+  "event": "Session tirex (run gradpred_wiki_tirex_20261110T110155_461005Z, frozen bundle) stopped at its third emulation job: emu_tirex_world_11 failed the rule emulation.additivity_tolerance of the design (relative difference between the composed and the direct gradient of one policy batch above 0.01) after completing the replay; its arrays were not saved.",
+  "observed": {
+   "frozen_core_gradient_residual": {
+    "emu_tirex_world_09": 0.005904984522857541,
+    "emu_tirex_world_10": 0.0018073538889255892,
+    "emu_tirex_world_11": "above 0.01 (value not recorded)",
+    "other_families_first_world": {
+     "moirai2": 2.6562017487147134e-07,
+     "timesfm25": 3.27303529740082e-07,
+     "chronos2": 2.572017085667348e-07
+    }
+   },
+   "batch_loss_direct_against_composed_relative": {
+    "emu_tirex_world_09": 0.000107,
+    "emu_tirex_world_10": 5.3e-05,
+    "other_families_first_world": {
+     "moirai2": 7e-09,
+     "timesfm25": 1.5e-08,
+     "chronos2": 2.9e-08
+    }
+   }
+  },
+  "reading": "The loss of a TiRex batch is not the mean of the losses of its series evaluated one at a time: the two scalars differ by 5e-5 to 1e-4 of the batch loss in the two completed worlds, against 1e-8 for the other families. This comparison involves no gradient arithmetic. The step-0 gate passed in all three TiRex jobs (loss equal to the training log, gradient norm within 2e-8), so batches of eight reproduce the training computation; the deviation enters through the one-series evaluations. The gradient residuals reported by the frozen core (0.2% to above 1%) may overstate it: the independent review found that the frozen core forms unit differences and its residual by in-place arithmetic on gradient lists, which is applied twice where autograd returns one tensor for two parameters. For the three families of session fast3 that case is excluded by their residual of 3e-7 (a shared gradient tensor would add at least its own norm to the residual); for TiRex it is not excluded. Whether the TiRex deviation is purely numerical (float32 arithmetic of the sLSTM recurrence at different batch shapes) or a dependence between the series of a batch is not established. The amended jobs record, per world, an out-of-place composition residual, the number of shared gradient tensors and a row-independence check that separate these readings.",
+  "design_flaws_acknowledged": [
+   "the additivity rule was a stopping rule although TiRex had not been examined for it",
+   "the rule was evaluated after the replay, so a failing job spent its full run time"
+  ]
+ },
+ "what_was_known_when_this_was_written": "Job records (result.json) of the first jobs of both sessions were read from Drive: status, timings, memory, base state, equivalence, step-0 values, additivity values, hashes. The base-forecast array hashes of five emulation jobs were compared with the hashes recorded by the main-grid base-evaluation jobs: equal for TimesFM 2.5, Moirai-2 and TiRex (world_09; TiRex also world_10), not equal for Chronos-2 world_09 (size of the difference unknown until the export is read; Chronos-2 jobs do not run under deterministic algorithms, as in the main grid). No saved forecast (emulation.npz) and no emulation_info.json was downloaded, decoded or scored; no analysis was run. The session fast3 was still running. The independent review of the frozen package (protocol/GRADPRED_WIKI_REVIEW_v01.md) was received before this amendment was frozen.",
+ "changes": [
+  "TiRex is emulated by scripts/gradpred_core_v01a.emulate_world_direct: at every step and for every distinct set of exposed probe slots, the gradient of the actual policy batch (the control batch with those slots holding the units' true pre windows) is taken at the base parameters; the control batch is the empty set. The frozen replay step and forecasts are used unchanged. No gradient list is modified in place.",
+  "The composition of the frozen core is recorded for one policy batch per world, formed out of place (report field additivity with gated=false, with the relative difference of the two batch losses); it is not a stopping rule.",
+  "Recorded per world: a row-independence check of the loss on forward passes (shape_effect and coupling as defined in gradpred_core_v01a.row_independence) and the number of parameters whose gradient tensor is shared with another parameter.",
+  "All 16 TiRex worlds are run under this amendment, in two sessions; the two worlds completed by the session tirex are not used in the analysis.",
+  "The analysis is run by scripts/analyze_gradpred_wiki_v01a.py, which verifies the session fast3 as frozen and the two amended sessions by their own job list, sources and bundle, and then calls the frozen analysis function for everything that produces a number.",
+  "Added to the analysis before anything is written: the base forecasts saved by every emulation job must agree with the main-grid base forecasts of the same family and world (relative L2 difference at most 0.01); this ties every saved array to its world. The agreement is reported per family.",
+  "The output folder of the analysis is fixed: evidence/gradpred_wiki_v01/analysis_v01a."
+ ],
+ "unchanged": [
+  "the question, the role (exploratory development) and the consequences of the design",
+  "the recipe and its replay",
+  "world inputs and their checks",
+  "base-state rule, equivalence record and step-0 gate",
+  "the forecasts saved (F, C and seven policies)",
+  "session fast3 (Moirai-2, TimesFM 2.5, Chronos-2) and its composition with the additivity rule",
+  "scoring, pooling, bootstrap, the two criteria and the descriptive comparisons (design analysis)"
+ ],
+ "sessions": {
+  "tirex_a1": {
+   "family": "tirex",
+   "worlds": [
+    "world_09",
+    "world_10",
+    "world_11",
+    "world_12",
+    "world_13",
+    "world_14",
+    "world_15",
+    "world_16"
+   ]
+  },
+  "tirex_a2": {
+   "family": "tirex",
+   "worlds": [
+    "world_01",
+    "world_02",
+    "world_03",
+    "world_04",
+    "world_05",
+    "world_06",
+    "world_07",
+    "world_08"
+   ]
+  }
+ },
+ "superseded_session": {
+  "session": "tirex",
+  "run_id": "gradpred_wiki_tirex_20261110T110155_461005Z",
+  "jobs": {
+   "gate_tirex": "passed",
+   "emu_tirex_world_09": "passed, not used",
+   "emu_tirex_world_10": "passed, not used",
+   "emu_tirex_world_11": "failed (additivity rule)",
+   "remaining_13_worlds": "not started"
+  }
+ },
+ "consistency_between_families": "Composed and direct gradients are two ways of obtaining the same quantity of the design, the batch gradient of a policy at the base parameters. Where the composition is exact (three families: 3e-7 at the checked step) they coincide; scripts/test_gradpred_v01a.py requires identical forecasts from both on a model whose loss is additive over series.",
+ "runtime_estimate": "about 295 batch gradients per world instead of 97 batch and 128 one-series gradients, plus 130 one-series gradients for the summaries; about 20 minutes per world on the A100; two sessions of about 3 hours each including set-up",
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "not_modelled_addendum": [
+  "real training rounds every update into the float32 parameter; the replay accumulates the displacement separately and adds it once (independent review: negligible for models of this size, visible for a few hundred parameters)",
+  "AdamW counts steps per parameter; the replay uses the step of the run (identical when every parameter has a gradient at every step)"
+ ],
+ "consequences_clarified": {
+  "pass": "The design's 'core, runner and recipe are used unchanged' is read as follows. For the station domains the predictions are computed with the direct emulation (scripts/gradpred_core_v01a.emulate_world_direct) for all four families, which needs no additivity assumption and coincides with the composed emulation where that is exact. The domain runner is written for those domains and frozen before use. The step-0 comparison with a training log cannot be made before training; it is made afterwards and recorded.",
+  "undecided": "If a session is not completed and analysed by 2026-11-19 23:59 Australia/Perth, the gate counts as not passed for the purpose of archiving predictions before the station-domain training; the analysis may still be completed and reported as exploratory."
+ },
+ "criteria_reference": {
+  "purpose": "How informative the two frozen criteria are, computed from the measured cells alone before any emulated forecast was scored (independent review, recomputed with analyze_gradpred_wiki_v01.criteria). The criteria are not changed.",
+  "informative_cells": [
+   "chronos2 stratum_3",
+   "timesfm25 stratum_3",
+   "moirai2 stratum_1",
+   "moirai2 stratum_3",
+   "tirex stratum_1",
+   "tirex stratum_3"
+  ],
+  "trivial_predictors": [
+   {
+    "predictor": "stratum index 0, 1, 2, 3 for every family",
+    "spearman": 0.52,
+    "within_factor_2": "0/6",
+    "passes": false
+   },
+   {
+    "predictor": "1 for stratum 3, 0 otherwise",
+    "spearman": 0.75,
+    "within_factor_2": "1/6",
+    "passes": false
+   },
+   {
+    "predictor": "0.4 for stratum 3, 0.05 otherwise",
+    "spearman": 0.75,
+    "within_factor_2": "4/6",
+    "passes": true
+   },
+   {
+    "predictor": "mean of the other three families in the same stratum",
+    "spearman": 0.69,
+    "within_factor_2": "6/6",
+    "passes": true
+   },
+   {
+    "predictor": "stratum 3 above the rest, the other twelve cells in random order",
+    "spearman": "median 0.565; 40% of orders reach 0.6",
+    "within_factor_2": null,
+    "passes": null
+   }
+  ],
+  "reading": "A pass shows that the emulation, which uses no measured spillover value, places the most similar stratum above the rest and gets the size of its spillover ratio within a factor of two. It does not show information beyond the similarity stratum, and it does not show that differences between families are predicted. A fail can come from the order of strata 1 and 2 alone, although the measured intervals of all four stratum-2 cells include 0."
+ },
+ "frozen_files": "The 18 files of protocol/gradpred_wiki_freeze_record_v01.json stay unchanged until the analysis has run (both analysis scripts check them); that includes protocol/NMI_UPGRADE_PLAN_v01.md, whose later changes go into a new version.",
+ "review": "protocol/GRADPRED_WIKI_REVIEW_v01.md"
+}

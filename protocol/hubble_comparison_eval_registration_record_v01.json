@@ -1,0 +1,142 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. The remark on how the registration was read back is shortened. No rule, number or conclusion is changed.",
+  "original_sha256": "1699d882f61fb7c771a166a2ed512ce477842a9053c367aa794a367ff0fcad0c",
+  "fields": [
+   "read_back"
+  ],
+  "reason": "internal process record"
+ },
+ "id": "hubble_comparison_eval_registration_record_v01",
+ "created_utc": "2026-12-19T04:41:11.118567+00:00",
+ "registration_url": "https://osf.io/y5pwk",
+ "addendum": "twenty-fourth addendum to https://osf.io/f8up7",
+ "registered_utc": "2026-12-19T04:36:02.947175+00:00",
+ "embargo_end": "2028-11-30T00:00:00Z",
+ "state": {
+  "revision_state": "approved",
+  "reviews_state": "embargo",
+  "public": false
+ },
+ "read_back": {
+  "utc": [
+   "2026-12-19T04:38:30.035Z",
+   "2026-12-19T04:39:26.993Z"
+  ],
+  "source": "OSF API v2, read twice in a browser; file hashes as OSF reports them, text hashes computed in the browser and compared there"
+ },
+ "form": {
+  "template": "Open-Ended Registration",
+  "licence": "CC-By Attribution 4.0 International",
+  "subjects": [
+   "Artificial Intelligence and Robotics",
+   "Computer Sciences",
+   "Physical Sciences and Mathematics",
+   "Statistics and Probability"
+  ],
+  "tags": [
+   "benchmark contamination",
+   "language models",
+   "model comparison",
+   "preregistration",
+   "pretraining exposure",
+   "spillover"
+  ],
+  "data_statement": "Authors have observed the data, but have not performed the proposed analyses."
+ },
+ "texts": {
+  "title_sha256": "0dc6aa6b0667b59db37ff00962aa62c5cc52bbfd64cf94ded1aee03f82c0fa5e",
+  "description_sha256": "38a6024131ec5a9ca3c813a9ca67922f08bb533e228392dfdaae3ca70a22b83b",
+  "summary_sha256": "d48b56f154e0ec24c518ff7d42bd49eed7302313ef37c85c05af20a5672f0817",
+  "characters": {
+   "title": 223,
+   "description": 1194,
+   "summary": 9247
+  },
+  "summary_as_stored": {
+   "characters": 9259,
+   "signs_stored_as_entities": {
+    "<": 2,
+    ">": 2
+   }
+  },
+  "note": "OSF stores the signs < and > of the summary as HTML entities and shows them as signs; with the entities restored the stored summary equals the prepared one."
+ },
+ "archive_folder": "Archive of OSF Storage/addendum_hubble_comparison_eval_v02",
+ "archived_files": [
+  {
+   "name": "Hubble_comparison_eval_addendum_v02.zip",
+   "size": 10767116,
+   "sha256": "6aed85c793c605486f388a95d8284f393ba59e7c659d335b32341b3ac8a4031c"
+  },
+  {
+   "name": "README.md",
+   "size": 16582,
+   "sha256": "c43241799f4ab7ef127ac53365eb64f4ec00ec0a140893c36bf7fd2dca33ffc0"
+  },
+  {
+   "name": "pretraining_exposure_hubble_comparison_v01.zip",
+   "size": 10773510,
+   "sha256": "d5f6bf1f801fc0c2ca42a6333b37bb0902376c3b1dba758c01ab1cdd132d3bd9"
+  }
+ ],
+ "package": {
+  "folder": "osf_addendum_hubble_comparison_eval_v02",
+  "manifest_sha256": "f39c103bc97b00ff146c38199621e655723109d3538bcdb50ccf6f584db9fe66",
+  "builder": "scripts/build_osf_addendum_hubble_comparison_eval_v02.py",
+  "builder_sha256": "26b1b3c9a11ed1fbc7e9292e8f40568af7238e147da7c30cd3fc4e4c36a9942d",
+  "replaces": "osf_addendum_hubble_comparison_eval_v01, built on 2026-12-19 and never uploaded; version 2 differs in one phrase of the data access note"
+ },
+ "freeze_manifest": {
+  "path": "protocol/HUBBLE_COMPARISON_EVAL_FREEZE_MANIFEST_v01.json",
+  "sha256": "bb6d125c10bce491e5fff14032ffafc45f4e0b5af83db5ff130f93e812249fd1",
+  "written_utc": "2026-12-19T03:01:11+00:00",
+  "files_fixed": 148
+ },
+ "design": {
+  "path": "protocol/HUBBLE_COMPARISON_EVAL_DESIGN_v03_en.md",
+  "sha256": "b54746e844447b5ee783ffd244211e7d409c6afdd1fd727c6f09392cf7c42f2f"
+ },
+ "bundle": {
+  "path": "dist/pretraining_exposure_hubble_comparison_v01.zip",
+  "bytes": 10773510,
+  "sha256": "d5f6bf1f801fc0c2ca42a6333b37bb0902376c3b1dba758c01ab1cdd132d3bd9"
+ },
+ "notebooks": {
+  "notebooks/103_colab_hubble_comparison_self_check_v01.ipynb": "3836c6db815a5b5cbd20abb4fdd1b336e8310b3576355e802844047eb48dc168",
+  "notebooks/104_colab_hubble_comparison_batch1_v01.ipynb": "aeff3469d70073f7075b7d7e0e1f5884ca02f6f107b654a6815c1e928397478b",
+  "notebooks/105_colab_hubble_comparison_batch2_v01.ipynb": "29ca55d058056b984b157d58e1d4549f5597d04b071222e6fc8d82afa43f6d64"
+ },
+ "colab_self_check": {
+  "run": "hubble_comparison_self_check_20261219T003821_446648Z_35e8",
+  "finished_utc": "2026-12-19T02:48:46+00:00",
+  "marker_sha256": "201eda0446a903c01d05a6ebaf4ef3c065f12727081c0eecacc1de36d7e73c24",
+  "report_sha256": "013b0a0797bfd67bed0cd754fcb0e0fb0f07dbc1e28a6fa969f4863bd7991812"
+ },
+ "drive": {
+  "listed_before_utc": "2026-12-19T04:41:11Z",
+  "base": "runs/hubble_comparison_v01",
+  "held": [
+   "SELF_CHECK_PASSED_d5f6bf1f801fc0c2.json",
+   "self_checks",
+   "sessions"
+  ],
+  "sessions": [
+   "hubble_comparison_self_check_20261219T003821_446648Z_35e8"
+  ]
+ },
+ "checks": {
+  "the freeze manifest is that of the package and every file it fixes is unchanged": true,
+  "the local archive, README and bundle are those of the package manifest, the bundle that of the freeze manifest": true,
+  "the self-check in Colab passed on this bundle, by the records that the package names": true,
+  "OSF holds the three files with the SHA-256 values and sizes of the local ones": true,
+  "title, description and summary on OSF equal the prepared texts": true,
+  "the stored summary differs from the prepared one only by the entities of its signs < and >": true,
+  "approved, under embargo to the end date of the twenty-third addendum, nothing pending, not withdrawn, archived": true,
+  "the two reads agree": true,
+  "registered from the project, as its newest registration after c9y82": true,
+  "self-check, freeze and registration in this order": true,
+  "no model of the design has been evaluated: no evaluation session or result in the project or on Drive": true
+ },
+ "note": "Written before any model of the design was evaluated; notebooks 104 and 105 run after this record, with the registration address above."
+}

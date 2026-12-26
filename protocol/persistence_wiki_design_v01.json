@@ -1,0 +1,158 @@
+{
+ "design_id": "persistence_wiki_v01",
+ "status": "frozen_before_any_training_job_of_the_study",
+ "created_date_perth": "2026-11-26",
+ "purpose": "Persistence study (E3 of protocol/NEW_EXPERIMENTS_PLAN_v02.md) on the Wikipedia domain. In the main grid a model is evaluated as soon as the 96 steps of continued training that expose it end. In pretraining, exposed data are followed by much further training on other data. Here every model of the main grid policies C, Z and Z_complement is first trained as in the main grid and then trained further on background fragments only, which contain no material of any evaluation unit; it is evaluated at the end of the exposure and at three points of the further training. The study asks how much of the exposure effect remains, and whether the spillover ratio and the share recovered by the group comparison stay as they were.",
+ "design_document": "protocol/PERSISTENCE_DESIGN_DRAFT_v01.md (working draft, in Chinese); this JSON is the text that is frozen",
+ "decisions": "both families on all 16 worlds; one background trajectory of 384 steps with evaluations after 128, 256 and 384 of its steps; no language-model version for now; the margins of the reading stable of the exposure-strength study; registration on OSF before any training session; decided on 2026-11-26 (Perth)",
+ "master_seed_string": "persistence_wiki_v01|wikipedia_en_de|chronos2+timesfm25|2026-11-26",
+ "master_seed": 3053639506,
+ "master_seed_rule": "int(sha256(master_seed_string).hexdigest()[:8], 16); checked at run time by the input builder",
+ "numpy_version": "2.2.6",
+ "base": {
+  "main_grid_design": {
+   "path": "protocol/tpami_main_wiki_design_v01.json",
+   "sha256": "4f67dcedf60680675afa2b1909012694bced8fc836929aecb256be3c4d33649f"
+  },
+  "main_grid_freeze_record": {
+   "path": "protocol/tpami_main_wiki_freeze_record_v01.json",
+   "sha256": "9d768c49232a28deaee7abf07034947c58d5056f8a406a4b53e0cfa64570d3b1"
+  },
+  "analysis_plan": {
+   "path": "protocol/tpami_analysis_plan_v01.json",
+   "sha256": "584cd066cbc46f388c2f3cc9c7497d6629478f97c2f145d6a8850798ec692189"
+  },
+  "input_manifests": {
+   "block1": {
+    "path": "data/controlled/real_exposure_v01/manifest.json",
+    "sha256": "543e7286203f2b9e4a1049cc42086c9a33d044950b383e2aedfc0130df575fc3",
+    "worlds": "world_01..world_08"
+   },
+   "batch2": {
+    "path": "data/controlled/wiki_batch2_v01/manifest.json",
+    "sha256": "88925498748c73b9e734ef04bd6dd836285fb2f8c17796af42312fa12d0c1ebd",
+    "worlds": "world_09..world_16"
+   }
+  },
+  "learning_rate_pilot_result": {
+   "path": "evidence/TPAMI_LR_PILOT_RESULT_v01b.json",
+   "sha256": "078fdb49af78b8af6bd0fd5dd2910b48b855a3b8f8cbf03343480338f9103ba8",
+   "note": "its rule states that the selected learning rates apply to the dose study"
+  },
+  "main_grid_results": {
+   "chronos2": {
+    "path": "evidence/tpami_main_wiki_v01/chronos2/RESULT.json",
+    "sha256": "1fe35065f2161ba6bfc684c7f58f835036efdae18ad9c29e308c356c9fb218f1"
+   },
+   "timesfm25": {
+    "path": "evidence/tpami_main_wiki_v01/timesfm25/RESULT.json",
+    "sha256": "6859e41160f1c2523c0576981d308e88ca7431f63a5bca3c3af4a3a3b3336a4c"
+   }
+  },
+  "intensity_design": {
+   "path": "protocol/intensity_wiki_design_v01.json",
+   "sha256": "254d0563b1e9162e20338e25b237d830b0d722f6c0705220bafd0399658f94df"
+  },
+  "intensity_results": {
+   "chronos2": {
+    "path": "evidence/intensity_wiki_v01/analysis/chronos2/RESULT.json",
+    "sha256": "a618a57ae8b1dce7eef15338b62befbc4fb18c152349651b47b64de39f2f361a"
+   },
+   "timesfm25": {
+    "path": "evidence/intensity_wiki_v01/analysis/timesfm25/RESULT.json",
+    "sha256": "655050e7b9ce35de770adcf7bd8b2bc86b54c5f6e2b4b20cb76005611ac05a5b"
+   }
+  }
+ },
+ "worlds": "world_01..world_16 of the main grid. Evaluation units, similarity strata, exposure assignments, evaluation arrays and training seeds are those of the main grid and are not rebuilt. No data are requested.",
+ "families": [
+  "chronos2",
+  "timesfm25"
+ ],
+ "learning_rate": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06
+ },
+ "policies": {
+  "C": "control: every probe slot holds the placebo fragment (reserve page of the slot, same dates)",
+  "Z": "one member of every pair exposed (main grid)",
+  "Z_complement": "the other member of every pair exposed"
+ },
+ "phases": {
+  "exposure": {
+   "input_set": "B",
+   "steps": 96,
+   "learning_rate": "learning_rate of the family",
+   "description": "identical to the main grid batch for batch (input set B, the files of the main grid copied byte for byte): a fresh model of the family, AdamW, linear decay of the learning rate to zero over the 96 steps; the trained model is evaluated (checkpoint 0)"
+  },
+  "background": {
+   "input_set": "P",
+   "steps": 384,
+   "learning_rate": "learning_rate of the family",
+   "evaluated_after_steps": [
+    128,
+    256,
+    384
+   ],
+   "description": "continues from the weights at the end of the exposure phase in the same job, with a new AdamW optimizer with the settings of the main grid and a linear decay of the learning rate from learning_rate to zero over the 384 steps, without warm-up; the training seed of the world is set again before its first step, so the background phases of C, Z and Z_complement of a world differ only in the weights they start from"
+  }
+ },
+ "checkpoints": {
+  "k000": "end of the exposure phase",
+  "k128": "after 128 background steps (each background fragment seen once)",
+  "k256": "after 256 background steps (twice)",
+  "k384": "after 384 background steps (three times; end of the job)"
+ },
+ "input_sets": {
+  "B": "the files of the main grid, copied byte for byte (train.npz and schedule.json of C, Z, Z_complement); as input set B of the exposure-strength study",
+  "P": "fragments: the background blocks (ids 0..63 of C, reserve pages, window train_background_reserve of 2024) of world_01..world_16 in this order, 1,024 fragments (id 64 j + i is fragment i of the block of the j-th world); the same file for every policy of a world. Three rounds; round r is rng([master_seed, 41, world index, r]).permutation(1024), cut in that order into 128 batches of 8; 384 steps; every fragment is presented three times."
+ },
+ "world_index": "world_01 has index 0 in every random key, as in the Block-1 design; the background blocks of all 16 worlds, the world's own included, form P for every world",
+ "background_material": "The further background fragments of a world are fragments of reserve pages of other worlds (windows train_background_reserve, 2024). Reserve pages are evaluation units of no world; the builder checks this by language and title and checks that the 1,024 background fragments of the 16 worlds are distinct. Worlds therefore share part of their dilution material; evaluation units and exposure assignments stay disjoint across worlds.",
+ "leak_checks": [
+  "input set B: the leak checks of the main grid and of the exposure-strength study (copies of the pinned files, checked against their SHA-256)",
+  "input set P: no fragment contains a 16-day window byte-identical to any pre, post_near or post_far target of any evaluation unit of the 16 worlds",
+  "input set P: every batch holds eight distinct fragment ids, every fragment is presented exactly three times, and the file is the same for C, Z and Z_complement of a world",
+  "no page that supplies background material is an evaluation unit of any of the 16 worlds; the 1,024 background fragments are distinct"
+ ],
+ "training": "the recipe of the main grid (AdamW without fusion, weight decay 0, betas (0.9, 0.999), eps 1e-8, gradient clipping 1.0, linear decay to zero without warmup over the steps of the phase, batch 8, FP32, native training loss of the family, training seed of the world); a fresh model of the family at the start of the exposure phase; the background phase continues from its final weights with a new optimizer and a new schedule",
+ "evaluation": "as the main grid: base model F and every trained model on the 64 units x 3 periods, context 128, horizon 16, native median of the family, at the four checkpoints. TimesFM 2.5: the states after 128 and 256 background steps are copied to host memory and evaluated after the background phase, the final state directly; Chronos-2: the model is saved after 128, 256 and 384 background steps and each saved model is reloaded through the native pipeline for its evaluation, as the main grid reloads a trained model; the reloaded state must equal the saved state",
+ "models": "per world and family three jobs (C, Z, Z_complement), each an exposure phase of 96 steps and a background phase of 384 steps with four evaluated states; 96 jobs and 384 evaluated states in total, and F for every world and family",
+ "sessions": {
+  "definition": "chronos2_per_a (world_01..08), chronos2_per_b (world_09..16), timesfm25_per_a (world_01..16). A session holds every policy and checkpoint of its worlds.",
+  "order": "the gate of the family (TimesFM 2.5; the notebook runs the Chronos-2 gate), F for every world of the session, then for each world in ascending order the jobs of C, Z and Z_complement, then one repeat of the session's first training job",
+  "runner": "scripts/run_persistence_wiki_v01.py, which calls the frozen execution code of the main grid (scripts/run_tpami_lr_pilot_v01b.py) for the exposure phase as it is, and a background phase written for this study: for TimesFM 2.5 a copy of the frozen training loop (train_steps_guarded) that also copies the state after the listed steps, for Chronos-2 the frozen native training path with a callback that saves the model after the listed steps; every difference from the frozen code is listed and tested",
+  "notebooks": "one Colab notebook per session, from the bundle builder of this study (the builder of the exposure-strength study with the runner, inputs and sessions of this study)"
+ },
+ "gpu": "NVIDIA A100-SXM4-40GB or NVIDIA A100-SXM4-80GB, one model per session, recorded in every job record",
+ "failure_policy": "a non-finite loss, gradient norm, state or prediction in the exposure phase ends the job with status nonfinite and no background phase; in the background phase it ends the job with status nonfinite, the checkpoints completed before it are evaluated and kept, and the later ones are missing. A checkpoint without its control and its policy models in a world is undefined in that world; pooled values use the worlds where it is defined and report the number excluded. Other failures stop the session; completed jobs are kept; the session is not rerun, reseeded or reordered without a written amendment.",
+ "analysis": {
+  "per_checkpoint": "the scoring of the main grid (scripts/score_tpami_wiki_v01.py) and the estimands of the registered analysis plan (protocol/tpami_analysis_plan_v01.json), applied per family and checkpoint to the control at that checkpoint and to the Z and Z_complement models at that checkpoint, with the base model F; primary metric: scaled MAE with the frozen lag-7 scale. Pooled quantities as in the exposure-strength study: ratios of means over every defined world-and-policy record of Z and Z_complement of the 16 worlds: tau, sigma_X (equal to sigma_sib under these policies), lambda_X = sigma_X / tau, Ghat and recovery_G = Ghat / tau; lambda_X also within the highest similarity stratum",
+  "comparisons": "each of the checkpoints k128, k256 and k384 against k000 on the same worlds: ratio tau(k) / tau(k000); difference of lambda_X; difference of recovery_G. Intervals: the world bootstrap of the analysis plan (10,000 draws, both batches of worlds resampled; 2.5% and 97.5% quantiles), with the pooled quantities of both checkpoints recomputed in every draw from the same resampled worlds; a draw in which a quantity is undefined is dropped and counted",
+  "readings": {
+   "applies_to": "difference of lambda_X (all units) and difference of recovery_G, per family and checkpoint k128, k256, k384 against k000",
+   "changed": "the interval of the difference excludes 0",
+   "stable": "the interval of the difference lies inside [-0.10, 0.10] for lambda_X or inside [-0.15, 0.15] for recovery_G",
+   "both": "each criterion is applied on its own; an interval that excludes 0 and lies inside the margin meets both and is reported as changed_within_stable_margin",
+   "undetermined": "every remaining case, and every interval for which a draw was dropped",
+   "no_detectable_exposure_effect": "if the interval of tau at the checkpoint includes 0, its ratios are not read",
+   "primary": "the readings at k384; those at k128 and k256 are reported as the course",
+   "summary": "per family and quantity the reading at k384 and the readings at k128 and k256"
+  },
+  "descriptive": "the ratio of tau, the highest stratum, the temporal and combined comparisons of the main-grid tables, the secondary metric and the lag-1 scale are reported without readings",
+  "baseline_reproduction": "the predictions at k000 are compared with those of the main grid for the same family, world and policy; the result is reported and is not a condition for the analysis"
+ },
+ "stated_before_the_runs": "No expectation is stated for the direction. If the change that exposure leaves lies mainly in directions that the exposed units and their siblings share, further training dilutes both alike and lambda_X stays; if the improvement of the siblings is more easily overwritten, the spillover decays faster than tau. The readings are applied as written whatever they show.",
+ "prior_contact": "The 16 worlds are those of the main grid, whose results for both families are known (base.main_grid_results), as are those of the exposure-strength study (base.intensity_results). No model has been trained further after the exposure phase on any world of this study.",
+ "order": [
+  "input builder, runner, bundle builder and their tests are written; the engineering rehearsal (rehearsal) is run",
+  "this design, these scripts and the manifest of the inputs are frozen together (first freeze record); the session bundle is built from them",
+  "the session verifier and the analysis script are written, tested on synthetic predictions and on the records of the rehearsal, checked on the registered main grid (dry run), and frozen with their own record (second freeze record); the analysis script implements the item analysis of this design and nothing else",
+  "registration on OSF; no training session before it is in effect",
+  "training sessions",
+  "verification of every session, the analysis run once, independent recomputation"
+ ],
+ "interpretation": "The size of tau at a checkpoint follows from the strength of the exposure and of the further training and is not a finding. The findings are how lambda_X and recovery_G change as training continues on other data. The study speaks for continued training followed by training on other data at these strengths; it is offered as support for, not as proof of, extrapolation to pretraining.",
+ "rehearsal": "engineering rehearsal, not evidence: world pilot_01 of the learning-rate pilot (reserve pages only; no evaluation unit of the study), control policy only, input set B of pilot_01 and input set P built with world key 16; sessions chronos2_per_rehearsal and timesfm25_per_rehearsal (environment variable PERSISTENCE_REHEARSAL=1): gates, F, the control job and one repeat. No exposure effect can be formed from it. It checks that the two phases and the four evaluations run, that the exposure phase equals the job of the learning-rate pilot on the same world bit for bit, and that the repeat is identical.",
+ "frozen_utc": "2026-11-26T05:42:53.099961+00:00"
+}

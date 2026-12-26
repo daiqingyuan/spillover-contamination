@@ -1,0 +1,180 @@
+{
+ "record_id": "station_same_date_freeze_record_v01",
+ "created_utc": "2026-11-26T13:01:13.272836+00:00",
+ "status": "frozen_before_any_training_job_of_the_study",
+ "design": {
+  "path": "protocol/station_same_date_design_v01.json",
+  "sha256": "1fbe92534121f38e94a1a7695b0800b32e9705884556f4bb01a71b1f92443f41"
+ },
+ "input_builder": {
+  "path": "scripts/prepare_station_same_date_v01.py",
+  "sha256": "d347115d26932a0d10bdfd8130e4766ce08c562d9042dbc479770dcdafc98bdf"
+ },
+ "runner": {
+  "path": "scripts/run_station_same_date_v01.py",
+  "sha256": "0d757d5ba9e32c4501ad72b10644f469220fe5081cf47341d836b039d75cc43b"
+ },
+ "bundle_builder": {
+  "path": "scripts/build_station_same_date_colab_v01.py",
+  "sha256": "de363c0a5012dfc4fd8d3000c4eced9d805980f313e3244ad3c3e24e84df67cc"
+ },
+ "inputs": {
+  "usgs": {
+   "path": "data/domains_v02/usgs/same_date_v01",
+   "manifest_sha256": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9",
+   "files": 110,
+   "world_keys": [
+    "world_05",
+    "world_07",
+    "world_08",
+    "world_09",
+    "world_10",
+    "world_11",
+    "world_12",
+    "world_13",
+    "world_14",
+    "world_15",
+    "world_16"
+   ],
+   "replaced_slots": {
+    "world_05": 25,
+    "world_07": 8,
+    "world_08": 8,
+    "world_09": 6,
+    "world_10": 5,
+    "world_11": 5,
+    "world_12": 4,
+    "world_13": 5,
+    "world_14": 8,
+    "world_15": 10,
+    "world_16": 8
+   },
+   "excluded_worlds": [],
+   "npz_containers_equal_to_the_formal_build": true,
+   "python": "3.10.12",
+   "numpy": "2.2.6"
+  },
+  "ghcn": {
+   "path": "data/domains_v02/ghcn/same_date_v01",
+   "manifest_sha256": "bd37ded12683978504d7f772314e8acb49bd661cd49acf67d1ee316a123c3ee4",
+   "files": 80,
+   "world_keys": [
+    "world_05",
+    "world_06",
+    "world_07",
+    "world_08",
+    "world_09",
+    "world_10",
+    "world_11",
+    "world_12"
+   ],
+   "replaced_slots": {
+    "world_05": 33,
+    "world_06": 20,
+    "world_07": 13,
+    "world_08": 13,
+    "world_09": 6,
+    "world_10": 10,
+    "world_11": 6,
+    "world_12": 12
+   },
+   "excluded_worlds": [],
+   "npz_containers_equal_to_the_formal_build": true,
+   "python": "3.10.12",
+   "numpy": "2.2.6"
+  }
+ },
+ "inputs_manifest_sha256": {
+  "usgs": "536679a8b71bd4c1859306a4a9250f925510736bf0fc6b3feca356c6c06dbfb9",
+  "ghcn": "bd37ded12683978504d7f772314e8acb49bd661cd49acf67d1ee316a123c3ee4"
+ },
+ "files": {
+  "scripts/prepare_station_same_date_v01.py": "d347115d26932a0d10bdfd8130e4766ce08c562d9042dbc479770dcdafc98bdf",
+  "scripts/run_station_same_date_v01.py": "0d757d5ba9e32c4501ad72b10644f469220fe5081cf47341d836b039d75cc43b",
+  "scripts/build_station_same_date_colab_v01.py": "de363c0a5012dfc4fd8d3000c4eced9d805980f313e3244ad3c3e24e84df67cc",
+  "scripts/run_tpami_domain_v01.py": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b",
+  "scripts/run_tpami_lr_pilot_v01b.py": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161",
+  "scripts/tpami_model_adapters_v01.py": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7",
+  "scripts/controlled_training_cuda_runtime.py": "72c3d29c89bf80d1fb0f48587965a6e165064ef02e8f441d9d0f1af989b420ea",
+  "scripts/smoke_real_exposure_cuda_v01.py": "0b5c0361ffba1dfe1b2d7b18f31b2b830cbccb448c5b89833e14a0b023096536",
+  "scripts/prepare_station_worlds_v01.py": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8",
+  "scripts/prepare_station_worlds_v02.py": "e371e8ab85279b2fb3f95ddd1bef83d9b1400ccc722bb73d70146d2e3c41512b",
+  "scripts/station_second_attempt_v01.py": "c82aed64be853d42236b208bb1c5fae1dfa990a273ccdf0cdf7f75203da88f6c",
+  "scripts/ghcn_static_source_v01.py": "f0cfd37718280f849e17de82cdf20771d101309e60763508b3efaa83c18cb2e9",
+  "scripts/build_tpami_domain_colab_v01.py": "b28956387ae30a0d3a486d4ea9afa9fd7ea9c53abadff6f8e96f9c9b75325077",
+  "scripts/build_tpami_main_wiki_colab_v01.py": "21b9812590ba317ec5edf1299c6f29bef6091e683e7b2f43df24c704bac45661",
+  "scripts/build_tpami_lr_pilot_colab_v01.py": "caecc7a7d32168983fecd35fe2c085586aa517abe4a2587e5ebc3b9dc588084a",
+  "scripts/score_tpami_wiki_v01.py": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92",
+  "scripts/analyze_tpami_domain_v01.py": "8b8271bbe3769c7867fb3dce183b0fe89cda95fbfe1bf3ed849b763b40f90f5c",
+  "scripts/verify_tpami_domain_session_v01.py": "ed1723b946b7479eae1bfb1fe05aaba4066f6dbb1bd41fe098a886a87f09fd8a",
+  "scripts/test_prepare_station_same_date_v01.py": "d6a4d0e428fa9299ae1d2be5c052fce2195dd1b2727e8bc0aa12be25d965031d",
+  "scripts/test_run_station_same_date_v01.py": "e73b939e21280022e93d8ba6fc98ce2cc0fd53bd94b22be35ddf539e6d9d6507",
+  "scripts/test_build_station_same_date_colab_v01.py": "59797110bc81a284065a1365761bdaeac1c0f4a30505b3b10a77e2e90c3dff09",
+  "scripts/freeze_station_same_date_v01.py": "0b54877b6ba565d58aa4e4971319f01f401403164130c73175a8ef07f6844acc",
+  "scripts/test_freeze_station_same_date_v01.py": "9f78e415cf322229a5a4ca1fead7b9106eabcabd1145e121662a177559c6bdf9"
+ },
+ "base": {
+  "domain_runs_design": {
+   "path": "protocol/tpami_domain_runs_design_v01.json",
+   "sha256": "371e866bca4c1db5d8e2838716fb28744f1115689deb957cfb08856a2adb5b52"
+  },
+  "domain_runs_freeze_record": {
+   "path": "protocol/tpami_domain_runs_freeze_record_v01.json",
+   "sha256": "ec63179addefb8a7cfaaf8394a179cbd01cdbf65ff65820f326daad73f16febe"
+  },
+  "analysis_plan": {
+   "path": "protocol/tpami_domain_analysis_plan_v01.json",
+   "sha256": "ed549f75f6fccc68f7f07fbf539029b683b04bd30f44750398b3039742438d96"
+  },
+  "second_attempt_rules": {
+   "path": "protocol/station_second_attempt_v01.json",
+   "sha256": "28488b0a1a31694138e8ef355b3c8b817b2eb7ac0fa16889e057bac47cae31a0"
+  },
+  "world_builder": {
+   "path": "scripts/prepare_station_worlds_v01.py",
+   "sha256": "225923e7e8deb1ed792bb65dcc47073a8585f09f288d8005521b4726bb67ddc8"
+  },
+  "second_attempt_builder": {
+   "path": "scripts/prepare_station_worlds_v02.py",
+   "sha256": "e371e8ab85279b2fb3f95ddd1bef83d9b1400ccc722bb73d70146d2e3c41512b"
+  },
+  "domain_runner": {
+   "path": "scripts/run_tpami_domain_v01.py",
+   "sha256": "0ccde1544c2905969f79b835f3a2a9e351dbf5110fefa354e349972a4be3bc8b"
+  },
+  "execution_core": {
+   "path": "scripts/run_tpami_lr_pilot_v01b.py",
+   "sha256": "4b8ca62c9fd19f5cc845586230018fb0cd83729ee45f527817672f5a4339d161"
+  },
+  "adapters": {
+   "path": "scripts/tpami_model_adapters_v01.py",
+   "sha256": "506519fe2a645b18c659d09cc0a686c159b57fbf63e21e60d986c6dda329a4c7"
+  },
+  "scorer": {
+   "path": "scripts/score_tpami_wiki_v01.py",
+   "sha256": "e6f2250593e933d1cd2d3b0525d18407bf07e8f7c81780005a28f8e38620ee92"
+  },
+  "domain_analysis_script": {
+   "path": "scripts/analyze_tpami_domain_v01.py",
+   "sha256": "8b8271bbe3769c7867fb3dce183b0fe89cda95fbfe1bf3ed849b763b40f90f5c"
+  },
+  "note": "None of these files is changed. The registered designs of the station domains, their worlds, their analysis plan and their results stay as they are."
+ },
+ "learning_rates": {
+  "chronos2": 1e-06,
+  "timesfm25": 1e-06,
+  "moirai2": 1e-05,
+  "tirex": 1e-05
+ },
+ "tests": {
+  "command": "python3 -B -m pytest -q -p no:cacheprovider scripts/test_prepare_station_same_date_v01.py scripts/test_run_station_same_date_v01.py scripts/test_build_station_same_date_colab_v01.py",
+  "summary": "28 passed in 29.03s"
+ },
+ "state_at_freeze": {
+  "training_jobs": "none: no same-date model of a new world was trained",
+  "exports": "none",
+  "session_bundle": "not built"
+ },
+ "second_record": "the session verifier and the analysis script are frozen with protocol/station_same_date_analysis_freeze_record_v01.json before any export of a session is opened",
+ "note": "Frozen before any training job of the study. The input builder refuses a design other than DESIGN_SHA; the runner refuses real jobs unless the design equals DESIGN_SHA and the manifest of the same-date inputs of the domain equals INPUTS_SHA, and checks every input file against that manifest. The formal worlds are read through the loaders of the runner of the domain runs, with the pins of its frozen design."
+}

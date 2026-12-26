@@ -1,0 +1,109 @@
+{
+ "public_redaction": {
+  "note": "Public redacted version (2026-12-23). The original is not part of this release; its SHA-256 is original_sha256. Decisions are given by their content and date only. No rule, number or conclusion is changed.",
+  "original_sha256": "c215ff5042d17d39b0db6deff5599ff95c8397bda75f5005f3ebf15a6536226c",
+  "fields": [
+   "reason"
+  ],
+  "reason": "wording of decisions"
+ },
+ "design_id": "llm_module_lr_extension_design_v01",
+ "status": "frozen_before_extension_training",
+ "created_date_perth": "2026-11-12",
+ "purpose": "Two learning rates below the grid of the pilot are tried on the two stage-A worlds of the pilot, so that the learning rate of every family in the formal design is chosen by the rule of the pilot design from a grid whose lower end does not bind. Exploratory. Pilot articles (created in the second half of 2025) only; no text of a 2026 article is requested or read.",
+ "reason": "In the pilot the rule selected the smallest grid value (1e-7) for the three families. tau_rel at 1e-7 was -0.0077 (Qwen3), -0.0109 (EuroLLM) and -0.0213 (Granite) against tau_ref -0.0090: for two families every grid value gave a larger effect than the reference. Decision of 2026-11-12: 3e-8 and 1e-8 are added below the grid.",
+ "base": {
+  "pilot_design": "protocol/llm_module_pilot_design_v01.json",
+  "pilot_design_sha256": "e2c59d5e6546bd80c8589abd940ad319b6b5813b74481089143e751bff80bcc3",
+  "pilot_freeze_record": "protocol/llm_module_pilot_freeze_record_v01.json",
+  "pilot_freeze_record_sha256": "0f0279a3f38730047805eab6aad190dcd2169d439acf0a52b09cd3f22cb034b8",
+  "pilot_runner": "scripts/run_llm_module_pilot_v01.py",
+  "pilot_runner_sha256": "eeb109f832dab84e794745a452fec701735c43a603319858111ff9b4675b688d",
+  "pilot_verifier": "scripts/verify_llm_module_pilot_session_v01.py",
+  "pilot_verifier_sha256": "656a542ad0cbc2f174023aa50583c1c0049d2f43f645a23498b160eac9e5c9a5",
+  "worlds_manifest_sha256": "8d3f1c2bf631865508589b50f7b5bc7402ac0559c714402d4dcd386fefd5df95",
+  "pilot_g1_result": "evidence/llm_module_v01/pilot/analysis/G1_RESULT.json",
+  "pilot_g1_result_sha256": "e6e9e801a9ab19069462b872edbab3aa2e22886622c9de63526ea3ef9a37ae23"
+ },
+ "pilot_sessions": {
+  "qwen3_17b": {
+   "session": "qwen3_17b_pilot",
+   "run_id": "llm_pilot_qwen3_17b_pilot_v01_20261112T091923_352722Z",
+   "verification_record": "evidence/llm_module_v01/pilot/sessions/qwen3_17b_pilot_verification.json",
+   "verification_record_sha256": "c79c01c6597c901c142330a3be523b161084271873c10e282c07f95627cbb53c",
+   "selected_lr": 1e-07,
+   "tau_rel_at_selected": -0.00772223634487794
+  },
+  "eurollm_17b": {
+   "session": "eurollm_17b_pilot",
+   "run_id": "llm_pilot_eurollm_17b_pilot_v01_20261112T092213_953304Z",
+   "verification_record": "evidence/llm_module_v01/pilot/sessions/eurollm_17b_pilot_verification.json",
+   "verification_record_sha256": "c6a2f4a762661457f9a22a59c1548a1869618347120a0df3dfc5fc9547264ef1",
+   "selected_lr": 1e-07,
+   "tau_rel_at_selected": -0.010876106211818323
+  },
+  "granite4_1b": {
+   "session": "granite4_1b_pilot",
+   "run_id": "llm_pilot_granite4_1b_pilot_v01_20261112T093058_580042Z",
+   "verification_record": "evidence/llm_module_v01/pilot/sessions/granite4_1b_pilot_verification.json",
+   "verification_record_sha256": "4019f3cda4935f7017c66c043aa59df4c558dba0c45572dc71a376cccb77d7a7",
+   "selected_lr": 1e-07,
+   "tau_rel_at_selected": -0.02131429063048653
+  }
+ },
+ "grid_extension": [
+  1e-08,
+  3e-08
+ ],
+ "grid_union": [
+  1e-08,
+  3e-08,
+  1e-07,
+  3e-07,
+  1e-06,
+  3e-06,
+  1e-05
+ ],
+ "worlds": [
+  "pilot_01",
+  "pilot_02"
+ ],
+ "policies": [
+  "C",
+  "Z"
+ ],
+ "training": "every job calls run_model_job of the frozen pilot runner unchanged: the released weights (FP32) loaded again for every job, 96 steps, batches of 8 in 4 passes of 2, clipping 1.0, AdamW, learning rate lr * (96 - step) / 96, deterministic algorithms, the training seed and the schedule of the world, then the evaluation of the 64 units; families, revisions and weight pins are those of the pilot design",
+ "sessions": {
+  "names": "<family>_lrx, one Colab session per family, on one of the GPUs allowed by the pilot runner",
+  "jobs": [
+   "gate_<family>: the engineering gate of the pilot runner on pilot_01",
+   "f_eval_<family>_<world>: the released weights on the 64 units of pilot_01 and pilot_02",
+   "train_<family>_<world>_<policy>_x<i>: pilot_01 then pilot_02; i = 0 (1e-8) then 1 (3e-8); C then Z",
+   "train_<family>_pilot_01_C_x0_again: the first training once more (repeat within the session)",
+   "train_<family>_pilot_01_C_pilot_lr0: pilot_01, C at 1e-7, the job train_<family>_pilot_01_C_lr0 of the pilot session once more (repeat across sessions)"
+  ],
+  "jobs_per_session": 13,
+  "nonfinite": "a training with a non-finite loss or gradient norm ends with the status nonfinite and the session continues, as in stage A of the pilot"
+ },
+ "statistic": "for each of the two learning rates, tau_rel and control_ratio as defined in learning_rate_rule of the pilot design, from the C and Z trainings and the F evaluations of this session (primary loss)",
+ "selection": {
+  "rows": "seven rows per family in ascending learning rate: the two rows of this session and the five rows of the selection table in the verification record of the pilot session of the family (lr, complete, tau_rel, control_ratio)",
+  "rule": "select_learning_rate of the frozen pilot runner with tau_ref and control_ratio_max of the pilot design: a learning rate is admissible when its trainings are complete and control_ratio <= 1.10; among admissible learning rates with tau_rel < 0 the one minimising |ln(tau_rel / tau_ref)|, ties to the smaller learning rate; the flags no_detectable_effect and no_admissible_learning_rate as in the pilot design",
+  "consequence": "the selected learning rate of a family is its learning rate in the formal design and is written there before the formal design is frozen; a family flagged no_admissible_learning_rate does not enter the formal run",
+  "edge": "a selected value equal to the smallest of the seven is used as it is and reported as lying on the edge of the grid; the grid is not extended again",
+  "pilot_results": "the G1 decision of the pilot stands as made under the frozen pilot design at 1e-7; no spillover quantity is computed from the trainings of this extension, which use policy Z only"
+ },
+ "repeats": {
+  "within_session": "final state, step losses and evaluation arrays of the repeated first training must be identical bit for bit (required; the session stops otherwise)",
+  "across_sessions": "the initial state, the F evaluations of the two worlds and the training at 1e-7 are compared bit for bit with the verified pilot session of the family; reported with the largest difference of a unit loss, not a criterion; it informs the rule for repeats across the sessions of the formal run"
+ },
+ "integrity": "the session is verified locally against this design, the two runners, the bundle manifest and the pinned pilot worlds before any value is read: job list, hashes, GPU, weights, gate, batches, seeds, learning rates, evaluation arrays and unit losses recomputed from the token losses; the verification record of each session and the selection file are written once",
+ "limits": [
+  "two worlds (64 units exposed under Z in total), as in stage A of the pilot",
+  "at 1e-8 a share of the updates is at or below the rounding step of FP32 weights; this value serves as the lower bracket of the grid",
+  "the rows of the five larger learning rates come from the pilot session, the two smaller ones from this session; every tau_rel compares C and Z of one session"
+ ],
+ "status_of_results": "exploratory; the formal run alone is confirmatory",
+ "public_release": "as in the pilot design",
+ "frozen_utc": "2026-11-12T13:22:15.505724+00:00"
+}

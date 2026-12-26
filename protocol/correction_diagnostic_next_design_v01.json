@@ -1,0 +1,154 @@
+{
+  "created_utc": "2026-11-06T00:56:11.249749+00:00",
+  "status": "diagnostic_design_proposal_not_execution_frozen",
+  "role": "post_hoc_development_and_problem_reproduction",
+  "objective": "separate reproducibility/optimization variation from same-state remote-identity and macro-composition changes",
+  "scientific_target_unchanged": "Original Z/complement finite own-pre effect relative to C; any P-conditional contrast labeled separately",
+  "old_trial_gate_changed": false,
+  "new_worlds_generated": false,
+  "new_model_execution": false,
+  "drive_uploaded": false,
+  "colab_started": false,
+  "stage_A": {
+    "priority": 1,
+    "role": "targeted engineering/mechanism reproduction; selected because base02 exposed both known failure modes, not independent confirmation",
+    "base_worlds": [
+      "base_02"
+    ],
+    "G_cells": [
+      "world_03",
+      "world_04"
+    ],
+    "policies": [
+      "C",
+      "E_original",
+      "E_complement",
+      "E_P0",
+      "E_block",
+      "E_block_complement"
+    ],
+    "new_repeats": [
+      "same configuration and original training seed repeat A",
+      "same configuration and original training seed repeat B",
+      "one fresh paired training seed shared by all policies, only after same-seed gate passes"
+    ],
+    "new_trained_models": 36,
+    "updates_per_model": 96,
+    "total_updates": 3456,
+    "old_runs_used_as_read_only_reference": true,
+    "scientific_inputs": "same prepared data,fragment order,base weights,optimizer config,dtype and hardware contract; only repetition ID and declared training RNG seed differ",
+    "same_seed_pairs": "All pairs among original,A,B; report per policy,family and G, not only grand average",
+    "proposed_engineering_gate": {
+      "metric": "pre scaled per-unit loss difference RMS for exact same-policy,same-seed repeats",
+      "max_policy_family_cell_at_most": 0.001,
+      "relation_to_old_mapping_threshold": "one fifth of prior .005 threshold; proposed engineering tolerance, not statistical power or new success claim",
+      "failure": "stop causal attribution and diagnose execution variability before expanding"
+    },
+    "distinct_seed_role": "sensitivity to dropout/optimization trajectory, not numerical floor; only two seed values in this phase, no reliable variance/power claim",
+    "same_seed_variation_not_subtracted_from_old_gate": true,
+    "execution_order": [
+      {
+        "stage": "A1",
+        "new_models": 24,
+        "total_updates": 2304,
+        "role": "same-configuration/same-seed repeats first"
+      },
+      {
+        "stage": "A2",
+        "new_models": 12,
+        "total_updates": 1152,
+        "role": "fresh training seed only after A1 passes"
+      }
+    ],
+    "diagnostics_additional": [
+      "native prediction RMS and max absolute differences",
+      "trained-state hashes and output identity",
+      "actual GPU model/driver/build/version records and cross-session differences"
+    ],
+    "scope_limit": "A covers only base02 and six chosen policies including P0; it does not estimate a universal floor for P1-P3,new panels or other bases; same GPU model does not mean same physical card",
+    "environment_boundary": "Require same exact GPU model/build and record driver; driver/version differences are separate operational differences, not silently pooled as same-environment numerical noise"
+  },
+  "stage_B": {
+    "priority": 2,
+    "condition": "A1 same-configuration/same-seed loss tolerance passes; A2 trajectory sensitivity described",
+    "design": "two independently randomized complete four-policy P-like panels with identical pair-state histogram in every family; each unit sees every local state once per panel, giving two same-state observations with changed remote identities",
+    "fixed_unit_saturation": 0.5,
+    "fixed_double_pair_fraction": 0.25,
+    "pair_counts_per_family_00_01_10_11": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "comparisons": "same unit,state,G,training seed and macro histogram across panels; report loss and prediction RMS,periods,families and signed cancellation",
+    "target": "conditional stability test only; not original Z effect identification",
+    "failure": "If repeat noise small but same-state variation remains material, reject twin-only mapping and pursue broader exposure map/partial identification rather than local00 calibration",
+    "sample_budget_not_frozen": true,
+    "paired_training_seeds_at_least": 3,
+    "within_panel_exact_repeat_controls": "Carry same-configuration/same-seed controls for new panel policies; do not transfer P0-only floor to every P/Q model",
+    "proposed_operational_gates": {
+      "same_policy_loss_rms_at_most": 0.001,
+      "same_state_different_remote_loss_rms_at_most": 0.005,
+      "scope": "per G and overall/four families, report seed-specific and aggregate values; proposal, not execution frozen or statistical guarantee",
+      "native_prediction_diff_also_reported": true,
+      "no_noise_variance_subtraction": true
+    }
+  },
+  "stage_C": {
+    "priority": 3,
+    "optional": true,
+    "condition": "Only after noise and fixed-composition diagnostics justify a stated response model",
+    "design": "factorial unit saturation p by double-pair fraction d, with all four local states supported",
+    "grid": [
+      {
+        "p": 0.375,
+        "d": 0.125,
+        "counts": [
+          3,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "p": 0.375,
+        "d": 0.25,
+        "counts": [
+          4,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "p": 0.5,
+        "d": 0.125,
+        "counts": [
+          1,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "p": 0.5,
+        "d": 0.25,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "count_unit": "counts per family of8twin pairs ordered00,01,10,11",
+    "C_role": "held validation reference, not fitted correction target",
+    "limitation": "Finite grid identifies only explicitly assumed response terms; arbitrary global saturation effect remains unidentifiable without additional structure; endpoint original Z p=.5,d=0 lacks00 support"
+  },
+  "critical_geometry": {
+    "identity": "n00=n11 at p=.5; in general pi00=1-2p+d,pi11=d,pi01+pi10=2p-2d",
+    "original_Z": "p=.5,d=0 cannot have any00 while preserving macro composition",
+    "selection_warning": "Do not replace original Z target by P target and call it successful correction"
+  },
+  "decision": "Select A then B as the next diagnostic sequence; C conditional. No new correction benchmark or large fresh-world validation yet."
+}

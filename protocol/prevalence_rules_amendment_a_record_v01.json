@@ -1,0 +1,64 @@
+{
+ "record_id": "prevalence_rules_amendment_a_record_v01",
+ "created_utc": "2026-11-23T18:54:36.933098+00:00",
+ "amends": {
+  "freeze_record": {
+   "path": "protocol/prevalence_rules_freeze_record_v01.json",
+   "sha256": "3c74961ed699cfdb31d34c74e929707be366f0df20c45cca0f15c65c5ea30f54"
+  },
+  "registration_record": {
+   "path": "protocol/prevalence_rules_registration_record_v01.json",
+   "sha256": "381c8ae3b383fa01a5ac13facd310beb6e0dcfd24487b7f28bf1e90f5654b620",
+   "url": "https://osf.io/9e4ng"
+  }
+ },
+ "texts": {
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_A_v01.md": "160eb7592e6a993bd8d1df1b86e3ff8528b3494c95ea287a831339ecff89d02b",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_AMENDMENT_A_v01_en.md": "177c9a8cb7eba1fd627deb898d7e87d94bbe0a0aef5612e70cfa2aa023e3f90f"
+ },
+ "scripts": {
+  "scripts/prevalence_engine_v01.py": {
+   "frozen": "7a45c8bd3d2661d41667a0777709d46994d180b15fb5911b130c27817f82b0e8",
+   "amended": "dd1410d140e5b09036885943b14b2fa05a8ce0436088c02f81d1df4011330b72"
+  },
+  "scripts/prevalence_run_v01.py": {
+   "frozen": "80133d38ef69f88c784bb154e33178f9d928dda0232da4404e2440cba5c7d928",
+   "amended": "07f8d5d91f9d7d8da8abda4e58dd1d35d685a79359fd552ce548a3828a4037fa"
+  }
+ },
+ "tests": {
+  "scripts/test_prevalence_engine_v01.py": {
+   "frozen": "bfeab3d7b554f9bf0b376b02fc785136ad16be8d0dbc1d06c7999b65584f5ce8",
+   "amended": "6968f4104540e64446d041aa13425ba252a328031f492f2de32559e06d12b8d4"
+  },
+  "scripts/test_prevalence_run_v01.py": {
+   "frozen": "acf0e18c182204e03541162a92bbb44cd314d9ee3f56745420b004c8a78b222d",
+   "amended": "068fe2014796d4294f403aaf6250709f8bbae606ded96409cd054a8e96f4498d"
+  }
+ },
+ "as_frozen": {
+  "evidence/prevalence_v01/rules_v01/as_frozen/prevalence_engine_v01.py": "7a45c8bd3d2661d41667a0777709d46994d180b15fb5911b130c27817f82b0e8",
+  "evidence/prevalence_v01/rules_v01/as_frozen/prevalence_run_v01.py": "80133d38ef69f88c784bb154e33178f9d928dda0232da4404e2440cba5c7d928",
+  "evidence/prevalence_v01/rules_v01/as_frozen/test_prevalence_engine_v01.py": "bfeab3d7b554f9bf0b376b02fc785136ad16be8d0dbc1d06c7999b65584f5ce8",
+  "evidence/prevalence_v01/rules_v01/as_frozen/test_prevalence_run_v01.py": "acf0e18c182204e03541162a92bbb44cd314d9ee3f56745420b004c8a78b222d"
+ },
+ "unchanged": {
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01.md": "192c155092a8dcb141241d81e0ce131abcde5b284d2c6a45238ea1b25e45c55d",
+  "protocol/PREVALENCE_CLASSIFICATION_RULES_v01_en.md": "e6a35213e7f4dccfe315dd262b92b5d1556cb8bfd75e042342876898e912f4b0",
+  "scripts/prevalence_rules_v01.py": "59097f45ea40c8c213436f1113a2026346836f75d727d89425be5cf41ff5cd53",
+  "scripts/prevalence_inputs_v01.py": "230122c0cc30a63d4a68ccb3f7eeb953ac42120d0ab3bf0ceeeaaa9ebd36bb86"
+ },
+ "recorded": {
+  "scripts/record_prevalence_rules_registration_v01.py": "b5c1cc96428d469fcc95c95c6be34d45cf91246b2666403ed911bbb567d39268",
+  "scripts/test_record_prevalence_rules_registration_v01.py": "7ca1ad1e583fd23c5340d5bb9d9ac82dcde983e142a1b6fa295b35a1253e98da",
+  "scripts/amend_prevalence_rules_v01.py": "866de6fbad3d3f30948b7e6790bf69f68bc847232a6859a5fb84a144f8979644",
+  "scripts/test_amend_prevalence_rules_v01.py": "e5bb321a8c67c23cae5edc02dd250746ab03869a9943f721e50f0cebc32dd5fd",
+  "evidence/prevalence_v01/rules_v01/TESTS_AMENDMENT_A_v01.log": "75a80df23ef738225dd82ded3ab774d8cc2892bbe97beafe9c1e7dc4e57d5316"
+ },
+ "decision": "2026-11-24: the similarity of every evaluation series with siblings (design question 2 and statistics.similarity_distribution) is computed before any run on real data (amendment A), and amendment A is registered on OSF as the twelfth addendum, submitted by the author.",
+ "before_the_run": [
+  "register amendment A on OSF (twelfth addendum) and write its registration record protocol/prevalence_rules_amendment_a_registration_record_v01.json",
+  "run scripts/prevalence_run_v01.py on the round-2 consensus coding"
+ ],
+ "note": "Amendment of the frozen implementation, before any identification, classification or similarity computation on real data. Both versions of the amended scripts are kept. verify_amended() checks the frozen texts, the scripts not amended, the amended scripts, the amendment texts and the as-frozen copies."
+}

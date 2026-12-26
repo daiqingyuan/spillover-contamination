@@ -1,0 +1,74 @@
+{
+ "addendum": "fifteenth addendum to osf.io/f8up7: the language-model module with ten times the learning rates (E4), before any emulation or training",
+ "this_addendum": 15,
+ "earlier_addenda": [
+  "dyg8e",
+  "hkcs6",
+  "gfn5z",
+  "twqfg",
+  "2pk5x",
+  "fgmcu",
+  "suy6g",
+  "bm6k2",
+  "btqaw",
+  "2eqj4",
+  "9e4ng",
+  "y42m7",
+  "5dcxg",
+  "urhs2"
+ ],
+ "osf_folder": "addendum_llm_strength_v01",
+ "zip": {
+  "name": "Llm_strength_addendum_v01.zip",
+  "sha256": "e66e30d6b0fbaf6a06693eae34257c633ec0c0f1d15550cd3a471dc6394b2d4a",
+  "bytes": 101513,
+  "members": 24
+ },
+ "design_sha256": "1e1fd82f57edb75c07932d212d223c3063a4527daaea264c0fab25edb5fd99df",
+ "freeze_record_sha256": "75377ae98ea68cd369822855a20f8ff180faa6f90f638589d1e9c90e4415dc2e",
+ "frozen_utc": "2026-11-25T02:59:10.641229+00:00",
+ "derivation_sha256": "0d6ac4784b0fa9d5c6b88542107eb766ac5b468c3daf6e50f11d99f070ed2486",
+ "bundle": {
+  "zip": "pretraining_exposure_llm_strength_emulation_v01.zip",
+  "sha256": "de4246765ddee727ed20d136934715cf3ff4296679d9882ee7df4e61c7785431",
+  "manifest_sha256": "5d8f6b8159094261181e183b7df71ed2ecbf18a679b8f892a4e98397033d7a40",
+  "notebooks": {
+   "124_colab_llm_strength_qwen3_17b_emu_a_v01.ipynb": "3b824b45d5a6d2024ab7a807679491a06c3967eabfc5d3338a13ebd23c7f5d11",
+   "125_colab_llm_strength_qwen3_17b_emu_b_v01.ipynb": "6e1041518f62e9309a0aad8d440f3dd1445ec6d7681de6879920d78b6cb94252",
+   "126_colab_llm_strength_eurollm_17b_emu_a_v01.ipynb": "d76e870d75e6744084d9da424b595ef4d5a9d60a2f4dd9359a11c0ef24b17cca",
+   "127_colab_llm_strength_eurollm_17b_emu_b_v01.ipynb": "be613ae318bbe817b503c330278d59112eb4763d78151bbbc400b204907bbfe2",
+   "128_colab_llm_strength_granite4_1b_emu_a_v01.ipynb": "7d3770eb8dc187a9bda57b20ceb1d89e48da7ba8a84b44dff5e23b57a4c4e1ba",
+   "129_colab_llm_strength_granite4_1b_emu_b_v01.ipynb": "bcd14cac71b804b93366c73e771d5e70c5b26601703b93ae5744a025eb99052e"
+  }
+ },
+ "texts_sha256": {
+  "README.md": "b3db1b0f5c2707c3e71da9d472b4aea1c9ff844075c624767af2ca826d733536",
+  "OSF_ADDENDUM_TEXT_en.md": "9687a0a19279b0a3894d1c46014f9d07e9dd5d68b2e75db315a5ffd1e0b26ebf"
+ },
+ "files": {
+  "dist/START_HERE_LLM_STRENGTH_EMULATION_v01.txt": "f473543c8887a75ab84b7f576eaac7cc0440fa17ebd7233b066d2db8d9cf061a",
+  "dist/llm_strength_emulation_bundle_manifest_v01.json": "5d8f6b8159094261181e183b7df71ed2ecbf18a679b8f892a4e98397033d7a40",
+  "protocol/LLM_STRENGTH_DESIGN_DRAFT_v01.md": "06f94d32ccb627a34148c6518cd168585dd505636ebdec1bfcc6fe0ae9651aa8",
+  "protocol/llm_module_strength_design_v01.json": "1e1fd82f57edb75c07932d212d223c3063a4527daaea264c0fab25edb5fd99df",
+  "protocol/llm_module_strength_freeze_record_v01.json": "75377ae98ea68cd369822855a20f8ff180faa6f90f638589d1e9c90e4415dc2e",
+  "protocol/llm_strength_derivation_v01.json": "0d6ac4784b0fa9d5c6b88542107eb766ac5b468c3daf6e50f11d99f070ed2486",
+  "scripts/analyze_llm_module_strength_v01.py": "2127f296e3ebf5f6be72f48798778477c71379c049f393fb7075fdd19ac3d95b",
+  "scripts/build_llm_module_strength_colab_v01.py": "6c2d445e024a711c1e34999e78b10998e3cb2139a2e4b7546531b5ea3424f535",
+  "scripts/compare_llm_module_strength_predictions_v01.py": "204223b818d593561b385d35bd9b6a372497e0b6a573fb38f61f33e1676a852b",
+  "scripts/compare_llm_strength_with_formal_v01.py": "00e38d2228bdd15a4e65b3dff1f5ba3f0881b471295875ddb88f81d8c145cde2",
+  "scripts/derive_llm_strength_v01.py": "4f1cd1e41579de0c311983234cc4fde8acca3b38e2877c3ad526b17ab651b662",
+  "scripts/freeze_llm_module_strength_v01.py": "3a8e5346e69bd543f1a81d86d14d6cb8e0253ef50d423d7b8f7f3a339d127614",
+  "scripts/repack_llm_module_strength_mirror_v01.py": "74e20d1bd3aa8fe5d3b461a1618e803b98bbc6377df4f0aa16974b8b46c2537b",
+  "scripts/run_llm_module_strength_v01.py": "0f4a425204a2e46290fade610516ca47a60f3174d45493417b4b93950971a531",
+  "scripts/test_analyze_llm_module_strength_sessions_v01.py": "4c8730519056ad65fe045c8c3c4f045597944c6496716cf17d72228f5989f652",
+  "scripts/test_analyze_llm_module_strength_v01.py": "0ccd932b162fa5f3ab3d29e8ed319df8aa7f38bdece65ffcb6184c5287695d39",
+  "scripts/test_build_llm_module_strength_colab_v01.py": "b0af881b8f77552cfd346dd3a45f8b1e7d4987d5ca11024cf62306678f03c66b",
+  "scripts/test_compare_llm_module_strength_predictions_v01.py": "c7b939cf19523e9f301b6ca05aef8f343b8eeee72fbb788f1b80c54ee22a22d3",
+  "scripts/test_compare_llm_strength_with_formal_v01.py": "777f46365ed05e67aba4ccd26995a49d20a2198f2bdc31d0497d84a92b98f8c6",
+  "scripts/test_llm_strength_derivation_v01.py": "3813e68ba68fd4b374e3b8c70c4538eddefb10df78d37a92aeefd6213ec30b7d",
+  "scripts/test_repack_llm_module_strength_mirror_v01.py": "6d1e111b7b7fd42dd7f604f7f8c9059d5195af29b200cae98d231fc3c7eaf635",
+  "scripts/test_run_llm_module_strength_v01.py": "dca7a717c96ad5c772c50a6ec1a5d3e5496b7955bf2661d98d1288454e7ed7cb",
+  "scripts/test_verify_llm_module_strength_session_v01.py": "45c4c2e9dc8000d5076548e976a34455e2bd4be1e3c065e3fce96cc741612c11",
+  "scripts/verify_llm_module_strength_session_v01.py": "68ac95e588a2a7385a86db4296b4186c31565d61e36e24ed5b94485c6cf6bb7e"
+ }
+}
